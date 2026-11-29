@@ -92,11 +92,12 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 **Blocos:**
 - **Cabeçalho:** Caminho, nome, data · local, cidade · D-x, lista de Status (Planejamento, Montagem, Operação, Desmontagem, Encerrado, Cancelado) e “Editar evento”.
 - **Abas do evento:** Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação e Pagamentos (em breve). O submenu lateral repete as abas.
-- **Indicadores:** Valor estimado · Valor orçado · Valor fechado (com “estimado era R$ X · −/+ diferença”) e Documentos aprovados (2 / 4).
+- **Indicadores:** **Valor estimado** = soma de todos os itens (estimados + orçados + fechados), sem os cancelados ·
+  **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · Documentos aprovados (2 / 4).
 - **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado e Produtor (cliente / contratante).
 - **Dimensionamento pelo público:** Baias de entrada (1 a cada 250 pessoas), Banheiros (1/80), Seguranças (1/100) e Metragem de bar (1 m/100). Exemplo com 3.000 pessoas: 12 baias, 38 banheiros, 30 seguranças, 30 m de bar.
 - **Equipe:** “+ Adicionar” e tabela Nome · Função no evento.
-- **Orçamento por categoria:** Categoria · Itens · Estimado · Orçado · Fechado · Total (cancelados fora).
+- **Orçamento por categoria:** Categoria · Itens · Estimado (total sem cancelados) · Orçado · Fechado.
 - **Próximos 3 dias:** Linha do tempo curta com o que acontece em D-x (montagens, vistorias).
 
 **Regras:**

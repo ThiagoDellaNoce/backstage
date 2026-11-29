@@ -7,14 +7,18 @@ const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' 
 const dataBr = (iso) => iso.split('-').reverse().join('/');
 const TIPO_MARCO = { documento: 'Prazo', passagem_som: 'Passagem de som', show: 'Show' };
 
-/** Somas por situação (cancelado não soma em lugar nenhum). */
+/**
+ * Somas por situação (cancelado não soma em lugar nenhum).
+ * estimado = valor de TODOS os itens não cancelados (estimados + orçados + fechados);
+ * orcado = só os orçados; aprovado (fechado) = só os aprovados.
+ */
 export function somasPorSituacao(itens) {
   const s = { estimado: 0, orcado: 0, aprovado: 0, total: 0, itens: 0, nEstimado: 0, nOrcado: 0, nAprovado: 0, estimadoDosAprovados: 0, aprovadosComEstimativa: 0 };
   for (const i of itens) {
     if (i.situacao === 'cancelado') continue;
     const v = Number(i.valor_total) || 0;
-    s.itens++; s.total += v;
-    if (i.situacao === 'estimado') { s.estimado += v; s.nEstimado++; }
+    s.itens++; s.total += v; s.estimado += v;
+    if (i.situacao === 'estimado') s.nEstimado++;
     if (i.situacao === 'orcado') { s.orcado += v; s.nOrcado++; }
     if (i.situacao === 'aprovado') {
       s.aprovado += v; s.nAprovado++;
@@ -112,7 +116,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
 
     <div class="kpis">
       <a class="box kpi kpi-sit sit-estimado" href="planilha.html?id=${evento.id}"><span class="muted">Valor estimado</span><b>${brl.format(sv.estimado)}</b>
-        <span class="muted">${sv.nEstimado} ${sv.nEstimado === 1 ? 'item liberado' : 'itens liberados'} para negociar</span></a>
+        <span class="muted">${sv.itens} ${sv.itens === 1 ? 'item' : 'itens'} (sem cancelados) · ${sv.nEstimado} para negociar</span></a>
       <a class="box kpi kpi-sit sit-orcado" href="planilha.html?id=${evento.id}"><span class="muted">Valor orçado</span><b>${brl.format(sv.orcado)}</b>
         <span class="muted">${sv.nOrcado} ${sv.nOrcado === 1 ? 'item esperando' : 'itens esperando'} aprovação</span></a>
       <a class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}"><span class="muted">Valor fechado</span><b>${brl.format(sv.aprovado)}</b>
@@ -153,9 +157,9 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       <section class="box" style="flex-grow:2">
         <h2>Orçamento por categoria</h2>
         ${categorias.length ? `<div class="tw"><table>
-          <thead><tr><th>Categoria</th><th>Itens</th><th style="text-align:right">Estimado</th><th style="text-align:right">Orçado</th><th style="text-align:right">Fechado</th><th style="text-align:right">Total</th></tr></thead>
-          <tbody>${categorias.map((c) => `<tr><td>${esc(c.nome)}</td><td>${c.itens}</td><td class="dir">${brl.format(c.estimado)}</td><td class="dir">${brl.format(c.orcado)}</td><td class="dir">${brl.format(c.aprovado)}</td><td class="dir">${brl.format(c.total)}</td></tr>`).join('')}
-          <tr><td><b>Total</b></td><td><b>${sv.itens}</b></td><td class="dir"><b>${brl.format(sv.estimado)}</b></td><td class="dir"><b>${brl.format(sv.orcado)}</b></td><td class="dir"><b>${brl.format(sv.aprovado)}</b></td><td class="dir"><b>${brl.format(sv.total)}</b></td></tr></tbody>
+          <thead><tr><th>Categoria</th><th>Itens</th><th style="text-align:right">Estimado</th><th style="text-align:right">Orçado</th><th style="text-align:right">Fechado</th></tr></thead>
+          <tbody>${categorias.map((c) => `<tr><td>${esc(c.nome)}</td><td>${c.itens}</td><td class="dir">${brl.format(c.estimado)}</td><td class="dir">${brl.format(c.orcado)}</td><td class="dir">${brl.format(c.aprovado)}</td></tr>`).join('')}
+          <tr><td><b>Total</b></td><td><b>${sv.itens}</b></td><td class="dir"><b>${brl.format(sv.estimado)}</b></td><td class="dir"><b>${brl.format(sv.orcado)}</b></td><td class="dir"><b>${brl.format(sv.aprovado)}</b></td></tr></tbody>
         </table></div>` : '<div class="vazio">A planilha ainda não tem itens.</div>'}
       </section>
       <section class="box">
