@@ -109,7 +109,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       const txt = campo === 'valor_unitario' && MEMORIA_COM_VALOR.has(i.tipo_memoria) ? '—' : mostra;
       return `<span class="cel-fixa" title="${esc(porque)}">${txt}</span>`;
     }
-    return `<input class="cel num" data-campo="${campo}" inputmode="decimal" value="${esc(mostra)}" aria-label="${campo}">`;
+    const faltaQtd = campo === 'quantidade' && !Number(i.quantidade_final) && Number(i.valor_unitario) > 0;
+    const input = `<input class="cel num" data-campo="${campo}" inputmode="decimal" value="${esc(mostra)}" aria-label="${campo}">`;
+    return faltaQtd ? `<div class="falta-qtd" title="Falta a quantidade: o total fica zero">⚠${input}</div>` : input;
   }
 
   function seloSituacao(i) {

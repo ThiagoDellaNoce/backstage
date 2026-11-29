@@ -9,6 +9,7 @@ const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
 const id = Number(new URLSearchParams(location.search).get('id'));
 let arquivados = new Map(); // catalogo_item_id → id do item tirado da planilha (volta em vez de duplicar)
+let catalogo = [];
 
 async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();
@@ -23,6 +24,7 @@ async function carregar() {
   ]);
   for (const r of [mod, cat, cig, pla, outros]) if (r.error) throw r.error;
   arquivados = new Map(pla.data.filter((p) => p.arquivado).map((p) => [p.catalogo_item_id, p.id]));
+  catalogo = cig.data;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev.data,
@@ -43,7 +45,9 @@ const acoes = {
   },
   async adicionar(ids) {
     const voltar = ids.filter((c) => arquivados.has(c)).map((c) => arquivados.get(c));
-    const novos = ids.filter((c) => !arquivados.has(c)).map((c) => ({ evento_id: id, catalogo_item_id: c }));
+    // Item sem memória entra com quantidade 1 (a maioria é 1 unidade); com memória, a quantidade vem da memória
+    const semMemoria = new Set(catalogo.filter((i) => i.tipo_memoria === 'nenhuma').map((i) => i.id));
+    const novos = ids.filter((c) => !arquivados.has(c)).map((c) => ({ evento_id: id, catalogo_item_id: c, quantidade: semMemoria.has(c) ? 1 : 0 }));
     if (novos.length) {
       const r = await supabase.from('planilha_itens').insert(novos);
       if (r.error) throw r.error;

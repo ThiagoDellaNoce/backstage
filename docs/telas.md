@@ -177,6 +177,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - Atalhos de filtro: Para negociar (N) · Esperando aprovação (N) · Aprovados (N) · Cancelados (N).
 - **Item aprovado:** só gestor/planejamento mudam situação, quantidade, frequência, valor unitário ou tiram da planilha (regra no banco);
   descritivo, fornecedor, produção e responsável seguem livres. Ao sair de Estimado, o valor estimado fica guardado (ⓘ no V. total mostra).
+- **Quantidade:** item novo sem memória entra com Qtd 1. Item com valor unitário e Qtd 0 mostra ⚠ “Falta a quantidade: o total fica zero”.
 - **Contrato:** item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado (em breve)”.
 - **Fornecedor em texto livre** com sugestões dos cadastrados. Nome sem cadastro grava normalmente e ganha o marcador **⚠**
   (não trava nada). A lista dos sem cadastro aparece na Visão geral.

@@ -279,3 +279,5 @@ td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; fon
 .kpi-sit:hover { color: var(--text); border-color: var(--border-strong); }
 .kpi-sit.sit-estimado { border-top-color: var(--warn); } .kpi-sit.sit-orcado { border-top-color: var(--link); } .kpi-sit.sit-aprovado { border-top-color: var(--ok); }
 .kpi-sit span.muted:last-child { display: block; margin-top: 4px; font-size: 12px; }
+.falta-qtd { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 13px; cursor: help; }
+.falta-qtd .cel { border-color: rgba(245, 194, 107, .6); }
