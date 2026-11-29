@@ -114,6 +114,223 @@ export const MEMORIAS_CONFIG = {
       'Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.',
     ],
   },
+  com_visual: {
+    nome: 'Comunicação visual',
+    tabela: 'mem_com_visual',
+    chave: 'item', chaveObrigatoria: true,
+    colunas: [
+      { campo: 'item', tipo: 'texto', titulo: 'Item', obrigatorio: true, novo: 'Nova peça' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'codigo', tipo: 'texto', titulo: 'Código' },
+      { campo: 'largura', tipo: 'num', titulo: 'Largura (m)' },
+      { campo: 'altura', tipo: 'num', titulo: 'Altura (m)' },
+      { campo: 'm2', tipo: 'calc', titulo: 'M²' },
+      { campo: 'valor_total', tipo: 'din', titulo: 'Valor total' },
+    ],
+    totais: { m2: 'm²', valor_total: 'R$' },
+    novaLinha: () => ({}),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'm2'), unidade: 'm²', valor: soma(linhas, 'valor_total'), comValor: true }),
+    indicadores: (linhas) => [{ t: 'Peças', v: linhas.length, u: '' }, { t: 'Área total', v: soma(linhas, 'm2'), u: 'm²' }],
+    regras: [
+      '<b>M²</b> = largura × altura (calculado).',
+      'O <b>valor total</b> é digitado por linha.',
+      'Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².',
+    ],
+  },
+
+  forracao: {
+    nome: 'Forração',
+    tabela: 'mem_forracao',
+    chave: 'item', chaveObrigatoria: true,
+    colunas: [
+      { campo: 'item', tipo: 'texto', titulo: 'Item', obrigatorio: true, novo: 'Nova forração' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'codigo', tipo: 'texto', titulo: 'Código' },
+      { campo: 'estilo', tipo: 'texto', titulo: 'Estilo' },
+      { campo: 'largura', tipo: 'num', titulo: 'Largura' },
+      { campo: 'altura', tipo: 'num', titulo: 'Altura' },
+      { campo: 'm2', tipo: 'calc', titulo: 'M²' },
+      { campo: 'preco_unitario', tipo: 'din', titulo: 'Preço und.' },
+      { campo: 'quantidade', tipo: 'num', titulo: 'Qtd' },
+      { campo: 'total', tipo: 'calc_din', titulo: 'Total' },
+      { campo: 'local_aplicacao', tipo: 'texto', titulo: 'Local de aplicação' },
+      { campo: 'cor', tipo: 'texto', titulo: 'Cor' },
+    ],
+    totais: { m2: 'm²', total: 'R$' },
+    novaLinha: () => ({ quantidade: 1 }),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'm2'), unidade: 'm²', valor: soma(linhas, 'total'), comValor: true }),
+    indicadores: (linhas) => [{ t: 'Linhas', v: linhas.length, u: '' }, { t: 'Área total', v: soma(linhas, 'm2'), u: 'm²' }],
+    regras: [
+      '<b>M²</b> = largura × altura.',
+      '<b>Total</b> = M² × preço und. × quantidade.',
+      'Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².',
+    ],
+  },
+
+  cenografia: {
+    nome: 'Cenografia geral',
+    tabela: 'mem_cenografia',
+    chave: 'item', chaveObrigatoria: true,
+    colunas: [
+      { campo: 'item', tipo: 'texto', titulo: 'Item', obrigatorio: true, novo: 'Nova peça' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'descritivo', tipo: 'texto', titulo: 'Descritivo' },
+      { campo: 'preco_unitario', tipo: 'din', titulo: 'Preço und.' },
+      { campo: 'quantidade', tipo: 'num', titulo: 'Qtd' },
+      { campo: 'total', tipo: 'calc_din', titulo: 'Total' },
+      { campo: 'teto_orcamentario', tipo: 'din', titulo: 'Teto orçamentário' },
+      { campo: 'acima_do_teto', tipo: 'calc_flag', titulo: 'Teto', sim: 'Acima', nao: 'Dentro', ativo: (l) => l.teto_orcamentario != null },
+      { campo: 'local_aplicacao', tipo: 'texto', titulo: 'Local de aplicação' },
+      { campo: 'cor', tipo: 'texto', titulo: 'Cor' },
+    ],
+    totais: { total: 'R$', teto_orcamentario: 'R$' },
+    novaLinha: () => ({ quantidade: 1 }),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'quantidade'), unidade: 'peças', valor: soma(linhas, 'total'), comValor: true }),
+    indicadores: (linhas) => {
+      const acima = linhas.filter((l) => l.acima_do_teto).length;
+      return [
+        { t: 'Teto orçamentário somado', v: soma(linhas, 'teto_orcamentario').toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) },
+        { t: 'Acima do teto', v: `${acima} ${acima === 1 ? 'item' : 'itens'}`, cor: acima ? 'var(--danger)' : undefined },
+      ];
+    },
+    regras: [
+      '<b>Total</b> = preço und. × quantidade.',
+      'Selo <b>Acima</b> quando o total passa do teto orçamentário da linha.',
+      'Sobe para a planilha: a soma dos totais.',
+    ],
+  },
+
+  banheiro: {
+    nome: 'Banheiros químicos',
+    tabela: 'mem_banheiro',
+    chave: 'referencial',
+    colunas: [
+      { campo: 'referencial', tipo: 'texto', titulo: 'Referencial', novo: 'Novo referencial' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'local', tipo: 'texto', titulo: 'Local' },
+      { campo: 'quantidade', tipo: 'int', titulo: 'Quantidade' },
+      { campo: 'quantidade_pne', tipo: 'int', titulo: 'Quantidade PNE' },
+      { campo: 'total', tipo: 'calc', titulo: 'Total' },
+    ],
+    totais: { quantidade: 'un', quantidade_pne: 'un', total: 'un' },
+    novaLinha: () => ({}),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'total'), unidade: 'unidades', comValor: false }),
+    indicadores: (linhas, extra) => {
+      const total = soma(linhas, 'total');
+      const nec = extra.necessarioBanheiros;
+      const ind = [{ t: 'Unidades', v: total, u: '', sub: `${soma(linhas, 'quantidade')} comuns + ${soma(linhas, 'quantidade_pne')} PNE` }];
+      if (nec) {
+        const dif = total - nec;
+        ind.push({ t: `Necessário pelo público (${extra.publico.toLocaleString('pt-BR')} ÷ ${extra.pessoasPorBanheiro})`, v: nec, u: '',
+          sub: dif >= 0 ? `Atende · sobram ${dif}` : `Faltam ${-dif}`, cor: dif >= 0 ? 'var(--ok)' : 'var(--danger)' });
+      } else ind.push({ t: 'Necessário pelo público', v: '—', sub: 'informe o público do evento' });
+      return ind;
+    },
+    regras: [
+      '<b>Total</b> = quantidade + PNE.',
+      'Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).',
+      'Sobe para a planilha: o total de unidades como quantidade do item.',
+    ],
+  },
+
+  barricada: {
+    nome: 'Barricadas',
+    tabela: 'mem_barricada',
+    chave: 'tipo_peca', chaveObrigatoria: true,
+    colunas: [
+      { campo: 'tipo_peca', tipo: 'lista', titulo: 'Tipo de peça', opcoes: [
+        { v: 'reta', n: 'Barricada reta' }, { v: 'curva_direita', n: 'Curva direita' }, { v: 'curva_esquerda', n: 'Curva esquerda' }] },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'quantidade', tipo: 'int', titulo: 'Quantidade' },
+    ],
+    totais: { quantidade: 'peças' },
+    novaLinha: () => ({}),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'quantidade'), unidade: 'peças', comValor: false }),
+    indicadores: (linhas) => [
+      { t: 'Retas', v: soma(linhas.filter((l) => l.tipo_peca === 'reta'), 'quantidade'), u: '' },
+      { t: 'Curvas direita', v: soma(linhas.filter((l) => l.tipo_peca === 'curva_direita'), 'quantidade'), u: '' },
+      { t: 'Curvas esquerda', v: soma(linhas.filter((l) => l.tipo_peca === 'curva_esquerda'), 'quantidade'), u: '' },
+    ],
+    regras: [
+      'O resumo por tipo de peça (acima) é o que vai para o fornecedor.',
+      'Sobe para a planilha: o total de peças.',
+    ],
+  },
+
+  painel_led: {
+    nome: 'Painel de LED',
+    tabela: 'mem_painel_led',
+    chave: 'local',
+    colunas: [
+      { campo: 'local', tipo: 'texto', titulo: 'Local', novo: 'Novo painel (local)' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'descricao', tipo: 'texto', titulo: 'Descrição' },
+      { campo: 'largura', tipo: 'num', titulo: 'Largura (m)' },
+      { campo: 'altura', tipo: 'num', titulo: 'Altura (m)' },
+      { campo: 'metros_totais', tipo: 'calc', titulo: 'Metros totais (m²)' },
+    ],
+    totais: { metros_totais: 'm²' },
+    novaLinha: () => ({}),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'metros_totais'), unidade: 'm²', comValor: false }),
+    indicadores: (linhas) => [{ t: 'Painéis', v: linhas.length, u: '' }, { t: 'Área de LED', v: soma(linhas, 'metros_totais'), u: 'm²' }],
+    regras: [
+      '<b>Metros totais</b> = largura × altura (calculado).',
+      'Sobe para a planilha: o total de m².',
+    ],
+  },
+
+  mesas_cadeiras: {
+    nome: 'Mesas e cadeiras',
+    tabela: 'mem_mesas_cadeiras',
+    chave: 'local',
+    colunas: [
+      { campo: 'local', tipo: 'texto', titulo: 'Local', novo: 'Novo local' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'descricao', tipo: 'texto', titulo: 'Descrição' },
+      { campo: 'mesas', tipo: 'int', titulo: 'Mesas' },
+      { campo: 'cadeiras', tipo: 'int', titulo: 'Cadeiras' },
+      { campo: 'tipo', tipo: 'lista', titulo: 'Tipo', opcoes: [{ v: 'madeira', n: 'Madeira' }, { v: 'plastico', n: 'Plástico' }] },
+    ],
+    totais: { mesas: 'mesas', cadeiras: 'cadeiras' },
+    novaLinha: () => ({}),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'mesas') + soma(linhas, 'cadeiras'), unidade: 'peças (mesas + cadeiras)', comValor: false }),
+    indicadores: (linhas) => {
+      const por = (t) => linhas.filter((l) => l.tipo === t);
+      return [
+        { t: 'Mesas · Cadeiras', v: `${soma(linhas, 'mesas')} · ${soma(linhas, 'cadeiras')}` },
+        { t: 'Madeira', v: `${soma(por('madeira'), 'mesas')} mesas · ${soma(por('madeira'), 'cadeiras')} cadeiras` },
+        { t: 'Plástico', v: `${soma(por('plastico'), 'mesas')} mesas · ${soma(por('plastico'), 'cadeiras')} cadeiras` },
+      ];
+    },
+    regras: [
+      'Resumo por tipo (Madeira / Plástico) no topo.',
+      'Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).',
+    ],
+  },
+
+  mobilia: {
+    nome: 'Mobília',
+    tabela: 'mem_mobilia',
+    chave: 'item', chaveObrigatoria: true,
+    colunas: [
+      { campo: 'item', tipo: 'texto', titulo: 'Item', obrigatorio: true, novo: 'Nova peça' },
+      { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
+      { campo: 'local', tipo: 'texto', titulo: 'Local' },
+      { campo: 'quantidade', tipo: 'int', titulo: 'Quantidade' },
+      { campo: 'fornecedor_id', tipo: 'fornecedor', titulo: 'Fornecedor' },
+    ],
+    totais: { quantidade: 'peças' },
+    novaLinha: () => ({ quantidade: 1 }),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'quantidade'), unidade: 'peças', comValor: false }),
+    indicadores: (linhas) => [
+      { t: 'Peças', v: soma(linhas, 'quantidade'), u: '' },
+      { t: 'Fornecedores', v: new Set(linhas.map((l) => l.fornecedor_id).filter(Boolean)).size, u: '' },
+    ],
+    regras: [
+      'O <b>fornecedor</b> vem do cadastro da empresa (cadastro de fornecedores em breve).',
+      'Sobe para a planilha: o total de peças.',
+    ],
+  },
 };
 
 /** Memórias que já têm tela. As outras aparecem "em breve". */

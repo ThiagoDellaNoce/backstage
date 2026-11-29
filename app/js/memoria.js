@@ -14,7 +14,7 @@ const cfg = MEMORIAS_CONFIG[tipo];
 
 async function carregar() {
   const [ev, mod, itens, set] = await Promise.all([
-    supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle(),
+    supabase.from('eventos').select('id, nome, publico_estimado').eq('id', id).maybeSingle(),
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('v_planilha').select('id, item_nome, situacao').eq('evento_id', id).eq('tipo_memoria', tipo).order('id'),
     supabase.from('setores').select('id, nome, ordem').eq('evento_id', id).order('ordem'),
@@ -30,9 +30,25 @@ async function carregar() {
     linhas = l.data;
   }
   const item = itens.data.find((i) => i.id === itemId);
+  // Extras de algumas memórias: fornecedores (Mobília) e necessário pelo público (Banheiros)
+  const extra = {};
+  let fornecedores = [];
+  if (cfg.colunas.some((c) => c.tipo === 'fornecedor')) {
+    const f = await supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome');
+    if (f.error) throw f.error;
+    fornecedores = f.data;
+  }
+  if (tipo === 'banheiro' && ev.data.publico_estimado) {
+    const pr = await supabase.from('parametros_dimensionamento').select('pessoas_por_unidade').eq('codigo', 'banheiros').maybeSingle();
+    if (pr.data) {
+      extra.publico = ev.data.publico_estimado;
+      extra.pessoasPorBanheiro = Number(pr.data.pessoas_por_unidade);
+      extra.necessarioBanheiros = Math.ceil(extra.publico / extra.pessoasPorBanheiro);
+    }
+  }
   return {
     evento: ev.data, abas: abasDoEvento(ativos), ativos, tipo, cfg,
-    itensPlanilha: itens.data, itemId, linhas, setores: set.data,
+    itensPlanilha: itens.data, itemId, linhas, setores: set.data, fornecedores, extra,
     somenteLeitura: item?.situacao === 'aprovado' && !usuario.admin,
   };
 }

@@ -79,8 +79,8 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Abas do evento: Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
-- Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` (prontas: Piso e fechamentos, Gradil e tendas; para as
-  outras 8 basta acrescentar a configuração). Setor = lista dos setores do evento.
+- Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` — **as 10 prontas**. Cada configuração diz as colunas
+  (item/lista/texto/num/int/din/setor/fornecedor/calc…), a coluna que cria a linha (`chave`), regras automáticas e indicadores. Setor = lista do evento.
 - Tabelas de memória funcionam como Excel: Enter cria a próxima linha, Tab avança, colar várias linhas do Excel; última linha vazia = inclusão rápida; "+ Novo item" abre janela.
 
 ## Banco v0.3 (resumo)

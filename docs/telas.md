@@ -362,6 +362,12 @@ Arquivo do protótipo: `prototipo/Cenografia.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=com_visual`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome da peça na última linha.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=forracao`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome na última linha.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=cenografia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Selo “Acima”/“Dentro” só quando a linha tem teto. Indicadores: teto somado (R$) e “Acima do teto: N itens”.
+
 **Pendências:**
 - Confirmar se o “Preço Duzão” da planilha v3 é o teto orçamentário.
 
@@ -473,6 +479,8 @@ Arquivo do protótipo: `prototipo/Banheiros.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=banheiro`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Referencial. Quantidades inteiras. Compara com o necessário pelo público (parâmetro de dimensionamento): “Atende · sobram N” ou “Faltam N”. Setor virou a lista do evento.
+
 **Pendências:**
 - Setor está como texto: deve virar a lista dos setores do evento.
 
@@ -498,6 +506,8 @@ Arquivo do protótipo: `prototipo/Barricadas.html`
 **Dados:** `mem_barricada`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=barricada`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova escolhendo o tipo de peça. Indicadores com o total de cada tipo (resumo para o fornecedor).
 
 **Pendências:**
 - Setor deve ser a lista dos setores do evento.
@@ -547,6 +557,10 @@ Arquivo do protótipo: `prototipo/MesasCadeiras.html`
 **Dados:** `mem_mesas_cadeiras`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=painel_led`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Local. Largura e altura em colunas separadas.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mesas_cadeiras`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Local. Resumo Madeira / Plástico no topo. Quantidade que sobe: mesas + cadeiras (pendência 4).
 
 **Pendências:**
 - Decidir se a quantidade do item é mesas + cadeiras somadas (como está no banco) ou se vira dois itens.
@@ -640,6 +654,8 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
 **Dados:** `atracoes, atracao_custos, hospedagens, roomlist, transportes, hoteis, fornecedores`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (cadastro de fornecedores em breve).
 
 **Pendências:**
 - Confirmar os tipos de atração (artístico, staff, fornecedor, esportivo).

@@ -14,6 +14,11 @@ export function desenharMemoria(main, usuario, dados, acoes) {
   let linhas = [...dados.linhas].sort((a, b) => a.ordem - b.ordem || a.id - b.id);
   const leitura = !!dados.somenteLeitura;
   const colsEd = cfg.colunas.filter((c) => !c.tipo.startsWith('calc'));
+  // Coluna que cria a linha nova (lista ou texto). Padrão: "item".
+  const chave = cfg.chave || 'item';
+  const colChave = cfg.colunas.find((c) => c.campo === chave);
+  const aoMudar = cfg.aoMudar || (() => ({}));
+  const numerico = (t) => ['num', 'din', 'int'].includes(t);
   const itemAtual = dados.itensPlanilha.find((i) => i.id === dados.itemId);
 
   main.innerHTML = `
@@ -58,9 +63,12 @@ export function desenharMemoria(main, usuario, dados, acoes) {
       case 'lista': return `<td><select class="cel" ${attrs}>${opc(c.opcoes, v, '—')}</select></td>`;
       case 'texto': return `<td class="w-texto"><input class="cel" ${attrs} value="${esc(v ?? '')}" placeholder="—"></td>`;
       case 'num':
+      case 'int':
       case 'din':
         if (!ativo) return '<td class="bloq" title="Em branco para este item"></td>';
-        return `<td class="num"><input class="cel num" ${attrs} inputmode="decimal" value="${esc(c.tipo === 'din' ? (v ? dinBr(v) : '') : numBr(v))}"${c.dica ? ` title="${esc(c.dica)}"` : ''}></td>`;
+        return `<td class="num"><input class="cel num" ${attrs} inputmode="${c.tipo === 'int' ? 'numeric' : 'decimal'}" value="${esc(c.tipo === 'din' ? (v ? dinBr(v) : '') : numBr(v))}"${c.dica ? ` title="${esc(c.dica)}"` : ''}></td>`;
+      case 'fornecedor': return `<td class="w-setor"><select class="cel" ${attrs}>${opc((dados.fornecedores || []).map((f) => ({ v: f.id, n: f.nome })), v, '—')}</select></td>`;
+      case 'calc_flag': if (c.ativo && !c.ativo(l)) return '<td></td>'; return `<td class="calc">${v ? `<span class="selo-sit" style="background:rgba(255,154,133,.16);color:var(--danger)">${esc(c.sim || 'Sim')}</span>` : (c.nao ? `<span class="muted">${esc(c.nao)}</span>` : '')}</td>`;
       case 'calc': return ativo ? `<td class="calc num">${v == null ? '' : numBr(v)}</td>` : '<td class="bloq" title="Em branco para este item"></td>';
       case 'calc_din': return `<td class="calc num"><b>${brl.format(Number(v) || 0)}</b></td>`;
       default: return '<td></td>';
@@ -70,9 +78,13 @@ export function desenharMemoria(main, usuario, dados, acoes) {
   const linhaHtml = (l) => `<tr data-id="${l.id}">${cfg.colunas.map((c) => celula(l, c)).join('')}
     <td>${leitura ? '' : `<button type="button" class="btn-x" data-apagar title="Apagar linha" aria-label="Apagar linha">×</button>`}</td></tr>`;
 
-  const linhaNova = () => (leitura ? '' : `<tr class="nova">${cfg.colunas.map((c) => (c.tipo === 'item'
-    ? `<td><select class="cel" id="nova-item" aria-label="Nova linha: escolha o item">${opc(cfg.itens, '', '+ Escolha o item…')}</select></td>`
-    : '<td></td>')).join('')}<td></td></tr>`);
+  function campoNovo(c) {
+    if (c.tipo === 'item') return `<select class="cel" id="nova-item" aria-label="Nova linha: escolha o item">${opc(cfg.itens, '', '+ Escolha o item…')}</select>`;
+    if (c.tipo === 'lista') return `<select class="cel" id="nova-item" aria-label="Nova linha: ${esc(c.titulo)}">${opc(c.opcoes, '', `+ ${c.titulo}…`)}</select>`;
+    return `<input class="cel" id="nova-item" aria-label="Nova linha: ${esc(c.titulo)}" placeholder="+ ${esc(c.novo || `Novo ${c.titulo.toLowerCase()}`)}…">`;
+  }
+  const linhaNova = () => (leitura ? '' : `<tr class="nova">${cfg.colunas.map((c) => (c.campo === chave
+    ? `<td class="${c.tipo === 'texto' ? 'w-texto' : ''}">${campoNovo(c)}</td>` : '<td></td>')).join('')}<td></td></tr>`);
 
   function totaisHtml() {
     const cel = cfg.colunas.map((c) => {
@@ -88,7 +100,8 @@ export function desenharMemoria(main, usuario, dados, acoes) {
   function desenharResultado() {
     const r = cfg.resultado(linhas);
     // Item "Sem valor" que passou a ter valor pela memória vira "Estimado" (liberado para negociar), como na planilha
-    if (itemAtual?.situacao === 'sem_valor' && (r.comValor ? r.valor : r.quantidade) > 0 && acoes.estimar) {
+    // (só memórias com R$; nas de quantidade o valor vem do unitário da planilha, que já faz isso)
+    if (itemAtual?.situacao === 'sem_valor' && r.comValor && r.valor > 0 && acoes.estimar) {
       itemAtual.situacao = 'estimado';
       acoes.estimar().catch((e) => { console.error(e); itemAtual.situacao = 'sem_valor'; });
     }
@@ -96,14 +109,14 @@ export function desenharMemoria(main, usuario, dados, acoes) {
       <div class="destaque"><span class="muted">Vai para a planilha de trabalho</span>
         <b>${r.comValor ? brl.format(r.valor) : `${numBr(r.quantidade)} ${r.unidade}`}</b>
         <span class="muted">${r.comValor ? `quantidade: ${numBr(r.quantidade)} ${r.unidade}` : ''}${itemAtual ? ` · ${esc(itemAtual.item_nome)} (${SITUACAO_TXT[itemAtual.situacao] || ''})` : ''}</span></div>
-      ${cfg.indicadores(linhas).map((i) => `<div><span class="muted">${esc(i.t)}</span><b>${numBr(i.v)}${i.u ? ` ${i.u}` : ''}</b></div>`).join('')}`;
+      ${cfg.indicadores(linhas, dados.extra || {}).map((i) => `<div><span class="muted">${esc(i.t)}</span><b${i.cor ? ` style="color:${i.cor}"` : ''}>${typeof i.v === 'number' ? numBr(i.v) : esc(i.v)}${i.u ? ` ${i.u}` : ''}</b>${i.sub ? `<span class="muted" style="font-size:12px">${esc(i.sub)}</span>` : ''}</div>`).join('')}`;
   }
 
   function desenharGrade() {
     grade.innerHTML = `<table class="planilha memoria">
-      <thead><tr>${cfg.colunas.map((c) => `<th class="${c.tipo === 'num' || c.tipo === 'din' || c.tipo.startsWith('calc') ? 'num' : ''}">${esc(c.titulo)}</th>`).join('')}<th></th></tr></thead>
+      <thead><tr>${cfg.colunas.map((c) => `<th class="${numerico(c.tipo) || c.tipo === 'calc' || c.tipo === 'calc_din' ? 'num' : ''}">${esc(c.titulo)}</th>`).join('')}<th></th></tr></thead>
       <tbody>${linhas.map(linhaHtml).join('')}${linhaNova()}${totaisHtml()}</tbody></table>
-      ${!linhas.length ? `<div class="vazio" style="padding:8px">${leitura ? 'Nenhuma linha.' : 'Nenhuma linha ainda: escolha o item na linha de baixo para começar.'}</div>` : ''}`;
+      ${!linhas.length ? `<div class="vazio" style="padding:8px">${leitura ? 'Nenhuma linha.' : `Nenhuma linha ainda: comece pela linha de baixo (${esc(colChave.titulo)}).`}</div>` : ''}`;
   }
 
   function atualizarTela(id, focoCampo) {
@@ -120,13 +133,24 @@ export function desenharMemoria(main, usuario, dados, acoes) {
 
   // ---------- Leitura de valores ----------
   function ler(c, txt) {
-    if (c.tipo === 'num' || c.tipo === 'din') {
+    if (numerico(c.tipo)) {
       const n = lerNumero(txt);
       if (Number.isNaN(n)) return { erro: `${c.titulo}: use só números (ex.: 1.234,50).` };
       if (n != null && n < 0) return { erro: `${c.titulo}: não pode ser negativo.` };
+      if (c.tipo === 'int' && n != null && !Number.isInteger(n)) return { erro: `${c.titulo}: use número inteiro.` };
+      if (c.tipo === 'int') return { v: n ?? 0 };
       return { v: c.campo === 'quantidade' && n == null ? 0 : n };
     }
-    if (c.tipo === 'texto') return { v: String(txt ?? '').trim() || null };
+    if (c.tipo === 'texto') {
+      const t = String(txt ?? '').trim() || null;
+      return !t && c.obrigatorio ? { erro: `${c.titulo}: não pode ficar vazio.` } : { v: t };
+    }
+    if (c.tipo === 'fornecedor') {
+      if (txt === '' || txt == null) return { v: null };
+      if (/^\d+$/.test(String(txt))) return { v: Number(txt) };
+      const f = (dados.fornecedores || []).find((x) => semAcento(x.nome) === semAcento(txt));
+      return f ? { v: f.id } : { erro: `Fornecedor "${txt}" não está no cadastro.` };
+    }
     if (c.tipo === 'setor') {
       if (txt === '' || txt == null) return { v: null };
       if (/^\d+$/.test(String(txt))) return { v: Number(txt) };
@@ -144,7 +168,7 @@ export function desenharMemoria(main, usuario, dados, acoes) {
     let base = { ...l };
     const tudo = {};
     for (const [k, v] of Object.entries(campos)) {
-      Object.assign(tudo, { [k]: v }, cfg.aoMudar(base, k, v));
+      Object.assign(tudo, { [k]: v }, aoMudar(base, k, v));
       base = { ...base, ...tudo };
     }
     const mudou = Object.entries(tudo).some(([k, v]) => (l[k] ?? null) !== v && !(typeof v === 'number' && Number(l[k]) === v));
@@ -184,21 +208,24 @@ export function desenharMemoria(main, usuario, dados, acoes) {
     const ordem = linhas.reduce((m, l) => Math.max(m, l.ordem || 0), 0) + 1;
     // Aplica as regras automáticas campo a campo (item primeiro), como se fosse digitado
     let novo = { ...cfg.novaLinha() };
-    const ordemCampos = Object.keys(campos).sort((x, y) => (x === 'item' ? -1 : y === 'item' ? 1 : 0));
-    for (const k of ordemCampos) novo = { ...novo, [k]: campos[k], ...cfg.aoMudar(novo, k, campos[k]) };
+    const ordemCampos = Object.keys(campos).sort((x, y) => (x === chave ? -1 : y === chave ? 1 : 0));
+    for (const k of ordemCampos) novo = { ...novo, [k]: campos[k], ...aoMudar(novo, k, campos[k]) };
     const l = await acoes.inserir({ ...novo, ordem });
     linhas.push(l);
     if (focar) {
       desenharGrade(); desenharResultado();
-      grade.querySelector(`tr[data-id="${l.id}"] [data-campo="${colsEd[1]?.campo}"]`)?.focus();
+      const prox = colsEd[colsEd.findIndex((c) => c.campo === chave) + 1] || colsEd[0];
+      grade.querySelector(`tr[data-id="${l.id}"] [data-campo="${prox.campo}"]`)?.focus();
     }
     return l;
   }
 
   grade.addEventListener('change', async (e) => {
     if (e.target.id === 'nova-item') {
-      if (!e.target.value) return;
-      try { await incluir({ item: e.target.value }); aviso.hidden = true; }
+      if (!e.target.value.trim()) return;
+      const r = ler(colChave, e.target.value);
+      if (r.erro) { mostrar(r.erro, 'erro'); return; }
+      try { await incluir({ [chave]: r.v }); aviso.hidden = true; }
       catch (err) { console.error(err); mostrar(`Não foi possível incluir a linha. ${err?.message || ''}`.trim(), 'erro'); e.target.value = ''; }
       return;
     }
@@ -208,6 +235,7 @@ export function desenharMemoria(main, usuario, dados, acoes) {
   grade.addEventListener('focusin', (e) => { if (e.target.matches('input.cel')) e.target.select(); });
 
   grade.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.id === 'nova-item' && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); return; }
     if (e.key !== 'Enter' || !e.target.matches('input.cel')) return;
     e.preventDefault();
     const campo = e.target.dataset.campo;
@@ -234,23 +262,24 @@ export function desenharMemoria(main, usuario, dados, acoes) {
     e.preventDefault();
     const matriz = txt.replace(/\r/g, '').replace(/\n+$/, '').split('\n').map((r) => r.split('\t'));
     const tr = e.target.closest('tr');
-    const campo = e.target.dataset.campo || (e.target.id === 'nova-item' ? 'item' : null);
+    const campo = e.target.dataset.campo || (e.target.id === 'nova-item' ? chave : null);
     const c0 = Math.max(0, colsEd.findIndex((c) => c.campo === campo));
     let r0 = tr?.dataset.id ? linhas.findIndex((l) => l.id === Number(tr.dataset.id)) : linhas.length;
     let ok = 0; const erros = [];
     for (let i = 0; i < matriz.length; i++) {
       const campos = {};
+      let erroLinha = false;
       matriz[i].forEach((val, j) => {
         const c = colsEd[c0 + j];
         if (!c) return;
         const r = ler(c, val.trim());
-        if (r.erro) erros.push(`linha ${i + 1}: ${r.erro}`); else campos[c.campo] = r.v;
+        if (r.erro) { erros.push(`linha ${i + 1}: ${r.erro}`); erroLinha = true; } else campos[c.campo] = r.v;
       });
       try {
         const alvo = linhas[r0 + i];
         if (alvo) { await gravar(alvo, campos); ok++; }
-        else if (campos.item) { await incluir(campos, false); ok++; }
-        else if (Object.keys(campos).length) erros.push(`linha ${i + 1}: falta o item (comece a colagem pela coluna Item)`);
+        else if (campos[chave] != null || (!cfg.chaveObrigatoria && Object.keys(campos).length)) { await incluir(campos, false); ok++; }
+        else if (Object.keys(campos).length && !erroLinha) erros.push(`linha ${i + 1}: falta ${colChave.titulo} (comece a colagem por essa coluna)`);
       } catch (err) { erros.push(`linha ${i + 1}: ${err?.message || 'erro ao salvar'}`); }
     }
     desenharGrade(); desenharResultado();
