@@ -14,7 +14,7 @@ const MENU = [
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
 export const ABAS_EVENTO = [
   { codigo: 'visao_geral', nome: 'Visão geral', href: 'evento.html' },
-  { codigo: 'planilha', nome: 'Planilha de trabalho', href: null },
+  { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: null },
   { codigo: 'artistico', nome: 'Artístico', href: null },
   { codigo: 'documentacao', nome: 'Documentação', href: null },
@@ -42,7 +42,7 @@ export function htmlAbas(evento, abas, ativa) {
  * Monta o menu dentro de <div class="app"> e devolve o <main> para a tela preencher.
  * @param {object} usuario  vindo de exigirLogin()
  * @param {string} ativo    id do item do menu da tela atual
- * @param {object} [noEvento]  { evento: {id, nome}, abas, aba } para mostrar o submenu do evento
+ * @param {object} [noEvento]  { evento: {id, nome}, abas, aba, memorias?: [nome] } para mostrar o submenu do evento
  */
 export function montarLayout(usuario, ativo, noEvento) {
   const app = document.querySelector('.app');
@@ -57,7 +57,9 @@ export function montarLayout(usuario, ativo, noEvento) {
   app.querySelector('main')?.removeAttribute('aria-busy');
 
   const sub = noEvento
-    ? `<div class="sub"><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)).join('')}${PAGAMENTOS}</div>`
+    ? `<div class="sub"><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
+      + (a.codigo === 'planilha' && noEvento.memorias?.length
+        ? `<div class="sub2">${noEvento.memorias.map((m) => `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(m)}</span>`).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
   nav.innerHTML = '<div class="marca">backstage</div>' + MENU.map((m) => {

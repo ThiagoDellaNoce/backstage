@@ -165,9 +165,18 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026, `app/planilha.html?id=`):**
+- Edição direto na tabela, como Excel: Descritivo, Fornecedor, Qtd, Freq., V. unit., Contrato, Produção e Resp.; grava ao sair da célula;
+  Enter desce para a mesma coluna da linha de baixo. Números no formato brasileiro (1.234,50).
+- Item com memória: selo “▸ nome da memória”; quantidade travada (vem da memória); nas memórias com R$ (Piso, Gradil, Com. visual,
+  Forração, Cenografia) frequência e valor unitário também travam. As telas de memória ainda não existem.
+- Subtotal por categoria na coluna V. total; “TOTAL DO EVENTO” (ou “TOTAL (filtrado)” com filtro).
+- “×” tira o item da planilha **arquivando** (não apaga; se for adicionado de novo pelo catálogo, volta como estava).
+- Sem coluna Pagamento. “Conferência” e “Exportar p/ Sheets” aparecem desabilitados (em breve).
+- Submenu lateral da Planilha lista as memórias ligadas no checklist (em breve).
+
 **Pendências:**
-- Coluna Pagamento e “Ver parcelas” dependem de pagamentos.
-- O exemplo de memória de Tendas usa o desenho antigo (Tipo, Estilo Piramidal): atualizar para Gradil e tendas.
+- Abrir a memória a partir do item (depende das telas de memória).
 
 ## 6. Adicionar itens do catálogo
 Arquivo do protótipo: `prototipo/ItemCatalogo.html`
@@ -190,9 +199,14 @@ Arquivo do protótipo: `prototipo/ItemCatalogo.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026, `app/adicionar-itens.html?id=`):**
+- Busca sem acento, filtro por categoria, contador por categoria, rodapé fixo “N itens selecionados · Adicionar N”.
+- Memória mostrada com os 10 nomes da v0.3 (ex.: “M² · memória: Gradil e tendas”) e selo “Calcula”.
+- “+ Usar itens de outro evento”: escolhe um evento e marca os itens dele que ainda não estão nesta planilha.
+- Item que foi tirado (arquivado) volta ao ser marcado de novo, em vez de duplicar.
+
 **Pendências:**
-- Os nomes de memória na tela (piso, tenda, box, elétrica) são do desenho antigo: os modelos da v0.3 são os 10 tipos; “box” e “elétrica” não existem.
-- “Cadastrar novo item no catálogo” só funciona para gestor/planejamento.
+- “Cadastrar novo item no catálogo”: aparece só para gestor/planejamento, como “em breve” (tela Novo item ainda não feita).
 
 ## 7. Novo item no catálogo
 Arquivo do protótipo: `prototipo/NovoItem.html`

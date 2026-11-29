@@ -199,3 +199,48 @@ dialog.janela .rodape { display: flex; justify-content: flex-end; gap: 8px; padd
 .btn-lixo.btn-editar { text-decoration: none; }
 .btn-lixo.btn-editar:hover { color: var(--link); border-color: var(--border-strong); }
 td.dir .btn + .btn { margin-left: 6px; }
+
+/* Submenu das memórias (dentro da Planilha) */
+.side .sub2 { display: flex; flex-direction: column; margin: 0 0 4px 12px; padding-left: 8px; border-left: 1px dashed var(--border-strong); }
+.side .sub2 .item-off { padding: 5px 12px; font-size: 12px; }
+
+/* Planilha */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font: 13px var(--font); cursor: pointer; }
+.chip:hover { border-color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.chips .espaco { flex: 1; }
+table.planilha { font-size: 13px; }
+table.planilha th.num, table.planilha td.num { text-align: right; }
+table.planilha td { padding: 4px 6px; vertical-align: middle; }
+table.planilha tr.cat td { background: var(--surface-2); font-size: 12px; font-weight: 600; letter-spacing: .03em; padding: 8px; }
+table.planilha tr.cat td .sub { font-weight: 600; }
+table.planilha tr.total td { font-weight: 700; padding: 10px 8px; border-top: 2px solid var(--border-strong); }
+table.planilha tr.salvando { opacity: .6; }
+table.planilha tr.erro-linha td { background: rgba(255, 154, 133, .08); }
+.cel { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); font: 13px var(--font); }
+.cel:hover { border-color: var(--border); }
+.cel:focus { border-color: var(--primary); background: var(--bg); outline: none; }
+.cel.num { text-align: right; }
+select.cel { padding: 0 4px; cursor: pointer; }
+.cel-fixa { display: block; padding: 0 8px; text-align: right; color: var(--muted-2); cursor: help; }
+table.planilha th, table.planilha td { white-space: nowrap; }
+.w-desc .cel { min-width: 140px; } .w-forn .cel { min-width: 130px; } .w-resp .cel { min-width: 110px; }
+.w-num .cel { width: 84px; } .w-st .cel { width: 118px; }
+table.planilha td:first-child { white-space: normal; min-width: 150px; max-width: 220px; }
+.selo-mem { display: inline-block; margin-left: 6px; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--active-bg); color: var(--link); white-space: nowrap; }
+.st-pendente { color: var(--muted-2); } .st-em_andamento { color: var(--link); } .st-concluido { color: var(--ok); } .st-cancelado { color: var(--danger); }
+
+/* Adicionar itens do catálogo */
+.cat-lista .grp { display: flex; justify-content: space-between; padding: 12px 8px 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+.cat-lista .row { display: flex; align-items: center; gap: 12px; padding: 8px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.cat-lista .row:hover { background: var(--surface-2); }
+.cat-lista .row.sel { background: var(--active-bg); }
+.cat-lista .row.dis { cursor: default; opacity: .6; }
+.cat-lista .row input { width: 18px; height: 18px; accent-color: var(--primary); padding: 0; flex: none; }
+.cat-lista .row .nome { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.cat-lista .row .nome small { color: var(--muted-2); font-size: 12px; }
+.rodape-fixo {
+  position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 16px; margin: 0 -32px -28px; background: var(--surface); border-top: 1px solid var(--border-strong);
+}

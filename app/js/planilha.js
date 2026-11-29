@@ -1,0 +1,62 @@
+// Planilha de trabalho: carrega a v_planilha do evento ?id= e grava as edições.
+import { supabase } from './supabase.js';
+import { exigirLogin } from './auth.js';
+import { montarLayout, abasDoEvento } from './layout.js';
+import { lerAviso, MEMORIAS } from './util.js';
+import { desenharPlanilha } from './planilha-view.js';
+
+const usuario = await exigirLogin();
+let main = montarLayout(usuario, 'eventos');
+const id = Number(new URLSearchParams(location.search).get('id'));
+
+const COLUNAS = 'id, catalogo_item_id, tipo_memoria, descritivo, fornecedor_id, responsavel_id, unidade, quantidade, valor_unitario, frequencia, status_contrato, status_producao, ordem, item_nome, categoria_id, categoria_nome, categoria_ordem, quantidade_final, valor_total';
+
+async function carregar() {
+  const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();
+  if (ev.error) throw ev.error;
+  if (!ev.data) return null;
+  const [mod, itens, cat, forn, usu] = await Promise.all([
+    supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
+    supabase.from('v_planilha').select(COLUNAS).eq('evento_id', id),
+    supabase.from('categorias').select('id, nome, ordem').order('ordem'),
+    supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
+    supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
+  ]);
+  for (const r of [mod, itens, cat, forn, usu]) if (r.error) throw r.error;
+  const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
+  return {
+    evento: ev.data, ativos, abas: abasDoEvento(ativos),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    itens: itens.data, categorias: cat.data, fornecedores: forn.data, usuarios: usu.data,
+  };
+}
+
+const acoes = {
+  async salvar(itemId, campos) {
+    const u = await supabase.from('planilha_itens').update(campos).eq('id', itemId).eq('evento_id', id);
+    if (u.error) throw u.error;
+    const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).single();
+    if (r.error) throw r.error;
+    return r.data;
+  },
+  async remover(itemId) {
+    const { error } = await supabase.from('planilha_itens').update({ arquivado: true }).eq('id', itemId).eq('evento_id', id);
+    if (error) throw error;
+  },
+};
+
+try {
+  const dados = id ? await carregar() : null;
+  if (!dados) {
+    main.innerHTML = '<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>';
+  } else {
+    document.title = `Backstage · Planilha · ${dados.evento.nome}`;
+    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: dados.abas, aba: 'planilha', memorias: dados.memorias });
+    const tela = desenharPlanilha(main, usuario, dados, acoes);
+    const aviso = lerAviso();
+    if (aviso) tela.mostrar(aviso);
+  }
+} catch (e) {
+  console.error(e);
+  main.innerHTML = '<div class="msg msg-erro">Não foi possível carregar a planilha. Recarregue a página em instantes.</div>';
+}

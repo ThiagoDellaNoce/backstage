@@ -77,3 +77,36 @@ export function avisar(texto) { try { sessionStorage.setItem('backstage-aviso', 
 export function lerAviso() {
   try { const t = sessionStorage.getItem('backstage-aviso'); sessionStorage.removeItem('backstage-aviso'); return t; } catch { return null; }
 }
+
+// ---------- Planilha ----------
+/** Nome de cada memória de cálculo (código = tipo_memoria = módulo do checklist). */
+export const MEMORIAS = {
+  piso_fechamento: 'Piso e fechamentos', gradil_tenda: 'Gradil e tendas', barricada: 'Barricadas',
+  banheiro: 'Banheiros químicos', painel_led: 'Painel de LED', com_visual: 'Comunicação visual',
+  forracao: 'Forração', cenografia: 'Cenografia geral', mesas_cadeiras: 'Mesas e cadeiras', mobilia: 'Mobília',
+};
+/** Memórias que calculam o valor em R$ (as demais só dão a quantidade). */
+export const MEMORIA_COM_VALOR = new Set(['com_visual', 'forracao', 'cenografia', 'piso_fechamento', 'gradil_tenda']);
+
+export const STATUS_ETAPA = {
+  pendente: { nome: 'Pendente', tag: '' },
+  em_andamento: { nome: 'Em andamento', tag: 'info' },
+  concluido: { nome: 'Concluído', tag: 'ok' },
+  cancelado: { nome: 'Cancelado', tag: 'bad' },
+};
+
+export const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const numFmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+/** 1234.5 → "1.234,5" */
+export const numBr = (n) => (n == null || n === '' ? '' : numFmt.format(Number(n)));
+const dinFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** 1234.5 → "1.234,50" (valor em reais, sem o R$) */
+export const dinBr = (n) => (n == null || n === '' ? '' : dinFmt.format(Number(n)));
+/** "1.234,50" ou "1234.5" → 1234.5 ; vazio → null ; inválido → NaN */
+export function lerNumero(txt) {
+  let s = String(txt ?? '').trim().replace(/^R\$\s*/, '');
+  if (!s) return null;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}

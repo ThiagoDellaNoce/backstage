@@ -2,7 +2,7 @@
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
-import { hoje, somarDias, lerAviso } from './util.js';
+import { hoje, somarDias, lerAviso, MEMORIAS } from './util.js';
 import { desenharEvento } from './evento-view.js';
 import { excluirEvento } from './excluir-evento.js';
 
@@ -34,6 +34,7 @@ async function carregar() {
   return {
     evento,
     abas: abasDoEvento(ativos),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
     docsLigada,
     dimensionamento: dim.data,
     equipe: eq.data.map((e) => ({ usuario_id: e.usuario_id, papel: e.papel, nome: e.usuarios?.nome })),
@@ -66,7 +67,7 @@ try {
     main.innerHTML = `<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>`;
   } else {
     document.title = `Backstage · ${dados.evento.nome}`;
-    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: dados.abas, aba: 'visao_geral' });
+    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: dados.abas, aba: 'visao_geral', memorias: dados.memorias });
     acoes.excluir = async () => { if (await excluirEvento(dados.evento)) location.href = 'eventos.html'; };
     desenharEvento(main, usuario, dados, acoes);
     const aviso = lerAviso();

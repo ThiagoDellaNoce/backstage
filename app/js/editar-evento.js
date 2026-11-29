@@ -2,7 +2,7 @@
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
-import { avisar } from './util.js';
+import { avisar, MEMORIAS } from './util.js';
 import { desenharEditarEvento } from './editar-evento-view.js';
 
 const usuario = await exigirLogin();
@@ -42,7 +42,7 @@ try {
     main.innerHTML = '<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>';
   } else {
     document.title = `Backstage · Editar ${dados.evento.nome}`;
-    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: abasDoEvento(dados.ativos), aba: null });
+    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: abasDoEvento(dados.ativos), aba: null, memorias: Object.keys(MEMORIAS).filter((k) => dados.ativos.includes(k)).map((k) => MEMORIAS[k]) });
     desenharEditarEvento(main, usuario, dados, salvar);
   }
 } catch (e) {
