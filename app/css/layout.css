@@ -250,3 +250,32 @@ table.planilha td:first-child { white-space: normal; min-width: 150px; max-width
 .sem-cad { color: var(--warn); cursor: help; font-size: 13px; padding-left: 2px; }
 .lista-forn { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .lista-forn b { color: var(--text); }
+
+/* Situação do valor: destaque da linha (faixa à esquerda + fundo) */
+table.planilha tr[data-id] td:first-child { border-left: 4px solid transparent; }
+table.planilha tr.sit-estimado td:first-child { border-left-color: var(--warn); }
+table.planilha tr.sit-orcado td { background: rgba(210, 180, 245, .07); }
+table.planilha tr.sit-orcado td:first-child { border-left-color: var(--link); }
+table.planilha tr.sit-aprovado td:first-child { border-left-color: var(--ok); }
+table.planilha tr.sit-cancelado td { background: rgba(0, 0, 0, .35); color: var(--muted); }
+table.planilha tr.sit-cancelado td:first-child { border-left-color: #000; }
+table.planilha tr.sit-cancelado td b, table.planilha tr.sit-cancelado [data-total] b { text-decoration: line-through; color: var(--muted); }
+table.planilha tr.sit-cancelado .cel { color: var(--muted); }
+.selo-sit { display: inline-block; margin-left: 6px; font: 600 11px var(--font); padding: 2px 8px; border-radius: 99px; border: 0; white-space: nowrap; }
+.selo-sit.sit-estimado { background: rgba(245, 194, 107, .16); color: var(--warn); }
+.selo-sit.sit-orcado { background: rgba(210, 180, 245, .16); color: var(--link); }
+.selo-sit.sit-aprovado { background: rgba(127, 224, 166, .14); color: var(--ok); }
+button.btn-aprovar { cursor: pointer; background: var(--primary); color: var(--on-primary); }
+button.btn-aprovar:hover { filter: brightness(1.15); }
+.sel-sit.sit-estimado { color: var(--warn); } .sel-sit.sit-orcado { color: var(--link); } .sel-sit.sit-aprovado { color: var(--ok); } .sel-sit.sit-cancelado { color: var(--muted); }
+.alerta-contrato { margin-top: 4px; font-size: 11px; color: var(--warn); white-space: normal; }
+.link-off { text-decoration: underline dotted; cursor: not-allowed; color: var(--muted-2); }
+td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; font-size: 11px; }
+.chip-sit.sit-estimado { border-color: rgba(245, 194, 107, .5); } .chip-sit.sit-orcado { border-color: rgba(210, 180, 245, .5); }
+.chip-sit.sit-aprovado { border-color: rgba(127, 224, 166, .5); } .chip-sit.sit-cancelado { border-color: var(--border); color: var(--muted-2); }
+.leg { display: inline-block; padding-left: 8px; margin-right: 12px; border-left: 4px solid var(--border); }
+.leg.sit-estimado { border-color: var(--warn); } .leg.sit-orcado { border-color: var(--link); } .leg.sit-aprovado { border-color: var(--ok); } .leg.sit-cancelado { border-color: #000; }
+.kpi-sit { text-decoration: none; color: var(--text); border-top: 3px solid var(--border-strong); }
+.kpi-sit:hover { color: var(--text); border-color: var(--border-strong); }
+.kpi-sit.sit-estimado { border-top-color: var(--warn); } .kpi-sit.sit-orcado { border-top-color: var(--link); } .kpi-sit.sit-aprovado { border-top-color: var(--ok); }
+.kpi-sit span.muted:last-child { display: block; margin-top: 4px; font-size: 12px; }

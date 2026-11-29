@@ -22,7 +22,7 @@ async function carregar() {
     supabase.from('v_evento_dimensionamento').select('nome, unidade, pessoas_por_unidade, necessario, ordem').eq('evento_id', id),
     supabase.from('evento_equipe').select('usuario_id, papel, usuarios(nome)').eq('evento_id', id),
     supabase.from('usuarios').select('id, nome, papel').eq('ativo', true),
-    supabase.from('v_planilha').select('item_nome, categoria_nome, categoria_ordem, valor_total, status_contrato, fornecedor_nome, fornecedor_sem_cadastro').eq('evento_id', id),
+    supabase.from('v_planilha').select('item_nome, categoria_nome, categoria_ordem, valor_total, situacao, valor_estimado, fornecedor_nome, fornecedor_sem_cadastro').eq('evento_id', id),
     supabase.from('documentos').select('status').eq('evento_id', id),
     supabase.from('v_cronograma').select('titulo, data, periodo, fase').eq('evento_id', id).gte('data', h).lte('data', somarDias(h, 2)),
     supabase.from('v_cronograma_marcos').select('tipo, titulo, dia_relativo, horario').eq('evento_id', id),

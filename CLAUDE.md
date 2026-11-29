@@ -49,6 +49,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a futura aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
 | Checklist de telas | Ao criar evento escolhe-se quais telas ele terá (`evento_modulos`). Desligar só esconde, não apaga. Visão geral e Planilha são fixas. |
 | Memórias | Cada uma tem tabela própria; o banco calcula; **só o resultado sobe** para o item da planilha. |
+| Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” (upload em breve). |
 | Dimensionamento | Pelo público, sempre arredondando para cima: baias 1/250, banheiros 1/80, seguranças 1/100, bar 1 m/100. Parâmetros editáveis (`parametros_dimensionamento`). |
 | Painel | Frase do dia aleatória e divertida, editável ali mesmo por gestor/planejamento ("✎ Frases do dia"); cards Eventos ativos · Eventos esta semana · Pontos de atenção; "Pontos de atenção" (não "Atenção"); seção Asana; Próximos eventos com "Entrar no evento". |
 
@@ -102,6 +103,8 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - Fornecedor do item em texto livre (migration 4): `planilha_itens.fornecedor_nome`; gatilho liga ao `fornecedor_id` quando o nome bate
   com um cadastro da empresa (sem diferenciar maiúsculas) e, ao cadastrar/renomear fornecedor, liga os itens sem cadastro.
   `v_planilha.fornecedor_sem_cadastro` = nome preenchido e sem cadastro.
+- Situação do valor (migration 5): enum `situacao_valor` em `planilha_itens.situacao` (substituiu `status_contrato`), `valor_estimado`
+  guardado ao sair de Estimado; gatilho `fn_planilha_situacao` aplica as travas; `v_planilha.valor_estimado_ref`.
 - `fn_criar_evento(p_evento, p_modulos, p_equipe)`: cria evento + checklist + equipe numa transação (tela Novo evento).
 - `historico` registra alterações de eventos, planilha, documentos e telas.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).

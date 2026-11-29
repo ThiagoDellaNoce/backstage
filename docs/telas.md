@@ -92,11 +92,11 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 **Blocos:**
 - **Cabeçalho:** Caminho, nome, data · local, cidade · D-x, lista de Status (Planejamento, Montagem, Operação, Desmontagem, Encerrado, Cancelado) e “Editar evento”.
 - **Abas do evento:** Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação e Pagamentos (em breve). O submenu lateral repete as abas.
-- **Indicadores:** Orçado (planilha), Pago, Itens contratados (18 / 42) e Documentos aprovados (2 / 4).
+- **Indicadores:** Valor estimado · Valor orçado · Valor fechado (com “estimado era R$ X · −/+ diferença”) e Documentos aprovados (2 / 4).
 - **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado e Produtor (cliente / contratante).
 - **Dimensionamento pelo público:** Baias de entrada (1 a cada 250 pessoas), Banheiros (1/80), Seguranças (1/100) e Metragem de bar (1 m/100). Exemplo com 3.000 pessoas: 12 baias, 38 banheiros, 30 seguranças, 30 m de bar.
 - **Equipe:** “+ Adicionar” e tabela Nome · Função no evento.
-- **Orçamento por categoria:** Categoria · Itens · Orçado · Pago · Saldo.
+- **Orçamento por categoria:** Categoria · Itens · Estimado · Orçado · Fechado · Total (cancelados fora).
 - **Próximos 3 dias:** Linha do tempo curta com o que acontece em D-x (montagens, vistorias).
 
 **Regras:**
@@ -168,6 +168,15 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
 **Na versão real (29/11/2026, `app/planilha.html?id=`):**
+- **Situação do valor** (coluna “Situação”, substitui “Contrato”): Sem valor → **Estimado** (liberado para negociar) →
+  **Orçado** (esperando aprovação) → **Aprovado** (fechado/contratado) · **Cancelado**. Destaque na linha: faixa amarela (estimado),
+  lilás com fundo realçado (orçado), verde (aprovado); cancelado fica escurecido e riscado e **não soma em lugar nenhum**.
+  Selos “Negociar” / “Aguardando aprovação”; gestor e planejamento veem “✓ Aprovar” no item orçado.
+  Item sem valor que ganha valor vira Estimado sozinho.
+- Atalhos de filtro: Para negociar (N) · Esperando aprovação (N) · Aprovados (N) · Cancelados (N).
+- **Item aprovado:** só gestor/planejamento mudam situação, quantidade, frequência, valor unitário ou tiram da planilha (regra no banco);
+  descritivo, fornecedor, produção e responsável seguem livres. Ao sair de Estimado, o valor estimado fica guardado (ⓘ no V. total mostra).
+- **Contrato:** item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado (em breve)”.
 - **Fornecedor em texto livre** com sugestões dos cadastrados. Nome sem cadastro grava normalmente e ganha o marcador **⚠**
   (não trava nada). A lista dos sem cadastro aparece na Visão geral.
 - Edição direto na tabela, como Excel: Descritivo, Fornecedor, Qtd, Freq., V. unit., Contrato, Produção e Resp.; grava ao sair da célula;

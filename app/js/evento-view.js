@@ -7,16 +7,31 @@ const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' 
 const dataBr = (iso) => iso.split('-').reverse().join('/');
 const TIPO_MARCO = { documento: 'Prazo', passagem_som: 'Passagem de som', show: 'Show' };
 
-/** Orçado e itens por categoria, a partir das linhas da v_planilha. */
+/** Somas por situação (cancelado não soma em lugar nenhum). */
+export function somasPorSituacao(itens) {
+  const s = { estimado: 0, orcado: 0, aprovado: 0, total: 0, itens: 0, nEstimado: 0, nOrcado: 0, nAprovado: 0, estimadoDosAprovados: 0, aprovadosComEstimativa: 0 };
+  for (const i of itens) {
+    if (i.situacao === 'cancelado') continue;
+    const v = Number(i.valor_total) || 0;
+    s.itens++; s.total += v;
+    if (i.situacao === 'estimado') { s.estimado += v; s.nEstimado++; }
+    if (i.situacao === 'orcado') { s.orcado += v; s.nOrcado++; }
+    if (i.situacao === 'aprovado') {
+      s.aprovado += v; s.nAprovado++;
+      if (i.valor_estimado != null) { s.estimadoDosAprovados += Number(i.valor_estimado); s.aprovadosComEstimativa += v; }
+    }
+  }
+  return s;
+}
+
+/** Valores por categoria e situação, a partir das linhas da v_planilha. */
 export function orcamentoPorCategoria(planilha) {
   const m = new Map();
   for (const i of planilha) {
-    if (!m.has(i.categoria_nome)) m.set(i.categoria_nome, { nome: i.categoria_nome, ordem: i.categoria_ordem, itens: 0, valor: 0 });
-    const c = m.get(i.categoria_nome);
-    c.itens++;
-    c.valor += Number(i.valor_total) || 0;
+    if (!m.has(i.categoria_nome)) m.set(i.categoria_nome, { nome: i.categoria_nome, ordem: i.categoria_ordem, linhas: [] });
+    m.get(i.categoria_nome).linhas.push(i);
   }
-  return [...m.values()].sort((a, b) => a.ordem - b.ordem);
+  return [...m.values()].sort((a, b) => a.ordem - b.ordem).map((c) => ({ nome: c.nome, ...somasPorSituacao(c.linhas) }));
 }
 
 /** Agenda de hoje até hoje+2: cronograma (por fase) + marcos (prazos de documento, passagem de som, show). */
@@ -66,8 +81,11 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
   const datas = evento.data_fim && evento.data_fim !== evento.data_evento
     ? `${dataBr(evento.data_evento)} a ${dataBr(evento.data_fim)}` : dataBr(evento.data_evento);
 
-  const orcado = dados.planilha.reduce((s, i) => s + (Number(i.valor_total) || 0), 0);
-  const contratados = dados.planilha.filter((i) => i.status_contrato === 'concluido').length;
+  const sv = somasPorSituacao(dados.planilha);
+  const dif = sv.aprovadosComEstimativa - sv.estimadoDosAprovados;
+  const comparativo = sv.estimadoDosAprovados
+    ? `estimado era ${brl.format(sv.estimadoDosAprovados)} · <b style="display:inline;font-size:inherit;color:${dif <= 0 ? 'var(--ok)' : 'var(--danger)'}">${dif <= 0 ? '−' : '+'}${brl.format(Math.abs(dif))}</b>`
+    : `${sv.nAprovado} ${sv.nAprovado === 1 ? 'item aprovado' : 'itens aprovados'}`;
   const aprovados = dados.documentos.filter((d) => d.status === 'aprovado').length;
   const categorias = orcamentoPorCategoria(dados.planilha);
   const agenda = proximosDias(evento, dados.cronograma, dados.marcos, h);
@@ -93,8 +111,12 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     ${htmlAbas(evento, dados.abas, 'visao_geral')}
 
     <div class="kpis">
-      <div class="box kpi"><span class="muted">Orçado (planilha)</span><b>${brl.format(orcado)}</b></div>
-      <div class="box kpi"><span class="muted">Itens contratados</span><b>${contratados} / ${dados.planilha.length}</b></div>
+      <a class="box kpi kpi-sit sit-estimado" href="planilha.html?id=${evento.id}"><span class="muted">Valor estimado</span><b>${brl.format(sv.estimado)}</b>
+        <span class="muted">${sv.nEstimado} ${sv.nEstimado === 1 ? 'item liberado' : 'itens liberados'} para negociar</span></a>
+      <a class="box kpi kpi-sit sit-orcado" href="planilha.html?id=${evento.id}"><span class="muted">Valor orçado</span><b>${brl.format(sv.orcado)}</b>
+        <span class="muted">${sv.nOrcado} ${sv.nOrcado === 1 ? 'item esperando' : 'itens esperando'} aprovação</span></a>
+      <a class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}"><span class="muted">Valor fechado</span><b>${brl.format(sv.aprovado)}</b>
+        <span class="muted">${comparativo}</span></a>
       ${dados.docsLigada ? `<div class="box kpi"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></div>` : ''}
     </div>
 
@@ -131,9 +153,9 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       <section class="box" style="flex-grow:2">
         <h2>Orçamento por categoria</h2>
         ${categorias.length ? `<div class="tw"><table>
-          <thead><tr><th>Categoria</th><th>Itens</th><th style="text-align:right">Orçado</th></tr></thead>
-          <tbody>${categorias.map((c) => `<tr><td>${esc(c.nome)}</td><td>${c.itens}</td><td class="dir">${brl.format(c.valor)}</td></tr>`).join('')}
-          <tr><td><b>Total</b></td><td><b>${dados.planilha.length}</b></td><td class="dir"><b>${brl.format(orcado)}</b></td></tr></tbody>
+          <thead><tr><th>Categoria</th><th>Itens</th><th style="text-align:right">Estimado</th><th style="text-align:right">Orçado</th><th style="text-align:right">Fechado</th><th style="text-align:right">Total</th></tr></thead>
+          <tbody>${categorias.map((c) => `<tr><td>${esc(c.nome)}</td><td>${c.itens}</td><td class="dir">${brl.format(c.estimado)}</td><td class="dir">${brl.format(c.orcado)}</td><td class="dir">${brl.format(c.aprovado)}</td><td class="dir">${brl.format(c.total)}</td></tr>`).join('')}
+          <tr><td><b>Total</b></td><td><b>${sv.itens}</b></td><td class="dir"><b>${brl.format(sv.estimado)}</b></td><td class="dir"><b>${brl.format(sv.orcado)}</b></td><td class="dir"><b>${brl.format(sv.aprovado)}</b></td><td class="dir"><b>${brl.format(sv.total)}</b></td></tr></tbody>
         </table></div>` : '<div class="vazio">A planilha ainda não tem itens.</div>'}
       </section>
       <section class="box">

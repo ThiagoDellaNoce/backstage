@@ -1,13 +1,20 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
-import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA } from './util.js';
+import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO } from './util.js';
 import { htmlAbas } from './layout.js';
 
-/** O que pode ser editado na linha, conforme a memória do item. */
-export function editaveis(item) {
+/** O que pode ser editado na linha, conforme a memória do item e a situação. */
+export function editaveis(item, admin) {
   const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
   const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
-  return { quantidade: !mem, frequencia: !memValor, valor_unitario: !memValor };
+  const travado = item.situacao === 'aprovado' && !admin; // aprovado: só gestor/planejamento mexem no valor
+  return { quantidade: !mem && !travado, frequencia: !memValor && !travado, valor_unitario: !memValor && !travado, situacao: !travado, remover: !travado };
 }
+
+/** Soma que vale para os totais: cancelado não soma em lugar nenhum. */
+export const valorQueConta = (i) => (i.situacao === 'cancelado' ? 0 : Number(i.valor_total) || 0);
+
+/** Precisa de contrato formalizado? (acima do limite, e não cancelado nem sem valor) */
+export const precisaContrato = (i) => !['cancelado', 'sem_valor'].includes(i.situacao) && Number(i.valor_total) > LIMITE_CONTRATO;
 
 /** Agrupa as linhas por categoria, na ordem das categorias, com subtotal. */
 export function agrupar(itens) {
@@ -16,12 +23,20 @@ export function agrupar(itens) {
     if (!m.has(i.categoria_id)) m.set(i.categoria_id, { id: i.categoria_id, nome: i.categoria_nome, ordem: i.categoria_ordem, itens: [], total: 0 });
     const g = m.get(i.categoria_id);
     g.itens.push(i);
-    g.total += Number(i.valor_total) || 0;
+    g.total += valorQueConta(i);
   }
   const grupos = [...m.values()].sort((a, b) => a.ordem - b.ordem);
   for (const g of grupos) g.itens.sort((a, b) => a.ordem - b.ordem || a.item_nome.localeCompare(b.item_nome));
   return grupos;
 }
+
+// Atalhos de filtro por situação
+const FILTROS_SIT = [
+  { id: 'estimado', nome: 'Para negociar' },
+  { id: 'orcado', nome: 'Esperando aprovação' },
+  { id: 'aprovado', nome: 'Aprovados' },
+  { id: 'cancelado', nome: 'Cancelados' },
+];
 
 /**
  * @param dados { evento, abas, itens (v_planilha), categorias, fornecedores, usuarios }
@@ -29,10 +44,13 @@ export function agrupar(itens) {
  */
 export function desenharPlanilha(main, usuario, dados, acoes) {
   const { evento } = dados;
-  const filtro = { cat: '', contrato: '' };
+  const admin = !!usuario.admin;
+  const filtro = { cat: '', sit: '' };
   const opcoes = (lista, sel, vazio = '—') => `<option value="">${vazio}</option>` +
     lista.map((x) => `<option value="${x.id}"${String(x.id) === String(sel ?? '') ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
   const opcoesStatus = (sel) => Object.entries(STATUS_ETAPA).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${v.nome}</option>`).join('');
+  const opcoesSituacao = (sel) => Object.entries(SITUACAO).map(([k, v]) =>
+    `<option value="${k}"${k === sel ? ' selected' : ''}${k === 'aprovado' && !admin && sel !== 'aprovado' ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
 
   main.innerHTML = `
     <div class="cabecalho">
@@ -49,62 +67,87 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     <div id="aviso" class="msg" role="status" hidden></div>
     ${htmlAbas(evento, dados.abas, 'planilha')}
     <div class="chips" id="filtros"></div>
+    <div class="chips" id="filtros-sit"></div>
     <section class="box" style="padding:8px">
       <div class="tw" id="tabela"></div>
     </section>
     <datalist id="lista-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
-    <div class="muted" style="font-size:12px">Clique numa célula para editar; Enter desce para a linha de baixo. Itens com memória de cálculo
-      recebem a quantidade (e, nas memórias com R$, o valor) da própria memória.</div>`;
+    <div class="muted" style="font-size:12px;line-height:1.6">
+      Clique numa célula para editar; Enter desce para a linha de baixo. Itens com memória de cálculo recebem a quantidade (e, nas memórias com R$, o valor) da própria memória.<br>
+      Situação: <span class="leg sit-estimado">Estimado · liberado para negociar</span> <span class="leg sit-orcado">Orçado · esperando aprovação</span>
+      <span class="leg sit-aprovado">Aprovado · fechado (só gestor/planejamento aprovam e alteram)</span> <span class="leg sit-cancelado">Cancelado · não soma</span>
+    </div>`;
 
   const aviso = main.querySelector('#aviso');
   const mostrar = (texto, tipo = 'info') => { aviso.className = `msg msg-${tipo}`; aviso.textContent = texto; aviso.hidden = false; };
-  const boxFiltros = main.querySelector('#filtros'), boxTabela = main.querySelector('#tabela');
+  const boxFiltros = main.querySelector('#filtros'), boxSit = main.querySelector('#filtros-sit'), boxTabela = main.querySelector('#tabela');
 
   function desenharFiltros() {
     const cats = dados.categorias.filter((c) => dados.itens.some((i) => i.categoria_id === c.id));
     boxFiltros.innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!filtro.cat}">Todas</button>` +
-      cats.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${String(filtro.cat) === String(c.id)}">${esc(c.nome)}</button>`).join('') +
-      `<span class="espaco"></span><select id="f-contrato" aria-label="Filtrar status de contrato">
-        <option value="">Contrato: todos</option>${opcoesStatus(filtro.contrato)}</select>`;
-    boxFiltros.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { filtro.cat = b.dataset.cat; desenharFiltros(); desenharTabela(); }));
-    boxFiltros.querySelector('#f-contrato').addEventListener('change', (e) => { filtro.contrato = e.target.value; desenharTabela(); });
+      cats.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${String(filtro.cat) === String(c.id)}">${esc(c.nome)}</button>`).join('');
+    boxSit.innerHTML = FILTROS_SIT.map((f) => {
+      const n = dados.itens.filter((i) => i.situacao === f.id).length;
+      return `<button type="button" class="chip chip-sit sit-${f.id}" data-sit="${f.id}" aria-pressed="${filtro.sit === f.id}">${f.nome} (${n})</button>`;
+    }).join('') + (filtro.sit ? '<button type="button" class="btn-link" data-sit="">Limpar filtro</button>' : '');
   }
+  boxFiltros.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; filtro.cat = b.dataset.cat; desenharFiltros(); desenharTabela(); });
+  boxSit.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sit]'); if (!b) return;
+    filtro.sit = filtro.sit === b.dataset.sit ? '' : b.dataset.sit; desenharFiltros(); desenharTabela();
+  });
 
   const seloForn = (i) => (i.fornecedor_sem_cadastro
     ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : '');
 
   function celNum(i, campo, ed) {
     const v = campo === 'quantidade' ? i.quantidade_final : i[campo];
+    const mostra = campo === 'valor_unitario' ? (Number(v) ? dinBr(v) : '') : numBr(v);
     if (!ed[campo]) {
-      const mem = MEMORIAS[i.tipo_memoria] || 'memória';
-      const txt = campo === 'valor_unitario' ? '—' : numBr(v);
-      return `<span class="cel-fixa" title="Vem da memória ${esc(mem)}">${txt}</span>`;
+      const mem = MEMORIA_COM_VALOR.has(i.tipo_memoria) || (campo === 'quantidade' && i.tipo_memoria !== 'nenhuma');
+      const porque = mem ? `Vem da memória ${MEMORIAS[i.tipo_memoria]}` : 'Item aprovado: só gestor e planejamento alteram';
+      const txt = campo === 'valor_unitario' && MEMORIA_COM_VALOR.has(i.tipo_memoria) ? '—' : mostra;
+      return `<span class="cel-fixa" title="${esc(porque)}">${txt}</span>`;
     }
-    const mostrar = campo === 'valor_unitario' ? (Number(v) ? dinBr(v) : '') : numBr(v);
-    return `<input class="cel num" data-campo="${campo}" inputmode="decimal" value="${esc(mostrar)}" aria-label="${campo}">`;
+    return `<input class="cel num" data-campo="${campo}" inputmode="decimal" value="${esc(mostra)}" aria-label="${campo}">`;
+  }
+
+  function seloSituacao(i) {
+    if (i.situacao === 'estimado') return '<span class="selo-sit sit-estimado" title="Liberado para negociar">Negociar</span>';
+    if (i.situacao === 'orcado') {
+      return admin ? '<button type="button" class="selo-sit sit-orcado btn-aprovar" data-aprovar title="Aprovar o valor negociado">✓ Aprovar</button>'
+        : '<span class="selo-sit sit-orcado" title="Esperando aprovação do gestor/planejamento">Aguardando aprovação</span>';
+    }
+    if (i.situacao === 'aprovado') return '<span class="selo-sit sit-aprovado">Aprovado</span>';
+    return '';
   }
 
   function linha(i) {
-    const ed = editaveis(i);
+    const ed = editaveis(i, admin);
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
-    return `<tr data-id="${i.id}">
-      <td><b>${esc(i.item_nome)}</b>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}</td>
+    const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
+      ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
+    return `<tr data-id="${i.id}" class="sit-${i.situacao}">
+      <td><b>${esc(i.item_nome)}</b>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}
+        ${seloSituacao(i)}
+        ${precisaContrato(i) ? `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
+          <span class="link-off" title="Subir contrato assinado: em breve">Subir assinado</span> <span class="breve">em breve</span></div>` : ''}</td>
       <td class="w-desc"><input class="cel" data-campo="descritivo" value="${esc(i.descritivo ?? '')}" placeholder="—" aria-label="Descritivo"></td>
       <td class="w-forn"><div class="forn">${seloForn(i)}<input class="cel" data-campo="fornecedor_nome" list="lista-fornecedores" value="${esc(i.fornecedor_nome ?? '')}" placeholder="—" aria-label="Fornecedor"></div></td>
       <td class="w-num num">${celNum(i, 'quantidade', ed)}</td>
       <td class="w-num num">${celNum(i, 'frequencia', ed)}</td>
       <td>${esc(i.unidade || '')}</td>
       <td class="w-num num">${celNum(i, 'valor_unitario', ed)}</td>
-      <td class="num" data-total><b>${brl.format(Number(i.valor_total) || 0)}</b></td>
-      <td class="w-st"><select class="cel st-${i.status_contrato}" data-campo="status_contrato" aria-label="Contrato">${opcoesStatus(i.status_contrato)}</select></td>
+      <td class="num" data-total${estimativa}><b>${brl.format(Number(i.valor_total) || 0)}</b>${estimativa ? '<span class="est">ⓘ</span>' : ''}</td>
+      <td class="w-st"><select class="cel sel-sit sit-${i.situacao}" data-campo="situacao" aria-label="Situação"${ed.situacao ? '' : ' disabled title="Item aprovado: só gestor e planejamento alteram"'}>${opcoesSituacao(i.situacao)}</select></td>
       <td class="w-st"><select class="cel st-${i.status_producao}" data-campo="status_producao" aria-label="Produção">${opcoesStatus(i.status_producao)}</select></td>
       <td class="w-resp"><select class="cel" data-campo="responsavel_id" aria-label="Responsável">${opcoes(dados.usuarios, i.responsavel_id)}</select></td>
-      <td><button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button></td>
+      <td>${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
     </tr>`;
   }
 
   function visiveis() {
-    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.contrato || i.status_contrato === filtro.contrato));
+    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.sit || i.situacao === filtro.sit));
   }
 
   function desenharTabela() {
@@ -113,15 +156,16 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       return;
     }
     const grupos = agrupar(visiveis());
-    const total = grupos.reduce((s, g) => s + g.total, 0);
     boxTabela.innerHTML = `<table class="planilha">
       <thead><tr><th>Item</th><th>Descritivo</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Freq.</th><th>Und</th>
-        <th class="num">V. unit.</th><th class="num">V. total</th><th>Contrato</th><th>Produção</th><th>Resp.</th><th></th></tr></thead>
+        <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th></th></tr></thead>
       <tbody>${grupos.length ? grupos.map((g) => `
-        <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub">${brl.format(g.total)}</span></td><td colspan="4"></td></tr>
+        <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="4"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="12" class="vazio">Nenhum item com esses filtros.</td></tr>'}
-        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.contrato ? '(filtrado)' : 'DO EVENTO'}</td><td class="num" id="total">${brl.format(total)}</td><td colspan="4"></td></tr>
+        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
+          <td class="num" id="total"></td><td colspan="4"></td></tr>
       </tbody></table>`;
+    atualizarTotais();
   }
 
   function atualizarTotais() {
@@ -130,10 +174,28 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       if (s) s.textContent = brl.format(g.total);
     }
     const t = boxTabela.querySelector('#total');
-    if (t) t.textContent = brl.format(visiveis().reduce((s, i) => s + (Number(i.valor_total) || 0), 0));
+    if (t) t.textContent = brl.format(visiveis().reduce((s, i) => s + valorQueConta(i), 0));
+  }
+
+  /** Redesenha uma linha mantendo o foco onde estava. */
+  function redesenharLinha(item) {
+    const tr = boxTabela.querySelector(`tr[data-id="${item.id}"]`);
+    if (!tr) return;
+    const foco = tr.contains(document.activeElement) ? document.activeElement.dataset.campo : null;
+    tr.outerHTML = linha(item);
+    if (foco) boxTabela.querySelector(`tr[data-id="${item.id}"] [data-campo="${foco}"]`)?.focus();
   }
 
   // ---------- Edição ----------
+  async function salvar(item, campos) {
+    const nova = await acoes.salvar(item.id, campos);
+    Object.assign(item, nova);
+    // Item sem valor que ganhou valor vira "Estimado" (liberado para negociar)
+    if (item.situacao === 'sem_valor' && Number(item.valor_total) > 0 && !('situacao' in campos)) {
+      Object.assign(item, await acoes.salvar(item.id, { situacao: 'estimado' }));
+    }
+  }
+
   async function salvarCampo(el) {
     const tr = el.closest('tr[data-id]');
     const id = Number(tr.dataset.id);
@@ -156,30 +218,20 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       valor = valor.trim() || null;
     }
     const antes = campo === 'quantidade' ? Number(item.quantidade) : item[campo];
-    if (antes === valor || (typeof antes === 'string' && antes === String(valor)) || (antes == null && valor == null)) return;
+    if (antes === valor || (antes == null && valor == null)) return;
     if (['quantidade', 'frequencia', 'valor_unitario'].includes(campo) && Number(antes) === valor) return;
 
     tr.classList.add('salvando'); tr.classList.remove('erro-linha');
     try {
-      const nova = await acoes.salvar(id, { [campo]: valor });
-      Object.assign(item, nova);
-      tr.querySelector('[data-total]').innerHTML = `<b>${brl.format(Number(item.valor_total) || 0)}</b>`;
-      if (el.tagName === 'SELECT' && campo.startsWith('status_')) el.className = `cel st-${valor}`;
-      if (campo === 'fornecedor_nome') {
-        el.value = item.fornecedor_nome ?? '';
-        el.closest('.forn').querySelector('.sem-cad')?.remove();
-        if (item.fornecedor_sem_cadastro) el.insertAdjacentHTML('beforebegin', seloForn(item));
-      }
-      if (el.tagName === 'INPUT' && el.classList.contains('num')) el.value = campo === 'valor_unitario' ? dinBr(item.valor_unitario) : numBr(campo === 'quantidade' ? item.quantidade_final : item[campo]);
-      atualizarTotais();
+      await salvar(item, { [campo]: valor });
       aviso.hidden = true;
     } catch (e) {
       console.error(e);
-      tr.classList.add('erro-linha');
-      mostrar(`Não foi possível salvar ${item.item_nome}.`, 'erro');
-    } finally {
-      tr.classList.remove('salvando');
+      mostrar(`Não foi possível salvar ${item.item_nome}. ${e?.message || ''}`.trim(), 'erro');
     }
+    redesenharLinha(item);
+    atualizarTotais();
+    desenharFiltros();
   }
 
   boxTabela.addEventListener('change', (e) => { if (e.target.dataset.campo) salvarCampo(e.target); });
@@ -194,6 +246,15 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   });
   boxTabela.addEventListener('focusin', (e) => { if (e.target.matches('input.cel')) e.target.select(); });
   boxTabela.addEventListener('click', async (e) => {
+    const ap = e.target.closest('[data-aprovar]');
+    if (ap) {
+      const item = dados.itens.find((x) => x.id === Number(ap.closest('tr').dataset.id));
+      ap.disabled = true;
+      try { await salvar(item, { situacao: 'aprovado' }); mostrar(`"${item.item_nome}" aprovado: ${brl.format(Number(item.valor_total) || 0)}.`); }
+      catch (err) { console.error(err); mostrar(`Não foi possível aprovar. ${err?.message || ''}`.trim(), 'erro'); }
+      redesenharLinha(item); atualizarTotais(); desenharFiltros();
+      return;
+    }
     const b = e.target.closest('[data-remover]');
     if (!b) return;
     const id = Number(b.closest('tr').dataset.id);
@@ -204,7 +265,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       dados.itens = dados.itens.filter((x) => x.id !== id);
       desenharFiltros(); desenharTabela();
       mostrar(`"${item.item_nome}" saiu da planilha.`);
-    } catch (err) { console.error(err); mostrar('Não foi possível tirar o item da planilha.', 'erro'); }
+    } catch (err) { console.error(err); mostrar(`Não foi possível tirar o item da planilha. ${err?.message || ''}`.trim(), 'erro'); }
   });
 
   desenharFiltros();

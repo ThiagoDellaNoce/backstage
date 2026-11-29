@@ -110,3 +110,14 @@ export function lerNumero(txt) {
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
 }
+
+/** Situação do valor do item da planilha (migration 5). */
+export const SITUACAO = {
+  sem_valor: { nome: 'Sem valor' },
+  estimado: { nome: 'Estimado' },
+  orcado: { nome: 'Orçado' },
+  aprovado: { nome: 'Aprovado' },
+  cancelado: { nome: 'Cancelado' },
+};
+/** Acima deste valor (R$) o item precisa de contrato formalizado. */
+export const LIMITE_CONTRATO = 2000;

@@ -23,8 +23,9 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   2. `supabase/migrations/20261126010000_criar_evento.sql`
   3. `supabase/migrations/20261126020000_excluir_evento.sql`
   4. `supabase/migrations/20261129000000_fornecedor_texto.sql`
-  5. `supabase/seed.sql`
-  6. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  5. `supabase/migrations/20261129010000_situacao_valor.sql`
+  6. `supabase/seed.sql`
+  7. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
   A `service_role` key **nunca** vai para o código nem para o GitHub.
 - Alternativa pelo terminal: instalar a Supabase CLI, `supabase link` e `supabase db push`.
