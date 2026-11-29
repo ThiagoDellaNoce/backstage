@@ -9,7 +9,7 @@ const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
 const id = Number(new URLSearchParams(location.search).get('id'));
 
-const COLUNAS = 'id, catalogo_item_id, tipo_memoria, descritivo, fornecedor_id, responsavel_id, unidade, quantidade, valor_unitario, frequencia, status_contrato, status_producao, ordem, item_nome, categoria_id, categoria_nome, categoria_ordem, quantidade_final, valor_total';
+const COLUNAS = 'id, catalogo_item_id, tipo_memoria, descritivo, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, status_contrato, status_producao, ordem, item_nome, categoria_id, categoria_nome, categoria_ordem, quantidade_final, valor_total';
 
 async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();

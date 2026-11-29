@@ -44,6 +44,18 @@ export function proximosDias(evento, cronograma, marcos, h = hoje()) {
   });
 }
 
+/** Fornecedores sem cadastro: [{ nome, itens: [item_nome] }], agrupando nomes iguais (sem diferenciar maiúsculas). */
+export function fornecedoresSemCadastro(planilha) {
+  const m = new Map();
+  for (const i of planilha) {
+    if (!i.fornecedor_sem_cadastro) continue;
+    const k = i.fornecedor_nome.trim().toLowerCase();
+    if (!m.has(k)) m.set(k, { nome: i.fornecedor_nome, itens: [] });
+    m.get(k).itens.push(i.item_nome);
+  }
+  return [...m.values()].sort((a, b) => a.nome.localeCompare(b.nome));
+}
+
 /**
  * @param dados  { evento, abas, dimensionamento, equipe:[{usuario_id,papel,nome}], usuarios, planilha, documentos, cronograma, marcos, docsLigada }
  * @param acoes  { status(novo), adicionar(usuario_id, papel), remover(usuario_id), excluir() } — devolvem Promise
@@ -59,6 +71,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
   const aprovados = dados.documentos.filter((d) => d.status === 'aprovado').length;
   const categorias = orcamentoPorCategoria(dados.planilha);
   const agenda = proximosDias(evento, dados.cronograma, dados.marcos, h);
+  const semCadastro = fornecedoresSemCadastro(dados.planilha);
 
   main.innerHTML = `
     <div class="cabecalho">
@@ -84,6 +97,12 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       <div class="box kpi"><span class="muted">Itens contratados</span><b>${contratados} / ${dados.planilha.length}</b></div>
       ${dados.docsLigada ? `<div class="box kpi"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></div>` : ''}
     </div>
+
+    ${semCadastro.length ? `<section class="box" style="border-color:rgba(245,194,107,.45)">
+      <h2 style="color:var(--warn)">⚠ Fornecedores sem cadastro (${semCadastro.length})</h2>
+      <div class="muted" style="margin:-6px 0 12px">Estão na planilha mas ainda não foram cadastrados. Não trava nada; ao cadastrar com o mesmo nome, os itens se ligam sozinhos.</div>
+      <ul class="lista-forn">${semCadastro.map((f) => `<li><b>${esc(f.nome)}</b> <span class="muted">· ${f.itens.map(esc).join(', ')}</span></li>`).join('')}</ul>
+    </section>` : ''}
 
     <div class="linha2">
       <section class="box">

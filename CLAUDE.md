@@ -99,6 +99,9 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
   Documentação é ligada (gatilho `fn_documentacao_ligada`, migration 2).
 - Excluir evento apaga tudo dele (migration 3): memórias perdem só o setor se um setor for apagado (`ON DELETE SET NULL (setor_id)`);
   movimentos de estoque do evento vão junto. `historico` é mantido.
+- Fornecedor do item em texto livre (migration 4): `planilha_itens.fornecedor_nome`; gatilho liga ao `fornecedor_id` quando o nome bate
+  com um cadastro da empresa (sem diferenciar maiúsculas) e, ao cadastrar/renomear fornecedor, liga os itens sem cadastro.
+  `v_planilha.fornecedor_sem_cadastro` = nome preenchido e sem cadastro.
 - `fn_criar_evento(p_evento, p_modulos, p_equipe)`: cria evento + checklist + equipe numa transação (tela Novo evento).
 - `historico` registra alterações de eventos, planilha, documentos e telas.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).

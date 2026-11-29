@@ -112,6 +112,8 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 - “Próximos 3 dias” = hoje até hoje+2: cronograma por fase + marcos (prazos de documento, passagem de som, show).
 - “+ Adicionar” e “×” da equipe só para gestor/planejamento, até a pendência 9 (permissões) ser decidida; o banco ainda deixa membros.
 - “✎ Editar evento” abre a tela Editar evento.
+- **⚠ Fornecedores sem cadastro:** bloco que só aparece quando a planilha tem fornecedor digitado que não está cadastrado;
+  lista cada nome (iguais sem diferenciar maiúsculas) com os itens. Ao cadastrar o fornecedor com o mesmo nome, os itens se ligam sozinhos.
 - **Excluir** (só gestor e planejamento): janela que lista o que será apagado (itens da planilha, documentos, cronograma,
   setores, atrações, conferências, anexos, movimentos de estoque, equipe) e pede para digitar o nome do evento.
   Apaga tudo do evento; o histórico de alterações é mantido. Não dá para desfazer.
@@ -166,6 +168,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
 **Na versão real (29/11/2026, `app/planilha.html?id=`):**
+- **Fornecedor em texto livre** com sugestões dos cadastrados. Nome sem cadastro grava normalmente e ganha o marcador **⚠**
+  (não trava nada). A lista dos sem cadastro aparece na Visão geral.
 - Edição direto na tabela, como Excel: Descritivo, Fornecedor, Qtd, Freq., V. unit., Contrato, Produção e Resp.; grava ao sair da célula;
   Enter desce para a mesma coluna da linha de baixo. Números no formato brasileiro (1.234,50).
 - Item com memória: selo “▸ nome da memória”; quantidade travada (vem da memória); nas memórias com R$ (Piso, Gradil, Com. visual,

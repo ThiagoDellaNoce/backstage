@@ -52,6 +52,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     <section class="box" style="padding:8px">
       <div class="tw" id="tabela"></div>
     </section>
+    <datalist id="lista-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
     <div class="muted" style="font-size:12px">Clique numa célula para editar; Enter desce para a linha de baixo. Itens com memória de cálculo
       recebem a quantidade (e, nas memórias com R$, o valor) da própria memória.</div>`;
 
@@ -68,6 +69,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     boxFiltros.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { filtro.cat = b.dataset.cat; desenharFiltros(); desenharTabela(); }));
     boxFiltros.querySelector('#f-contrato').addEventListener('change', (e) => { filtro.contrato = e.target.value; desenharTabela(); });
   }
+
+  const seloForn = (i) => (i.fornecedor_sem_cadastro
+    ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : '');
 
   function celNum(i, campo, ed) {
     const v = campo === 'quantidade' ? i.quantidade_final : i[campo];
@@ -86,7 +90,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     return `<tr data-id="${i.id}">
       <td><b>${esc(i.item_nome)}</b>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}</td>
       <td class="w-desc"><input class="cel" data-campo="descritivo" value="${esc(i.descritivo ?? '')}" placeholder="—" aria-label="Descritivo"></td>
-      <td class="w-forn"><select class="cel" data-campo="fornecedor_id" aria-label="Fornecedor"${dados.fornecedores.length ? '' : ' title="Nenhum fornecedor cadastrado ainda"'}>${opcoes(dados.fornecedores, i.fornecedor_id)}</select></td>
+      <td class="w-forn"><div class="forn">${seloForn(i)}<input class="cel" data-campo="fornecedor_nome" list="lista-fornecedores" value="${esc(i.fornecedor_nome ?? '')}" placeholder="—" aria-label="Fornecedor"></div></td>
       <td class="w-num num">${celNum(i, 'quantidade', ed)}</td>
       <td class="w-num num">${celNum(i, 'frequencia', ed)}</td>
       <td>${esc(i.unidade || '')}</td>
@@ -146,9 +150,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
         el.value = campo === 'valor_unitario' ? dinBr(item[campo]) : numBr(campo === 'quantidade' ? item.quantidade_final : item[campo]);
         return;
       }
-    } else if (['fornecedor_id', 'responsavel_id'].includes(campo)) {
-      valor = valor === '' ? null : (campo === 'fornecedor_id' ? Number(valor) : valor);
-    } else if (campo === 'descritivo') {
+    } else if (campo === 'responsavel_id') {
+      valor = valor === '' ? null : valor;
+    } else if (campo === 'descritivo' || campo === 'fornecedor_nome') {
       valor = valor.trim() || null;
     }
     const antes = campo === 'quantidade' ? Number(item.quantidade) : item[campo];
@@ -161,6 +165,11 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       Object.assign(item, nova);
       tr.querySelector('[data-total]').innerHTML = `<b>${brl.format(Number(item.valor_total) || 0)}</b>`;
       if (el.tagName === 'SELECT' && campo.startsWith('status_')) el.className = `cel st-${valor}`;
+      if (campo === 'fornecedor_nome') {
+        el.value = item.fornecedor_nome ?? '';
+        el.closest('.forn').querySelector('.sem-cad')?.remove();
+        if (item.fornecedor_sem_cadastro) el.insertAdjacentHTML('beforebegin', seloForn(item));
+      }
       if (el.tagName === 'INPUT' && el.classList.contains('num')) el.value = campo === 'valor_unitario' ? dinBr(item.valor_unitario) : numBr(campo === 'quantidade' ? item.quantidade_final : item[campo]);
       atualizarTotais();
       aviso.hidden = true;
