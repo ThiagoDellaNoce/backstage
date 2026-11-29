@@ -692,6 +692,19 @@ Arquivo do protótipo: `prototipo/Documentacao.html`
 - Um documento pode depender de outro (Alvará depende do AVCB).
 - O prazo em D-x vira marco no cronograma.
 
+**Na versão real (29/11/2026, `app/documentacao.html?id=`):**
+- Cartões ordenados pelo prazo; barra de etapas (verde = aprovado, lilás = andamento, vermelho = indeferido).
+- Indicadores: Aprovados N / total · Atrasados · Vencendo em até 5 dias · Indeferidos.
+- Prazo mostrado como data + D-x, “vence em N dias”, “vence hoje” ou “atrasado N dias”.
+- **Protocolar** (pede o nº, grava a data de hoje como “Solicitado em”), **→ próxima etapa**, **✎ Editar** (status, protocolo, prazo por data
+  — guardado como D-x —, solicitado, emitido, validade, vistoria com hora, responsável, depende de, descrição; Apagar).
+- Aprovar preenche “Emitido” com hoje se estiver vazio.
+- “Depende de”: aviso “⏳ Aguardando X aprovado” (não trava; ao protocolar pergunta). Não deixa criar dependência em círculo.
+  Apagar um documento tira a dependência de quem dependia dele.
+- **+ Documento**: tipos que ainda não estão no evento; gestor/planejamento podem criar um tipo novo (vale para todos os eventos, não é padrão).
+- Anexar / Ver arquivo: em breve (falta o Storage).
+- Se a tela Documentação estiver desligada no evento, aparece um aviso (dados guardados, sem alertas).
+
 **Dados:** `documentos, tipos_documento, anexos`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.

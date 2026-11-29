@@ -18,7 +18,7 @@ export const ABAS_EVENTO = [
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
   { codigo: 'artistico', nome: 'Artístico', href: null },
-  { codigo: 'documentacao', nome: 'Documentação', href: null },
+  { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
 ];
 
 /** Abas visíveis de um evento, conforme o checklist (evento_modulos ativos). */

@@ -392,3 +392,17 @@ table.crono td.vazio { padding: 16px; }
   table.crono .n, table.crono tr.sec td, table.crono tr.sec .n { background: #fff !important; color: #000; }
   table.crono td.c { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Documentação */
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.doc { display: flex; flex-direction: column; gap: 10px; }
+.doc .cab-box { margin-bottom: 0; }
+.etapas { display: flex; gap: 4px; }
+.etapas i { flex: 1; height: 5px; border-radius: 99px; background: var(--surface-2); }
+.etapas i.f { background: var(--ok); }
+.st-doc-protocolado .etapas i.f, .st-doc-em_analise .etapas i.f { background: var(--link); }
+.etapas.indeferido i.f { background: var(--danger); }
+.doc dl.ficha { font-size: 13px; gap: 6px 14px; }
+.txt-bad { color: var(--danger); font-weight: 600; } .txt-warn { color: var(--warn); font-weight: 600; } .txt-ok { color: var(--ok); }
+.aguardando { font-size: 12px; color: var(--warn); background: rgba(245, 194, 107, .08); border: 1px solid rgba(245, 194, 107, .3); border-radius: var(--radius); padding: 6px 10px; }
+.acoes-doc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
