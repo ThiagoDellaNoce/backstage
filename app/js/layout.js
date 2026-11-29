@@ -1,6 +1,7 @@
 // Menu lateral comum às telas internas (+ submenu e abas quando se está dentro de um evento).
 import { sair } from './auth.js';
-import { esc } from './util.js';
+import { esc, MEMORIAS } from './util.js';
+import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
 // href nulo = tela ainda não construída (aparece como "em breve")
 const MENU = [
@@ -42,7 +43,7 @@ export function htmlAbas(evento, abas, ativa) {
  * Monta o menu dentro de <div class="app"> e devolve o <main> para a tela preencher.
  * @param {object} usuario  vindo de exigirLogin()
  * @param {string} ativo    id do item do menu da tela atual
- * @param {object} [noEvento]  { evento: {id, nome}, abas, aba, memorias?: [nome] } para mostrar o submenu do evento
+ * @param {object} [noEvento]  { evento: {id, nome}, abas, aba ('planilha', 'mem:<tipo>'…), memorias?: [código] } para o submenu do evento
  */
 export function montarLayout(usuario, ativo, noEvento) {
   const app = document.querySelector('.app');
@@ -59,7 +60,9 @@ export function montarLayout(usuario, ativo, noEvento) {
   const sub = noEvento
     ? `<div class="sub"><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
       + (a.codigo === 'planilha' && noEvento.memorias?.length
-        ? `<div class="sub2">${noEvento.memorias.map((m) => `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(m)}</span>`).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
+        ? `<div class="sub2">${noEvento.memorias.map((m) => (MEMORIAS_PRONTAS.has(m)
+          ? `<a href="memoria.html?id=${noEvento.evento.id}&tipo=${m}"${noEvento.aba === `mem:${m}` ? ' class="on" aria-current="page"' : ''}>${esc(MEMORIAS[m])}</a>`
+          : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
   nav.innerHTML = '<div class="marca">backstage</div>' + MENU.map((m) => {

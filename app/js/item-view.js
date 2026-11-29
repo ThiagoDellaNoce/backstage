@@ -1,6 +1,7 @@
 // Detalhe do item da planilha: contratação, quantidade e valor, memória, cronograma e anexos (sem acesso ao banco).
 import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE } from './util.js';
 import { editaveis, precisaContrato } from './planilha-view.js';
+import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
 const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'PACOTE', 'Diária'];
 
@@ -111,7 +112,9 @@ export function desenharItem(main, usuario, dados, acoes) {
 
         <div style="display:flex;flex-direction:column;gap:16px">
           <section class="box">
-            <div class="cab-box"><h2>Memória de cálculo</h2>${memNome ? '<span class="breve" title="Tela da memória: em breve">em breve</span>' : ''}</div>
+            <div class="cab-box"><h2>Memória de cálculo</h2>${memNome ? (MEMORIAS_PRONTAS.has(item.tipo_memoria)
+              ? `<a class="btn btn-ghost btn-sm" href="memoria.html?id=${evento.id}&tipo=${item.tipo_memoria}&item=${item.id}">Abrir memória →</a>`
+              : '<span class="breve" title="Tela da memória: em breve">em breve</span>') : ''}</div>
             ${memNome ? `<div class="linha-info"><span>${esc(memNome)}</span><b>${dados.memoria?.linhas ?? 0} ${dados.memoria?.linhas === 1 ? 'linha' : 'linhas'}</b></div>
               <div class="linha-info"><span class="muted">Resultado que sobe para a planilha</span><b>${numBr(item.quantidade_final)} ${esc(item.unidade || '')}${memValor ? ` · ${brl.format(Number(item.valor_total) || 0)}` : ''}</b></div>`
               : '<div class="vazio">Este item não usa memória de cálculo: quantidade e valor são digitados.</div>'}

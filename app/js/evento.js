@@ -34,7 +34,7 @@ async function carregar() {
   return {
     evento,
     abas: abasDoEvento(ativos),
-    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
     docsLigada,
     dimensionamento: dim.data,
     equipe: eq.data.map((e) => ({ usuario_id: e.usuario_id, papel: e.papel, nome: e.usuarios?.nome })),

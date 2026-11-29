@@ -42,7 +42,7 @@ try {
     main.innerHTML = '<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>';
   } else {
     document.title = `Backstage · Editar ${dados.evento.nome}`;
-    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: abasDoEvento(dados.ativos), aba: null, memorias: Object.keys(MEMORIAS).filter((k) => dados.ativos.includes(k)).map((k) => MEMORIAS[k]) });
+    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: abasDoEvento(dados.ativos), aba: null, memorias: Object.keys(MEMORIAS).filter((k) => dados.ativos.includes(k)) });
     desenharEditarEvento(main, usuario, dados, salvar);
   }
 } catch (e) {

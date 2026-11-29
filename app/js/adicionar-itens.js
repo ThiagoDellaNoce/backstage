@@ -29,7 +29,7 @@ async function carregar() {
   return {
     evento: ev.data,
     abas: abasDoEvento(ativos),
-    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
     categorias: cat.data,
     catalogo: cig.data,
     naPlanilha: new Set(pla.data.filter((p) => !p.arquivado).map((p) => p.catalogo_item_id)),

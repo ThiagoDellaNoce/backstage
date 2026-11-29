@@ -35,7 +35,7 @@ async function carregar() {
   return {
     evento: ev.data, item,
     abas: abasDoEvento(ativos),
-    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
     usuarios: usu.data, fornecedores: forn.data, cronograma: cro.data, anexos: anx.data,
     memoria: tabelaMem ? { linhas: mem.count ?? 0 } : null,
   };

@@ -294,3 +294,26 @@ td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; fon
 input.travado { color: var(--muted-2); background: var(--surface-2); cursor: not-allowed; }
 td a.nome-item { color: var(--text); text-decoration: none; font-weight: 700; }
 td a.nome-item:hover { color: var(--link); text-decoration: underline; }
+.side .sub2 a { padding: 5px 12px; font-size: 12px; }
+.side .sub2 a.on { background: var(--active-bg); color: var(--text); font-weight: 600; }
+
+/* Memória de cálculo */
+.res { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+.res > div { display: flex; flex-direction: column; gap: 4px; }
+.res b { font-size: 20px; }
+.res .destaque { padding-right: 24px; border-right: 1px solid var(--border); }
+.res .destaque b { font-size: 26px; color: var(--ok); }
+table.memoria td.calc { background: rgba(127, 224, 166, .06); color: var(--muted-2); padding-right: 10px; }
+table.memoria td.calc b { color: var(--text); }
+table.memoria td.bloq { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, .035) 6px 12px); }
+table.memoria tr.nova td { background: var(--bg); }
+table.memoria tr.nova select { color: var(--link); }
+table.memoria .w-setor .cel { min-width: 120px; } table.memoria .w-texto .cel { min-width: 150px; }
+table.memoria td.num .cel { width: 88px; }
+.regras { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted-2); }
+.legenda { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
+.legenda i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; border: 1px solid var(--border); vertical-align: middle; }
+.legenda i.calc { background: rgba(127, 224, 166, .15); }
+.legenda i.bloq { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(255, 255, 255, .15) 3px 6px); }
+a.selo-mem { text-decoration: none; }
+a.selo-mem:hover { filter: brightness(1.2); }

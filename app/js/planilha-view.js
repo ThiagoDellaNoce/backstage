@@ -1,6 +1,7 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
 import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO } from './util.js';
 import { htmlAbas } from './layout.js';
+import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
 /** O que pode ser editado na linha, conforme a memória do item e a situação. */
 export function editaveis(item, admin) {
@@ -130,7 +131,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
     return `<tr data-id="${i.id}" class="sit-${i.situacao}">
-      <td><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}
+      <td><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
+          ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
+          : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
         ${precisaContrato(i) ? `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
           <span class="link-off" title="Subir contrato assinado: em breve">Subir assinado</span> <span class="breve">em breve</span></div>` : ''}</td>

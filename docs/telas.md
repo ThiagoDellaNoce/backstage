@@ -388,8 +388,21 @@ Arquivo do protótipo: `prototipo/PisoFechamentos.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+
+**Na versão real (29/11/2026, `app/memoria.html?id=<evento>&tipo=<tipo>[&item=<item>]`, tela única configurada em `js/memoria-config.js`):**
+- Abre pelo selo “▸ memória” na planilha, pelo “Abrir memória →” do Detalhe do item ou pelo submenu lateral da Planilha.
+- Grade estilo Excel: grava ao sair da célula; Enter desce; Tab avança; **colar várias linhas do Excel** (começando pela coluna
+  Item na linha vazia, ou por cima de linhas existentes); última linha = escolher o item para incluir; “×” apaga a linha.
+  “+ Nova linha” leva até a linha de inclusão (no lugar da janela do protótipo).
+- **Setor**: lista dos setores do evento + “+ Novo setor…” (pendência 8 resolvida nesta memória).
+- Cartão “Vai para a planilha de trabalho” (valor e quantidade) + indicadores; linha de total; legenda calculado / em branco.
+- Item “Sem valor” que ganha valor pela memória vira “Estimado”.
+- Item **aprovado**: memória só leitura para quem não é gestor/planejamento (trava no banco, migration 6).
+- Se o evento não tem o item desta memória na planilha, a tela oferece “+ Adicionar … à planilha”.
+- Área sugerida (qtd × largura × comprimento) acompanha as medidas até ser ajustada à mão; trocar para Fechamento limpa a área.
+
 **Pendências:**
-- A tela fala em dois itens (Pisos · Fechamentos); no catálogo v0.3 eles viraram um item só, “Piso e fechamentos”.
+- Pendência 4 (quantidade que sobe = só a área) segue a confirmar.
 
 ## 13. Memória · Gradil e tendas
 Arquivo do protótipo: `prototipo/GradilTendas.html`
@@ -417,8 +430,21 @@ Arquivo do protótipo: `prototipo/GradilTendas.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+
+**Na versão real (29/11/2026, `app/memoria.html?id=<evento>&tipo=<tipo>[&item=<item>]`, tela única configurada em `js/memoria-config.js`):**
+- Abre pelo selo “▸ memória” na planilha, pelo “Abrir memória →” do Detalhe do item ou pelo submenu lateral da Planilha.
+- Grade estilo Excel: grava ao sair da célula; Enter desce; Tab avança; **colar várias linhas do Excel** (começando pela coluna
+  Item na linha vazia, ou por cima de linhas existentes); última linha = escolher o item para incluir; “×” apaga a linha.
+  “+ Nova linha” leva até a linha de inclusão (no lugar da janela do protótipo).
+- **Setor**: lista dos setores do evento + “+ Novo setor…” (pendência 8 resolvida nesta memória).
+- Cartão “Vai para a planilha de trabalho” (valor e quantidade) + indicadores; linha de total; legenda calculado / em branco.
+- Item “Sem valor” que ganha valor pela memória vira “Estimado”.
+- Item **aprovado**: memória só leitura para quem não é gestor/planejamento (trava no banco, migration 6).
+- Se o evento não tem o item desta memória na planilha, a tela oferece “+ Adicionar … à planilha”.
+- Trocar o item limpa as medidas que não valem para ele e sugere o estilo (Gradil → Gradil, Balcão → Balcão, Lona → Lona, altura 2,70).
+
 **Pendências:**
-- Confirmar a regra do valor total.
+- Pendência 3: **Tenda = qtd × unitário** (preço por tenda, como está no banco). Se o preço da tenda for por m², a regra muda.
 
 ## 14. Memória · Banheiros químicos
 Arquivo do protótipo: `prototipo/Banheiros.html`

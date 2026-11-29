@@ -79,6 +79,8 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Abas do evento: Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
+- Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` (prontas: Piso e fechamentos, Gradil e tendas; para as
+  outras 8 basta acrescentar a configuração). Setor = lista dos setores do evento.
 - Tabelas de memória funcionam como Excel: Enter cria a próxima linha, Tab avança, colar várias linhas do Excel; última linha vazia = inclusão rápida; "+ Novo item" abre janela.
 
 ## Banco v0.3 (resumo)
@@ -105,6 +107,7 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
   `v_planilha.fornecedor_sem_cadastro` = nome preenchido e sem cadastro.
 - Situação do valor (migration 5): enum `situacao_valor` em `planilha_itens.situacao` (substituiu `status_contrato`), `valor_estimado`
   guardado ao sair de Estimado; gatilho `fn_planilha_situacao` aplica as travas; `v_planilha.valor_estimado_ref`.
+- Memória de item aprovado: só gestor/planejamento alteram as linhas (gatilho `fn_memoria_trava_aprovado` em todas as `mem_*`, migration 6).
 - `fn_criar_evento(p_evento, p_modulos, p_equipe)`: cria evento + checklist + equipe numa transação (tela Novo evento).
 - `historico` registra alterações de eventos, planilha, documentos e telas.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).

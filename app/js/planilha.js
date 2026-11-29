@@ -26,7 +26,7 @@ async function carregar() {
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev.data, ativos, abas: abasDoEvento(ativos),
-    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
     itens: itens.data, categorias: cat.data, fornecedores: forn.data, usuarios: usu.data,
   };
 }
