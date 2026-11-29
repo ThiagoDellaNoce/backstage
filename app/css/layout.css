@@ -281,3 +281,16 @@ td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; fon
 .kpi-sit span.muted:last-child { display: block; margin-top: 4px; font-size: 12px; }
 .falta-qtd { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 13px; cursor: help; }
 .falta-qtd .cel { border-color: rgba(245, 194, 107, .6); }
+
+/* Detalhe do item */
+.st-linha { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.st-linha .campo { min-width: 200px; }
+.cab-box { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cab-box h2 { margin: 0; }
+.linha-info { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.linha-info:last-child { border-bottom: 0; }
+.conta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.conta b { font-size: 20px; }
+input.travado { color: var(--muted-2); background: var(--surface-2); cursor: not-allowed; }
+td a.nome-item { color: var(--text); text-decoration: none; font-weight: 700; }
+td a.nome-item:hover { color: var(--link); text-decoration: underline; }

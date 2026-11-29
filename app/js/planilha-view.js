@@ -130,7 +130,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
     return `<tr data-id="${i.id}" class="sit-${i.situacao}">
-      <td><b>${esc(i.item_nome)}</b>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}
+      <td><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>` : ''}
         ${seloSituacao(i)}
         ${precisaContrato(i) ? `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
           <span class="link-off" title="Subir contrato assinado: em breve">Subir assinado</span> <span class="breve">em breve</span></div>` : ''}</td>

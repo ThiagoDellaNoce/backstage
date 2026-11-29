@@ -272,10 +272,20 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026, `app/item.html?id=<evento>&item=<item>`):**
+- Abre clicando no nome do item na planilha.
+- **Status:** Situação (mesmas regras da planilha; “✓ Aprovar valor” para gestor/planejamento) e Produção. Sem Pagamento/Parcelas.
+- **Contratação:** Descritivo, Fornecedor (texto livre, ⚠ sem cadastro; “+ Cadastrar fornecedor” em breve, só gestor/planejamento),
+  Responsável e **Observação** (só existe aqui).
+- **Quantidade e valor:** Qtd, Unidade, Frequência, Valor unitário com as travas (memória / item aprovado) e o motivo embaixo;
+  conta “Qtd × Freq. × R$ = total”; estimativa guardada com a diferença; alertas de quantidade faltando e de contrato.
+- **Memória de cálculo** (nº de linhas e resultado que sobe), **No cronograma** (fases com D-x) e **Anexos**: só leitura, telas em breve.
+- **Salvar** grava só o que mudou (aviso ao sair sem salvar). Ao sair de Estimado grava a situação antes dos valores (a estimativa
+  guardada é a de antes); ao aprovar, grava os valores antes.
+- “Remover item” virou **“Tirar da planilha”** (arquiva; não aparece em item aprovado para quem não é gestor/planejamento).
+
 **Pendências:**
-- Parcelas e Pagamento dependem do módulo pausado.
-- “+ Cadastrar fornecedor” só funciona para gestor/planejamento.
-- Avaliar “Arquivar” no lugar de “Remover item”.
+- Cadastro de fornecedor, anexos e telas de memória/cronograma (links em breve).
 
 ## 9. Memória · Comunicação visual
 Arquivo do protótipo: `prototipo/ComVisual.html`

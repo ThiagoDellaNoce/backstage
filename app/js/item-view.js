@@ -1,0 +1,216 @@
+// Detalhe do item da planilha: contratação, quantidade e valor, memória, cronograma e anexos (sem acesso ao banco).
+import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE } from './util.js';
+import { editaveis, precisaContrato } from './planilha-view.js';
+
+const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'PACOTE', 'Diária'];
+
+/** Resumo do cronograma do item: [{ fase, de, ate }] em dias relativos. */
+export function resumoCronograma(linhas) {
+  const m = new Map();
+  for (const l of linhas) {
+    if (!l.fase || l.dia_relativo == null) continue;
+    const r = m.get(l.fase) || { fase: l.fase, de: l.dia_relativo, ate: l.dia_relativo };
+    r.de = Math.min(r.de, l.dia_relativo); r.ate = Math.max(r.ate, l.dia_relativo);
+    m.set(l.fase, r);
+  }
+  return ['montagem', 'operacao', 'desmontagem'].map((f) => m.get(f)).filter(Boolean);
+}
+
+/**
+ * @param dados { evento, item (linha da v_planilha + observacao), usuarios, fornecedores, cronograma, memoria: { linhas } | null, anexos }
+ * @param acoes { salvar(campos) → Promise<item atualizado>, tirar() → Promise }
+ */
+export function desenharItem(main, usuario, dados, acoes) {
+  const { evento } = dados;
+  let item = { ...dados.item };
+  const admin = !!usuario.admin;
+  let sujo = false, salvando = false;
+
+  const memNome = MEMORIAS[item.tipo_memoria];
+
+  function seloSituacao(i) {
+    const cls = { estimado: 'sit-estimado', orcado: 'sit-orcado', aprovado: 'sit-aprovado', cancelado: 'sit-cancelado' }[i.situacao];
+    const txt = { estimado: 'Liberado para negociar', orcado: 'Esperando aprovação', aprovado: 'Aprovado', cancelado: 'Cancelado' }[i.situacao];
+    return cls ? `<span class="selo-sit ${cls}">${txt}</span>` : '';
+  }
+
+  function desenhar() {
+    const ed = editaveis(item, admin);
+    const opcoesUsu = dados.usuarios.map((u) => `<option value="${u.id}"${u.id === item.responsavel_id ? ' selected' : ''}>${esc(u.nome)}</option>`).join('');
+    const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
+    const cron = resumoCronograma(dados.cronograma);
+    const opcoesSit = Object.entries(SITUACAO).map(([k, v]) =>
+      `<option value="${k}"${k === item.situacao ? ' selected' : ''}${k === 'aprovado' && !admin && item.situacao !== 'aprovado' ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
+    const unidades = [...new Set([...UNIDADES, item.unidade].filter(Boolean))];
+    const motivoTrava = (campo) => (!ed[campo]
+      ? (memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}` : 'item aprovado: só gestor e planejamento alteram') : '');
+
+    main.innerHTML = `
+      <div class="cabecalho">
+        <div>
+          <div class="muted"><a href="planilha.html?id=${evento.id}">← Planilha</a> · ${esc(evento.nome)} · ${esc(item.categoria_nome)}</div>
+          <h1>${esc(item.item_nome)} ${seloSituacao(item)}</h1>
+        </div>
+        <div class="lado">${ed.remover ? '<button type="button" class="btn btn-ghost" id="tirar">Tirar da planilha</button>' : ''}</div>
+      </div>
+      <div id="aviso" class="msg" role="status" hidden></div>
+
+      <div class="st-linha box">
+        <div class="campo"><label for="i-sit">Situação</label>
+          <select id="i-sit" name="situacao" class="sel-sit sit-${item.situacao}"${ed.situacao ? '' : ' disabled title="Item aprovado: só gestor e planejamento alteram"'}>${opcoesSit}</select></div>
+        ${item.situacao === 'orcado' && admin ? '<button type="button" class="btn btn-primary" id="aprovar">✓ Aprovar valor</button>' : ''}
+        <div class="campo"><label for="i-prod">Produção</label>
+          <select id="i-prod" name="status_producao">${Object.entries(STATUS_ETAPA).map(([k, v]) => `<option value="${k}"${k === item.status_producao ? ' selected' : ''}>${v.nome}</option>`).join('')}</select></div>
+      </div>
+
+      <div class="linha2">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section class="box">
+            <h2>Contratação</h2>
+            <div class="form-grid">
+              <div class="campo largo"><label for="i-desc">Descritivo da contratação</label>
+                <input id="i-desc" name="descritivo" value="${esc(item.descritivo ?? '')}" placeholder="Ex.: Tenda piramidal com calha"></div>
+              <div class="campo"><label for="i-forn">Fornecedor</label>
+                <div class="forn">${item.fornecedor_sem_cadastro ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : ''}
+                  <input id="i-forn" name="fornecedor_nome" list="i-lista-forn" value="${esc(item.fornecedor_nome ?? '')}" placeholder="Nome do fornecedor" style="flex:1"></div>
+                <datalist id="i-lista-forn">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
+                <span class="dica">${item.fornecedor_sem_cadastro ? 'Sem cadastro: pode seguir assim. ' : ''}${admin ? '<span class="link-off" title="Cadastro de fornecedor: em breve">+ Cadastrar fornecedor</span> <span class="breve">em breve</span>' : ''}</span></div>
+              <div class="campo"><label for="i-resp">Responsável</label>
+                <select id="i-resp" name="responsavel_id"><option value="">—</option>${opcoesUsu}</select></div>
+              <div class="campo largo"><label for="i-obs">Observação</label>
+                <textarea id="i-obs" name="observacao" rows="3" placeholder="Ex.: Montagem até D-7, entrada pelo portão 2">${esc(item.observacao ?? '')}</textarea></div>
+            </div>
+          </section>
+
+          <section class="box">
+            <h2>Quantidade e valor</h2>
+            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div class="campo"><label for="i-qtd">Quantidade</label>
+                <input id="i-qtd" name="quantidade" inputmode="decimal" value="${esc(numBr(item.quantidade_final))}"${ed.quantidade ? '' : ' readonly class="travado"'}>
+                ${motivoTrava('quantidade') ? `<span class="dica">${esc(motivoTrava('quantidade'))}</span>` : ''}</div>
+              <div class="campo"><label for="i-und">Unidade</label>
+                <select id="i-und" name="unidade"${item.situacao === 'aprovado' && !admin ? ' disabled' : ''}>${unidades.map((u) => `<option${u === item.unidade ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></div>
+              <div class="campo"><label for="i-freq">Frequência (diárias)</label>
+                <input id="i-freq" name="frequencia" inputmode="decimal" value="${esc(numBr(item.frequencia))}"${ed.frequencia ? '' : ' readonly class="travado"'}>
+                ${motivoTrava('frequencia') ? `<span class="dica">${esc(motivoTrava('frequencia'))}</span>` : ''}</div>
+              <div class="campo largo"><label for="i-unit">Valor unitário (R$)</label>
+                <input id="i-unit" name="valor_unitario" inputmode="decimal" value="${memValor ? '' : esc(dinBr(item.valor_unitario))}"${ed.valor_unitario ? '' : ' readonly class="travado"'}${memValor ? ' placeholder="vem da memória"' : ''}>
+                ${motivoTrava('valor_unitario') ? `<span class="dica">${esc(motivoTrava('valor_unitario'))}</span>` : ''}</div>
+            </div>
+            <div class="conta">
+              <span class="muted">${memValor ? `Valor calculado pela memória ${esc(memNome)}` : `${numBr(item.quantidade_final)} × ${numBr(item.frequencia)} × ${brl.format(Number(item.valor_unitario) || 0)}`}</span>
+              <b>${brl.format(Number(item.valor_total) || 0)}</b>
+            </div>
+            ${item.situacao !== 'estimado' && item.valor_estimado != null ? `<div class="muted" style="margin-top:6px">Estimado: ${brl.format(Number(item.valor_estimado))}
+              ${Number(item.valor_estimado) !== Number(item.valor_total) ? ` · diferença ${Number(item.valor_total) - Number(item.valor_estimado) <= 0 ? '−' : '+'}${brl.format(Math.abs(Number(item.valor_total) - Number(item.valor_estimado)))}` : ''}</div>` : ''}
+            ${!Number(item.quantidade_final) && Number(item.valor_unitario) > 0 && !memValor ? '<div class="falta-qtd" style="margin-top:8px">⚠ Falta a quantidade: o total fica zero.</div>' : ''}
+            ${precisaContrato(item) ? `<div class="alerta-contrato" style="margin-top:8px">📄 Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado ·
+              <span class="link-off" title="Em breve">Subir contrato assinado</span> <span class="breve">em breve</span></div>` : ''}
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section class="box">
+            <div class="cab-box"><h2>Memória de cálculo</h2>${memNome ? '<span class="breve" title="Tela da memória: em breve">em breve</span>' : ''}</div>
+            ${memNome ? `<div class="linha-info"><span>${esc(memNome)}</span><b>${dados.memoria?.linhas ?? 0} ${dados.memoria?.linhas === 1 ? 'linha' : 'linhas'}</b></div>
+              <div class="linha-info"><span class="muted">Resultado que sobe para a planilha</span><b>${numBr(item.quantidade_final)} ${esc(item.unidade || '')}${memValor ? ` · ${brl.format(Number(item.valor_total) || 0)}` : ''}</b></div>`
+              : '<div class="vazio">Este item não usa memória de cálculo: quantidade e valor são digitados.</div>'}
+          </section>
+          <section class="box">
+            <div class="cab-box"><h2>No cronograma</h2><span class="breve" title="Tela do cronograma: em breve">em breve</span></div>
+            ${cron.length ? cron.map((c) => `<div class="linha-info"><span>${FASE[c.fase]}</span><b>${c.de === c.ate ? dx(c.de) : `${dx(c.de)} a ${dx(c.ate)}`}</b></div>`).join('')
+              : '<div class="vazio">Ainda não está no cronograma.</div>'}
+          </section>
+          <section class="box">
+            <div class="cab-box"><h2>Anexos</h2><button type="button" class="btn btn-ghost btn-sm" disabled title="Anexos: em breve">+ Arquivo</button></div>
+            ${dados.anexos.length ? dados.anexos.map((a) => `<div class="linha-info"><span>${esc(a.nome_arquivo)}</span><span class="muted">${new Date(a.enviado_em).toLocaleDateString('pt-BR')}</span></div>`).join('')
+              : '<div class="vazio">Orçamentos, contratos e fotos poderão ser anexados aqui (em breve).</div>'}
+          </section>
+        </div>
+      </div>
+
+      <div class="rodape-fixo">
+        <span class="muted" id="estado">${sujo ? 'Alterações não salvas' : ''}</span>
+        <div style="display:flex;gap:8px">
+          <a class="btn btn-ghost" href="planilha.html?id=${evento.id}">Voltar</a>
+          <button type="button" class="btn btn-primary" id="salvar"${sujo ? '' : ' disabled'}>Salvar</button>
+        </div>
+      </div>`;
+
+    ligar();
+  }
+
+  const aviso = () => main.querySelector('#aviso');
+  function mostrar(texto, tipo = 'info') { const a = aviso(); a.className = `msg msg-${tipo}`; a.textContent = texto; a.hidden = false; }
+
+  /** Lê o formulário e devolve só o que mudou (ou { erro }). */
+  function mudancas() {
+    const f = (n) => main.querySelector(`[name="${n}"]`);
+    const c = {};
+    const texto = (n) => { const v = f(n).value.trim() || null; if (v !== (item[n] ?? null)) c[n] = v; };
+    texto('descritivo'); texto('fornecedor_nome'); texto('observacao');
+    const resp = f('responsavel_id').value || null; if (resp !== (item.responsavel_id ?? null)) c.responsavel_id = resp;
+    if (f('situacao').value !== item.situacao) c.situacao = f('situacao').value;
+    if (f('status_producao').value !== item.status_producao) c.status_producao = f('status_producao').value;
+    if (!f('unidade').disabled && f('unidade').value !== item.unidade) c.unidade = f('unidade').value;
+    for (const n of ['quantidade', 'frequencia', 'valor_unitario']) {
+      const el = f(n);
+      if (el.readOnly) continue;
+      let v = lerNumero(el.value);
+      if (v == null) v = n === 'frequencia' ? 1 : 0;
+      if (Number.isNaN(v) || v < 0 || (n === 'frequencia' && v === 0)) {
+        return { erro: Number.isNaN(v) ? `${el.labels[0].textContent}: use só números (ex.: 1.234,50).` : n === 'frequencia' ? 'A frequência precisa ser maior que zero.' : 'Valores não podem ser negativos.' };
+      }
+      if (v !== Number(n === 'quantidade' ? item.quantidade : item[n])) c[n] = v;
+    }
+    return c;
+  }
+
+  function ligar() {
+    const marcar = () => {
+      const c = mudancas();
+      sujo = !!c.erro || Object.keys(c).length > 0;
+      main.querySelector('#salvar').disabled = !sujo;
+      main.querySelector('#estado').textContent = sujo ? 'Alterações não salvas' : '';
+    };
+    main.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', marcar));
+
+    main.querySelector('#salvar').addEventListener('click', () => salvar());
+    main.querySelector('#aprovar')?.addEventListener('click', () => salvar({ situacao: 'aprovado' }));
+    main.querySelector('#tirar')?.addEventListener('click', async () => {
+      if (!confirm(`Tirar "${item.item_nome}" da planilha?\n\nO item é arquivado (não é apagado): se for adicionado de novo pelo catálogo, volta com os dados que tinha.`)) return;
+      try { salvando = true; await acoes.tirar(); } catch (e) { salvando = false; console.error(e); mostrar(`Não foi possível tirar o item. ${e?.message || ''}`.trim(), 'erro'); }
+    });
+  }
+
+  async function salvar(extra) {
+    const c = mudancas();
+    if (c.erro) { mostrar(c.erro, 'erro'); return; }
+    Object.assign(c, extra || {});
+    if (!Object.keys(c).length) return;
+    const btn = main.querySelector('#salvar');
+    btn.disabled = true; btn.textContent = 'Salvando…'; salvando = true;
+    try {
+      // Ordem importa:
+      //  • saindo de "Estimado": grava a situação ANTES, para a estimativa guardada ser o valor estimado (não o novo);
+      //  • nos outros casos (ex.: aprovar): grava os valores antes, e a situação depois (aprovado trava os valores).
+      const { situacao, ...resto } = c;
+      const situacaoAntes = situacao && item.situacao === 'estimado';
+      if (situacaoAntes) item = { ...item, ...(await acoes.salvar({ situacao })) };
+      if (Object.keys(resto).length) item = { ...item, ...(await acoes.salvar(resto)) };
+      if (situacao && !situacaoAntes) item = { ...item, ...(await acoes.salvar({ situacao })) };
+      if (!situacao && item.situacao === 'sem_valor' && Number(item.valor_total) > 0) item = { ...item, ...(await acoes.salvar({ situacao: 'estimado' })) };
+      sujo = false; salvando = false;
+      desenhar();
+      mostrar(extra?.situacao === 'aprovado' ? `Aprovado: ${brl.format(Number(item.valor_total) || 0)}.` : 'Alterações salvas.');
+    } catch (e) {
+      console.error(e);
+      salvando = false; btn.disabled = false; btn.textContent = 'Salvar';
+      mostrar(`Não foi possível salvar. ${e?.message || ''}`.trim(), 'erro');
+    }
+  }
+
+  window.addEventListener('beforeunload', (e) => { if (sujo && !salvando) { e.preventDefault(); e.returnValue = ''; } });
+  desenhar();
+  return { mostrar };
+}

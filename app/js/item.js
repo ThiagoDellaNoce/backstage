@@ -1,0 +1,72 @@
+// Detalhe do item: carrega o item ?item= do evento ?id= e grava as alterações.
+import { supabase } from './supabase.js';
+import { exigirLogin } from './auth.js';
+import { montarLayout, abasDoEvento } from './layout.js';
+import { avisar, MEMORIAS } from './util.js';
+import { desenharItem } from './item-view.js';
+
+const usuario = await exigirLogin();
+let main = montarLayout(usuario, 'eventos');
+const p = new URLSearchParams(location.search);
+const id = Number(p.get('id')), itemId = Number(p.get('item'));
+
+const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total';
+
+async function carregar() {
+  const [ev, it] = await Promise.all([
+    supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle(),
+    supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).eq('evento_id', id).maybeSingle(),
+  ]);
+  if (ev.error) throw ev.error;
+  if (it.error) throw it.error;
+  if (!ev.data || !it.data) return null;
+  const item = it.data;
+  const tabelaMem = item.tipo_memoria !== 'nenhuma' ? `mem_${item.tipo_memoria}` : null;
+  const [mod, usu, forn, cro, anx, mem] = await Promise.all([
+    supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
+    supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
+    supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
+    supabase.from('v_cronograma').select('dia_relativo, fase').eq('evento_id', id).eq('planilha_item_id', itemId),
+    supabase.from('anexos').select('nome_arquivo, enviado_em').eq('evento_id', id).eq('entidade', 'planilha_item').eq('entidade_id', itemId).order('enviado_em'),
+    tabelaMem ? supabase.from(tabelaMem).select('*', { count: 'exact', head: true }).eq('planilha_item_id', itemId) : Promise.resolve({ count: 0 }),
+  ]);
+  for (const r of [mod, usu, forn, cro, anx]) if (r.error) throw r.error;
+  const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
+  return {
+    evento: ev.data, item,
+    abas: abasDoEvento(ativos),
+    memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)).map((k) => MEMORIAS[k]),
+    usuarios: usu.data, fornecedores: forn.data, cronograma: cro.data, anexos: anx.data,
+    memoria: tabelaMem ? { linhas: mem.count ?? 0 } : null,
+  };
+}
+
+const acoes = {
+  async salvar(campos) {
+    const u = await supabase.from('planilha_itens').update(campos).eq('id', itemId).eq('evento_id', id);
+    if (u.error) throw u.error;
+    const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).single();
+    if (r.error) throw r.error;
+    return r.data;
+  },
+  async tirar() {
+    const { error } = await supabase.from('planilha_itens').update({ arquivado: true }).eq('id', itemId).eq('evento_id', id);
+    if (error) throw error;
+    avisar('Item tirado da planilha.');
+    location.href = `planilha.html?id=${id}`;
+  },
+};
+
+try {
+  const dados = id && itemId ? await carregar() : null;
+  if (!dados) {
+    main.innerHTML = `<div class="msg msg-info">Item não encontrado (pode ter sido tirado da planilha), ou você não está na equipe do evento. <a href="${id ? `planilha.html?id=${id}` : 'eventos.html'}">Voltar</a></div>`;
+  } else {
+    document.title = `Backstage · ${dados.item.item_nome} · ${dados.evento.nome}`;
+    main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: dados.abas, aba: 'planilha', memorias: dados.memorias });
+    desenharItem(main, usuario, dados, acoes);
+  }
+} catch (e) {
+  console.error(e);
+  main.innerHTML = '<div class="msg msg-erro">Não foi possível carregar o item. Recarregue a página em instantes.</div>';
+}
