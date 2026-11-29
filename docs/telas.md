@@ -113,6 +113,9 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 - “Próximos 3 dias” = hoje até hoje+2: cronograma por fase + marcos (prazos de documento, passagem de som, show).
 - “+ Adicionar” e “×” da equipe só para gestor/planejamento, até a pendência 9 (permissões) ser decidida; o banco ainda deixa membros.
 - “✎ Editar evento” abre a tela Editar evento.
+- **Por responsável:** gráfico de barras, uma por responsável do item (campo Resp. da planilha), comprimento = valor total sem cancelados,
+  dividido em Fechado (verde) · Orçado (roxo) · Estimado (âmbar); ao lado o total e “N itens · X p/ negociar · Y p/ aprovar”;
+  “Sem responsável” por último, em destaque. Dica ao passar o mouse e “Ver em tabela”. Cores validadas para daltonismo nos dois temas.
 - **⚠ Fornecedores sem cadastro:** bloco que só aparece quando a planilha tem fornecedor digitado que não está cadastrado;
   lista cada nome (iguais sem diferenciar maiúsculas) com os itens. Ao cadastrar o fornecedor com o mesmo nome, os itens se ligam sozinhos.
 - **Excluir** (só gestor e planejamento): janela que lista o que será apagado (itens da planilha, documentos, cronograma,

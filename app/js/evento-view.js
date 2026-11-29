@@ -76,6 +76,60 @@ export function fornecedoresSemCadastro(planilha) {
 }
 
 /**
+ * Valores por responsável (cancelados fora). Ordem: maior valor primeiro; "Sem responsável" por último.
+ * @returns [{ id, nome, papel, aprovado, orcado, estimado, total, itens, nEstimado, nOrcado, nAprovado }]
+ */
+export function porResponsavel(planilha, usuarios) {
+  const m = new Map();
+  for (const i of planilha) {
+    if (i.situacao === 'cancelado') continue;
+    const k = i.responsavel_id || '';
+    if (!m.has(k)) {
+      const u = usuarios.find((x) => x.id === k);
+      m.set(k, { id: k, nome: u?.nome || (k ? 'Usuário' : 'Sem responsável'), papel: u?.papel, aprovado: 0, orcado: 0, estimado: 0, total: 0, itens: 0, nEstimado: 0, nOrcado: 0, nAprovado: 0 });
+    }
+    const r = m.get(k), v = Number(i.valor_total) || 0;
+    r.itens++; r.total += v;
+    if (i.situacao === 'aprovado') { r.aprovado += v; r.nAprovado++; }
+    else if (i.situacao === 'orcado') { r.orcado += v; r.nOrcado++; }
+    else { r.estimado += v; if (i.situacao === 'estimado') r.nEstimado++; }
+  }
+  return [...m.values()].sort((a, b) => (a.id === '') - (b.id === '') || b.total - a.total || a.nome.localeCompare(b.nome));
+}
+
+// Cores do gráfico (validadas para daltonismo no fundo escuro dos dois temas)
+const COR_SIT = { aprovado: '#2fa86a', orcado: '#9a66e0', estimado: '#c4862a' };
+const SEGMENTOS = [['aprovado', 'Fechado'], ['orcado', 'Orçado'], ['estimado', 'Estimado']];
+
+function htmlResponsaveis(planilha, usuarios) {
+  const rs = porResponsavel(planilha, usuarios);
+  if (!rs.length) return '';
+  const max = Math.max(...rs.map((r) => r.total), 1);
+  const PAPEL_TXT = { gestor: 'Gestor', planejamento: 'Planejamento', arquiteto: 'Arquiteto', produtor_bar: 'Produtor de bar', produtor_palco: 'Produtor de palco', produtor_geral: 'Produtor geral', freelance: 'Freelance' };
+  return `<section class="box resp-graf">
+    <div class="cab-box"><h2>Por responsável</h2>
+      <div class="legenda-graf">${SEGMENTOS.map(([k, n]) => `<span><i style="background:${COR_SIT[k]}"></i>${n}</span>`).join('')}</div></div>
+    <div class="resp-linhas">${rs.map((r) => `
+      <div class="resp-linha${r.id ? '' : ' sem-resp'}">
+        <div class="resp-nome"><b>${esc(r.nome)}</b>${r.papel ? `<span class="muted">${PAPEL_TXT[r.papel] || ''}</span>` : ''}</div>
+        <div class="resp-barra" role="img" aria-label="${esc(r.nome)}: ${SEGMENTOS.map(([k, n]) => `${n} ${brl.format(r[k])}`).join(', ')}">
+          ${r.total > 0 ? SEGMENTOS.filter(([k]) => r[k] > 0).map(([k, n]) => `<span class="seg" style="width:${(r[k] / max) * 100}%;background:${COR_SIT[k]}"
+            data-tip="${esc(r.nome)} · ${n}: ${brl.format(r[k])} (${k === 'aprovado' ? r.nAprovado : k === 'orcado' ? r.nOrcado : r.itens - r.nAprovado - r.nOrcado} ${k === 'aprovado' ? 'aprovado(s)' : 'item(ns)'})"></span>`).join('')
+            : '<span class="muted" style="font-size:12px">sem valor ainda</span>'}
+        </div>
+        <div class="resp-num"><b>${brl.format(r.total)}</b>
+          <span class="muted">${r.itens} ${r.itens === 1 ? 'item' : 'itens'}${r.nEstimado ? ` · ${r.nEstimado} p/ negociar` : ''}${r.nOrcado ? ` · ${r.nOrcado} p/ aprovar` : ''}</span></div>
+      </div>`).join('')}
+    </div>
+    <details class="resp-tabela"><summary class="muted">Ver em tabela</summary>
+      <div class="tw"><table><thead><tr><th>Responsável</th><th>Itens</th><th class="num">Fechado</th><th class="num">Orçado</th><th class="num">Estimado</th><th class="num">Total</th></tr></thead>
+      <tbody>${rs.map((r) => `<tr><td>${esc(r.nome)}</td><td>${r.itens}</td><td class="dir">${brl.format(r.aprovado)}</td><td class="dir">${brl.format(r.orcado)}</td><td class="dir">${brl.format(r.estimado)}</td><td class="dir"><b>${brl.format(r.total)}</b></td></tr>`).join('')}</tbody></table></div>
+    </details>
+    <div class="tip-graf" hidden></div>
+  </section>`;
+}
+
+/**
  * @param dados  { evento, abas, dimensionamento, equipe:[{usuario_id,papel,nome}], usuarios, planilha, documentos, cronograma, marcos, docsLigada }
  * @param acoes  { status(novo), adicionar(usuario_id, papel), remover(usuario_id), excluir() } — devolvem Promise
  */
@@ -123,6 +177,8 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
         <span class="muted">${comparativo}</span></a>
       ${dados.docsLigada ? `<div class="box kpi"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></div>` : ''}
     </div>
+
+    ${htmlResponsaveis(dados.planilha, dados.usuarios)}
 
     ${semCadastro.length ? `<section class="box" style="border-color:rgba(245,194,107,.45)">
       <h2 style="color:var(--warn)">⚠ Fornecedores sem cadastro (${semCadastro.length})</h2>
@@ -174,6 +230,20 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     </div>`;
 
   main.querySelector('#excluir')?.addEventListener('click', () => acoes.excluir());
+
+  // Dica ao passar o mouse nas barras do gráfico por responsável
+  const graf = main.querySelector('.resp-graf');
+  if (graf) {
+    const tip = graf.querySelector('.tip-graf');
+    graf.addEventListener('mousemove', (e) => {
+      const s = e.target.closest('.seg');
+      if (!s) { tip.hidden = true; return; }
+      const b = graf.getBoundingClientRect();
+      tip.textContent = s.dataset.tip; tip.hidden = false;
+      tip.style.left = `${e.clientX - b.left + 12}px`; tip.style.top = `${e.clientY - b.top + 12}px`;
+    });
+    graf.addEventListener('mouseleave', () => { tip.hidden = true; });
+  }
 
   // ---------- Status ----------
   const aviso = main.querySelector('#aviso');

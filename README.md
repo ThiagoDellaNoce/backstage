@@ -68,6 +68,13 @@ Os próximos usuários serão cadastrados pela tela de Cadastros → Usuários (
   ```
 
 - O Cloudflare vê o push na `deploy` e publica em ~1 minuto.
+- Se o build automático não rodar, publique na mão com o Wrangler a partir da branch `deploy` (nunca da pasta de trabalho):
+
+  ```
+  git worktree add --detach ../deploy-tmp origin/deploy
+  cd ../deploy-tmp && npx wrangler deploy
+  cd - && git worktree remove --force ../deploy-tmp
+  ```
 
 ## Testes do banco
 `supabase/tests/`: `stub.sql` simula o `auth` do Supabase num PostgreSQL local; `test.sql` cria um evento de exemplo e confere
