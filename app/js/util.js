@@ -102,11 +102,15 @@ export const numBr = (n) => (n == null || n === '' ? '' : numFmt.format(Number(n
 const dinFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /** 1234.5 → "1.234,50" (valor em reais, sem o R$) */
 export const dinBr = (n) => (n == null || n === '' ? '' : dinFmt.format(Number(n)));
-/** "1.234,50" ou "1234.5" → 1234.5 ; vazio → null ; inválido → NaN */
+/**
+ * Lê número no jeito brasileiro: "1.234,50" → 1234.5 · "20.000" → 20000 · "1.500.000" → 1500000 ·
+ * "12,5" → 12.5 · "1234.5" → 1234.5 (ponto como decimal só quando não parece milhar) ; vazio → null ; inválido → NaN
+ */
 export function lerNumero(txt) {
-  let s = String(txt ?? '').trim().replace(/^R\$\s*/, '');
+  let s = String(txt ?? '').trim().replace(/^R\$\s*/, '').replace(/\s/g, '');
   if (!s) return null;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); // ponto de milhar
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
 }
