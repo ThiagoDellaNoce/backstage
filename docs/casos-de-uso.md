@@ -29,10 +29,10 @@ Atores: **Usuário** (qualquer pessoa logada) ▷ **Membro da equipe** (arquitet
 | UC23 | Exportar planilha para Google Sheets | Planilha de trabalho | Membro da equipe, Google Sheets | Gera uma cópia da planilha do evento numa planilha Google. | Planilha de trabalho |
 | UC24 | Anexar arquivos | Planilha de trabalho | Membro da equipe | Orçamentos, contratos, fotos, alvarás e riders guardados no Storage e ligados ao item, documento, conferência ou atração. | Detalhe do item, Documentação, Conferência |
 | UC25 | Conferir itens em campo | Planilha de trabalho | Membro da equipe | Na montagem, operação e desmontagem: compara contratado × recebido, marca conforme ou divergente, registra observação e fotos. «include» UC24. | Conferência em campo |
-| UC26 | Organizar setores | Cronograma | Membro da equipe | Cria setores (Portaria, Palco, VIP…) e muda a ordem livremente. | Cronograma |
-| UC27 | Marcar montagem, operação e desmontagem | Cronograma | Membro da equipe | Para cada estrutura, marca dia relativo (D-x) e período (manhã, tarde, noite) com a fase M, O ou D. Itens de Staff não entram. | Cronograma |
-| UC28 | Adicionar atividade avulsa | Cronograma | Membro da equipe | Linhas que não são estruturas: vistoria, passagem de som, entregas. | Cronograma |
-| UC29 | Imprimir cronograma | Cronograma | Membro da equipe | Versão para impressão, filtrável por setor. | Cronograma |
+| UC26 | Organizar setores | Cronograma | Membro da equipe | Cria setores (Portaria, Palco, VIP…) e muda a ordem livremente. | Cronograma (feito) |
+| UC27 | Marcar montagem, operação e desmontagem | Cronograma | Membro da equipe | Para cada estrutura, marca dia relativo (D-x) e período (manhã, tarde, noite) com a fase M, O ou D. Itens de Staff não entram. | Cronograma (feito) |
+| UC28 | Adicionar atividade avulsa | Cronograma | Membro da equipe | Linhas que não são estruturas: vistoria, passagem de som, entregas. | Cronograma (feito) |
+| UC29 | Imprimir cronograma | Cronograma | Membro da equipe | Versão para impressão, filtrável por setor. | Cronograma (feito) |
 | UC30 | Controlar documentos do evento | Documentação | Membro da equipe | Protocolo, status (pendente → protocolado → em análise → aprovado/indeferido), prazo em D-x, vistoria, responsável e dependência entre documentos. «include» UC24. | Documentação |
 | UC31 | Cadastrar atrações e horários | Artístico | Membro da equipe | Atrações com tipo, contato da produção, passagem de som, horário e duração do show. | Artístico |
 | UC32 | Controlar cachê e custos da atração | Artístico | Membro da equipe | Cachê, alimentação e outros custos com quantidade, valor e referência ao pagamento externo. | Artístico |

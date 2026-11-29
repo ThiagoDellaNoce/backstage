@@ -16,7 +16,7 @@ const MENU = [
 export const ABAS_EVENTO = [
   { codigo: 'visao_geral', nome: 'Visão geral', href: 'evento.html' },
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
-  { codigo: 'cronograma', nome: 'Cronograma', href: null },
+  { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
   { codigo: 'artistico', nome: 'Artístico', href: null },
   { codigo: 'documentacao', nome: 'Documentação', href: null },
 ];

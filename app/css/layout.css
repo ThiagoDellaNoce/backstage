@@ -337,3 +337,58 @@ a.selo-mem:hover { filter: brightness(1.2); }
 .resp-tabela summary { cursor: pointer; }
 .tip-graf { position: absolute; z-index: 3; pointer-events: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap;
   background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+
+/* Cronograma */
+.crono-barra { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
+.crono-barra .espaco { flex: 1; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+.sw.M, td.c.M { background: #c4862a; color: #1a1206; }
+.sw.O, td.c.O { background: #9a66e0; color: #fff; }
+.sw.D, td.c.D { background: #2f7fb8; color: #fff; }
+.crono-box { padding: 8px; }
+.crono-dias { display: flex; justify-content: space-between; padding: 0 4px 6px; }
+table.crono { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+table.crono th, table.crono td { border-bottom: 1px solid var(--border); padding: 0; }
+table.crono .n { position: sticky; left: 0; z-index: 1; background: var(--surface); min-width: 240px; max-width: 280px; padding: 6px 8px; border-right: 1px solid var(--border-strong); text-align: left; }
+table.crono tr.h1 th { padding: 6px 2px; font-weight: 600; text-align: center; border-left: 1px solid var(--border); white-space: nowrap; }
+table.crono tr.h1 th small { display: block; font-weight: 400; color: var(--muted); font-size: 10px; }
+table.crono tr.h2 th { font-weight: 400; color: var(--muted); font-size: 10px; text-align: center; width: 22px; min-width: 22px; padding: 2px 0; }
+table.crono .ev { background: rgba(154, 102, 224, .08); }
+table.crono th.ev { color: var(--link); }
+table.crono .hoje { box-shadow: inset 0 2px 0 var(--secondary); }
+table.crono td.c { width: 22px; min-width: 22px; height: 26px; text-align: center; font-weight: 700; cursor: pointer; user-select: none; border-left: 1px solid transparent; }
+table.crono td.c:hover { outline: 1px solid var(--border-strong); outline-offset: -1px; }
+table.crono td.e, table.crono th.e { border-right: 1px solid var(--border); }
+table.crono tr.marcos td.c { cursor: default; color: var(--warn); font-size: 13px; }
+table.crono tr.marcos td.c:hover { outline: 0; }
+table.crono tr.sec td { background: var(--surface-2); }
+table.crono tr.sec .n { background: var(--surface-2); }
+table.crono .nn { display: flex; align-items: center; gap: 6px; min-height: 22px; }
+table.crono .nn > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+table.crono .nn > div span { color: var(--muted-2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.crono .nn b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.crono .nn b a { color: var(--text); text-decoration: none; }
+table.crono .nn b a:hover { color: var(--link); text-decoration: underline; }
+table.crono .cnt { font-size: 11px; color: var(--muted); margin-left: 4px; }
+table.crono .mv { margin-left: auto; display: flex; gap: 2px; }
+table.crono .mv button, .x-linha { background: none; border: 1px solid transparent; border-radius: 4px; color: var(--muted-2); cursor: pointer; font: 12px var(--font); padding: 0 5px; height: 22px; }
+table.crono .mv button:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text); }
+table.crono .mv button:disabled { opacity: .3; cursor: default; }
+.x-linha { visibility: hidden; margin-left: auto; }
+table.crono tr.it:hover .x-linha { visibility: visible; }
+.x-linha:hover { color: var(--danger); }
+table.crono .ar { width: 16px; flex: none; background: none; border: 0; color: var(--muted-2); cursor: pointer; padding: 0; font-size: 12px; }
+table.crono tr.act .nn b { font-style: italic; font-weight: 500; }
+table.crono tr.l2 .n { padding-left: 34px; }
+table.crono tr.l2 .nn b { font-weight: 400; color: var(--muted-2); }
+table.crono td.vazio { padding: 16px; }
+
+@media print {
+  .side, .sem-print, .abas { display: none !important; }
+  .app { display: block; }
+  .main { padding: 0; }
+  body { background: #fff; color: #000; }
+  .box { border: 0; background: #fff; }
+  table.crono .n, table.crono tr.sec td, table.crono tr.sec .n { background: #fff !important; color: #000; }
+  table.crono td.c { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

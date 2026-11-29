@@ -628,6 +628,20 @@ Arquivo do protótipo: `prototipo/Cronograma.html`
 - Só estruturas: itens de Staff são recusados (vão para Mão de obra).
 - As marcações guardam o dia relativo; mudou a data do evento, a grade acompanha.
 
+**Na versão real (29/11/2026, `app/cronograma.html?id=`):**
+- Grade de D-7 até o fim do evento + 2 (estende sozinha para caber marcações; “◀ mostrar dia antes / depois ▶”); dias do evento como
+  EVENTO (EVENTO 1, 2… se durar mais de um dia); hoje com traço no topo; primeira coluna fixa ao rolar.
+- Clique: vazio → M → O → D → vazio. Arrastar na linha pinta vários períodos com a mesma fase. Grava ao soltar o mouse.
+- Cores M âmbar · O roxo · D azul, sempre com a letra na célula (validadas para daltonismo).
+- Marcos: ◆ prazo de documento (só com a Documentação ligada), ♪ passagem de som, ★ show; período pela hora (sem hora = manhã); dica ao passar o mouse.
+- Setores: “+ Setor”, ↑ ↓ para ordenar, ✎ renomear, “+” estrutura no setor, × apagar (linhas do setor saem do cronograma; nas memórias ficam sem setor).
+  No lugar da alça de arrastar do protótipo, setas.
+- “+ Estrutura”: escolhe item da planilha (só categorias de estrutura; Staff nem aparece e o banco recusa) e o setor.
+- “+ Atividade”: linha avulsa (itálico) com título e setor.
+- ▸ abre as linhas da memória de cálculo daquele item (as do setor ou sem setor); marcar uma delas cria a linha filha com os próprios dias.
+- Filtro por setor, Expandir/Recolher tudo, Imprimir (versão sem menu e botões).
+- × na linha tira do cronograma (o item continua na planilha).
+
 **Dados:** `setores, cronograma_linhas, cronograma_marcacoes, v_cronograma, v_cronograma_marcos`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
