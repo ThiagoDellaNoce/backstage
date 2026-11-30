@@ -25,8 +25,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - Protótipo navegável com **26 telas** (pasta `prototipo/`, abrir `prototipo/index.html`), temas Roxo e Verde.
 - Banco **v0.3** pronto e testado em PostgreSQL 16 (`supabase/migrations/…_schema_v0_3.sql` + `supabase/seed.sql`).
-- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.3.pdf`, 113 páginas; capa nova e anexo "Marca" no fim, 30/11): casos de uso, classes, fluxogramas,
-  relações do banco, permissões e todas as telas. Estude-o bem.
+- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.4.pdf`, 129 páginas, 30/11/2026): casos de uso, classes, fluxogramas,
+  relações do banco, permissões e todas as telas. A v0.4 mantém as páginas da v0.3 e acrescenta as marcadas "v0.4": novidades, casos de uso
+  novos, migrations 2–13, permissões alteradas, temas e capturas das telas publicadas (com dados de exemplo). Estude-o bem.
 
 - **Próximo passo combinado: subir a primeira versão real** (ver "Primeira versão" abaixo).
 

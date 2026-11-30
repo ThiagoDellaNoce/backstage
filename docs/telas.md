@@ -226,14 +226,14 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - Edição direto na tabela, como Excel: Descritivo, Fornecedor, Qtd, Freq., V. unit., Contrato, Produção e Resp.; grava ao sair da célula;
   Enter desce para a mesma coluna da linha de baixo. Números no formato brasileiro (1.234,50).
 - Item com memória: selo “▸ nome da memória”; quantidade travada (vem da memória); nas memórias com R$ (Piso, Gradil, Com. visual,
-  Forração, Cenografia) frequência e valor unitário também travam. As telas de memória ainda não existem.
+  Forração, Cenografia, Banheiros) frequência e valor unitário também travam. O selo abre a tela da memória.
 - Subtotal por categoria na coluna V. total; “TOTAL DO EVENTO” (ou “TOTAL (filtrado)” com filtro).
 - “×” tira o item da planilha **arquivando** (não apaga; se for adicionado de novo pelo catálogo, volta como estava).
 - Sem coluna Pagamento. “Conferência” e “Exportar p/ Sheets” aparecem desabilitados (em breve).
-- Submenu lateral da Planilha lista as memórias ligadas no checklist (em breve).
+- Submenu lateral da Planilha lista as memórias ligadas no checklist.
 
 **Pendências:**
-- Abrir a memória a partir do item (depende das telas de memória).
+- Nenhuma (as 10 memórias estão prontas).
 
 ## 6. Adicionar itens do catálogo
 Arquivo do protótipo: `prototipo/ItemCatalogo.html`

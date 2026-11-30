@@ -4,11 +4,11 @@ Atores: **Usuário** (qualquer pessoa logada) ▷ **Membro da equipe** (arquitet
 
 | ID | Caso de uso | Pacote | Atores | Descrição | Telas |
 |---|---|---|---|---|---|
-| UC01 | Entrar no sistema | Acesso e painel | Usuário, Google | Login com a conta Google da EXP (ou e-mail e senha). O sistema confere se a pessoa está cadastrada e ativa e carrega empresa e papel. | Login |
+| UC01 | Entrar no sistema | Acesso e painel | Usuário, Google | Login com a conta Google da EXP (só Google; e-mail e senha retirados em 26/11/2026). O sistema confere se a pessoa está cadastrada e ativa e carrega empresa e papel. | Login |
 | UC02 | Ver painel do dia | Acesso e painel | Usuário | Frase do dia, indicadores (eventos ativos, eventos esta semana, pontos de atenção), tarefas do Asana (para hoje, atrasadas, na fila), próximos eventos e pontos de atenção. «include» UC04. | Painel |
 | UC03 | Conectar conta do Asana | Acesso e painel | Usuário, Asana | Autoriza o Backstage a ler as tarefas da pessoa. O token fica guardado no cofre (Vault), nunca no navegador. | Painel (menu lateral) |
 | UC04 | Consultar tarefas do Asana | Acesso e painel | Asana | Uma função no servidor (Edge Function) busca as tarefas com o token do cofre e devolve os totais ao painel. | Painel |
-| UC05 | Escolher tema (Roxo ou Verde) | Acesso e painel | Usuário | Alterna entre o tema Roxo (#6b3e92) e o Verde (#1DB954 sobre #212121). A escolha fica salva no navegador. | Login, menu lateral |
+| UC05 | Escolher tema | Acesso e painel | Usuário | Quatro temas: Roxo (#6b3e92), Verde (#1DB954 sobre #212121), Vermelho (#d1192e sobre preto) e P&B. A escolha fica salva no navegador. | Login, menu lateral |
 | UC06 | Consultar mapa do banco | Acesso e painel | Usuário | Mapa interativo das tabelas, ligações, regras e permissões do banco. | Mapa do banco |
 | UC07 | Listar e filtrar eventos | Eventos | Membro da equipe | Lista em cartões com status, data, local, D-x e alertas. Filtros por status, período e busca. Cada pessoa vê só os eventos em que está na equipe; gestor e planejamento veem todos. | Eventos |
 | UC08 | Ver visão geral do evento | Eventos | Membro da equipe | Indicadores (orçado, pago, itens contratados, documentos aprovados), dados do evento, dimensionamento pelo público, equipe, orçamento por categoria e próximos 3 dias. | Evento · Visão geral, Editar evento |

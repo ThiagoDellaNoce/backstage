@@ -15,12 +15,14 @@ const TABELA = {
   atracoes: 'Atração', atracao_custos: 'Custo de atração', hospedagens: 'Hospedagem', roomlist: 'Roomlist', transportes: 'Transporte',
   usuarios: 'Usuário', frases_do_dia: 'Frase do dia', parametros_dimensionamento: 'Parâmetro de dimensionamento',
   fornecedores: 'Fornecedor', hoteis: 'Hotel', categorias: 'Categoria', catalogo_itens: 'Item do catálogo',
+  pontos_atencao: 'Ponto de atenção', pontos_atencao_comentarios: 'Comentário em ponto de atenção',
   modelos_evento: 'Modelo de evento', modelo_modulos: 'Tela do modelo', estoque_itens: 'Material do estoque', estoque_movimentos: 'Movimento de estoque',
 };
 for (const [k, v] of Object.entries(MEMORIAS)) TABELA[`mem_${k}`] = `Memória · ${v}`;
 
 export const AREAS = {
   Eventos: ['eventos', 'evento_modulos', 'evento_equipe', 'setores'],
+  'Pontos de atenção': ['pontos_atencao', 'pontos_atencao_comentarios'],
   Planilha: ['planilha_itens'],
   'Memórias': Object.keys(MEMORIAS).map((k) => `mem_${k}`),
   Cronograma: ['cronograma_linhas', 'cronograma_marcacoes'],
@@ -32,10 +34,11 @@ export const AREAS = {
 };
 const areaDe = (t) => Object.keys(AREAS).find((a) => AREAS[a].includes(t)) || 'Outros';
 
-const IGNORAR = new Set(['atualizado_em', 'alterado_em', 'alterado_por', 'criado_em']);
+const IGNORAR = new Set(['atualizado_em', 'alterado_em', 'alterado_por', 'criado_em', 'edicoes']);
 const ROTULO = { situacao: 'Situação', valor_unitario: 'V. unit.', quantidade: 'Qtd', frequencia: 'Freq.', fornecedor_nome: 'Fornecedor',
   responsavel_id: 'Responsável', status_producao: 'Produção', data_evento: 'Data do evento', data_fim: 'Término', publico_estimado: 'Público',
-  prazo_dia_relativo: 'Prazo (D-x)', depende_de_id: 'Depende de', setor_id: 'Setor', arquivado: 'Tirado da planilha', ativo: 'Ligada/ativo' };
+  prazo_dia_relativo: 'Prazo (D-x)', depende_de_id: 'Depende de', setor_id: 'Setor', arquivado: 'Tirado da planilha', ativo: 'Ligada/ativo',
+  mensagem: 'Mensagem', prioridade: 'Prioridade', resolvido_por: 'Resolvido por', resolvido_em: 'Resolvido em' };
 const rotulo = (k) => ROTULO[k] || k.replace(/_id$/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 const ROT_VALOR = { situacao: SITUACAO, status: { ...STATUS_ETAPA, ...STATUS_EVENTO } };
 const curto = (v, campo) => {
@@ -75,7 +78,7 @@ export function desenharHistorico(main, usuario, dados, acoes) {
       case 'evento_equipe': return `${usuarioNome(l.usuario_id)} · ${PAPEL[l.papel] || l.papel}`;
       case 'modelo_modulos': return l.modulo;
       default:
-        return l.nome || l.titulo || l.item || l.texto || l.local || l.referencial || l.tipo_peca || l.descricao || l.posicionamento || `#${r.registro_id}`;
+        return l.nome || l.titulo || l.item || l.texto || l.mensagem || l.local || l.referencial || l.tipo_peca || l.descricao || l.posicionamento || `#${r.registro_id}`;
     }
   }
 
