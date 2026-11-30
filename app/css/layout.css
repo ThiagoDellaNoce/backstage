@@ -438,3 +438,7 @@ table.planilha .alca { cursor: grab; color: var(--muted); opacity: 0; margin: 0 
 table.planilha tr:hover .alca { opacity: 1; }
 table.planilha tr.arrastando { opacity: .5; }
 table.planilha tr.arrastando .alca { cursor: grabbing; }
+
+/* Adicionar itens: editar item do catálogo */
+.cat-lista .row .editar-cat { opacity: 0; font-size: 12px; white-space: nowrap; }
+.cat-lista .row:hover .editar-cat, .cat-lista .row .editar-cat:focus { opacity: 1; }

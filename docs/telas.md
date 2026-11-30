@@ -251,6 +251,9 @@ Arquivo do protótipo: `prototipo/NovoItem.html`
   Memória de cálculo (“Nenhuma” = quantidade e valor digitados, ou uma das 10). Avisa se a tela da memória está desligada no evento.
 - “Marcar para adicionar a este evento” (ligado por padrão): o item novo já vem marcado na lista.
 - Nome repetido na mesma categoria (sem diferenciar maiúsculas): avisa; se o item estava desativado, ele volta com os dados novos.
+- **Editar item** (30/11/2026): na lista de Adicionar itens, passe o mouse no item → “✎ Editar” (só gestor/planejamento). Muda nome,
+  categoria e unidade, valendo para todos os eventos (inclusive planilhas que já têm o item). A memória de cálculo não muda depois
+  de cadastrado. “Tirar do catálogo” esconde o item da lista (ativo = não) sem tirá-lo das planilhas que já o usam.
 
 **Dados:** `catalogo_itens, categorias`
 

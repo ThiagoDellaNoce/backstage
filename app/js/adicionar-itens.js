@@ -64,6 +64,22 @@ const acoes = {
     catalogo.push(item);
     return item;
   },
+  async editarItemCatalogo(itemId, campos) {
+    if (campos.nome) {
+      // mesmo nome em outro item da mesma categoria: avisa
+      const ex = await supabase.from('catalogo_itens').select('id, nome, ativo').eq('categoria_id', campos.categoria_id)
+        .ilike('nome', campos.nome.replace(/[%_\\]/g, '\\$&')).neq('id', itemId);
+      if (ex.error) throw ex.error;
+      if (ex.data.length) throw new Error(`Já existe "${ex.data[0].nome}" nessa categoria${ex.data[0].ativo ? '' : ' (tirado do catálogo)'}.`);
+    }
+    const r = await supabase.from('catalogo_itens').update(campos).eq('id', itemId)
+      .select('id, nome, unidade, tipo_memoria, categoria_id').maybeSingle();
+    if (r.error) throw r.error;
+    if (!r.data) throw new Error('Só gestor e planejamento editam o catálogo.');
+    const i = catalogo.findIndex((x) => x.id === itemId);
+    if (i >= 0) catalogo[i] = { ...catalogo[i], ...r.data };
+    return r.data;
+  },
   async adicionar(ids) {
     const voltar = ids.filter((c) => arquivados.has(c)).map((c) => arquivados.get(c));
     // Item sem memória entra com quantidade 1 (a maioria é 1 unidade); com memória, a quantidade vem da memória
