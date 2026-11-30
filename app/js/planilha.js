@@ -39,6 +39,12 @@ const acoes = {
     if (r.error) throw r.error;
     return r.data;
   },
+  /** Grava a nova ordem: [{ id, ordem }] */
+  async ordenar(lista) {
+    const rs = await Promise.all(lista.map((x) => supabase.from('planilha_itens').update({ ordem: x.ordem }).eq('id', x.id).eq('evento_id', id)));
+    const erro = rs.find((r) => r.error);
+    if (erro) throw erro.error;
+  },
   async remover(itemId) {
     const { error } = await supabase.from('planilha_itens').update({ arquivado: true }).eq('id', itemId).eq('evento_id', id);
     if (error) throw error;

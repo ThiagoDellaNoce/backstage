@@ -172,6 +172,9 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
 **Na versão real (29/11/2026, `app/planilha.html?id=`):**
+- **Ordem manual:** passe o mouse na linha e arraste pela alça ⋮⋮ (antes do nome do item), dentro da mesma categoria. Vale para toda a equipe
+  e fica salva (`planilha_itens.ordem`). Itens ainda não ordenados (ex.: recém-adicionados) ficam no fim da categoria, por nome.
+  Com filtro de situação ligado, a ordem não muda (avisa para tirar o filtro).
 - Cabeçalho da tabela congelado: a tabela rola dentro da caixa (altura da tela) e os títulos das colunas ficam fixos no topo (30/11/2026).
 - **Situação do valor** (coluna “Situação”, substitui “Contrato”): Sem valor → **Estimado** (liberado para negociar) →
   **Orçado** (esperando aprovação) → **Aprovado** (fechado/contratado) · **Cancelado**. Destaque na linha: faixa amarela (estimado),

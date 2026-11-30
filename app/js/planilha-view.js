@@ -27,7 +27,9 @@ export function agrupar(itens) {
     g.total += valorQueConta(i);
   }
   const grupos = [...m.values()].sort((a, b) => a.ordem - b.ordem);
-  for (const g of grupos) g.itens.sort((a, b) => a.ordem - b.ordem || a.item_nome.localeCompare(b.item_nome));
+  // ordem 0 = ainda não ordenado à mão (ex.: item recém-adicionado): fica no fim da categoria, por nome
+  const ord = (i) => i.ordem || Number.MAX_SAFE_INTEGER;
+  for (const g of grupos) g.itens.sort((a, b) => ord(a) - ord(b) || a.item_nome.localeCompare(b.item_nome));
   return grupos;
 }
 
@@ -130,8 +132,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
-    return `<tr data-id="${i.id}" class="sit-${i.situacao}">
-      <td><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}">
+      <td><span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
@@ -275,5 +277,49 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
 
   desenharFiltros();
   desenharTabela();
+  // ---------- Ordem manual: arrastar pela alça ⋮⋮, dentro da mesma categoria ----------
+  let arrastando = null;
+  boxTabela.addEventListener('mousedown', (e) => {
+    const alca = e.target.closest('.alca');
+    if (!alca) return;
+    if (filtro.sit) { mostrar('Para mudar a ordem, tire o filtro de situação (a ordem vale para a categoria inteira).', 'erro'); return; }
+    alca.closest('tr').draggable = true;
+  });
+  boxTabela.addEventListener('dragstart', (e) => {
+    const tr = e.target.closest?.('tr[data-id]');
+    if (!tr?.draggable) return;
+    arrastando = tr;
+    tr.classList.add('arrastando');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', tr.dataset.id);
+  });
+  boxTabela.addEventListener('dragover', (e) => {
+    if (!arrastando) return;
+    const alvo = e.target.closest('tr[data-id]');
+    if (!alvo || alvo === arrastando || alvo.dataset.catItem !== arrastando.dataset.catItem) return;
+    e.preventDefault();
+    const r = alvo.getBoundingClientRect();
+    if (e.clientY < r.top + r.height / 2) alvo.before(arrastando); else alvo.after(arrastando);
+  });
+  boxTabela.addEventListener('dragend', async () => {
+    if (!arrastando) return;
+    const tr = arrastando;
+    arrastando = null;
+    tr.classList.remove('arrastando');
+    tr.draggable = false;
+    // Renumera a categoria inteira (10, 20, 30…) na ordem que ficou na tela e grava só o que mudou
+    const ids = [...boxTabela.querySelectorAll(`tr[data-cat-item="${tr.dataset.catItem}"]`)].map((x) => Number(x.dataset.id));
+    const mudou = [];
+    ids.forEach((id, k) => {
+      const item = dados.itens.find((x) => x.id === id);
+      if (item.ordem !== (k + 1) * 10) { item.ordem = (k + 1) * 10; mudou.push({ id, ordem: item.ordem }); }
+    });
+    if (!mudou.length) return;
+    try { await acoes.ordenar(mudou); } catch (err) {
+      console.error(err);
+      mostrar(`Não foi possível salvar a nova ordem. ${err?.message || ''}`.trim(), 'erro');
+    }
+  });
+
   return { mostrar };
 }
