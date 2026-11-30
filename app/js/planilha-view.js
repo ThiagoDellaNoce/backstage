@@ -35,6 +35,7 @@ export function agrupar(itens) {
 
 // Atalhos de filtro por situação
 const FILTROS_SIT = [
+  { id: 'sem_valor', nome: 'Sem valor' },
   { id: 'estimado', nome: 'Para negociar' },
   { id: 'orcado', nome: 'Esperando aprovação' },
   { id: 'aprovado', nome: 'Aprovados' },
@@ -48,7 +49,7 @@ const FILTROS_SIT = [
 export function desenharPlanilha(main, usuario, dados, acoes) {
   const { evento } = dados;
   const admin = !!usuario.admin;
-  const filtro = { cat: '', sit: '' };
+  const filtro = { cat: '', sit: new Set() };   // sit: várias situações ao mesmo tempo
   const opcoes = (lista, sel, vazio = '—') => `<option value="">${vazio}</option>` +
     lista.map((x) => `<option value="${x.id}"${String(x.id) === String(sel ?? '') ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
   const opcoesStatus = (sel) => Object.entries(STATUS_ETAPA).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${v.nome}</option>`).join('');
@@ -91,13 +92,15 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       cats.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${String(filtro.cat) === String(c.id)}">${esc(c.nome)}</button>`).join('');
     boxSit.innerHTML = FILTROS_SIT.map((f) => {
       const n = dados.itens.filter((i) => i.situacao === f.id).length;
-      return `<button type="button" class="chip chip-sit sit-${f.id}" data-sit="${f.id}" aria-pressed="${filtro.sit === f.id}">${f.nome} (${n})</button>`;
-    }).join('') + (filtro.sit ? '<button type="button" class="btn-link" data-sit="">Limpar filtro</button>' : '');
+      return `<button type="button" class="chip chip-sit sit-${f.id}" data-sit="${f.id}" aria-pressed="${filtro.sit.has(f.id)}">${f.nome} (${n})</button>`;
+    }).join('') + (filtro.sit.size ? '<button type="button" class="btn-link" data-sit="">Limpar filtro</button>' : '');
   }
   boxFiltros.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; filtro.cat = b.dataset.cat; desenharFiltros(); desenharTabela(); });
   boxSit.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sit]'); if (!b) return;
-    filtro.sit = filtro.sit === b.dataset.sit ? '' : b.dataset.sit; desenharFiltros(); desenharTabela();
+    const k = b.dataset.sit;
+    if (!k) filtro.sit.clear(); else if (filtro.sit.has(k)) filtro.sit.delete(k); else filtro.sit.add(k);
+    desenharFiltros(); desenharTabela();
   });
 
   const seloForn = (i) => (i.fornecedor_sem_cadastro
@@ -154,7 +157,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   }
 
   function visiveis() {
-    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.sit || i.situacao === filtro.sit));
+    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.sit.size || filtro.sit.has(i.situacao)));
   }
 
   function desenharTabela() {
@@ -169,7 +172,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <tbody>${grupos.length ? grupos.map((g) => `
         <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="4"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="12" class="vazio">Nenhum item com esses filtros.</td></tr>'}
-        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
+        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
           <td class="num" id="total"></td><td colspan="4"></td></tr>
       </tbody></table>`;
     atualizarTotais();
@@ -282,7 +285,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   boxTabela.addEventListener('mousedown', (e) => {
     const alca = e.target.closest('.alca');
     if (!alca) return;
-    if (filtro.sit) { mostrar('Para mudar a ordem, tire o filtro de situação (a ordem vale para a categoria inteira).', 'erro'); return; }
+    if (filtro.sit.size) { mostrar('Para mudar a ordem, tire o filtro de situação (a ordem vale para a categoria inteira).', 'erro'); return; }
     alca.closest('tr').draggable = true;
   });
   boxTabela.addEventListener('dragstart', (e) => {

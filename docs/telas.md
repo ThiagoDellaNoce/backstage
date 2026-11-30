@@ -181,7 +181,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
   lilás com fundo realçado (orçado), verde (aprovado); cancelado fica escurecido e riscado e **não soma em lugar nenhum**.
   Selos “Negociar” / “Aguardando aprovação”; gestor e planejamento veem “✓ Aprovar” no item orçado.
   Item sem valor que ganha valor vira Estimado sozinho.
-- Atalhos de filtro: Para negociar (N) · Esperando aprovação (N) · Aprovados (N) · Cancelados (N).
+- Atalhos de filtro: Sem valor (N) · Para negociar (N) · Esperando aprovação (N) · Aprovados (N) · Cancelados (N).
+  Dá para ligar vários ao mesmo tempo (ex.: Sem valor + Para negociar); “Limpar filtro” desliga todos.
 - **Item aprovado:** só gestor/planejamento mudam situação, quantidade, frequência, valor unitário ou tiram da planilha (regra no banco);
   descritivo, fornecedor, produção e responsável seguem livres. Ao sair de Estimado, o valor estimado fica guardado (ⓘ no V. total mostra).
 - **Quantidade:** item novo sem memória entra com Qtd 1. Item com valor unitário e Qtd 0 mostra ⚠ “Falta a quantidade: o total fica zero”.
