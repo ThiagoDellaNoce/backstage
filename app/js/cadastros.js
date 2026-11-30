@@ -11,7 +11,7 @@ const main = montarLayout(usuario, 'cadastros');
 try {
   const [cat, itens, ultimos] = await Promise.all([
     supabase.from('categorias').select('id, nome, ordem').order('ordem'),
-    supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id, ativo'),
+    supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id, ativo, ordem'),
     catalogoBanco.ultimosValores(),
   ]);
   for (const r of [cat, itens]) if (r.error) throw r.error;

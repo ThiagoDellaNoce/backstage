@@ -1,6 +1,6 @@
 // Cadastros · Catálogo de itens: lista, busca, novo, editar, tirar/voltar ao catálogo e último valor orçado (sem acesso direto ao banco).
 import { esc, MEMORIAS } from './util.js';
-import { janelaItemCatalogo, textoUltimo, catalogoBanco } from './catalogo-comum.js';
+import { janelaItemCatalogo, textoUltimo, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ABAS = [['catalogo', 'Catálogo de itens'], ['fornecedores', 'Fornecedores'], ['hoteis', 'Hotéis'], ['usuarios', 'Usuários']];
@@ -30,6 +30,7 @@ export function desenharCadastros(main, usuario, dados) {
     <div class="muted" style="font-size:12px;line-height:1.6">
       <b>Último valor</b>: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência.
       Itens sem memória mostram o valor unitário; com memória, o valor total.
+      ${admin ? '<br><b>Ordem</b>: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.' : ''}
       ${admin ? '' : '<br>Só gestor e planejamento cadastram e editam itens.'}
     </div>`;
 
@@ -47,7 +48,7 @@ export function desenharCadastros(main, usuario, dados) {
     const ok = (i) => (filtro.ver === 'todos' || (filtro.ver === 'ativos' ? i.ativo : !i.ativo))
       && (!termo || semAcento(i.nome).includes(termo));
     const grupos = dados.categorias.filter((c) => !filtro.cat || String(c.id) === String(filtro.cat))
-      .map((c) => ({ c, itens: dados.catalogo.filter((i) => i.categoria_id === c.id && ok(i)).sort((a, b) => a.nome.localeCompare(b.nome)) }))
+      .map((c) => ({ c, itens: dados.catalogo.filter((i) => i.categoria_id === c.id && ok(i)).sort(ordemCatalogo) }))
       .filter((g) => g.itens.length);
     const n = grupos.reduce((s, g) => s + g.itens.length, 0);
     $('#lista').innerHTML = grupos.length ? `<table class="planilha cat-tabela">
@@ -55,8 +56,8 @@ export function desenharCadastros(main, usuario, dados) {
       <tbody>${grupos.map(({ c, itens }) => `<tr class="cat"><td colspan="5">${esc(c.nome.toUpperCase())} <span class="muted" style="font-weight:400">· ${itens.length}</span></td></tr>
         ${itens.map((i) => {
           const u = dados.ultimos.get(i.id);
-          return `<tr data-id="${i.id}"${i.ativo ? '' : ' class="fora"'}>
-            <td><b>${esc(i.nome)}</b>${i.ativo ? '' : ' <span class="tag">Fora do catálogo</span>'}</td>
+          return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}"${i.ativo ? '' : ' class="fora"'}>
+            <td>${admin && i.ativo ? '<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span>' : ''}<b>${esc(i.nome)}</b>${i.ativo ? '' : ' <span class="tag">Fora do catálogo</span>'}</td>
             <td>${esc(i.unidade)}</td>
             <td>${i.tipo_memoria === 'nenhuma' ? '<span class="muted">—</span>' : esc(MEMORIAS[i.tipo_memoria])}</td>
             <td class="w-ult">${u ? `<span title="${esc(textoUltimo(u, i))}">${esc(textoUltimo(u, i))}</span>` : '<span class="muted">sem orçamento ainda</span>'}</td>
@@ -99,6 +100,47 @@ export function desenharCadastros(main, usuario, dados) {
       const item = dados.catalogo.find((x) => x.id === Number(volta.dataset.voltar));
       try { Object.assign(item, await catalogoBanco.editar(item.id, { ativo: true })); mostrar(`"${item.nome}" voltou ao catálogo.`); desenharLista(); }
       catch (err) { console.error(err); mostrar(err.message || 'Não foi possível voltar o item.', 'erro'); }
+    }
+  });
+
+  // ---------- Ordem manual: arrastar pela alça ⋮⋮, dentro da categoria ----------
+  let arrastando = null;
+  const lista = $('#lista');
+  lista.addEventListener('mousedown', (e) => {
+    const alca = e.target.closest('.alca');
+    if (!alca) return;
+    if (filtro.q.trim() || filtro.ver !== 'ativos') { mostrar('Para mudar a ordem, limpe a busca e mostre "No catálogo".', 'erro'); return; }
+    alca.closest('tr').draggable = true;
+  });
+  lista.addEventListener('dragstart', (e) => {
+    const tr = e.target.closest?.('tr[data-id]');
+    if (!tr?.draggable) return;
+    arrastando = tr; tr.classList.add('arrastando');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', tr.dataset.id);
+  });
+  lista.addEventListener('dragover', (e) => {
+    if (!arrastando) return;
+    const alvo = e.target.closest('tr[data-id]');
+    if (!alvo || alvo === arrastando || alvo.dataset.catItem !== arrastando.dataset.catItem) return;
+    e.preventDefault();
+    const r = alvo.getBoundingClientRect();
+    if (e.clientY < r.top + r.height / 2) alvo.before(arrastando); else alvo.after(arrastando);
+  });
+  lista.addEventListener('dragend', async () => {
+    if (!arrastando) return;
+    const tr = arrastando; arrastando = null;
+    tr.classList.remove('arrastando'); tr.draggable = false;
+    const ids = [...lista.querySelectorAll(`tr[data-cat-item="${tr.dataset.catItem}"]`)].map((x) => Number(x.dataset.id));
+    const mudou = [];
+    ids.forEach((id, k) => {
+      const item = dados.catalogo.find((x) => x.id === id);
+      if (item.ordem !== (k + 1) * 10) { item.ordem = (k + 1) * 10; mudou.push({ id, ordem: item.ordem }); }
+    });
+    if (!mudou.length) return;
+    try { await catalogoBanco.ordenar(mudou); } catch (err) {
+      console.error(err);
+      mostrar(`Não foi possível salvar a nova ordem. ${err?.message || ''}`.trim(), 'erro');
     }
   });
 

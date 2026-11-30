@@ -795,6 +795,8 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
 - Tabela por categoria: Item · Unidade · Memória de cálculo · **Último valor** · ✎ Editar (ou “Voltar ao catálogo” para itens fora).
 - **Editar:** nome, categoria e unidade (vale para todos os eventos, inclusive planilhas que já têm o item). A memória não muda depois
   de cadastrado. “Tirar do catálogo” esconde o item de Adicionar itens (ativo = não) sem tirá-lo das planilhas que já o usam.
+- **Ordem manual** (migration 11, `catalogo_itens.ordem`): gestor/planejamento arrastam pela alça ⋮⋮, dentro da categoria (com a busca
+  vazia e “No catálogo”). É a ordem da lista de Adicionar itens. Itens não ordenados ficam no fim, por nome.
 - **Último valor** (migration 10, `fn_ultimo_valor_orcado()`): o item de planilha mais recente (evento mais recente) que está Orçado ou
   Aprovado, em qualquer evento da empresa — todos veem, só como referência. Ex.: “Último orçado: R$ 1.200,00 / UND (total R$ 7.200,00:
   2 × 3 diárias) · Festival X (01/06/2026) · Fornecedor”. Itens sem memória mostram o unitário; com memória, o total.

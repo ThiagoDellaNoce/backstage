@@ -5,7 +5,10 @@ import { esc, brl, numBr, MEMORIAS } from './util.js';
 import { abrirJanela } from './janela.js';
 
 export const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'Diária', 'Verba'];
-const COLS = 'id, nome, unidade, tipo_memoria, categoria_id, ativo';
+const COLS = 'id, nome, unidade, tipo_memoria, categoria_id, ativo, ordem';
+
+/** Ordem dos itens dentro da categoria: a manual primeiro; 0 = ainda não ordenado (fim, por nome). */
+export const ordemCatalogo = (a, b) => (a.ordem || Number.MAX_SAFE_INTEGER) - (b.ordem || Number.MAX_SAFE_INTEGER) || a.nome.localeCompare(b.nome);
 const escLike = (s) => s.replace(/[%_\\]/g, '\\$&');
 
 /** Acesso ao banco. Só gestor/planejamento gravam (o banco também só deixa eles). */
@@ -33,6 +36,12 @@ export const catalogoBanco = {
     if (r.error) throw r.error;
     if (!r.data) throw new Error('Só gestor e planejamento editam o catálogo.');
     return r.data;
+  },
+  /** Grava a ordem manual: [{ id, ordem }] */
+  async ordenar(lista) {
+    const rs = await Promise.all(lista.map((x) => supabase.from('catalogo_itens').update({ ordem: x.ordem }).eq('id', x.id)));
+    const erro = rs.find((r) => r.error);
+    if (erro) throw erro.error;
   },
   /** Map catalogo_item_id → último valor orçado/aprovado em qualquer evento da empresa (indicação). */
   async ultimosValores() {

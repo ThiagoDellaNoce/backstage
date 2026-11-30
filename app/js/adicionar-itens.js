@@ -19,7 +19,7 @@ async function carregar() {
   const [mod, cat, cig, pla, outros, ultimos] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('categorias').select('id, nome, ordem').order('ordem'),
-    supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id').eq('ativo', true),
+    supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id, ordem').eq('ativo', true),
     supabase.from('planilha_itens').select('id, catalogo_item_id, arquivado').eq('evento_id', id),
     supabase.from('eventos').select('id, nome, data_evento').neq('id', id).order('data_evento', { ascending: false }),
     catalogoBanco.ultimosValores(),

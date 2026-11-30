@@ -1,6 +1,6 @@
 // Adicionar itens do catálogo: marcar de uma vez o que o evento vai contratar (sem acesso ao banco).
 import { esc, MEMORIAS } from './util.js';
-import { janelaItemCatalogo, textoUltimo } from './catalogo-comum.js';
+import { janelaItemCatalogo, textoUltimo, ordemCatalogo } from './catalogo-comum.js';
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -67,7 +67,7 @@ export function desenharAdicionarItens(main, usuario, dados, acoes) {
       .map((c) => ({
         c,
         itens: dados.catalogo.filter((i) => i.categoria_id === c.id && (!termo || semAcento(i.nome).includes(termo)))
-          .sort((a, b) => a.nome.localeCompare(b.nome)),
+          .sort(ordemCatalogo),
       }))
       .filter((g) => g.itens.length);
     lista.innerHTML = grupos.length ? grupos.map(({ c, itens }) => {
