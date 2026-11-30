@@ -29,7 +29,7 @@ export function desenharCadastros(main, usuario, dados) {
     <section class="box" style="padding:8px"><div class="tw" id="lista"></div></section>
     <div class="muted" style="font-size:12px;line-height:1.6">
       <b>Último valor</b>: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência.
-      Itens sem memória mostram o valor unitário; com memória, o valor total.
+      Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
       ${admin ? '<br><b>Ordem</b>: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.' : ''}
       ${admin ? '' : '<br>Só gestor e planejamento cadastram e editam itens.'}
     </div>`;

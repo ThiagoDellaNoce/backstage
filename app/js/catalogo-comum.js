@@ -54,14 +54,25 @@ export const catalogoBanco = {
 const dataBr = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('/') : '');
 
 /** "Último orçado: R$ 1.200,00 / UND · Evento X (01/06/2026) · Fornecedor" */
+// Memórias em que o valor soma coisas de medidas diferentes (tenda + gradil + lona; piso + fechamento):
+// dividir pelo total da quantidade não dá um valor por unidade que faça sentido.
+const SEM_POR_UNIDADE = new Set(['gradil_tenda', 'piso_fechamento']);
+
 export function textoUltimo(u, item, curto = false) {
   if (!u) return '';
   const semMemoria = !item.tipo_memoria || item.tipo_memoria === 'nenhuma';
-  const valor = semMemoria && Number(u.valor_unitario) > 0
-    ? `${brl.format(Number(u.valor_unitario))} / ${item.unidade}`
-    : brl.format(Number(u.valor_total));
-  const conta = semMemoria && Number(u.valor_unitario) > 0 && Number(u.valor_total) !== Number(u.valor_unitario)
-    ? ` (total ${brl.format(Number(u.valor_total))}: ${numBr(Number(u.quantidade))} × ${numBr(Number(u.frequencia))} ${Number(u.frequencia) === 1 ? 'diária' : 'diárias'})` : '';
+  const total = Number(u.valor_total), unit = Number(u.valor_unitario), qtdFinal = Number(u.quantidade_final);
+  let valor, conta = '';
+  if (semMemoria && unit > 0) {
+    // sem memória: o valor unitário digitado (por unidade e por diária)
+    valor = `${brl.format(unit)} / ${item.unidade}`;
+    if (total !== unit) conta = ` (total ${brl.format(total)}: ${numBr(Number(u.quantidade))} × ${numBr(Number(u.frequencia))} ${Number(u.frequencia) === 1 ? 'diária' : 'diárias'})`;
+  } else if (!semMemoria && !SEM_POR_UNIDADE.has(item.tipo_memoria) && qtdFinal > 0) {
+    // com memória: total e o valor médio por unidade (total ÷ quantidade da memória)
+    const porUn = `média ${brl.format(total / qtdFinal)} / ${item.unidade}`;
+    valor = curto ? `${porUn} (total ${brl.format(total)})` : `${porUn}`;
+    conta = curto ? '' : ` (total ${brl.format(total)} ÷ ${numBr(qtdFinal)} ${item.unidade})`;
+  } else valor = brl.format(total);
   const sit = u.situacao === 'aprovado' ? 'fechado' : 'orçado';
   if (curto) return `Último ${sit}: ${valor} · ${u.evento_nome}`;
   return `Último ${sit}: ${valor}${conta} · ${u.evento_nome}${u.data_evento ? ` (${dataBr(u.data_evento)})` : ''}${u.fornecedor_nome ? ` · ${u.fornecedor_nome}` : ''}`;

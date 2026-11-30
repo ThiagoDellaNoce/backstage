@@ -799,7 +799,9 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
   vazia e “No catálogo”). É a ordem da lista de Adicionar itens. Itens não ordenados ficam no fim, por nome.
 - **Último valor** (migration 10, `fn_ultimo_valor_orcado()`): o item de planilha mais recente (evento mais recente) que está Orçado ou
   Aprovado, em qualquer evento da empresa — todos veem, só como referência. Ex.: “Último orçado: R$ 1.200,00 / UND (total R$ 7.200,00:
-  2 × 3 diárias) · Festival X (01/06/2026) · Fornecedor”. Itens sem memória mostram o unitário; com memória, o total.
+  2 × 3 diárias) · Festival X (01/06/2026) · Fornecedor”. Itens sem memória mostram o unitário; com memória, a **média por unidade**
+  (total ÷ quantidade da memória, migration 12), ex.: “média R$ 100,00 / UND (total R$ 7.700,00 ÷ 77 UND)”. Gradil e tendas e Piso e
+  fechamentos mostram só o total (somam medidas diferentes).
 
 **Pendências:**
 - Abas Hotéis e Usuários ainda não desenhadas; Fornecedores a fazer na versão real.
