@@ -478,9 +478,9 @@ input[type=range] { width: 100%; accent-color: var(--primary); padding: 0; }
 .colunas.duplas .par { flex: 1; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid var(--border); }
 .colunas.duplas .par span { flex: 1; min-height: 0; border-radius: 2px 2px 0 0; }
 .pontos-lista { display: flex; flex-direction: column; gap: 8px; }
-.ponto { padding: 0; border-left: 4px solid var(--border-strong); }
-.ponto.st-borda-aberto { border-left-color: var(--warn); } .ponto.st-borda-em_andamento { border-left-color: var(--link); }
-.ponto.st-borda-resolvido { border-left-color: var(--ok); opacity: .85; } .ponto.st-borda-descartado { opacity: .6; }
+.pt-card { padding: 0; border-left: 4px solid var(--border-strong); }
+.pt-card.st-borda-aberto { border-left-color: var(--warn); } .pt-card.st-borda-em_andamento { border-left-color: var(--link); }
+.pt-card.st-borda-resolvido { border-left-color: var(--ok); opacity: .85; } .pt-card.st-borda-descartado { opacity: .6; }
 .ponto-cab { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
 .ponto-cab:hover { background: var(--surface-2); }
 .ponto-txt { flex: 1; min-width: 0; }

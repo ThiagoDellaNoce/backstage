@@ -12,7 +12,7 @@ function haQuanto(iso) {
   const d = Math.round(h / 24);
   return `há ${d} ${d === 1 ? 'dia' : 'dias'}`;
 }
-const duracao = (ms) => { const h = ms / 36e5; return h < 24 ? `${numBr(Math.round(h))} h` : `${numBr(Math.round((h / 24) * 10) / 10)} dias`; };
+const duracao = (ms) => { const h = ms / 36e5; return h < 1 ? 'menos de 1 h' : h < 24 ? `${numBr(Math.round(h))} h` : `${numBr(Math.round((h / 24) * 10) / 10)} dias`; };
 const ORDEM_STATUS = { aberto: 0, em_andamento: 1, resolvido: 2, descartado: 3 };
 
 /**
@@ -137,7 +137,7 @@ export function desenharPontos(main, usuario, dados, acoes) {
     const cs = comentariosDe(p.id);
     const aberto = abertos.has(p.id);
     const podeEditar = admin || p.criado_por === usuario.id;
-    return `<article class="ponto box st-borda-${p.status}" data-id="${p.id}">
+    return `<article class="pt-card box st-borda-${p.status}" data-id="${p.id}">
       <div class="ponto-cab" data-abrir role="button" tabindex="0" aria-expanded="${aberto}">
         ${seloPrioridade(p.prioridade)}
         <div class="ponto-txt">
