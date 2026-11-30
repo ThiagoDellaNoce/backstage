@@ -21,7 +21,8 @@
     w.setAttribute('aria-label', 'Tema');
     w.innerHTML = '<span>Tema</span><div>' +
       '<button type="button" data-t="roxo"><i style="background:#6b3e92"></i>Roxo</button>' +
-      '<button type="button" data-t="verde"><i style="background:#1db954"></i>Verde</button></div>';
+      '<button type="button" data-t="verde"><i style="background:#1db954"></i>Verde</button>' +
+      '<button type="button" data-t="vermelho" title="Preto e vermelho"><i style="background:#d1192e"></i>Vermelho</button></div>';
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) { e.preventDefault(); set(b.dataset.t); }

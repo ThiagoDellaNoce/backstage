@@ -83,7 +83,8 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
     .filter((e) => (e.data_fim || e.data_evento) >= h)
     .sort((a, b) => a.data_evento.localeCompare(b.data_evento));
   const pontos = pontosDeAtencao(dados, h);
-  const urgentes = pontos.filter((p) => p.tag === 'bad').length;
+  const levantados = pontos.filter((p) => p.href).length;                 // ☠ prioridade alta levantados pela equipe
+  const urgentes = pontos.filter((p) => p.tag === 'bad' && !p.href).length;  // documentos atrasados ou indeferidos
   const daSemana = eventosDaSemana(eventos, h);
   const sem = semana(h);
   const frase = fraseDoDia(frases, h);
@@ -126,7 +127,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
         <span class="muted">${dataCurta(sem.inicio)} a ${dataCurta(sem.fim)}${daSemana.length ? ` · ${esc(daSemana.slice(0, 2).map((e) => e.nome).join(', '))}${daSemana.length > 2 ? '…' : ''}` : ''}</span></div>
       <a class="box kpi" href="#pontos" style="text-decoration:none;color:var(--text)"><span class="muted">Pontos de atenção</span>
         <b${urgentes ? ' style="color:var(--danger)"' : ''}>${pontos.length}</b>
-        <span class="muted">${urgentes ? `${urgentes} atrasado(s) ou indeferido(s)` : pontos.length ? 'nenhum atrasado' : 'tudo em dia'}</span></a>
+        <span class="muted">${[levantados ? `${levantados} ☠ prioridade alta` : '', urgentes ? `${urgentes} atrasado(s) ou indeferido(s)` : ''].filter(Boolean).join(' · ') || (pontos.length ? 'nenhum atrasado' : 'tudo em dia')}</span></a>
     </div>
 
     <section class="box">

@@ -42,11 +42,11 @@ a:hover { color: #fff; }
 .tema span { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tema div { display: flex; gap: 6px; }
 .tema button {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-  height: 40px; border-radius: var(--radius); border: 1px solid var(--border-strong);
-  background: transparent; color: var(--text); font: 500 13px var(--font); cursor: pointer;
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 2px; min-width: 0;
+  height: 48px; border-radius: var(--radius); border: 1px solid var(--border-strong);
+  background: transparent; color: var(--text); font: 500 12px var(--font); cursor: pointer;
 }
-.tema button i { width: 12px; height: 12px; border-radius: 99px; }
+.tema button i { width: 10px; height: 10px; border-radius: 99px; flex: none; }
 .tema button[aria-pressed="true"] { border-color: var(--text); background: var(--surface-2); }
 
 /* Campos de formulário */
