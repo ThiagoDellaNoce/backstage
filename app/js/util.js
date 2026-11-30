@@ -86,7 +86,7 @@ export const MEMORIAS = {
   forracao: 'Forração', cenografia: 'Cenografia geral', mesas_cadeiras: 'Mesas e cadeiras', mobilia: 'Mobília',
 };
 /** Memórias que calculam o valor em R$ (as demais só dão a quantidade). */
-export const MEMORIA_COM_VALOR = new Set(['com_visual', 'forracao', 'cenografia', 'piso_fechamento', 'gradil_tenda']);
+export const MEMORIA_COM_VALOR = new Set(['com_visual', 'forracao', 'cenografia', 'piso_fechamento', 'gradil_tenda', 'banheiro']);
 
 export const STATUS_ETAPA = {
   pendente: { nome: 'Pendente', tag: '' },

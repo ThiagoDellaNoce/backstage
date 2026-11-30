@@ -212,13 +212,18 @@ export const MEMORIAS_CONFIG = {
       { campo: 'referencial', tipo: 'texto', titulo: 'Referencial', novo: 'Novo referencial' },
       { campo: 'setor_id', tipo: 'setor', titulo: 'Setor' },
       { campo: 'local', tipo: 'texto', titulo: 'Local' },
-      { campo: 'quantidade', tipo: 'int', titulo: 'Quantidade' },
-      { campo: 'quantidade_pne', tipo: 'int', titulo: 'Quantidade PNE' },
-      { campo: 'total', tipo: 'calc', titulo: 'Total' },
+      { campo: 'quantidade', tipo: 'int', titulo: 'Qtd normal' },
+      { campo: 'valor_unit_normal', tipo: 'din', titulo: 'Unit. normal' },
+      { campo: 'quantidade_pne', tipo: 'int', titulo: 'Qtd PNE' },
+      { campo: 'valor_unit_pne', tipo: 'din', titulo: 'Unit. PNE' },
+      { campo: 'total', tipo: 'calc', titulo: 'Total (un)' },
+      { campo: 'valor_normal', tipo: 'calc_din', titulo: 'Valor normais' },
+      { campo: 'valor_pne', tipo: 'calc_din', titulo: 'Valor PNE' },
+      { campo: 'valor_total', tipo: 'calc_din', titulo: 'Valor total' },
     ],
-    totais: { quantidade: 'un', quantidade_pne: 'un', total: 'un' },
+    totais: { quantidade: 'un', quantidade_pne: 'un', total: 'un', valor_normal: 'R$', valor_pne: 'R$', valor_total: 'R$' },
     novaLinha: () => ({}),
-    resultado: (linhas) => ({ quantidade: soma(linhas, 'total'), unidade: 'unidades', comValor: false }),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'total'), unidade: 'unidades', valor: soma(linhas, 'valor_total'), comValor: true }),
     indicadores: (linhas, extra) => {
       const total = soma(linhas, 'total');
       const nec = extra.necessarioBanheiros;
@@ -231,9 +236,10 @@ export const MEMORIAS_CONFIG = {
       return ind;
     },
     regras: [
-      '<b>Total</b> = quantidade + PNE.',
+      '<b>Total (un)</b> = quantidade normal + PNE.',
+      '<b>Valor normais</b> = qtd normal × unit. normal · <b>Valor PNE</b> = qtd PNE × unit. PNE · <b>Valor total</b> = normais + PNE.',
       'Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).',
-      'Sobe para a planilha: o total de unidades como quantidade do item.',
+      'Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.',
     ],
   },
 

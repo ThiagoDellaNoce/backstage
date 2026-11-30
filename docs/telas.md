@@ -473,7 +473,7 @@ Arquivo do protótipo: `prototipo/Banheiros.html`
 **Blocos:**
 - **Cabeçalho:** Caminho Eventos / [Evento] / Planilha de trabalho, nome da memória e botão “+ Novo item”, que abre a janela de inclusão.
 - **Indicadores:** 40 unidades, Comuns + PNE (35 + 5) e Necessário pelo público.
-- **Colunas:** Referencial · Setor · Local · Quantidade · Quantidade PNE · Total
+- **Colunas:** Referencial · Setor · Local · Qtd normal · Unit. normal · Qtd PNE · Unit. PNE · Total (un) · Valor normais · Valor PNE · Valor total
 - **Cartão “Vai para a planilha de trabalho”:** Mostra em destaque o resultado que sobe para o item da planilha (valor em R$ ou quantidade).
 - **Tabela estilo Excel:** Enter cria a próxima linha, Tab avança de célula; dá para colar várias linhas do Excel de uma vez. A última linha vazia é a de inclusão rápida. O “×” remove a linha.
 - **Linha de total e legenda:** Totais das colunas numéricas e legenda das células: calculado (não editável) e bloqueado para o item escolhido.
@@ -481,7 +481,9 @@ Arquivo do protótipo: `prototipo/Banheiros.html`
 **Regras:**
 - Total = quantidade + PNE.
 - Compara com o necessário pelo público (3.000 ÷ 80 = 38): “Atende · sobram 2”.
-- Sobe para a planilha: total de unidades como quantidade do item “Banheiros químicos”.
+- Valor normais = qtd normal × unit. normal; Valor PNE = qtd PNE × unit. PNE; Valor total = normais + PNE (30/11/2026, migration 9).
+- Sobe para a planilha: o **valor total** (normais + PNE) como valor do item e o total de unidades como quantidade.
+  Na planilha, unitário e frequência do item deixam de valer (aparecem “—”), como nas outras memórias com R$.
 
 **Dados:** `mem_banheiro, parametros_dimensionamento`
 
