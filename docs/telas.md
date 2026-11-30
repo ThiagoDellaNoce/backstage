@@ -441,6 +441,8 @@ Arquivo do protótipo: `prototipo/GradilTendas.html`
 - Gradil (ML) só para Gradil: qtd × 2.
 - As três colunas calculadas nunca são editáveis.
 - Valor total: Tenda e Balcão = qtd × unitário; Lona = M² × unitário; Gradil = ML × unitário.
+- Indicadores do topo: valor em R$ de cada tipo (todas as linhas do tipo somadas, de qualquer estilo) com a medida embaixo:
+  Tendas (m²) · Fechamento em lona (m²) · Gradil (ML) · Balcão (un, só se houver).
 - **Fechamento em lona: o valor total pode ser digitado** (30/11/2026). Digitado vale no lugar do cálculo (aparece em amarelo);
   vazio mostra o calculado em cinza e volta a valer o cálculo. Os outros itens só têm o valor calculado.
 

@@ -111,7 +111,7 @@ export function desenharMemoria(main, usuario, dados, acoes) {
       <div class="destaque"><span class="muted">Vai para a planilha de trabalho</span>
         <b>${r.comValor ? brl.format(r.valor) : `${numBr(r.quantidade)} ${r.unidade}`}</b>
         <span class="muted">${r.comValor ? `quantidade: ${numBr(r.quantidade)} ${r.unidade}` : ''}${itemAtual ? ` · ${esc(itemAtual.item_nome)} (${SITUACAO_TXT[itemAtual.situacao] || ''})` : ''}</span></div>
-      ${cfg.indicadores(linhas, dados.extra || {}).map((i) => `<div><span class="muted">${esc(i.t)}</span><b${i.cor ? ` style="color:${i.cor}"` : ''}>${typeof i.v === 'number' ? numBr(i.v) : esc(i.v)}${i.u ? ` ${i.u}` : ''}</b>${i.sub ? `<span class="muted" style="font-size:12px">${esc(i.sub)}</span>` : ''}</div>`).join('')}`;
+      ${cfg.indicadores(linhas, dados.extra || {}).map((i) => `<div><span class="muted">${esc(i.t)}</span><b${i.cor ? ` style="color:${i.cor}"` : ''}>${i.din ? brl.format(Number(i.v) || 0) : typeof i.v === 'number' ? numBr(i.v) : esc(i.v)}${i.u && !i.din ? ` ${i.u}` : ''}</b>${i.sub ? `<span class="muted" style="font-size:12px">${esc(i.sub)}</span>` : ''}</div>`).join('')}`;
   }
 
   function desenharGrade() {

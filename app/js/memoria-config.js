@@ -5,6 +5,8 @@
 //   calc (calculado pelo banco, nunca editável), calc_din (calculado, em R$).
 // ativo(linha) → false deixa a célula bloqueada ("em branco para este item").
 
+import { numBr } from './util.js';
+
 const soma = (linhas, campo) => linhas.reduce((s, l) => s + (Number(l[campo]) || 0), 0);
 
 export const MEMORIAS_CONFIG = {
@@ -105,11 +107,18 @@ export const MEMORIAS_CONFIG = {
       return extra;
     },
     resultado: (linhas) => ({ quantidade: soma(linhas, 'tendas_m2'), unidade: 'm² de tenda', valor: soma(linhas, 'valor_final'), comValor: true }),
-    indicadores: (linhas) => [
-      { t: 'Tendas', v: soma(linhas, 'tendas_m2'), u: 'm²' },
-      { t: 'Fechamento em lona', v: soma(linhas, 'lonas_m2'), u: 'm²' },
-      { t: 'Gradil', v: soma(linhas, 'gradil_ml'), u: 'ML' },
-    ],
+    // Valor de cada tipo (todas as linhas do tipo somadas, de qualquer estilo) e a medida embaixo
+    indicadores: (linhas) => {
+      const doItem = (it) => linhas.filter((l) => l.item === it);
+      const ind = [
+        { t: 'Tendas', v: soma(doItem('tenda'), 'valor_final'), din: true, sub: `${numBr(soma(linhas, 'tendas_m2'))} m²` },
+        { t: 'Fechamento em lona', v: soma(doItem('fechamento_lona'), 'valor_final'), din: true, sub: `${numBr(soma(linhas, 'lonas_m2'))} m²` },
+        { t: 'Gradil', v: soma(doItem('gradil'), 'valor_final'), din: true, sub: `${numBr(soma(linhas, 'gradil_ml'))} ML` },
+      ];
+      const balcoes = doItem('balcao');
+      if (balcoes.length) ind.push({ t: 'Balcão', v: soma(balcoes, 'valor_final'), din: true, sub: `${numBr(soma(balcoes, 'quantidade'))} un` });
+      return ind;
+    },
     regras: [
       '<b>Tendas (M²)</b> só para Tenda: qtd × largura × comprimento.',
       '<b>Lonas (M²)</b> só para Fechamento em lona: qtd × largura × 2,70.',
