@@ -9,7 +9,7 @@ const MENU = [
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
-  { id: 'cadastros', nome: 'Cadastros', href: null },
+  { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
   { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },   // só o planejamento vê
 ];
 

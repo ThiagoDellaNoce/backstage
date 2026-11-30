@@ -75,7 +75,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 | `--ok` / `--warn` / `--danger` | `#7fe0a6` / `#f5c26b` / `#ff9a85` | iguais |
 
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
-- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
+- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
@@ -158,7 +158,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
 10. Botão "+ Cadastrar fornecedor" aparece para quem o banco bloqueia ("Cadastrar novo item" já resolvido).
 11. Estoque: saída deve baixar a reserva? 12. ~~Filtro de status em Eventos~~ feito.
-13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (catálogo, hotéis, usuários), Configurações, Mão de obra, celular.
+13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (hotéis, usuários), Configurações, Mão de obra, celular.
 
 ## Histórico das versões do banco
 

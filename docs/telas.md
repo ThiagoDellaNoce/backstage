@@ -251,9 +251,8 @@ Arquivo do protótipo: `prototipo/NovoItem.html`
   Memória de cálculo (“Nenhuma” = quantidade e valor digitados, ou uma das 10). Avisa se a tela da memória está desligada no evento.
 - “Marcar para adicionar a este evento” (ligado por padrão): o item novo já vem marcado na lista.
 - Nome repetido na mesma categoria (sem diferenciar maiúsculas): avisa; se o item estava desativado, ele volta com os dados novos.
-- **Editar item** (30/11/2026): na lista de Adicionar itens, passe o mouse no item → “✎ Editar” (só gestor/planejamento). Muda nome,
-  categoria e unidade, valendo para todos os eventos (inclusive planilhas que já têm o item). A memória de cálculo não muda depois
-  de cadastrado. “Tirar do catálogo” esconde o item da lista (ativo = não) sem tirá-lo das planilhas que já o usam.
+- **Editar item:** centralizado em **Cadastros · Catálogo de itens** (seção 25). Em Adicionar itens fica só “+ Cadastrar novo item”
+  e o link “editar itens em Cadastros”; cada item mostra o “Último orçado/fechado: R$ … · Evento”.
 
 **Dados:** `catalogo_itens, categorias`
 
@@ -790,8 +789,18 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
 
 **Quem pode:** Todos leem; só gestor/planejamento editam.
 
+**Na versão real (30/11/2026, `app/cadastros.html`):** só a aba **Catálogo de itens** funciona; Fornecedores, Hotéis e Usuários “em breve”.
+- Menu lateral → Empresa → Cadastros (todos veem; só gestor/planejamento editam).
+- Busca, chips de categoria, “No catálogo / Fora do catálogo / Todos”, “+ Novo item”.
+- Tabela por categoria: Item · Unidade · Memória de cálculo · **Último valor** · ✎ Editar (ou “Voltar ao catálogo” para itens fora).
+- **Editar:** nome, categoria e unidade (vale para todos os eventos, inclusive planilhas que já têm o item). A memória não muda depois
+  de cadastrado. “Tirar do catálogo” esconde o item de Adicionar itens (ativo = não) sem tirá-lo das planilhas que já o usam.
+- **Último valor** (migration 10, `fn_ultimo_valor_orcado()`): o item de planilha mais recente (evento mais recente) que está Orçado ou
+  Aprovado, em qualquer evento da empresa — todos veem, só como referência. Ex.: “Último orçado: R$ 1.200,00 / UND (total R$ 7.200,00:
+  2 × 3 diárias) · Festival X (01/06/2026) · Fornecedor”. Itens sem memória mostram o unitário; com memória, o total.
+
 **Pendências:**
-- Abas Catálogo, Hotéis e Usuários ainda não desenhadas.
+- Abas Hotéis e Usuários ainda não desenhadas; Fornecedores a fazer na versão real.
 - “Em aberto” depende de pagamentos.
 
 ## 26. Mapa do banco
