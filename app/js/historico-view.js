@@ -1,5 +1,8 @@
 // Histórico (só planejamento): log de criações, edições e remoções, com filtros e gráficos de uso. Sem acesso ao banco.
 import { esc, hoje, somarDias, numBr, MEMORIAS, PAPEL, SITUACAO, STATUS_EVENTO, STATUS_ETAPA } from './util.js';
+import { ABAS_EVENTO } from './layout.js';
+
+const NOME_TELA = Object.fromEntries(ABAS_EVENTO.map((a) => [a.codigo, a.nome]));
 
 const COR = { INSERT: '#2fa86a', UPDATE: '#9a66e0', DELETE: '#d4604f' };   // validadas para daltonismo nos dois temas
 const ACAO = { INSERT: 'Criou', UPDATE: 'Editou', DELETE: 'Apagou' };
@@ -68,7 +71,7 @@ export function desenharHistorico(main, usuario, dados, acoes) {
       case 'planilha_itens': return catalogo.get(l.catalogo_item_id) || `Item ${r.registro_id}`;
       case 'documentos': return tipos.get(l.tipo_id) || l.descricao || 'Documento';
       case 'cronograma_marcacoes': return `${l.dia_relativo === 0 ? 'D0' : l.dia_relativo < 0 ? `D${l.dia_relativo}` : `D+${l.dia_relativo}`} · ${l.periodo} · ${l.fase}`;
-      case 'evento_modulos': return `${MEMORIAS[l.modulo] || l.modulo} ${l.ativo ? '(ligada)' : '(desligada)'}`;
+      case 'evento_modulos': return `${NOME_TELA[l.modulo] || MEMORIAS[l.modulo] || l.modulo} ${l.ativo ? '(ligada)' : '(desligada)'}`;
       case 'evento_equipe': return `${usuarioNome(l.usuario_id)} · ${PAPEL[l.papel] || l.papel}`;
       case 'modelo_modulos': return l.modulo;
       default:
@@ -76,9 +79,20 @@ export function desenharHistorico(main, usuario, dados, acoes) {
     }
   }
 
+  // Criar/excluir evento leva junto muitas linhas automáticas (telas, equipe, itens…), todas na mesma transação (mesmo "em").
+  // Elas ficam agrupadas na linha do evento, para não inflar a lista e os gráficos.
+  const lote = new Map();
+  for (const r of dados.registros) if (r.tabela === 'eventos' && r.acao !== 'UPDATE') { r.juntos = []; lote.set(`${r.evento_id}|${r.em}|${r.acao}`, r); }
+  dados.registros = dados.registros.filter((r) => {
+    const pai = r.tabela !== 'eventos' && lote.get(`${r.evento_id}|${r.em}|${r.acao}`);
+    if (pai) pai.juntos.push(r);
+    return !pai;
+  });
+
   const f = { usuario: '', acao: '', area: '', evento: '', q: '' };
   const usuariosNoLog = [...new Set(dados.registros.map((r) => r.usuario_id || ''))];
-  const eventosNoLog = [...new Set(dados.registros.map((r) => r.evento_id).filter(Boolean))];
+  const eventosNoLog = [...new Set(dados.registros.map((r) => r.evento_id).filter(Boolean))]
+    .sort((a, b) => eventoNome(a).includes('(excluído)') - eventoNome(b).includes('(excluído)') || eventoNome(a).localeCompare(eventoNome(b), 'pt-BR'));
   let mostrando = 50;
   const abertos = new Set();
 
@@ -160,6 +174,12 @@ export function desenharHistorico(main, usuario, dados, acoes) {
       <div class="muted" style="font-size:12px;margin-top:6px">Maior dia: ${numBr(max === 1 && !rs.length ? 0 : max)} ${max === 1 ? 'ação' : 'ações'}</div>`;
   }
 
+  function juntos(r) {
+    const c = new Map();
+    for (const j of r.juntos) c.set(TABELA[j.tabela] || j.tabela, (c.get(TABELA[j.tabela] || j.tabela) || 0) + 1);
+    return [...c].map(([n, q]) => `<li>${esc(n)}: ${q}</li>`).join('');
+  }
+
   function linhaDet(r) {
     const ms = mudancas(r);
     const quem = usuarioNome(r.usuario_id);
@@ -172,8 +192,8 @@ export function desenharHistorico(main, usuario, dados, acoes) {
       <td>${esc(TABELA[r.tabela] || r.tabela)}</td>
       <td class="w-reg">${esc(descricao(r))}</td>
       <td>${esc(eventoNome(r.evento_id))}</td>
-      <td>${ms.length ? `<button type="button" class="btn-link" data-abrir="${r.id}">${aberto ? '▾' : '▸'} ${ms.length} ${ms.length === 1 ? 'campo' : 'campos'}</button>` : ''}</td>
-    </tr>${aberto ? `<tr class="hist-det"><td></td><td colspan="6"><ul>${ms.map((m) => `<li><b>${esc(rotulo(m.campo))}:</b> ${esc(curto(m.de, m.campo))} → ${esc(curto(m.para, m.campo))}</li>`).join('')}</ul></td></tr>` : ''}`;
+      <td>${r.juntos?.length ? `<button type="button" class="btn-link" data-abrir="${r.id}">${aberto ? '▾' : '▸'} + ${r.juntos.length} junto</button>` : ms.length ? `<button type="button" class="btn-link" data-abrir="${r.id}">${aberto ? '▾' : '▸'} ${ms.length} ${ms.length === 1 ? 'campo' : 'campos'}</button>` : ''}</td>
+    </tr>${aberto && r.juntos?.length ? `<tr class="hist-det"><td></td><td colspan="6"><ul>${juntos(r)}</ul></td></tr>` : ''}${aberto && !r.juntos?.length ? `<tr class="hist-det"><td></td><td colspan="6"><ul>${ms.map((m) => `<li><b>${esc(rotulo(m.campo))}:</b> ${esc(curto(m.de, m.campo))} → ${esc(curto(m.para, m.campo))}</li>`).join('')}</ul></td></tr>` : ''}`;
   }
 
   function desenharLista(rs) {

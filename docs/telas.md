@@ -812,6 +812,8 @@ Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão r
   “▸ N campos”, que abre o antes → depois de cada campo alterado. 50 por vez, “Mostrar mais”.
 
 **Regras:**
+- Criar ou excluir um evento leva junto linhas automáticas (telas, equipe, itens…): elas ficam agrupadas na linha do evento
+  (“▸ + N junto”, abre a contagem por tipo) e não contam nos gráficos.
 - Todos os filtros e gráficos andam juntos. Alterações feitas direto no banco aparecem como “Sistema / SQL”.
 - Busca até 5.000 registros mais recentes do período (avisa quando passa disso).
 - Eventos excluídos continuam aparecendo no histórico com “(excluído)”.
