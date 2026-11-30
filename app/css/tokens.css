@@ -17,6 +17,8 @@ html[data-tema="roxo"] {
   --ok: #7fe0a6;
   --warn: #f5c26b;
   --danger: #ff9a85;
+  /* Logo em fita gaffer: o CK leva a cor de destaque do tema (arquivos em img/marca/) */
+  --logo: url("../img/marca/logo-roxo.svg");
 
   --radius: 8px;
   --radius-lg: 12px;
@@ -36,6 +38,7 @@ html[data-tema="verde"] {
   --secondary: #ffffff;
   --link: #baefcd;
   --active-bg: #2a4c36;
+  --logo: url("../img/marca/logo-verde.svg");
 }
 
 /* Preto e vermelho (contraste conferido: branco sobre #d1192e 5,4:1; #ff4d4d sobre o fundo 6:1; links 9:1) */
@@ -52,6 +55,7 @@ html[data-tema="vermelho"] {
   --secondary: #ff4d4d;
   --link: #ff9ca3;
   --active-bg: #3a1216;
+  --logo: url("../img/marca/logo-vermelho.svg");
 }
 
 /* Preto e branco: tudo em cinzas; só os sinais (ok, atenção, perigo) continuam coloridos para não perder informação */
@@ -68,5 +72,6 @@ html[data-tema="pb"] {
   --secondary: #ffffff;
   --link: #ffffff;
   --active-bg: #2a2a2a;
+  --logo: url("../img/marca/logo-pb.svg");
 }
 html[data-tema="pb"] a { text-decoration-thickness: 1px; }

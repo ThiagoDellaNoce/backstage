@@ -1,0 +1,12 @@
+BACKSTAGE · MARCA (fita gaffer, largura 1,3)
+
+logo/               Logo horizontal. Fundo escuro = fita branca + CK laranja. Fundo claro = fita preta + CK laranja.
+logo-empilhada/     BACK / STAGE em duas linhas, para formatos quadrados e crachá.
+logo-temas-do-app/  Uma logo por tema do sistema (Roxo, Verde, Vermelho, P&B). O CK leva a cor de destaque do tema.
+icone/              Check de fita: ícone do app (roxo, escuro, verde, laranja) e o check sozinho.
+favicon/            favicon.svg, favicon.ico, apple-touch-icon.png (180), icon-192.png e icon-512.png.
+png/                Versões em PNG para quem não abre SVG (Word, PowerPoint, WhatsApp).
+
+Cores: roxo #6B3E92 · laranja #F1613A · fundo #121016 · texto #F3F3F3 · verde (tema) #1DB954
+Mote: Do check ao evento.
+Regras: o CK é sempre a fita da cor de destaque; não redesenhar as letras com fonte; não esticar nem girar a logo.

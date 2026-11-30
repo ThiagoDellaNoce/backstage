@@ -25,7 +25,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - Protótipo navegável com **26 telas** (pasta `prototipo/`, abrir `prototipo/index.html`), temas Roxo e Verde.
 - Banco **v0.3** pronto e testado em PostgreSQL 16 (`supabase/migrations/…_schema_v0_3.sql` + `supabase/seed.sql`).
-- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.3.pdf`, 112 páginas): casos de uso, classes, fluxogramas,
+- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.3.pdf`, 113 páginas; capa nova e anexo "Marca" no fim, 30/11): casos de uso, classes, fluxogramas,
   relações do banco, permissões e todas as telas. Estude-o bem.
 
 - **Próximo passo combinado: subir a primeira versão real** (ver "Primeira versão" abaixo).
@@ -79,6 +79,9 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Quarto tema **P&B** (preto e branco, 30/11/2026, `data-tema="pb"`): cinzas, `--primary #f2f2f2` com texto preto, links brancos sublinhados;
   ok/atenção/perigo continuam coloridos. Seletor de tema em grade 2×2.
 - Barras de rolagem finas nas cores do tema (`--border-strong`, `--muted` ao passar o mouse), em `base.css`.
+- **Marca** (30/11/2026, detalhes em `docs/marca.md`): logo "BACKSTAGE" montada com pedaços de fita gaffer, CK na fita da cor de destaque;
+  mote "Do check ao evento."; ícone = check de fita. No app a logo vem de `--logo` (tokens.css, uma por tema, arquivos em `app/img/marca/`),
+  usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
@@ -176,6 +179,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 
 ## Links (claude.ai)
 
+- Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
 - Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB
