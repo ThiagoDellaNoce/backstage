@@ -84,9 +84,11 @@ export const MEMORIAS_CONFIG = {
       { campo: 'lonas_m2', tipo: 'calc', titulo: 'Lonas (M²)', ativo: (l) => l.item === 'fechamento_lona' },
       { campo: 'gradil_ml', tipo: 'calc', titulo: 'Gradil (ML)', ativo: (l) => l.item === 'gradil' },
       { campo: 'valor_unitario', tipo: 'din', titulo: 'Valor unit.' },
-      { campo: 'valor_total', tipo: 'calc_din', titulo: 'Valor total' },
+      // Lona: valor total pode ser digitado (vazio = calculado). Demais itens: só o calculado.
+      { campo: 'valor_manual', tipo: 'din', titulo: 'Valor total', ativo: (l) => l.item === 'fechamento_lona', senao: 'valor_final', calculado: 'valor_final',
+        dica: 'Fechamento em lona: digite o valor total para substituir o cálculo (m² × unitário). Apague para voltar ao cálculo.' },
     ],
-    totais: { tendas_m2: 'm²', lonas_m2: 'm²', gradil_ml: 'ML', valor_total: 'R$' },
+    totais: { tendas_m2: 'm²', lonas_m2: 'm²', gradil_ml: 'ML', valor_manual: { campo: 'valor_final', u: 'R$' } },
     novaLinha: () => ({ quantidade: 1 }),
     aoMudar(l, campo, valor) {
       const extra = {};
@@ -94,13 +96,15 @@ export const MEMORIAS_CONFIG = {
         // limpa as medidas que não valem para o item novo e sugere o estilo
         if (valor !== 'tenda') extra.comprimento = null;
         if (!['tenda', 'fechamento_lona'].includes(valor)) { extra.largura = null; extra.altura = null; }
+        if (valor !== 'fechamento_lona') extra.valor_manual = null;   // só a lona aceita valor digitado
         if (valor === 'fechamento_lona' && l.altura == null) extra.altura = 2.7;
         const estilo = { gradil: 'gradil', balcao: 'balcao', fechamento_lona: 'lona' }[valor];
         if (estilo && !l.estilo) extra.estilo = estilo;
       }
+      if (campo === 'valor_manual' && l.item !== 'fechamento_lona') extra.valor_manual = null;   // colado em linha que não é lona
       return extra;
     },
-    resultado: (linhas) => ({ quantidade: soma(linhas, 'tendas_m2'), unidade: 'm² de tenda', valor: soma(linhas, 'valor_total'), comValor: true }),
+    resultado: (linhas) => ({ quantidade: soma(linhas, 'tendas_m2'), unidade: 'm² de tenda', valor: soma(linhas, 'valor_final'), comValor: true }),
     indicadores: (linhas) => [
       { t: 'Tendas', v: soma(linhas, 'tendas_m2'), u: 'm²' },
       { t: 'Fechamento em lona', v: soma(linhas, 'lonas_m2'), u: 'm²' },
@@ -110,7 +114,7 @@ export const MEMORIAS_CONFIG = {
       '<b>Tendas (M²)</b> só para Tenda: qtd × largura × comprimento.',
       '<b>Lonas (M²)</b> só para Fechamento em lona: qtd × largura × 2,70.',
       '<b>Gradil (ML)</b> só para Gradil: qtd × 2. As três colunas nunca são editáveis.',
-      '<b>Valor total</b>: Tenda e Balcão = qtd × unitário · Lona = M² × unitário · Gradil = ML × unitário.',
+      '<b>Valor total</b>: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.',
       'Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.',
     ],
   },

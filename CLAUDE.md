@@ -96,7 +96,8 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - Memórias `mem_*` ligadas ao item por FK composta `(planilha_item_id, evento_id, tipo_memoria)` → impossível lançar linha de piso num item de gradil. Setor por FK composta `(setor_id, evento_id)`.
 - Fórmulas (colunas geradas):
   - Piso e fechamentos: área só para piso/escada/arquibancada/rampa; metragem linear só para fechamento (CHECKs); valor = unitário × área (ou × ML).
-  - Gradil e tendas: tendas m² = qtd × larg × compr (só tenda); lonas m² = qtd × larg × 2,70 (só fechamento em lona); gradil ML = qtd × 2 (só gradil); valor = medida × unitário (tenda e balcão = qtd × unitário).
+  - Gradil e tendas: tendas m² = qtd × larg × compr (só tenda); lonas m² = qtd × larg × 2,70 (só fechamento em lona); gradil ML = qtd × 2 (só gradil); valor = medida × unitário (tenda e balcão = qtd × unitário);
+    na lona o valor total pode ser digitado (`valor_manual`, migration 8); `valor_final` = digitado ou calculado, é o que sobe.
   - Com. visual m² = L × A (valor digitado); Forração total = m² × preço × qtd; Cenografia total = preço × qtd, `acima_do_teto`; Banheiro total = qtd + PNE; LED m² = L × A.
 - `v_memoria_resultado` → `v_planilha`: memória com R$ dá o valor; memória sem R$ dá a quantidade (valor = qtd × freq × unitário); sem memória, tudo digitado.
 - Cronograma: `cronograma_linhas` + `cronograma_marcacoes (dia_relativo, periodo, fase)`; gatilho recusa categoria com `entra_no_cronograma = false`. Visões `v_cronograma` (data real) e `v_cronograma_marcos`.

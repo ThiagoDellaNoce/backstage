@@ -65,8 +65,9 @@ export function desenharMemoria(main, usuario, dados, acoes) {
       case 'num':
       case 'int':
       case 'din':
+        if (!ativo && c.senao) return `<td class="calc num"><b>${brl.format(Number(l[c.senao]) || 0)}</b></td>`;   // não editável: mostra o calculado
         if (!ativo) return '<td class="bloq" title="Em branco para este item"></td>';
-        return `<td class="num"><input class="cel num" ${attrs} inputmode="${c.tipo === 'int' ? 'numeric' : 'decimal'}" value="${esc(c.tipo === 'din' ? (v ? dinBr(v) : '') : numBr(v))}"${c.dica ? ` title="${esc(c.dica)}"` : ''}></td>`;
+        return `<td class="num${c.calculado && v != null ? ' manual' : ''}"><input class="cel num" ${attrs} inputmode="${c.tipo === 'int' ? 'numeric' : 'decimal'}" value="${esc(c.tipo === 'din' ? (c.calculado ? dinBr(v) : (v ? dinBr(v) : '')) : numBr(v))}"${c.calculado && v == null ? ` placeholder="${esc(dinBr(l[c.calculado] || 0))}"` : ''}${c.dica ? ` title="${esc(c.dica)}"` : ''}></td>`;
       case 'fornecedor': return `<td class="w-setor"><select class="cel" ${attrs}>${opc((dados.fornecedores || []).map((f) => ({ v: f.id, n: f.nome })), v, '—')}</select></td>`;
       case 'calc_flag': if (c.ativo && !c.ativo(l)) return '<td></td>'; return `<td class="calc">${v ? `<span class="selo-sit" style="background:rgba(255,154,133,.16);color:var(--danger)">${esc(c.sim || 'Sim')}</span>` : (c.nao ? `<span class="muted">${esc(c.nao)}</span>` : '')}</td>`;
       case 'calc': return ativo ? `<td class="calc num">${v == null ? '' : numBr(v)}</td>` : '<td class="bloq" title="Em branco para este item"></td>';
@@ -88,9 +89,10 @@ export function desenharMemoria(main, usuario, dados, acoes) {
 
   function totaisHtml() {
     const cel = cfg.colunas.map((c) => {
-      const u = cfg.totais[c.campo];
-      if (!u) return '<td></td>';
-      const s = linhas.reduce((t, l) => t + (Number(l[c.campo]) || 0), 0);
+      const t0 = cfg.totais[c.campo];
+      if (!t0) return '<td></td>';
+      const u = t0.u || t0, campo = t0.campo || c.campo;   // { campo, u } = soma outra coluna (ex.: valor final)
+      const s = linhas.reduce((t, l) => t + (Number(l[campo]) || 0), 0);
       return `<td class="num"><b>${u === 'R$' ? brl.format(s) : `${numBr(s)} ${u}`}</b></td>`;
     });
     cel[0] = '<td><b>Total</b></td>';

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | Artístico | Confirmar os tipos de atração: artístico, staff, fornecedor, esportivo. | Artístico · banco (tipo_atracao) |
 | 2 | Cenografia | Confirmar se o “Preço Duzão” da planilha v3 é o teto orçamentário. | Memória Cenografia |
-| 3 | Gradil e tendas | Confirmar a regra do valor total (Tenda e Balcão = qtd × unitário; Lona = M² × unitário; Gradil = ML × unitário). | Memória Gradil e tendas |
+| 3 | Gradil e tendas | Confirmar a regra do valor total (Tenda e Balcão = qtd × unitário; Lona = M² × unitário; Gradil = ML × unitário). Lona: valor total pode ser digitado (decidido 30/11/2026). | Memória Gradil e tendas |
 | 4 | Quantidade que sobe | Piso: só a área; Gradil e tendas: só m² de tenda; Mesas e cadeiras: mesas + cadeiras somadas. Confirmar. | Planilha · v_memoria_resultado |
 | 5 | Checklist de telas | Confirmar que só gestor e planejamento ligam e desligam telas do evento. | Novo evento · Editar evento |
 | 6 | Pagamentos nas telas | Remover ou ligar ao sistema atual: Painel (indicador, coluna, selos, tabela), Eventos (Pago, alertas), Visão geral (Pago, Saldo), Planilha (coluna, parcelas), Detalhe do item (parcelas), Artístico (status), Cadastros (Em aberto). | Várias telas |
