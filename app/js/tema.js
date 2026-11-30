@@ -22,7 +22,8 @@
     w.innerHTML = '<span>Tema</span><div>' +
       '<button type="button" data-t="roxo"><i style="background:#6b3e92"></i>Roxo</button>' +
       '<button type="button" data-t="verde"><i style="background:#1db954"></i>Verde</button>' +
-      '<button type="button" data-t="vermelho" title="Preto e vermelho"><i style="background:#d1192e"></i>Vermelho</button></div>';
+      '<button type="button" data-t="vermelho" title="Preto e vermelho"><i style="background:#d1192e"></i>Vermelho</button>' +
+      '<button type="button" data-t="pb" title="Preto e branco"><i style="background:#f2f2f2;box-shadow:inset 0 0 0 2px #000"></i>P&amp;B</button></div>';
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) { e.preventDefault(); set(b.dataset.t); }
