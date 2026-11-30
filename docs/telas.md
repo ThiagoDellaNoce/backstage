@@ -795,12 +795,37 @@ Arquivo do protótipo: `prototipo/Banco.html`
 
 **Quem pode:** Ferramenta do projeto.
 
+## 27. Histórico (só planejamento)
+Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão real em 30/11/2026)
+
+**Objetivo:** Ver quem criou, editou ou apagou o quê no sistema, e quanto cada pessoa usa.
+
+**Como chegar:** Menu lateral → Empresa → Histórico (o item só aparece para o papel planejamento).
+
+**Blocos:**
+- **Filtros:** Período (Hoje, 7, 30 — padrão —, 90 dias, Tudo; fica no endereço `?dias=`), Usuário, Ação (Criou, Editou, Apagou),
+  Área (Eventos, Planilha, Memórias, Cronograma, Documentação, Artístico, Conferência e anexos, Estoque, Cadastros), Evento e busca livre.
+- **Indicadores:** Ações · Usuários ativos · Eventos mexidos · Remoções.
+- **Uso por usuário:** barra empilhada por pessoa (criou verde, editou lilás, apagou vermelho), com totais; passar o mouse mostra o número.
+- **Atividade por dia:** colunas empilhadas por dia no período.
+- **Registros:** Quando, Quem, Ação, O quê (nome amigável da tabela), Registro (nome do item/evento/documento…), Evento e
+  “▸ N campos”, que abre o antes → depois de cada campo alterado. 50 por vez, “Mostrar mais”.
+
+**Regras:**
+- Todos os filtros e gráficos andam juntos. Alterações feitas direto no banco aparecem como “Sistema / SQL”.
+- Busca até 5.000 registros mais recentes do período (avisa quando passa disso).
+- Eventos excluídos continuam aparecendo no histórico com “(excluído)”.
+
+**Dados:** `historico` (+ `usuarios`, `eventos`, `catalogo_itens`, `tipos_documento` para os nomes).
+
+**Quem pode:** Só planejamento (o banco também só entrega o histórico a ele, e só da própria empresa).
+
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
 - **Conectar Asana:** Autorização da conta e confirmação.
 - **Cadastros · Catálogo, Hotéis e Usuários:** Abas citadas na tela de Cadastros.
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
-- **Histórico:** Consulta de alterações (só gestor e planejamento).
+- ~~Histórico~~: feita (`app/historico.html`, só planejamento).
 - **Mão de obra:** Aba futura para Staff, fora do cronograma de estruturas.
 - **Versão celular:** Responsividade reorganizada depois do desktop.

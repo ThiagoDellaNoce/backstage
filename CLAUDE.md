@@ -75,7 +75,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 | `--ok` / `--warn` / `--danger` | `#7fe0a6` / `#f5c26b` / `#ff9a85` | iguais |
 
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
-- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
+- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
@@ -111,7 +111,8 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
   guardado ao sair de Estimado; gatilho `fn_planilha_situacao` aplica as travas; `v_planilha.valor_estimado_ref`.
 - Memória de item aprovado: só gestor/planejamento alteram as linhas (gatilho `fn_memoria_trava_aprovado` em todas as `mem_*`, migration 6).
 - `fn_criar_evento(p_evento, p_modulos, p_equipe)`: cria evento + checklist + equipe numa transação (tela Novo evento).
-- `historico` registra alterações de eventos, planilha, documentos e telas.
+- `historico` registra criação/edição/remoção de quase todas as tabelas (migration 7), com `evento_id` e `empresa_id`;
+  só o papel **planejamento** lê (`fn_sou_planejamento()`). Tela `historico.html` com filtros e gráficos de uso por usuário.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).
   Admin vê/edita tudo; demais só eventos em que estão na equipe; checklist, criar/excluir evento e cadastros só admin.
 - Testes: `supabase/tests/` (rodar num Postgres local com o stub de `auth`). Todos passaram na v0.3.
@@ -156,7 +157,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
 10. Botões "+ Cadastrar fornecedor" e "Cadastrar novo item" aparecem para quem o banco bloqueia.
 11. Estoque: saída deve baixar a reserva? 12. ~~Filtro de status em Eventos~~ feito.
-13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (catálogo, hotéis, usuários), Configurações, Histórico, Mão de obra, celular.
+13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (catálogo, hotéis, usuários), Configurações, Mão de obra, celular.
 
 ## Histórico das versões do banco
 

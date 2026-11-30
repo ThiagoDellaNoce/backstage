@@ -406,3 +406,22 @@ table.crono td.vazio { padding: 16px; }
 .txt-bad { color: var(--danger); font-weight: 600; } .txt-warn { color: var(--warn); font-weight: 600; } .txt-ok { color: var(--ok); }
 .aguardando { font-size: 12px; color: var(--warn); background: rgba(245, 194, 107, .08); border: 1px solid rgba(245, 194, 107, .3); border-radius: var(--radius); padding: 6px 10px; }
 .acoes-doc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+/* Histórico (só planejamento) */
+.hist-filtros select { min-width: 150px; }
+#h-tip { position: fixed; }
+.hist-linha { grid-template-columns: minmax(110px, 180px) 1fr minmax(150px, 220px); }
+.colunas { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; align-items: end; height: 170px; margin-top: 8px; }
+.colunas .col { display: flex; flex-direction: column; height: 100%; min-width: 0; cursor: default; }
+.colunas .pilha { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; border-bottom: 1px solid var(--border); }
+.colunas .pilha span { display: block; min-height: 2px; }
+.colunas .pilha span:first-child { border-radius: 3px 3px 0 0; }
+.colunas .col:hover .pilha { filter: brightness(1.2); background: var(--surface-2); }
+.colunas small { height: 16px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: visible; margin-top: 3px; }
+table.hist-tabela { width: 100%; font-size: 13px; }
+table.hist-tabela td.w-data { white-space: nowrap; }
+table.hist-tabela td.w-reg { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag-acao { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; border: 1px solid var(--c); color: var(--text);
+  background: color-mix(in srgb, var(--c) 22%, transparent); }
+tr.hist-det td { background: var(--surface-2); }
+tr.hist-det ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted-2); }

@@ -11,7 +11,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Conectar a própria conta do Asana | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | `usuario_integracoes` |
 | Ver colegas da empresa (nome, papel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `usuarios` |
 | Cadastrar, editar e desativar usuários ⚠ | Total | Total | Não | Não | Não | Não | Não | `usuarios` |
-| Consultar histórico de alterações | Ler | Ler | Não | Não | Não | Não | Não | `historico` |
+| Consultar histórico de alterações (tela Histórico) | Não | Ler | Não | Não | Não | Não | Não | `historico` |
 | **Eventos** | | | | | | | | |
 | Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |

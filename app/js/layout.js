@@ -10,6 +10,7 @@ const MENU = [
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
   { id: 'cadastros', nome: 'Cadastros', href: null },
+  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },   // só o planejamento vê
 ];
 
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
@@ -65,7 +66,7 @@ export function montarLayout(usuario, ativo, noEvento) {
           : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
-  nav.innerHTML = '<div class="marca">backstage</div>' + MENU.map((m) => {
+  nav.innerHTML = '<div class="marca">backstage</div>' + MENU.filter((m) => !m.papel || m.papel === usuario.papel).map((m) => {
     if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
     if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
     const on = m.id === ativo && !noEvento;
