@@ -50,7 +50,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 - **Adicionar e remover pessoas da equipe:** Hoje um membro, até freelance, pode pôr ou tirar pessoas da equipe
 - **Apagar itens da planilha:** Apagar um item apaga também as linhas da memória; considerar só arquivar
 - **Fornecedores:** As telas oferecem “+ Cadastrar fornecedor” a todos, mas o banco só deixa gestor/planejamento
-- **Catálogo de itens e categorias:** Mesmo caso: “Cadastrar novo item no catálogo” aparece para todos
+- ~~**Catálogo de itens e categorias:**~~ resolvido: “Cadastrar novo item no catálogo” só aparece para gestor/planejamento
 - **Tipos de documento, modelos de evento:** Telas de modelos: o banco deixa qualquer usuário apagar as telas de um modelo (falta trava no apagar)
 - **Registrar movimentos:** Qualquer usuário da empresa registra, edita ou apaga movimentos, mesmo fora da equipe do evento
 - **Permissões por função:** arquiteto, produtores e freelance têm as mesmas permissões.

@@ -155,7 +155,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 7. Catálogo: trocar modelos antigos (piso, tenda, box, elétrica) pelos 10 tipos; Pisos + Fechamentos = 1 item.
 8. Setor nas memórias deve ser lista dos setores do evento.
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
-10. Botões "+ Cadastrar fornecedor" e "Cadastrar novo item" aparecem para quem o banco bloqueia.
+10. Botão "+ Cadastrar fornecedor" aparece para quem o banco bloqueia ("Cadastrar novo item" já resolvido).
 11. Estoque: saída deve baixar a reserva? 12. ~~Filtro de status em Eventos~~ feito.
 13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (catálogo, hotéis, usuários), Configurações, Mão de obra, celular.
 

@@ -43,6 +43,27 @@ const acoes = {
     if (r.error) throw r.error;
     return r.data.map((x) => x.catalogo_item_id);
   },
+  async novoItemCatalogo(campos) {
+    // Mesmo nome na mesma categoria (sem diferenciar maiúsculas): se estiver desativado, volta; se ativo, avisa
+    const ex = await supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id, ativo')
+      .eq('categoria_id', campos.categoria_id).ilike('nome', campos.nome.replace(/[%_\\]/g, '\\$&'));
+    if (ex.error) throw ex.error;
+    let item = ex.data[0];
+    if (item?.ativo) throw new Error(`"${item.nome}" já existe nessa categoria. Use a busca para achá-lo.`);
+    if (item) {
+      const r = await supabase.from('catalogo_itens').update({ ...campos, ativo: true }).eq('id', item.id)
+        .select('id, nome, unidade, tipo_memoria, categoria_id').single();
+      if (r.error) throw r.error;
+      item = r.data;
+    } else {
+      const r = await supabase.from('catalogo_itens').insert({ ...campos, empresa_id: usuario.empresa_id })
+        .select('id, nome, unidade, tipo_memoria, categoria_id').single();
+      if (r.error) throw r.error.code === '42501' ? new Error('Só gestor e planejamento cadastram itens no catálogo.') : r.error;
+      item = r.data;
+    }
+    catalogo.push(item);
+    return item;
+  },
   async adicionar(ids) {
     const voltar = ids.filter((c) => arquivados.has(c)).map((c) => arquivados.get(c));
     // Item sem memória entra com quantidade 1 (a maioria é 1 unidade); com memória, a quantidade vem da memória

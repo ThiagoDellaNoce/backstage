@@ -1,11 +1,14 @@
 // Adicionar itens do catálogo: marcar de uma vez o que o evento vai contratar (sem acesso ao banco).
 import { esc, MEMORIAS } from './util.js';
+import { abrirJanela } from './janela.js';
+
+const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'Diária', 'Verba'];
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /**
  * @param dados { evento, categorias, catalogo: [{id, nome, unidade, tipo_memoria, categoria_id}], naPlanilha: Set(catalogo_item_id), outrosEventos: [{id, nome}] }
- * @param acoes { adicionar(ids) → Promise, itensDoEvento(eventoId) → Promise<[catalogo_item_id]> }
+ * @param acoes { adicionar(ids) → Promise, itensDoEvento(eventoId) → Promise<[catalogo_item_id]>, novoItemCatalogo(campos) → Promise<item> }
  */
 export function desenharAdicionarItens(main, usuario, dados, acoes) {
   const { evento } = dados;
@@ -27,7 +30,7 @@ export function desenharAdicionarItens(main, usuario, dados, acoes) {
     </div>` : ''}
     <section class="box cat-lista" id="lista"></section>
     <div class="muted">Não achou? ${usuario.admin
-      ? '<span title="Novo item no catálogo: em breve">Cadastrar novo item no catálogo <span class="breve">em breve</span></span>'
+      ? '<button type="button" class="btn-link" id="novo-cat">+ Cadastrar novo item no catálogo</button>'
       : 'Peça ao gestor ou ao planejamento para cadastrar no catálogo.'}</div>
     <div id="erro" class="msg msg-erro" role="alert" hidden></div>
     <div class="rodape-fixo">
@@ -112,6 +115,59 @@ export function desenharAdicionarItens(main, usuario, dados, acoes) {
       erro.hidden = false;
       rodape();
     }
+  });
+
+  // Novo item no catálogo (só gestor/planejamento; o banco também só deixa eles)
+  main.querySelector('#novo-cat')?.addEventListener('click', async () => {
+    const r = await abrirJanela({
+      titulo: 'Novo item no catálogo',
+      rodape: '<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>Cadastrar</button>',
+    }, (corpo, fechar, dlg) => {
+      const catAtual = filtro.cat || '';
+      corpo.innerHTML = `<p class="muted" style="margin-top:0">O item passa a valer para todos os eventos da empresa.</p>
+        <div class="form-grid">
+          <div class="campo largo"><label for="n-nome">Nome do item</label><input id="n-nome" name="nome" value="${esc(filtro.q.trim())}" placeholder="Ex.: Camarim climatizado" autocomplete="off" autofocus></div>
+          <div class="campo"><label for="n-cat">Categoria</label><select id="n-cat" name="categoria_id"><option value="">Escolha…</option>${dados.categorias.map((c) =>
+            `<option value="${c.id}"${String(c.id) === String(catAtual) ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div>
+          <div class="campo"><label for="n-un">Unidade</label><input id="n-un" name="unidade" list="n-uns" value="UND" autocomplete="off">
+            <datalist id="n-uns">${UNIDADES.map((u) => `<option value="${u}">`).join('')}</datalist></div>
+          <div class="campo largo"><label for="n-mem">Memória de cálculo</label><select id="n-mem" name="tipo_memoria">
+            <option value="nenhuma">Nenhuma (quantidade e valor digitados na planilha)</option>
+            ${Object.entries(MEMORIAS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>
+            <span class="dica" id="n-mem-dica"></span></div>
+          <label class="campo largo" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="marcar" checked> Marcar para adicionar a este evento</label>
+        </div><div class="msg msg-erro" id="n-erro" role="alert" hidden></div>`;
+      const mem = corpo.querySelector('#n-mem'), dica = corpo.querySelector('#n-mem-dica');
+      mem.addEventListener('change', () => {
+        dica.textContent = mem.value === 'nenhuma' ? ''
+          : (dados.memorias || []).includes(mem.value) ? 'A quantidade (ou o valor) vem dessa memória.'
+            : 'A quantidade vem dessa memória, mas a tela dela está desligada neste evento (dá para ligar em Editar evento).';
+      });
+      dlg.querySelector('[data-nao]').addEventListener('click', () => fechar(null));
+      dlg.querySelector('[data-sim]').addEventListener('click', async () => {
+        const v = (n) => corpo.querySelector(`[name="${n}"]`).value.trim();
+        const err = corpo.querySelector('#n-erro');
+        const falta = !v('nome') ? 'Dê um nome ao item.' : !v('categoria_id') ? 'Escolha a categoria.' : !v('unidade') ? 'Informe a unidade.' : '';
+        if (falta) { err.textContent = falta; err.hidden = false; return; }
+        const b = dlg.querySelector('[data-sim]');
+        b.disabled = true; b.textContent = 'Cadastrando…';
+        try {
+          const item = await acoes.novoItemCatalogo({ nome: v('nome'), categoria_id: Number(v('categoria_id')), unidade: v('unidade'), tipo_memoria: v('tipo_memoria') });
+          fechar({ item, marcar: corpo.querySelector('[name="marcar"]').checked });
+        } catch (e) {
+          console.error(e);
+          err.textContent = e.message || 'Não foi possível cadastrar o item.'; err.hidden = false;
+          b.disabled = false; b.textContent = 'Cadastrar';
+        }
+      });
+    });
+    if (!r) return;
+    const { item } = r;
+    if (!dados.catalogo.some((i) => i.id === item.id)) dados.catalogo.push(item);
+    if (r.marcar && !dados.naPlanilha.has(item.id)) marcados.add(item.id);
+    filtro.q = item.nome; filtro.cat = '';
+    main.querySelector('#busca').value = item.nome;
+    desenharCats(); desenharLista(); rodape();
   });
 
   desenharCats(); desenharLista(); rodape();

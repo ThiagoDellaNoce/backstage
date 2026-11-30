@@ -224,7 +224,7 @@ Arquivo do protótipo: `prototipo/ItemCatalogo.html`
 - Item que foi tirado (arquivado) volta ao ser marcado de novo, em vez de duplicar.
 
 **Pendências:**
-- “Cadastrar novo item no catálogo”: aparece só para gestor/planejamento, como “em breve” (tela Novo item ainda não feita).
+- “+ Cadastrar novo item no catálogo”: só gestor/planejamento; abre a janela Novo item (seção 7). Os demais veem “Peça ao gestor ou ao planejamento”.
 
 ## 7. Novo item no catálogo
 Arquivo do protótipo: `prototipo/NovoItem.html`
@@ -241,6 +241,12 @@ Arquivo do protótipo: `prototipo/NovoItem.html`
 
 **Regras:**
 - Nome não pode repetir dentro da mesma categoria.
+
+**Na versão real (30/11/2026):** janela dentro de Adicionar itens (não é tela separada).
+- Campos: Nome (já vem com o que estava na busca), Categoria (já vem com a categoria filtrada), Unidade (UND, M², ML, PCT, Diária, Verba ou outra),
+  Memória de cálculo (“Nenhuma” = quantidade e valor digitados, ou uma das 10). Avisa se a tela da memória está desligada no evento.
+- “Marcar para adicionar a este evento” (ligado por padrão): o item novo já vem marcado na lista.
+- Nome repetido na mesma categoria (sem diferenciar maiúsculas): avisa; se o item estava desativado, ele volta com os dados novos.
 
 **Dados:** `catalogo_itens, categorias`
 

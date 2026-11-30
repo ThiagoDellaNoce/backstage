@@ -11,7 +11,7 @@
 | 7 | Catálogo | Trocar os modelos de memória antigos (piso, tenda, box, elétrica) pelos 10 tipos da v0.3; Pisos e Fechamentos viraram um item. | Adicionar itens · Novo item · Piso |
 | 8 | Setor nas memórias | ✅ Feito (29/11/2026): nas 10 memórias o setor é a lista dos setores do evento + “Novo setor”. Banheiros e Barricadas usam setor em texto; deve virar a lista dos setores do evento em todas as memórias. | Memórias |
 | 9 | Permissões | (Planilha: o “×” já só arquiva o item, não apaga.) Decidir: equipe gerenciada só por administradores; apagar só por administradores; trava no apagar dos modelos; estoque só para a equipe; usuário editar o próprio perfil; perfis por função. | Banco (RLS) |
-| 10 | Botões de cadastro | Esconder “+ Cadastrar fornecedor” e “Cadastrar novo item” de quem não é administrador, ou liberar no banco. | Detalhe do item · Mobília · Catálogo |
+| 10 | Botões de cadastro | Esconder “+ Cadastrar fornecedor” de quem não é administrador, ou liberar no banco. (“Cadastrar novo item” já feito: só gestor/planejamento.) | Detalhe do item · Mobília · Catálogo |
 | 11 | Estoque | Definir se a saída baixa a reserva. | Estoque · v_estoque_saldo |
 | 12 | Eventos | ✅ Feito (26/11/2026): filtro de status com todos os 6 status. | Eventos |
 | 13 | Login | ✅ Decidido (26/11/2026): só Google (conta exp.rec.br). E-mail e senha removidos. | Login |
