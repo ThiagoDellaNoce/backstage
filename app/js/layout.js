@@ -16,6 +16,7 @@ const MENU = [
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
 export const ABAS_EVENTO = [
   { codigo: 'visao_geral', nome: 'Visão geral', href: 'evento.html' },
+  { codigo: 'pontos', nome: 'Pontos de atenção', href: 'pontos.html', fixa: true },   // não depende do checklist
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
   { codigo: 'artistico', nome: 'Artístico', href: null },
@@ -25,7 +26,7 @@ export const ABAS_EVENTO = [
 /** Abas visíveis de um evento, conforme o checklist (evento_modulos ativos). */
 export function abasDoEvento(ativos) {
   const on = new Set(ativos);
-  return ABAS_EVENTO.filter((a) => on.has(a.codigo));
+  return ABAS_EVENTO.filter((a) => a.fixa || on.has(a.codigo));
 }
 
 function itemAba(a, eventoId, ativa) {

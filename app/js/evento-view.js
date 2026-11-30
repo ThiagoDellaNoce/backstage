@@ -1,5 +1,6 @@
 // Visão geral do evento (sem acesso ao banco: recebe dados e ações).
 import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, STATUS_EVENTO, FASE, PERIODO, PAPEL } from './util.js';
+import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
 
 const num = new Intl.NumberFormat('pt-BR');
@@ -133,6 +134,34 @@ function htmlResponsaveis(planilha, usuarios) {
  * @param dados  { evento, abas, dimensionamento, equipe:[{usuario_id,papel,nome}], usuarios, planilha, documentos, cronograma, marcos, docsLigada }
  * @param acoes  { status(novo), adicionar(usuario_id, papel), remover(usuario_id), excluir() } — devolvem Promise
  */
+/** Cartão "Pontos de atenção": os 5 abertos de maior prioridade (a mesma lista da aba) e um aviso forte quando há mais. */
+export function htmlPontos(evento, dados) {
+  const MAX = 5;
+  const ab = (dados.pontos || []).filter((p) => ABERTOS.has(p.status))
+    .sort((a, b) => b.prioridade - a.prioridade || Date.parse(b.criado_em) - Date.parse(a.criado_em));
+  const link = `pontos.html?id=${evento.id}`;
+  if (!ab.length) {
+    return `<section class="box cartao-pontos vazio-pontos"><div class="cab-box"><h2>${ICONE} Pontos de atenção</h2><a href="${link}">Abrir a aba →</a></div>
+      <div class="muted">Nenhum ponto aberto. Levante pelo ${ICONE} na planilha de trabalho ou na aba Pontos de atenção.</div></section>`;
+  }
+  const itens = new Map((dados.planilha || []).map((i) => [i.id, i.item_nome]));
+  const nCom = (id) => (dados.comentarios || []).filter((c) => c.ponto_id === id).length;
+  const resto = ab.slice(MAX);
+  const altasResto = resto.filter((p) => faixa(p.prioridade).id === 'alta').length;
+  const altas = ab.filter((p) => faixa(p.prioridade).id === 'alta').length;
+  return `<section class="box cartao-pontos${altas ? ' tem-alta' : ''}">
+    <div class="cab-box"><h2>${ICONE} Pontos de atenção <span class="muted" style="font-weight:400">· ${ab.length} ${ab.length === 1 ? 'aberto' : 'abertos'}${altas ? ` · <b style="color:var(--danger)">${altas} de prioridade alta</b>` : ''}</span></h2>
+      <a href="${link}">Abrir a aba →</a></div>
+    <div class="pontos-mini">${ab.slice(0, MAX).map((p) => `<a class="ponto-mini" href="${link}${p.planilha_item_id ? `&item=${p.planilha_item_id}` : ''}">
+      ${seloPrioridade(p.prioridade)}<span class="pm-msg">${esc(p.mensagem)}</span>
+      <span class="muted pm-item">${p.planilha_item_id ? esc(itens.get(p.planilha_item_id) || 'Item') : 'Geral'}</span>
+      ${seloStatus(p.status)}<span class="muted pm-n">💬 ${nCom(p.id)}</span></a>`).join('')}</div>
+    ${resto.length ? `<a class="pontos-mais${altasResto ? ' alta' : ''}" href="${link}">
+      <b>⚠ Mais ${resto.length} ${resto.length === 1 ? 'ponto aberto' : 'pontos abertos'} fora desta lista${altasResto ? ` · ${altasResto} de prioridade alta` : ''}</b>
+      <span>Ver todos os ${ab.length} →</span></a>` : ''}
+  </section>`;
+}
+
 export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
   const { evento } = dados;
   const onde = [evento.local, evento.cidade].filter(Boolean).join(', ');
@@ -177,6 +206,8 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
         <span class="muted">${comparativo}</span></a>
       ${dados.docsLigada ? `<div class="box kpi"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></div>` : ''}
     </div>
+
+    ${htmlPontos(evento, dados)}
 
     ${htmlResponsaveis(dados.planilha, dados.usuarios)}
 

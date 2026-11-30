@@ -83,6 +83,10 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 - Nenhuma (filtro com os 6 status feito; pagamentos fora do MVP).
 
 ## 4. Evento · Visão geral
+
+> **30/11/2026:** cartão “☠ Pontos de atenção” logo abaixo dos valores: os 5 abertos de maior prioridade (a mesma lista da aba).
+> Se houver mais de 5, aparece uma faixa em destaque “⚠ Mais N pontos abertos fora desta lista · M de prioridade alta” (vermelha e
+> pulsando quando há prioridade alta), que leva à aba. No Painel, os pontos abertos de prioridade 70+ entram no topo dos Pontos de atenção.
 Arquivo do protótipo: `prototipo/EventoGeral.html`
 
 **Objetivo:** Ficha do evento: números principais, dados, dimensionamento e equipe.
@@ -148,6 +152,34 @@ Arquivo: `app/editar-evento.html?id=` (não existia no protótipo).
 
 **Quem pode:** Equipe do evento e gestor/planejamento (checklist só gestor/planejamento).
 
+## 4c. Evento · Pontos de atenção
+Arquivo: `app/pontos.html?id=` (sem tela no protótipo; feita direto na versão real em 30/11/2026)
+
+**Objetivo:** Centralizar os pontos de atenção levantados pela equipe (sobre um item da planilha ou gerais do evento), com conversa e status.
+
+**Como chegar:** Aba “Pontos de atenção”, logo depois de Visão geral (aba fixa em todos os eventos); ☠ na planilha; cartão da Visão geral; Painel.
+
+**Blocos:**
+- **Indicadores:** Abertos (N em andamento) · Prioridade alta abertos · Resolvidos (de N levantados) · Tempo médio até resolver.
+- **Gráficos:** Por status · Abertos por prioridade (alta 70–100, média 40–69, baixa 0–39) · Abertos por categoria · Levantados × resolvidos (30 dias).
+- **Filtros:** busca (mensagem, item, comentários), status (vários ao mesmo tempo; padrão Aberto + Em andamento; “Todos”), faixa de prioridade,
+  item (vem do ☠ da planilha, `&item=`).
+- **Lista:** ordenada por status (abertos primeiro) e prioridade. Cada ponto: ☠ prioridade, mensagem (“(editada)” se mudou), item e categoria
+  (ou “Geral do evento”), quem levantou e quando, status, nº de comentários.
+- **Ao abrir o ponto:** textos anteriores (“Ver texto anterior”), Status (só gestor/planejamento), ✎ Editar mensagem/prioridade (quem levantou
+  ou gestor/planejamento), Apagar (gestor/planejamento), comentários (qualquer um da equipe; apaga o próprio) e “Comentar”.
+- **+ Ponto de atenção:** levanta um ponto geral do evento (sem item).
+
+**Regras:**
+- Status: Aberto → Em andamento → Resolvido, ou Descartado. Resolvido/Descartado guardam quem e quando.
+- Prioridade 0–100 (controle deslizante de 5 em 5). Alta ≥ 70.
+- Editar a mensagem guarda a versão anterior (`edicoes`), que fica visível no ponto.
+- O banco aplica as travas (gatilho `fn_ponto_atencao`) e registra tudo no Histórico.
+
+**Dados:** `pontos_atencao`, `pontos_atencao_comentarios` (migration 13).
+
+**Quem pode:** Equipe do evento levanta, comenta e vê; status e apagar só gestor/planejamento.
+
 ## 5. Evento · Planilha de trabalho
 Arquivo do protótipo: `prototipo/Planilha.html`
 
@@ -175,6 +207,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - **Ordem manual:** passe o mouse na linha e arraste pela alça ⋮⋮ (antes do nome do item), dentro da mesma categoria. Vale para toda a equipe
   e fica salva (`planilha_itens.ordem`). Itens ainda não ordenados (ex.: recém-adicionados) ficam no fim da categoria, por nome.
   Com filtro de situação ligado, a ordem não muda (avisa para tirar o filtro).
+- **☠ Ponto de atenção** ao lado do × de cada item: abre a janela Mensagem + Prioridade (0–100) e mostra os já abertos do item.
+  Com pontos abertos, o ☠ fica colorido pela maior prioridade (vermelho alta, amarelo média) e mostra quantos são.
 - Cabeçalho da tabela congelado: a tabela rola dentro da caixa (altura da tela) e os títulos das colunas ficam fixos no topo (30/11/2026).
 - **Situação do valor** (coluna “Situação”, substitui “Contrato”): Sem valor → **Estimado** (liberado para negociar) →
   **Orçado** (esperando aprovação) → **Aprovado** (fechado/contratado) · **Cancelado**. Destaque na linha: faixa amarela (estimado),

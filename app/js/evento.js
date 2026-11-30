@@ -5,6 +5,7 @@ import { montarLayout, abasDoEvento } from './layout.js';
 import { hoje, somarDias, lerAviso, MEMORIAS } from './util.js';
 import { desenharEvento } from './evento-view.js';
 import { excluirEvento } from './excluir-evento.js';
+import { pontosBanco } from './pontos-comum.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -17,15 +18,17 @@ async function carregar() {
   const evento = ev.data;
   const h = hoje();
 
-  const [mod, dim, eq, usu, pla, doc, cro, mar] = await Promise.all([
+  const [mod, dim, eq, usu, pla, doc, cro, mar, pontos, coments] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('v_evento_dimensionamento').select('nome, unidade, pessoas_por_unidade, necessario, ordem').eq('evento_id', id),
     supabase.from('evento_equipe').select('usuario_id, papel, usuarios(nome)').eq('evento_id', id),
     supabase.from('usuarios').select('id, nome, papel').eq('ativo', true),
-    supabase.from('v_planilha').select('item_nome, categoria_nome, categoria_ordem, valor_total, situacao, valor_estimado, responsavel_id, fornecedor_nome, fornecedor_sem_cadastro').eq('evento_id', id),
+    supabase.from('v_planilha').select('id, item_nome, categoria_nome, categoria_ordem, valor_total, situacao, valor_estimado, responsavel_id, fornecedor_nome, fornecedor_sem_cadastro').eq('evento_id', id),
     supabase.from('documentos').select('status').eq('evento_id', id),
     supabase.from('v_cronograma').select('titulo, data, periodo, fase').eq('evento_id', id).gte('data', h).lte('data', somarDias(h, 2)),
     supabase.from('v_cronograma_marcos').select('tipo, titulo, dia_relativo, horario').eq('evento_id', id),
+    pontosBanco.doEvento(id).catch((e) => { console.warn('Pontos de atenção indisponíveis (migration 13?)', e); return []; }),
+    pontosBanco.comentarios(id).catch(() => []),
   ]);
   for (const r of [mod, dim, eq, usu, pla, doc, cro, mar]) if (r.error) throw r.error;
 
@@ -43,6 +46,7 @@ async function carregar() {
     documentos: docsLigada ? doc.data : [],
     cronograma: cro.data,
     marcos: docsLigada ? mar.data : mar.data.filter((m) => m.tipo !== 'documento'),
+    pontos, comentarios: coments,
   };
 }
 

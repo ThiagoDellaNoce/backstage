@@ -20,6 +20,8 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ligar e desligar telas do evento (checklist) | Total | Total | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | `evento_modulos` |
 | Adicionar e remover pessoas da equipe ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `evento_equipe` |
 | Criar e ordenar setores | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `setores` |
+| Levantar ponto de atenção, comentar, editar o próprio ponto | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `pontos_atencao`, `pontos_atencao_comentarios` |
+| Mudar status e apagar ponto de atenção | Total | Total | Não | Não | Não | Não | Não | `pontos_atencao` |
 | **Planilha de trabalho** | | | | | | | | |
 | Ver e editar itens da planilha | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_itens` |
 | Aprovar valor do item (situação Aprovado) | Total | Total | Não | Não | Não | Não | Não | `planilha_itens` |

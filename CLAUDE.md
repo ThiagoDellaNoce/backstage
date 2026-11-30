@@ -76,7 +76,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
-- Abas do evento: Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
+- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
 - Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; anexos em breve).
@@ -112,6 +112,8 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
   guardado ao sair de Estimado; gatilho `fn_planilha_situacao` aplica as travas; `v_planilha.valor_estimado_ref`.
 - Memória de item aprovado: só gestor/planejamento alteram as linhas (gatilho `fn_memoria_trava_aprovado` em todas as `mem_*`, migration 6).
 - `fn_criar_evento(p_evento, p_modulos, p_equipe)`: cria evento + checklist + equipe numa transação (tela Novo evento).
+- Pontos de atenção (migration 13): `pontos_atencao` (mensagem, prioridade 0–100, status aberto/em_andamento/resolvido/descartado,
+  `edicoes` com os textos anteriores) e `pontos_atencao_comentarios`. Equipe levanta e comenta; status e apagar só gestor/planejamento.
 - `historico` registra criação/edição/remoção de quase todas as tabelas (migration 7), com `evento_id` e `empresa_id`;
   só o papel **planejamento** lê (`fn_sou_planejamento()`). Tela `historico.html` com filtros e gráficos de uso por usuário.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).

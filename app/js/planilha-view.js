@@ -2,6 +2,7 @@
 import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO } from './util.js';
 import { htmlAbas } from './layout.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
+import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
 
 /** O que pode ser editado na linha, conforme a memória do item e a situação. */
 export function editaveis(item, admin) {
@@ -130,6 +131,16 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     return '';
   }
 
+  // Botão ☠ do ponto de atenção: mostra quantos estão abertos no item, na cor da maior prioridade
+  const pontosDoItem = (id) => (dados.pontos || []).filter((p) => p.planilha_item_id === id && ABERTOS.has(p.status));
+  function botaoPonto(i) {
+    const ps = pontosDoItem(i.id);
+    const max = ps.reduce((m, p) => Math.max(m, p.prioridade), -1);
+    return `<button type="button" class="btn-ponto${ps.length ? ` tem prio-${faixa(max).id}` : ''}" data-ponto
+      title="${ps.length ? `${ps.length} ${ps.length === 1 ? 'ponto de atenção aberto' : 'pontos de atenção abertos'} (maior prioridade ${max}) · clique para levantar outro` : 'Levantar ponto de atenção'}"
+      aria-label="Ponto de atenção em ${esc(i.item_nome)}">${ICONE}${ps.length ? `<small>${ps.length}</small>` : ''}</button>`;
+  }
+
   function linha(i) {
     const ed = editaveis(i, admin);
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
@@ -152,7 +163,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-st"><select class="cel sel-sit sit-${i.situacao}" data-campo="situacao" aria-label="Situação"${ed.situacao ? '' : ' disabled title="Item aprovado: só gestor e planejamento alteram"'}>${opcoesSituacao(i.situacao)}</select></td>
       <td class="w-st"><select class="cel st-${i.status_producao}" data-campo="status_producao" aria-label="Produção">${opcoesStatus(i.status_producao)}</select></td>
       <td class="w-resp"><select class="cel" data-campo="responsavel_id" aria-label="Responsável">${opcoes(dados.usuarios, i.responsavel_id)}</select></td>
-      <td>${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
+      <td class="w-acoes">${botaoPonto(i)}${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
     </tr>`;
   }
 
@@ -256,6 +267,19 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   });
   boxTabela.addEventListener('focusin', (e) => { if (e.target.matches('input.cel')) e.target.select(); });
   boxTabela.addEventListener('click', async (e) => {
+    const bp = e.target.closest('[data-ponto]');
+    if (bp) {
+      const item = dados.itens.find((x) => x.id === Number(bp.closest('tr').dataset.id));
+      const r = await janelaPonto(null, { itemNome: item.item_nome, abertos: pontosDoItem(item.id), linkAba: `pontos.html?id=${evento.id}&item=${item.id}` });
+      if (!r) return;
+      try {
+        const p = await acoes.criarPonto({ evento_id: evento.id, planilha_item_id: item.id, ...r });
+        (dados.pontos ||= []).push(p);
+        redesenharLinha(item);
+        mostrar(`${ICONE} Ponto de atenção levantado em "${item.item_nome}" (prioridade ${p.prioridade}).`);
+      } catch (err) { console.error(err); mostrar(`Não foi possível levantar o ponto. ${err?.message || ''}`.trim(), 'erro'); }
+      return;
+    }
     const ap = e.target.closest('[data-aprovar]');
     if (ap) {
       const item = dados.itens.find((x) => x.id === Number(ap.closest('tr').dataset.id));

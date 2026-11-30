@@ -24,10 +24,10 @@ async function carregar() {
 
   const eventos = ev.data;
   const ids = eventos.map((e) => e.id);
-  let documentos = [], cronogramaHoje = [];
+  let documentos = [], cronogramaHoje = [], pontosLevantados = [];
 
   if (ids.length) {
-    const [doc, cro, mod] = await Promise.all([
+    const [doc, cro, mod, pon] = await Promise.all([
       supabase.from('documentos')
         .select('id, evento_id, status, prazo_dia_relativo, descricao, tipos_documento(nome)')
         .in('evento_id', ids)
@@ -37,6 +37,9 @@ async function carregar() {
         .in('evento_id', ids)
         .eq('data', h),
       supabase.from('evento_modulos').select('evento_id').in('evento_id', ids).eq('modulo', 'documentacao').eq('ativo', true),
+      // pontos de atenção levantados pela equipe: só os abertos de prioridade alta (70+)
+      supabase.from('pontos_atencao').select('id, evento_id, planilha_item_id, mensagem, prioridade, status')
+        .in('evento_id', ids).in('status', ['aberto', 'em_andamento']).gte('prioridade', 70),
     ]);
     if (doc.error) throw doc.error;
     if (cro.error) throw cro.error;
@@ -44,9 +47,11 @@ async function carregar() {
     const comDocs = new Set(mod.data.map((m) => m.evento_id)); // só eventos com a Documentação ligada
     documentos = doc.data.filter((d) => comDocs.has(d.evento_id));
     cronogramaHoje = cro.data;
+    if (pon.error) console.warn('Pontos de atenção indisponíveis (migration 13?)', pon.error);
+    else pontosLevantados = pon.data;
   }
 
-  return { eventos, frases: fr.data || [], documentos, cronogramaHoje };
+  return { eventos, frases: fr.data || [], documentos, cronogramaHoje, pontosLevantados };
 }
 
 try {

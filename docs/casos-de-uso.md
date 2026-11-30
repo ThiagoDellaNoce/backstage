@@ -41,4 +41,6 @@ Atores: **Usuário** (qualquer pessoa logada) ▷ **Membro da equipe** (arquitet
 | UC35 | Consultar estoque | Estoque | Usuário | Saldo de cada material: total, disponível, reservado, em evento, em manutenção, local. | Estoque |
 | UC36 | Registrar movimento de estoque | Estoque | Usuário | Reserva, saída, retorno, manutenção, retorno de manutenção ou perda, ligado ao evento. | Estoque |
 | UC37 | Cadastrar material do estoque | Estoque | Administrador | Novo material com categoria, unidade, quantidade total e local. | Estoque |
+| UC39 | Levantar ponto de atenção | Evento | Membro da equipe | Pelo ☠ na planilha (sobre um item) ou pela aba (geral): mensagem e prioridade 0–100. Quem levantou pode editar; o texto anterior fica visível. | Planilha, Pontos de atenção |
+| UC40 | Acompanhar pontos de atenção | Evento | Membro da equipe, Administrador | Lista, filtros e gráficos; qualquer um comenta; só gestor/planejamento mudam o status (Aberto, Em andamento, Resolvido, Descartado) e apagam. | Pontos de atenção, Visão geral, Painel |
 | UC38 | Consultar pagamentos | Pagamentos (futuro) | Membro da equipe, Sistema de pagamentos EXP | Módulo pausado. Os pagamentos seguem no sistema atual da EXP (Apps Script); a planilha guarda só uma referência externa. | Pagamentos (desabilitada) |

@@ -4,6 +4,7 @@ import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { lerAviso, MEMORIAS } from './util.js';
 import { desenharPlanilha } from './planilha-view.js';
+import { pontosBanco } from './pontos-comum.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -15,19 +16,20 @@ async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
-  const [mod, itens, cat, forn, usu] = await Promise.all([
+  const [mod, itens, cat, forn, usu, pontos] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('v_planilha').select(COLUNAS).eq('evento_id', id),
     supabase.from('categorias').select('id, nome, ordem').order('ordem'),
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
+    pontosBanco.doEvento(id).catch((e) => { console.warn('Pontos de atenção indisponíveis (migration 13?)', e); return []; }),
   ]);
   for (const r of [mod, itens, cat, forn, usu]) if (r.error) throw r.error;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev.data, ativos, abas: abasDoEvento(ativos),
     memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
-    itens: itens.data, categorias: cat.data, fornecedores: forn.data, usuarios: usu.data,
+    itens: itens.data, categorias: cat.data, fornecedores: forn.data, usuarios: usu.data, pontos,
   };
 }
 
@@ -45,6 +47,7 @@ const acoes = {
     const erro = rs.find((r) => r.error);
     if (erro) throw erro.error;
   },
+  criarPonto: (campos) => pontosBanco.criar(campos),
   async remover(itemId) {
     const { error } = await supabase.from('planilha_itens').update({ arquivado: true }).eq('id', itemId).eq('evento_id', id);
     if (error) throw error;

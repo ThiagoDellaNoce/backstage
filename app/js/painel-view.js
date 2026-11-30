@@ -11,10 +11,18 @@ export function fraseDoDia(frases, data = hoje()) {
   return lista[n % lista.length].texto;
 }
 
-/** Monta a lista de pontos de atenção (documentos e cronograma de hoje). */
-export function pontosDeAtencao({ eventos, documentos, cronogramaHoje }, h = hoje()) {
+/** Monta a lista de pontos de atenção (levantados de prioridade alta, documentos e cronograma de hoje). */
+export function pontosDeAtencao({ eventos, documentos, cronogramaHoje, pontosLevantados = [] }, h = hoje()) {
   const ev = Object.fromEntries(eventos.map((e) => [e.id, e]));
   const pontos = [];
+
+  // Levantados pela equipe (abertos, prioridade 70+): entram no topo, da maior prioridade para a menor
+  for (const p of pontosLevantados) {
+    const e = ev[p.evento_id];
+    if (!e) continue;
+    pontos.push({ ordem: -2000 - p.prioridade, tag: 'bad', selo: `☠ ${p.prioridade}`, texto: `${p.mensagem} · ${e.nome}`,
+      href: `pontos.html?id=${e.id}${p.planilha_item_id ? `&item=${p.planilha_item_id}` : ''}` });
+  }
 
   for (const d of documentos) {
     const e = ev[d.evento_id];
@@ -133,7 +141,9 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
     <section class="box" id="pontos">
       <h2>Pontos de atenção</h2>
       ${pontos.length
-        ? `<div class="atencao">${pontos.map((p) => `<div><span class="tag ${p.tag}">${esc(p.selo)}</span><span>${esc(p.texto)}</span></div>`).join('')}</div>`
+        ? `<div class="atencao">${pontos.map((p) => (p.href
+          ? `<a href="${p.href}" class="atencao-link"><span class="tag ${p.tag}">${esc(p.selo)}</span><span>${esc(p.texto)}</span></a>`
+          : `<div><span class="tag ${p.tag}">${esc(p.selo)}</span><span>${esc(p.texto)}</span></div>`)).join('')}</div>`
         : '<div class="vazio">Nada pedindo atenção agora.</div>'}
     </section>`;
 
