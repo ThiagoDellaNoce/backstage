@@ -78,6 +78,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   `--border-strong #434349`, `--primary #d1192e`, `--on-primary #fff`, `--secondary #ff4d4d`, `--link #ff9ca3`, `--active-bg #3a1216`.
 - Quarto tema **P&B** (preto e branco, 30/11/2026, `data-tema="pb"`): cinzas, `--primary #f2f2f2` com texto preto, links brancos sublinhados;
   ok/atenção/perigo continuam coloridos. Seletor de tema em grade 2×2.
+- Barras de rolagem finas nas cores do tema (`--border-strong`, `--muted` ao passar o mouse), em `base.css`.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —, Histórico — só planejamento) · Asana conectado · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
