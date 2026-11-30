@@ -70,7 +70,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     <div class="chips" id="filtros"></div>
     <div class="chips" id="filtros-sit"></div>
     <section class="box" style="padding:8px">
-      <div class="tw" id="tabela"></div>
+      <div class="tw congela" id="tabela"></div>
     </section>
     <datalist id="lista-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
     <div class="muted" style="font-size:12px;line-height:1.6">

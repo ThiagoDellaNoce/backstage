@@ -172,6 +172,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
 **Na versão real (29/11/2026, `app/planilha.html?id=`):**
+- Cabeçalho da tabela congelado: a tabela rola dentro da caixa (altura da tela) e os títulos das colunas ficam fixos no topo (30/11/2026).
 - **Situação do valor** (coluna “Situação”, substitui “Contrato”): Sem valor → **Estimado** (liberado para negociar) →
   **Orçado** (esperando aprovação) → **Aprovado** (fechado/contratado) · **Cancelado**. Destaque na linha: faixa amarela (estimado),
   lilás com fundo realçado (orçado), verde (aprovado); cancelado fica escurecido e riscado e **não soma em lugar nenhum**.
