@@ -9,6 +9,7 @@ const MENU = [
   { id: 'painel', nome: 'Painel', href: 'painel.html' },
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },
   { id: 'tarefas', nome: 'Minhas tarefas', href: 'painel.html#tarefas' },
+  { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
@@ -70,7 +71,7 @@ export function montarLayout(usuario, ativo, noEvento) {
           : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
-  nav.innerHTML = '<div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Recarregar os dados desta tela">↻ Atualizar</button>' + MENU.filter((m) => !m.papel || m.papel === usuario.papel).map((m) => {
+  nav.innerHTML = '<div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Recarregar os dados desta tela">↻ Atualizar</button>' + MENU.filter((m) => (!m.papel || m.papel === usuario.papel) && (!m.admin || usuario.admin)).map((m) => {
     if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
     if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
     const on = m.id === ativo && !noEvento;

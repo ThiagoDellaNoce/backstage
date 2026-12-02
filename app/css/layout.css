@@ -591,3 +591,8 @@ dialog.gaveta::backdrop { background: rgba(0, 0, 0, .45); }
 .kanban .col-cab .feitas { font-weight: 400; font-size: 12px; }
 .side .atualizar { align-self: flex-start; margin: -4px 0 10px 10px; padding: 4px 10px; background: var(--surface-2); color: var(--muted-2); border: 1px solid var(--border); border-radius: 999px; font: 12px var(--font); cursor: pointer; }
 .side .atualizar:hover { color: var(--text); border-color: var(--border-strong); }
+#g-eventos .clicavel { cursor: pointer; border-radius: 6px; margin: -4px -6px; padding: 4px 6px; }
+#g-eventos .clicavel:hover, #g-eventos .clicavel:focus-visible { background: var(--surface-2); }
+.hist-graf + .hist-graf { margin-top: 16px; }
+.filtros .marcar { display: flex; gap: 6px; align-items: center; font-size: 13px; white-space: nowrap; color: var(--muted-2); }
+.filtros .marcar input { width: auto; height: auto; flex: none; margin: 0; }

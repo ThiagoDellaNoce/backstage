@@ -382,3 +382,44 @@ function formResposta(t, u, pode, v) {
   }
   return `<div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Concluir tarefa</button></div>`;
 }
+
+// ---------- Controle e desempenho (gestão e planejamento) ----------
+
+/** Situação da tarefa quanto ao prazo. Cores validadas para daltonismo (com legenda e números ao lado). */
+export const DESEMPENHO = {
+  no_prazo: { nome: 'Concluída no prazo', cor: '#2fa86a' },
+  com_atraso: { nome: 'Concluída com atraso', cor: '#c4892b' },
+  em_dia: { nome: 'Aberta no prazo', cor: '#9a66e0' },
+  atrasada: { nome: 'Aberta atrasada', cor: '#d4604f' },
+};
+export const DESEMPENHOS = Object.keys(DESEMPENHO);
+
+/** Data (AAAA-MM-DD) no fuso do navegador de um timestamp do banco. */
+export function diaLocal(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** no_prazo · com_atraso · em_dia · atrasada (cancelada = null, não conta). */
+export function desempenhoDe(t, h = hoje()) {
+  if (t.status === 'cancelada') return null;
+  if (t.status === 'concluida') return diaLocal(t.concluida_em) <= t.prazo ? 'no_prazo' : 'com_atraso';
+  return t.prazo < h ? 'atrasada' : 'em_dia';
+}
+
+/** Produtor a quem a tarefa conta: o responsável; Aprovar conta para quem aprovou (aberta: "gestao"). */
+export function produtorDe(t) {
+  if (t.tipo === 'aprovar') return t.status !== 'aberta' && t.concluida_por ? t.concluida_por : 'gestao';
+  return t.responsavel_id || '';
+}
+export function nomeProdutor(id, usuarios) {
+  if (id === 'gestao') return 'Gestão (aprovações)';
+  if (!id) return 'Sem responsável';
+  return usuarios.find((x) => x.id === id)?.nome || 'Usuário removido';
+}
+
+/** Abas das telas de gestão de tarefas. */
+export const htmlAbasControle = (ativa) => `<nav class="abas" aria-label="Controle de tarefas">
+  <a href="controle-tarefas.html"${ativa === 'lista' ? ' class="on" aria-current="page"' : ''}>Todas as tarefas</a>
+  <a href="desempenho.html"${ativa === 'desempenho' ? ' class="on" aria-current="page"' : ''}>Desempenho</a></nav>`;

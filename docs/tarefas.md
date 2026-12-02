@@ -63,7 +63,14 @@ Regras:
   Tarefa geral: concluir, editar, apagar.
 - **Contratado** nas telas que já existiam: planilha (selo, filtro, trava igual a Aprovado), Detalhe do item, memórias, Visão geral (conta como valor fechado), último valor orçado.
 - **Ajustes de 02/12/2026**: contagem de concluídas no filtro do Painel e em cada coluna do quadro (✓ n); grupos de evento em *Minhas tarefas* recolhem/abrem como gaveta (▸/▾, lembrado no navegador, + "Recolher todos"); botão **☠ Levantar ponto de atenção** no painel lateral da tarefa (cria o ponto no evento/item e registra na atividade); botão **↻ Atualizar** no menu lateral de todas as telas internas.
-- Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`; `PAGAMENTOS_URL` em `js/config.js`.
+- **Controle de tarefas** (`controle-tarefas.html`, só gestão e planejamento, item próprio no menu): todas as tarefas de todos os eventos em gavetas por evento
+  (ou por produtor), filtros por produtor, etapa, evento, busca e eventos encerrados; chips Abertas · Atrasadas · Concluídas · Canceladas · Todas;
+  números do topo (abertas, atrasadas, concluídas e % no prazo nos últimos 30 dias).
+- **Desempenho** (`desempenho.html`, aba ao lado do Controle, só gestão e planejamento): período (pela criação da tarefa), evento e produtor;
+  barras empilhadas (concluída no prazo · com atraso · aberta no prazo · aberta atrasada) por evento, por produtor no evento (clique no evento) e por produtor no geral;
+  tempo médio para concluir. **No prazo** = concluídas até o prazo ÷ (concluídas + abertas atrasadas). Aprovação conta para quem aprovou; aberta fica em "Gestão (aprovações)".
+  Sem migration nova: usa `v_tarefas` (o RLS já mostra tudo para gestão e planejamento).
+- Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`, `controle-tarefas.html` + `js/controle-tarefas*.js`, `desempenho.html` + `js/desempenho*.js`; `PAGAMENTOS_URL` em `js/config.js`.
 - Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
 
 ## Próximos passos
