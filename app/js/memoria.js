@@ -49,7 +49,7 @@ async function carregar() {
   return {
     evento: ev.data, abas: abasDoEvento(ativos), ativos, tipo, cfg,
     itensPlanilha: itens.data, itemId, linhas, setores: set.data, fornecedores, extra,
-    somenteLeitura: ['aprovado', 'contratado', 'pagamento_solicitado'].includes(item?.situacao) && !usuario.admin,
+    somenteLeitura: ['aprovado', 'contratado', 'pagamento_solicitado', 'concluido'].includes(item?.situacao) && !usuario.admin,
   };
 }
 

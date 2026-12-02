@@ -125,6 +125,24 @@ UPDATE planilha_itens SET situacao='pagamento_solicitado' WHERE id=(SELECT max(i
 SELECT 'T21 planilha → Pagamento solicitado conclui a tarefa' AS teste,
        string_agg(tipo || ':' || status, ', ' ORDER BY id) AS r FROM tarefas WHERE planilha_item_id=(SELECT max(id) FROM planilha_itens);
 
+-- Concluído: só depois de Pagamento solicitado (para quem não é gestor/planejamento); não abre tarefa nova
+INSERT INTO planilha_itens (evento_id, catalogo_item_id, responsavel_id, quantidade, valor_unitario, situacao)
+  SELECT 1, id, '00000000-0000-0000-0000-000000000002', 1, 500, 'sem_valor' FROM catalogo_itens WHERE nome='Brigadistas';
+UPDATE planilha_itens SET situacao='orcado' WHERE id=(SELECT max(id) FROM planilha_itens);
+UPDATE planilha_itens SET situacao='aprovado' WHERE id=(SELECT max(id) FROM planilha_itens);
+UPDATE planilha_itens SET situacao='contratado' WHERE id=(SELECT max(id) FROM planilha_itens);
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT 'T22 Diego não conclui item só contratado' AS teste,
+       t_bloqueia($$UPDATE planilha_itens SET situacao='concluido' WHERE id=(SELECT max(id) FROM planilha_itens)$$) AS r;
+UPDATE planilha_itens SET situacao='pagamento_solicitado' WHERE id=(SELECT max(id) - 1 FROM planilha_itens);
+UPDATE planilha_itens SET situacao='concluido' WHERE id=(SELECT max(id) - 1 FROM planilha_itens);
+SELECT 'T23 Diego conclui item com pagamento solicitado; nenhuma tarefa nova' AS teste,
+       (SELECT situacao::TEXT FROM planilha_itens WHERE id=(SELECT max(id) - 1 FROM planilha_itens)) || ' · ' ||
+       string_agg(tipo || ':' || status, ', ' ORDER BY id) AS r FROM tarefas WHERE planilha_item_id=(SELECT max(id) - 1 FROM planilha_itens);
+SELECT 'T24 Diego não muda valor de item concluído' AS teste,
+       t_bloqueia($$UPDATE planilha_itens SET valor_unitario=1 WHERE id=(SELECT max(id) - 1 FROM planilha_itens)$$) AS r;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+
 -- Apagar o evento leva as tarefas junto
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 DELETE FROM eventos WHERE id = 1;

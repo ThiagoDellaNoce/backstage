@@ -262,6 +262,7 @@ table.planilha tr.sit-estimado td:first-child { border-left-color: var(--warn); 
 table.planilha tr.sit-orcado td { background: rgba(210, 180, 245, .07); }
 table.planilha tr.sit-orcado td:first-child { border-left-color: var(--link); }
 table.planilha tr.sit-aprovado td:first-child, table.planilha tr.sit-contratado td:first-child, table.planilha tr.sit-pagamento_solicitado td:first-child { border-left-color: var(--ok); }
+table.planilha tr.sit-concluido td:first-child { border-left-color: var(--muted-2); }
 table.planilha tr.sit-cancelado td { background: rgba(0, 0, 0, .35); color: var(--muted); }
 table.planilha tr.sit-cancelado td:first-child { border-left-color: #000; }
 table.planilha tr.sit-cancelado td b, table.planilha tr.sit-cancelado [data-total] b { text-decoration: line-through; color: var(--muted); }
@@ -272,14 +273,15 @@ table.planilha tr.sit-cancelado .cel { color: var(--muted); }
 .selo-sit.sit-aprovado { background: rgba(127, 224, 166, .14); color: var(--ok); }
 .selo-sit.sit-contratado { background: var(--ok); color: #0d1a12; }
 .selo-sit.sit-pagamento_solicitado { background: var(--link); color: #1a1022; }
+.selo-sit.sit-concluido { background: var(--border-strong); color: var(--text); }
 button.btn-aprovar { cursor: pointer; background: var(--primary); color: var(--on-primary); }
 button.btn-aprovar:hover { filter: brightness(1.15); }
-.sel-sit.sit-estimado { color: var(--warn); } .sel-sit.sit-orcado { color: var(--link); } .sel-sit.sit-aprovado, .sel-sit.sit-contratado { color: var(--ok); } .sel-sit.sit-pagamento_solicitado { color: var(--link); } .sel-sit.sit-cancelado { color: var(--muted); }
+.sel-sit.sit-estimado { color: var(--warn); } .sel-sit.sit-orcado { color: var(--link); } .sel-sit.sit-aprovado, .sel-sit.sit-contratado { color: var(--ok); } .sel-sit.sit-pagamento_solicitado { color: var(--link); } .sel-sit.sit-concluido { color: var(--muted-2); } .sel-sit.sit-cancelado { color: var(--muted); }
 .alerta-contrato { margin-top: 4px; font-size: 11px; color: var(--warn); white-space: normal; }
 .link-off { text-decoration: underline dotted; cursor: not-allowed; color: var(--muted-2); }
 td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; font-size: 11px; }
 .chip-sit.sit-estimado { border-color: rgba(245, 194, 107, .5); } .chip-sit.sit-orcado { border-color: rgba(210, 180, 245, .5); }
-.chip-sit.sit-aprovado, .chip-sit.sit-contratado, .chip-sit.sit-pagamento_solicitado { border-color: rgba(127, 224, 166, .5); } .chip-sit.sit-cancelado { border-color: var(--border); color: var(--muted-2); }
+.chip-sit.sit-aprovado, .chip-sit.sit-contratado, .chip-sit.sit-pagamento_solicitado, .chip-sit.sit-concluido { border-color: rgba(127, 224, 166, .5); } .chip-sit.sit-cancelado { border-color: var(--border); color: var(--muted-2); }
 .leg { display: inline-block; padding-left: 8px; margin-right: 12px; border-left: 4px solid var(--border); }
 .leg.sit-estimado { border-color: var(--warn); } .leg.sit-orcado { border-color: var(--link); } .leg.sit-aprovado { border-color: var(--ok); } .leg.sit-cancelado { border-color: #000; }
 .kpi-sit { text-decoration: none; color: var(--text); border-top: 3px solid var(--border-strong); }

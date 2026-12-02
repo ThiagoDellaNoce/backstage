@@ -42,6 +42,7 @@ const FILTROS_SIT = [
   { id: 'aprovado', nome: 'Aprovados' },
   { id: 'contratado', nome: 'Contratados' },
   { id: 'pagamento_solicitado', nome: 'Pagamento solicitado' },
+  { id: 'concluido', nome: 'Concluídos' },
   { id: 'cancelado', nome: 'Cancelados' },
 ];
 
@@ -132,6 +133,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     if (i.situacao === 'aprovado') return '<span class="selo-sit sit-aprovado">Aprovado</span>';
     if (i.situacao === 'contratado') return '<span class="selo-sit sit-contratado">Contratado</span>';
     if (i.situacao === 'pagamento_solicitado') return '<span class="selo-sit sit-pagamento_solicitado">Pagamento solicitado</span>';
+    if (i.situacao === 'concluido') return '<span class="selo-sit sit-concluido">✓ Concluído</span>';
     return '';
   }
 

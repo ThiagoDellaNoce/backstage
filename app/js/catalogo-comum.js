@@ -73,7 +73,7 @@ export function textoUltimo(u, item, curto = false) {
     valor = curto ? `${porUn} (total ${brl.format(total)})` : `${porUn}`;
     conta = curto ? '' : ` (total ${brl.format(total)} ÷ ${numBr(qtdFinal)} ${item.unidade})`;
   } else valor = brl.format(total);
-  const sit = ['aprovado', 'contratado', 'pagamento_solicitado'].includes(u.situacao) ? 'fechado' : 'orçado';
+  const sit = ['aprovado', 'contratado', 'pagamento_solicitado', 'concluido'].includes(u.situacao) ? 'fechado' : 'orçado';
   if (curto) return `Último ${sit}: ${valor} · ${u.evento_nome}`;
   return `Último ${sit}: ${valor}${conta} · ${u.evento_nome}${u.data_evento ? ` (${dataBr(u.data_evento)})` : ''}${u.fornecedor_nome ? ` · ${u.fornecedor_nome}` : ''}`;
 }

@@ -35,6 +35,7 @@ Regras:
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 7. Nova situação **Pagamento solicitado** depois de Contratado: preenchida quando a tarefa Pagamento é concluída (ou mudando na planilha, o que conclui a tarefa). Mesma trava do Aprovado; conta como valor fechado.
+8. Nova situação **Concluído** depois de Pagamento solicitado (02/12/2026): marcada na planilha, fecha o item de vez; não gera tarefa.
 
 ## Banco (migrations 14, 15 e 16, aplicadas no Supabase em 02/12/2026)
 
@@ -50,7 +51,8 @@ Regras:
   - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
 - `20261202020000_tarefas_permissoes.sql`: tira da API a função interna `fn_tarefas_sync` e deixa `fn_tarefa_responder` só para quem fez login.
 - `20261202030000_situacao_pagamento_solicitado.sql` (17, sozinha) e `20261202040000_pagamento_solicitado.sql` (18): situação Pagamento solicitado; só item Contratado pode passar para ela; concluir Pagamento leva o item para lá; mudar na planilha conclui a tarefa. Aplicadas no Supabase em 02/12/2026.
-- Teste: `supabase/tests/tarefas.sql` (21 casos, todos passando em Postgres local).
+- `20261202050000_situacao_concluido.sql` (19, sozinha) e `20261202060000_concluido.sql` (20): situação **Concluído**, a última, depois de Pagamento solicitado. Marcada na planilha (não nasce tarefa); só item com pagamento solicitado pode ser concluído (gestor/planejamento podem tudo); mesma trava do Aprovado; se a tarefa Pagamento ainda estiver aberta, é dada como feita. **Ainda não aplicadas.**
+- Teste: `supabase/tests/tarefas.sql` (24 casos, todos passando em Postgres local).
 
 ## Telas (branch tarefas)
 

@@ -30,8 +30,8 @@ export function desenharItem(main, usuario, dados, acoes) {
   const memNome = MEMORIAS[item.tipo_memoria];
 
   function seloSituacao(i) {
-    const cls = { estimado: 'sit-estimado', orcado: 'sit-orcado', aprovado: 'sit-aprovado', contratado: 'sit-contratado', pagamento_solicitado: 'sit-pagamento_solicitado', cancelado: 'sit-cancelado' }[i.situacao];
-    const txt = { estimado: 'Liberado para negociar', orcado: 'Esperando aprovação', aprovado: 'Aprovado', contratado: 'Contratado', pagamento_solicitado: 'Pagamento solicitado', cancelado: 'Cancelado' }[i.situacao];
+    const cls = { estimado: 'sit-estimado', orcado: 'sit-orcado', aprovado: 'sit-aprovado', contratado: 'sit-contratado', pagamento_solicitado: 'sit-pagamento_solicitado', concluido: 'sit-concluido', cancelado: 'sit-cancelado' }[i.situacao];
+    const txt = { estimado: 'Liberado para negociar', orcado: 'Esperando aprovação', aprovado: 'Aprovado', contratado: 'Contratado', pagamento_solicitado: 'Pagamento solicitado', concluido: 'Concluído', cancelado: 'Cancelado' }[i.situacao];
     return cls ? `<span class="selo-sit ${cls}">${txt}</span>` : '';
   }
 
