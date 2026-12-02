@@ -5,6 +5,7 @@ import { montarLayout } from './layout.js';
 import { hoje } from './util.js';
 import { desenharPainel } from './painel-view.js';
 import { editarFrases } from './frases.js';
+import { montarMinhasTarefas } from './painel-tarefas.js';
 
 const usuario = await exigirLogin();
 const main = montarLayout(usuario, 'painel');
@@ -55,7 +56,12 @@ async function carregar() {
 }
 
 try {
-  desenharPainel(main, usuario, await carregar(), hoje(), { editarFrases: () => editarFrases(usuario) });
+  const dados = await carregar();
+  desenharPainel(main, usuario, dados, hoje(), { editarFrases: () => editarFrases(usuario) });
+  const usu = await supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome');
+  const sec = main.querySelector('#tarefas');
+  const tarefasPronto = montarMinhasTarefas(sec, usuario, { eventos: dados.eventos, usuarios: usu.data || [] });
+  if (location.hash === '#tarefas') tarefasPronto.then(() => sec.scrollIntoView());
 } catch (e) {
   console.error(e);
   main.innerHTML = '<div class="msg msg-erro">Não foi possível carregar o painel. Recarregue a página em instantes.</div>';

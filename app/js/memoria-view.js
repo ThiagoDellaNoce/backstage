@@ -3,7 +3,7 @@ import { esc, brl, numBr, dinBr, lerNumero } from './util.js';
 import { htmlAbas } from './layout.js';
 
 const semAcento = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
-const SITUACAO_TXT = { sem_valor: 'Sem valor', estimado: 'Estimado', orcado: 'Orçado', aprovado: 'Aprovado', cancelado: 'Cancelado' };
+const SITUACAO_TXT = { sem_valor: 'Sem valor', estimado: 'Estimado', orcado: 'Orçado', aprovado: 'Aprovado', contratado: 'Contratado', cancelado: 'Cancelado' };
 
 /**
  * @param dados { evento, abas, tipo, cfg, itensPlanilha: [{id, item_nome, situacao}], itemId, linhas, setores, somenteLeitura }

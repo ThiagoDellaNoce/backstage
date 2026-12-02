@@ -32,6 +32,9 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   11. `supabase/migrations/20261130040000_catalogo_ordem.sql`
   12. `supabase/migrations/20261130050000_ultimo_valor_unidade.sql`
   13. `supabase/migrations/20261130060000_pontos_atencao.sql`
+  14. `supabase/migrations/20261202000000_situacao_contratado.sql` (rode sozinha e só depois a 15)
+  15. `supabase/migrations/20261202010000_tarefas.sql`
+  16. `supabase/migrations/20261202020000_tarefas_permissoes.sql`
   14. `supabase/seed.sql`
   15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.

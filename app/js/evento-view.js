@@ -1,5 +1,5 @@
 // Visão geral do evento (sem acesso ao banco: recebe dados e ações).
-import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, STATUS_EVENTO, FASE, PERIODO, PAPEL } from './util.js';
+import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO } from './util.js';
 import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
 
@@ -21,7 +21,7 @@ export function somasPorSituacao(itens) {
     s.itens++; s.total += v; s.estimado += v;
     if (i.situacao === 'estimado') s.nEstimado++;
     if (i.situacao === 'orcado') { s.orcado += v; s.nOrcado++; }
-    if (i.situacao === 'aprovado') {
+    if (FECHADO.has(i.situacao)) {
       s.aprovado += v; s.nAprovado++;
       if (i.valor_estimado != null) { s.estimadoDosAprovados += Number(i.valor_estimado); s.aprovadosComEstimativa += v; }
     }
@@ -91,7 +91,7 @@ export function porResponsavel(planilha, usuarios) {
     }
     const r = m.get(k), v = Number(i.valor_total) || 0;
     r.itens++; r.total += v;
-    if (i.situacao === 'aprovado') { r.aprovado += v; r.nAprovado++; }
+    if (FECHADO.has(i.situacao)) { r.aprovado += v; r.nAprovado++; }
     else if (i.situacao === 'orcado') { r.orcado += v; r.nOrcado++; }
     else { r.estimado += v; if (i.situacao === 'estimado') r.nEstimado++; }
   }

@@ -1,0 +1,71 @@
+# Módulo de Tarefas (substitui o Asana)
+
+Branch `tarefas` (só junta na main com aprovação do Della).
+Wireframe: https://claude.ai/artifact/95Y6BWBMPPJgzkP5VN4ZKQ
+
+## Ideia
+
+- Painel ganha o card **Minhas tarefas**, agrupado por evento (estilo Asana). Menu lateral: "Minhas tarefas" com contador; o Asana sai.
+- Evento ganha a aba **Tarefas** (colunas Negociar · Aprovar · Contratar · Pagamento · Geral).
+- **Tarefas manuais**: gestor, planejamento e produtores criam (título, responsável, prazo, evento, item opcional). Sem efeito na planilha.
+- **Tarefas automáticas**: nascem da Planilha de trabalho e andam junto com a situação do item.
+
+## Ciclo automático do item
+
+| Etapa | Nasce quando | Para quem | Concluir faz |
+|---|---|---|---|
+| 1 Negociar — "Negocie o item [X] no evento [Y]" | item criado ou ganha Resp., situação Sem valor/Estimado | Resp. do item; **sem Resp. → quem criou o item** | fornecedor + valor → item vira **Orçado** |
+| 2 Aprovar — "Aprove o item [X] no evento [Y]" | item vira Orçado | **todos com papel gestor ou planejamento** (qualquer um aprova) | Aprovar → **Aprovado**; Devolver (com motivo) → Estimado e reabre Negociar; Cancelar o item |
+| 3 Contratar — "Contrate o item [X] no evento [Y]" | item vira Aprovado | Resp. do item | item vira **Contratado** |
+| 4 Pagamento — "Gere a solicitação de pagamento do item [X] no evento [Y]" | Contratar concluída | Resp. do item | só marca como feita. Fim do ciclo |
+
+Regras:
+
+- Mão dupla: responder a tarefa muda a planilha; mudar a situação na planilha conclui a tarefa e abre a próxima.
+- Mudou o item (descritivo, qtd, valor, fornecedor): título e descrição da tarefa aberta se atualizam. Trocou o Resp.: a tarefa passa para a nova pessoa.
+- Voltou a situação: fecha a tarefa atual e reabre a da etapa certa. Cancelado ou item removido: tarefas abertas canceladas.
+- Nunca duas tarefas automáticas abertas para o mesmo item. Tudo vai para a atividade da tarefa.
+
+## Decisões (02/12/2026)
+
+1. Aprovação aberta a qualquer um com papel **gestor ou planejamento** (não só o criador do evento).
+2. **Prazo padrão: 3 dias** após a criação; pode ser editado depois.
+3. Nova situação **Contratado**: Sem valor → Estimado → Orçado → Aprovado → Contratado · Cancelado.
+4. Acima de R$ 2.000: aviso em destaque de que o contrato é importante, mas **não trava** a conclusão de Contratar.
+5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
+6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
+
+## Banco (migrations 14, 15 e 16, aplicadas no Supabase em 02/12/2026)
+
+- `20261202000000_situacao_contratado.sql`: `contratado` entra em `situacao_valor` depois de `aprovado` (arquivo separado: o Postgres só usa valor novo de enum depois do commit).
+- `20261202010000_tarefas.sql`:
+  - `planilha_itens.criado_por` (itens antigos: pelo histórico ou quem criou o evento).
+  - Contratado tem a mesma trava do Aprovado; o produtor pode passar Aprovado ↔ Contratado; Último valor orçado inclui contratados.
+  - Tabelas `tarefas` (tipo manual/negociar/aprovar/contratar/pagamento; status aberta/concluida/cancelada; prazo padrão hoje + 3, horário de Brasília) e `tarefas_atividade` (comentários + registros do sistema).
+  - Gatilho na planilha (`fn_tarefas_sync`) abre/fecha as automáticas; registra na atividade quando o item muda. Uma automática aberta por item, no máximo.
+  - `fn_tarefa_responder(tarefa, acao, motivo)`: `concluir` · `devolver` (Aprovar, motivo obrigatório) · `cancelar_item` (Aprovar). Respeita as travas da planilha.
+  - Visão `v_tarefas`: título montado na hora ("Negocie o item X no evento Y"), atrasada, dados atuais do item (qtd, valor, estimado, fornecedor), nº de comentários.
+  - RLS: vê quem está no evento (admin vê tudo); tarefa sem evento: quem criou, o responsável e admin. Automática: a pessoa só muda prazo e comenta. Manual: quem criou, o responsável ou admin alteram; apagar só quem criou ou admin.
+  - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
+- `20261202020000_tarefas_permissoes.sql`: tira da API a função interna `fn_tarefas_sync` e deixa `fn_tarefa_responder` só para quem fez login.
+- Teste: `supabase/tests/tarefas.sql` (20 casos, todos passando em Postgres local).
+
+## Telas (branch tarefas)
+
+- **Painel**: seção *Minhas tarefas* logo abaixo dos cartões, agrupada por evento; filtros Abertas · Atrasadas · Para hoje · Que eu criei · Concluídas (30 dias); "+ Nova tarefa". Gestor/planejamento veem também as aprovações abertas (Gestão).
+- **Menu lateral**: "Minhas tarefas" (leva ao Painel) com o número de tarefas abertas. O item "Asana em breve" saiu.
+- **Aba Tarefas do evento** (`tarefas.html?id=`, fixa, depois de Pontos de atenção): quadro Negociar · Aprovar · Contratar · Pagamento · Geral, filtro por responsável (e Gestão), "Ver lista" com concluídas.
+- **Painel lateral da tarefa** (abre à direita, nas duas telas): responsável, prazo editável, evento, item, descrição montada da planilha, resposta da etapa
+  (Negociar: fornecedor + valor unitário ou link para a memória; Aprovar: estimado × orçado, Aprovar / Devolver com motivo / Cancelar o item;
+  Contratar: aviso de contrato acima de R$ 2.000 sem travar; Pagamento: link para o sistema de pagamentos da EXP e "Solicitação feita"), atividade e comentários.
+  Tarefa geral: concluir, editar, apagar.
+- **Contratado** nas telas que já existiam: planilha (selo, filtro, trava igual a Aprovado), Detalhe do item, memórias, Visão geral (conta como valor fechado), último valor orçado.
+- Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`; `PAGAMENTOS_URL` em `js/config.js`.
+- Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
+
+## Próximos passos
+
+- Della revisa o wireframe.
+- Selo da tarefa aberta em cada item da Planilha e histórico das 4 etapas no Detalhe do item.
+- Histórico: nomes das tabelas de tarefas.
+- Juntar a branch na main e publicar (quando o Della aprovar).
