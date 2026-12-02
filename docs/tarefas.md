@@ -35,8 +35,23 @@ Regras:
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 
+## Banco (migrations 14 e 15, branch tarefas, ainda não aplicadas no Supabase)
+
+- `20261202000000_situacao_contratado.sql`: `contratado` entra em `situacao_valor` depois de `aprovado` (arquivo separado: o Postgres só usa valor novo de enum depois do commit).
+- `20261202010000_tarefas.sql`:
+  - `planilha_itens.criado_por` (itens antigos: pelo histórico ou quem criou o evento).
+  - Contratado tem a mesma trava do Aprovado; o produtor pode passar Aprovado ↔ Contratado; Último valor orçado inclui contratados.
+  - Tabelas `tarefas` (tipo manual/negociar/aprovar/contratar/pagamento; status aberta/concluida/cancelada; prazo padrão hoje + 3, horário de Brasília) e `tarefas_atividade` (comentários + registros do sistema).
+  - Gatilho na planilha (`fn_tarefas_sync`) abre/fecha as automáticas; registra na atividade quando o item muda. Uma automática aberta por item, no máximo.
+  - `fn_tarefa_responder(tarefa, acao, motivo)`: `concluir` · `devolver` (Aprovar, motivo obrigatório) · `cancelar_item` (Aprovar). Respeita as travas da planilha.
+  - Visão `v_tarefas`: título montado na hora ("Negocie o item X no evento Y"), atrasada, dados atuais do item (qtd, valor, estimado, fornecedor), nº de comentários.
+  - RLS: vê quem está no evento (admin vê tudo); tarefa sem evento: quem criou, o responsável e admin. Automática: a pessoa só muda prazo e comenta. Manual: quem criou, o responsável ou admin alteram; apagar só quem criou ou admin.
+  - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
+- Teste: `supabase/tests/tarefas.sql` (20 casos, todos passando em Postgres local).
+
 ## Próximos passos
 
 - Della revisa o wireframe.
-- Migration 14: tabelas de tarefas e comentários, `contratado` em `situacao_valor`, gatilhos ligando `planilha_itens` às tarefas, RLS.
+- Aplicar as migrations 14 e 15 no Supabase (com o Della).
+- Front: telas que mostram a situação passam a conhecer "Contratado" (planilha, detalhe do item, memória, Visão geral: Contratado conta como fechado).
 - Telas: card no Painel, painel lateral da tarefa, aba Tarefas do evento, selo da tarefa na Planilha.
