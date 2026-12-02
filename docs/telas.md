@@ -915,6 +915,8 @@ Arquivo: `app/novos-usuarios.html` (02/12/2026, migration 24). Menu **Controle g
 **Blocos:**
 - **Esperando liberação:** Nome (editável, vem do Google) · E-mail · Pediu em · Último login · Papel · Aceitar / Recusar. Aceitar exige o papel.
 - **Usuários com acesso:** trocar o papel na hora; "Revogar acesso" (pede confirmação). O próprio usuário não se revoga nem troca o próprio papel.
+- **Último acesso** (migration 25, tabela `usuario_acessos`): o sistema registra ao abrir uma tela (no máximo a cada 30 min por navegador; fora do Histórico).
+  Mostra "hoje 14:20", "ontem 09:10", "há 5 dias"; mais de 30 dias aparece a data em amarelo; passar o mouse mostra data, hora e nº de acessos.
 - **Acesso revogado:** "Devolver acesso" com o papel escolhido.
 - **Recusados:** quem recusou e quando; avisa se a pessoa tentou entrar de novo; pode aceitar depois.
 

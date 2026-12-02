@@ -58,3 +58,14 @@ SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 SELECT fn_aceitar_acesso('00000000-0000-0000-0000-000000000005','produtor_geral');
 SELECT 'P16 reativa como produtor geral' AS teste, papel || ' ' || ativo AS r FROM usuarios WHERE email='novo@exp.rec.br';
 SELECT 'P17 histórico registrou' AS teste, count(*)::text AS r FROM historico WHERE tabela = 'usuarios';
+-- Último acesso (migration 25)
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT fn_registrar_acesso();
+SELECT fn_registrar_acesso();
+SELECT 'U1 Diego não lê acessos' AS teste, count(*)::text AS r FROM usuario_acessos;
+SELECT 'U2 Diego não grava direto' AS teste, t_bloqueia($$INSERT INTO usuario_acessos (usuario_id) VALUES ('00000000-0000-0000-0000-000000000003')$$) AS r;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000006';
+SELECT fn_registrar_acesso();
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+SELECT 'U3 planejamento vê (sem cadastro não conta)' AS teste, string_agg(u.nome || ':' || a.acessos, ', ') AS r FROM usuario_acessos a JOIN usuarios u ON u.id = a.usuario_id;
+SELECT 'U4 histórico sem linhas de acesso' AS teste, count(*)::text AS r FROM historico WHERE tabela = 'usuario_acessos';

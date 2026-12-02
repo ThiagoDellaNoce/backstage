@@ -43,6 +43,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   22. `supabase/migrations/20261202080000_papel_produtor_logistica.sql` (rode sozinha e só depois a 23)
   23. `supabase/migrations/20261202090000_artistico_na_planilha.sql` (custos do artista viram itens da planilha, categoria Artístico)
   24. `supabase/migrations/20261202100000_pedidos_acesso.sql` (pedidos de acesso: Controle geral → Novos usuários)
+  25. `supabase/migrations/20261202110000_ultimo_acesso.sql` (último acesso dos usuários)
   14. `supabase/seed.sql`
   15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.

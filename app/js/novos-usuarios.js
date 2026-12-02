@@ -15,11 +15,24 @@ let dados = null;
 let aviso = null;
 
 async function carregar() {
-  const [ped, usu] = await Promise.all([
+  const [ped, usu, acs] = await Promise.all([
     supabase.from('acesso_pedidos').select('*').order('pedido_em', { ascending: false }),
     supabase.from('usuarios').select('id, nome, email, papel, ativo, criado_em').order('nome'),
+    supabase.from('usuario_acessos').select('usuario_id, ultimo_acesso, acessos'),
   ]);
-  return { pedidos: ok(ped), usuarios: ok(usu) };
+  const ac = acs.error ? [] : acs.data;   // sem a migration 25: sem último acesso
+  return { pedidos: ok(ped), usuarios: ok(usu), acessos: new Map(ac.map((a) => [a.usuario_id, a])) };
+}
+
+// "hoje 14:20", "ontem 09:10", "há 5 dias" (data e hora completas no title)
+function acessoDe(id) {
+  const a = dados.acessos.get(id);
+  if (!a) return '<span class="muted">nunca registrado</span>';
+  const d = new Date(a.ultimo_acesso), h = new Date(); h.setHours(0, 0, 0, 0);
+  const dia = Math.round((h - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const txt = dia <= 0 ? `hoje ${hora}` : dia === 1 ? `ontem ${hora}` : dia < 30 ? `há ${dia} dias` : d.toLocaleDateString('pt-BR');
+  return `<span title="${quando(a.ultimo_acesso)} · ${a.acessos} acesso(s) registrados"${dia >= 30 ? ' class="txt-warn"' : ''}>${txt}</span>`;
 }
 
 const nomeDe = (id) => dados.usuarios.find((u) => u.id === id)?.nome || '—';
@@ -47,15 +60,16 @@ function desenhar() {
         <td>${selPapel(p.id)}</td>
         <td class="nu-acoes"><button type="button" class="btn btn-primary" data-aceitar>Aceitar</button> <button type="button" class="btn" data-recusar>Recusar</button></td></tr>`).join('')}
       </tbody></table>`, 'Nenhum pedido esperando.')}
-    ${caixa('Usuários com acesso', ativos.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Desde</th><th></th></tr></thead><tbody>
+    ${caixa('Usuários com acesso', ativos.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Último acesso</th><th>Desde</th><th></th></tr></thead><tbody>
       ${ativos.map((u) => `<tr data-id="${u.id}">
         <td><b>${esc(u.nome)}</b>${u.id === usuario.id ? ' <span class="muted">(você)</span>' : ''}</td><td>${esc(u.email)}</td>
         <td>${u.id === usuario.id ? esc(PAPEL[u.papel] || u.papel) : selPapel(u.id, u.papel, ' data-trocar')}</td>
+        <td>${acessoDe(u.id)}</td>
         <td>${quando(u.criado_em)}</td>
         <td class="nu-acoes">${u.id === usuario.id ? '' : '<button type="button" class="btn nu-revogar" data-revogar>Revogar acesso</button>'}</td></tr>`).join('')}
       </tbody></table>`, 'Ninguém.')}
-    ${caixa('Acesso revogado', revog.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel ao voltar</th><th></th></tr></thead><tbody>
-      ${revog.map((u) => `<tr data-id="${u.id}"><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${selPapel(u.id, u.papel)}</td>
+    ${caixa('Acesso revogado', revog.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Último acesso</th><th>Papel ao voltar</th><th></th></tr></thead><tbody>
+      ${revog.map((u) => `<tr data-id="${u.id}"><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${acessoDe(u.id)}</td><td>${selPapel(u.id, u.papel)}</td>
         <td class="nu-acoes"><button type="button" class="btn" data-aceitar>Devolver acesso</button></td></tr>`).join('')}
       </tbody></table>`, 'Ninguém com acesso revogado.')}
     ${caixa('Recusados', recus.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Recusado em</th><th>Papel</th><th></th></tr></thead><tbody>
