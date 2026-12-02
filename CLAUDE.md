@@ -78,7 +78,9 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Terceiro tema **Vermelho** (preto e vermelho, 30/11/2026): `--bg #0b0b0c`, `--surface #161618`, `--surface-2 #1f1f22`, `--border #2c2c30`,
   `--border-strong #434349`, `--primary #d1192e`, `--on-primary #fff`, `--secondary #ff4d4d`, `--link #ff9ca3`, `--active-bg #3a1216`.
 - Quarto tema **P&B** (preto e branco, 30/11/2026, `data-tema="pb"`): cinzas, `--primary #f2f2f2` com texto preto, links brancos sublinhados;
-  ok/atenção/perigo continuam coloridos. Seletor de tema em grade 2×2.
+  ok/atenção/perigo continuam coloridos.
+- Quinto e sexto temas (02/12/2026): **Rosa** (`data-tema="rosa"`, `--primary #ffc5d3` com texto escuro `#2a0f18`, fundo escuro puxado para o rosa `#151013`)
+  e **Azul** (`data-tema="azul"`, `--primary #2f529e` com texto branco, links `#a9c2ff`, fundo `#0e1118`). Logos `logo-rosa.svg` e `logo-azul.svg`. Seletor de tema em grade 2×3.
 - Barras de rolagem finas nas cores do tema (`--border-strong`, `--muted` ao passar o mouse), em `base.css`.
 - **Marca** (30/11/2026, detalhes em `docs/marca.md`): logo "BACKSTAGE" montada com pedaços de fita gaffer, CK na fita da cor de destaque;
   mote "Do check ao evento."; ícone = check de fita. No app a logo vem de `--logo` (tokens.css, uma por tema, arquivos em `app/img/marca/`),

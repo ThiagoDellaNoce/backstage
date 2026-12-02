@@ -1,4 +1,4 @@
-/* Tokens dos temas. Roxo é o padrão; Verde, Vermelho (preto e vermelho) e P&B (preto e branco) via <html data-tema="…">. */
+/* Tokens dos temas. Roxo é o padrão; Verde, Vermelho (preto e vermelho), P&B (preto e branco), Rosa e Azul via <html data-tema="…">. */
 :root,
 html[data-tema="roxo"] {
   --bg: #121016;
@@ -75,3 +75,37 @@ html[data-tema="pb"] {
   --logo: url("../img/marca/logo-pb.svg");
 }
 html[data-tema="pb"] a { text-decoration-thickness: 1px; }
+
+/* Rosa (#ffc5d3): fundo escuro puxado para o rosa; botão rosa claro com texto escuro (contraste 13:1) */
+html[data-tema="rosa"] {
+  --bg: #151013;
+  --surface: #1f181c;
+  --surface-2: #2a2126;
+  --border: #3a2d34;
+  --border-strong: #54424c;
+  --muted: #9a8a92;
+  --muted-2: #c4b3bb;
+  --primary: #ffc5d3;
+  --on-primary: #2a0f18;
+  --secondary: #ff8fab;
+  --link: #ffc5d3;
+  --active-bg: #3d2731;
+  --logo: url("../img/marca/logo-rosa.svg");
+}
+
+/* Azul (#2f529e): fundo escuro puxado para o azul; botão azul com texto branco (contraste 7,6:1); links em azul claro */
+html[data-tema="azul"] {
+  --bg: #0e1118;
+  --surface: #161b26;
+  --surface-2: #1f2633;
+  --border: #2c3546;
+  --border-strong: #435069;
+  --muted: #8791a5;
+  --muted-2: #b0b8c8;
+  --primary: #2f529e;
+  --on-primary: #ffffff;
+  --secondary: #6f9cff;
+  --link: #a9c2ff;
+  --active-bg: #1d2c4d;
+  --logo: url("../img/marca/logo-azul.svg");
+}
