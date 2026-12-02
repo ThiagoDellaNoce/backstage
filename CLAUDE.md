@@ -89,6 +89,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
 - Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; anexos em breve).
+- Artístico: `artistico.html?id=&at=` (02/12/2026: atrações, cachê e alimentação, hospedagem com hotel do cadastro — hotel novo só gestor/planejamento —, roomlist estilo Excel com importar/exportar CSV, transporte por trecho; sem status de pagamento).
 - Cronograma: `cronograma.html?id=` (clique/arraste M→O→D, marcos, setores ↑↓, + Estrutura/+ Atividade, ▸ linhas da memória, imprimir).
 - Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` — **as 10 prontas**. Cada configuração diz as colunas
   (item/lista/texto/num/int/din/setor/fornecedor/calc…), a coluna que cria a linha (`chave`), regras automáticas e indicadores. Setor = lista do evento.

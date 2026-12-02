@@ -23,7 +23,7 @@ export const ABAS_EVENTO = [
   { codigo: 'tarefas', nome: 'Tarefas', href: 'tarefas.html', fixa: true },
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
-  { codigo: 'artistico', nome: 'Artístico', href: null },
+  { codigo: 'artistico', nome: 'Artístico', href: 'artistico.html' },
   { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
 ];
 

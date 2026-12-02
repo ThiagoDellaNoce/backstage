@@ -722,7 +722,16 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
-**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (cadastro de fornecedores em breve).
+**Na versão real (02/12/2026, `app/artistico.html?id=&at=`):**
+- Indicadores: Atrações · Custo do artístico (com total de cachês) · Hóspedes na roomlist · Trechos de transporte.
+- Lista de atrações à esquerda (ordem pelo horário do show); “+ Atração” e “✎ Editar” (nome, tipo, passagem de som, show, duração, contato e telefone da produção; Apagar leva custos, hospedagens, roomlist e trechos).
+- Passagem de som e show mostrados com data, hora e D-x; viram marcos no Cronograma (visão `v_cronograma_marcos`).
+- **Cachê e alimentação:** Tipo (Cachê, Alimentação, Outro) · Descrição · Qtd · Unitário · Total, com total geral. Sem status/parcelas (pagamentos fora do MVP).
+- **Hospedagem:** “+ Hotel” escolhe um hotel do cadastro; gestor/planejamento podem cadastrar um hotel novo ali mesmo (os demais pedem a eles). Clique na linha mostra a roomlist dela.
+- **Roomlist:** grade estilo Excel (Enter desce, última linha vazia inclui, colar várias linhas do Excel); “Importar lista” (colar Hóspede ⇥ Função ⇥ Tipo de quarto ⇥ Nº; aceita SGL/DBL/TPL); “Exportar p/ hotel” baixa um CSV que abre no Excel.
+- **Transporte:** “+ Trecho” sugere o próximo trecho que falta, o veículo e Evento como destino/origem; ordenado pela saída.
+
+**Memória Mobília — na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (cadastro de fornecedores em breve).
 
 **Pendências:**
 - Confirmar os tipos de atração (artístico, staff, fornecedor, esportivo).
