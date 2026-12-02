@@ -156,6 +156,9 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     const quem = resp ? (dados.usuarios.find((u) => u.id === resp.responsavel_id)?.nome
       ? `<b>${esc(dados.usuarios.find((u) => u.id === resp.responsavel_id).nome)}</b> (produtor de logística)` : '<b>Planejamento</b> (o evento não tem produtor de logística na equipe)') : '';
     const sit = (c) => (c.situacao === 'cancelado' ? '<span class="muted">—</span>'
+      : c.situacao === 'orcado' ? (usuario.admin
+        ? `<button type="button" class="selo-sit sit-orcado btn-aprovar" data-aprovar="${c.id}" title="Aprovar o valor negociado">✓ Aprovar</button>`
+        : '<span class="selo-sit sit-orcado" title="Esperando aprovação do gestor/planejamento">Aguardando aprovação</span>')
       : `<span class="selo-sit sit-${c.situacao}">${esc(SITUACAO[c.situacao]?.nome || c.situacao)}</span>`);
     return `<section class="box">
       <div class="cab-box"><h3>Custos do artista</h3><a class="muted" style="font-size:12px" href="planilha.html?id=${evento.id}">Na Planilha de trabalho (categoria Artístico) ↗</a></div>
@@ -547,7 +550,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   // ---------- eventos da tela ----------
   main.addEventListener('click', async (e) => {
     const a = atual();
-    const b = e.target.closest('[data-ver], [data-copiar-lineup], [data-imprimir], .art-lista [data-at], [data-nova-atracao], [data-editar-atracao], [data-nec], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
+    const b = e.target.closest('[data-ver], [data-copiar-lineup], [data-imprimir], .art-lista [data-at], [data-nova-atracao], [data-editar-atracao], [data-nec], [data-aprovar], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
     if (!b) return;
     const d = b.dataset;
     if (d.ver) { ver = d.ver; localStorage.setItem('backstage-artistico-ver', ver); desenhar(); }
@@ -556,6 +559,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     else if (d.at) { atSel = Number(d.at); hospSel = null; desenhar(); }
     else if ('novaAtracao' in d) novaAtracao();
     else if ('editarAtracao' in d) editarAtracao(a);
+    else if (d.aprovar) { const c = dados.custos.find((x) => x.id === Number(d.aprovar)); b.disabled = true; salvarCusto(c, { situacao: 'aprovado' }, `${c.item_nome} aprovado: ${brl.format(Number(c.valor_total) || 0)}.`); }
     else if (d.nec) necessario(dados.custos.find((c) => c.id === Number(d.nec)));
     else if (d.custo && b.classList.contains('clicavel')) custo(dados.custos.find((c) => c.id === Number(d.custo)));
     else if ('novaHosp' in d) hospedagem(a);

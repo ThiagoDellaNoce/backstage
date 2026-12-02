@@ -730,7 +730,7 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
 - Passagem de som e show mostrados com data, hora e D-x; viram marcos no Cronograma (visão `v_cronograma_marcos`).
 - **Custos do artista (02/12/2026, migration 23):** os 6 itens da atração na planilha (categoria Artístico): Item · Necessário? · Fornecedor · Qtd · Diárias · Unitário · Total · Situação.
   Botão **Necessário / Não necessário** (não necessário = Cancelado na planilha). Clique na linha edita fornecedor, quantidade, diárias, unitário e situação
-  (membro não escolhe Aprovado em diante; item fechado só gestor/planejamento). Valor > 0 num item Sem valor vira Estimado. Mostra quem recebe as tarefas
+  (membro não escolhe Aprovado em diante; item fechado só gestor/planejamento). Valor > 0 num item Sem valor vira Estimado. Item Orçado mostra **✓ Aprovar** para gestor/planejamento (igual à planilha; os demais veem "Aguardando aprovação"). Mostra quem recebe as tarefas
   (produtor de logística ou Planejamento). Tudo anda junto com a planilha e as tarefas.
 - **Hospedagem:** “+ Hotel” escolhe um hotel do cadastro; gestor/planejamento podem cadastrar um hotel novo ali mesmo (os demais pedem a eles). Clique na linha mostra a roomlist dela.
 - **Roomlist:** grade estilo Excel (Enter desce, última linha vazia inclui, colar várias linhas do Excel); “Importar lista” (colar Hóspede ⇥ Função ⇥ Tipo de quarto ⇥ Nº; aceita SGL/DBL/TPL); “Exportar p/ hotel” baixa um CSV que abre no Excel.
