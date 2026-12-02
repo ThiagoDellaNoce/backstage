@@ -1,4 +1,5 @@
-/* Tokens dos temas. Roxo é o padrão; Verde, Vermelho (preto e vermelho), P&B (preto e branco), Rosa e Azul via <html data-tema="…">. */
+/* Tokens dos temas (nomes no seletor em js/tema.js). Roxo escuro é o padrão; os demais via <html data-tema="…">.
+   Temas claros (roxo-claro, rosa) também recebem data-modo="claro" (tema.js) para os ajustes no fim do arquivo. */
 :root,
 html[data-tema="roxo"] {
   --bg: #121016;
@@ -23,6 +24,28 @@ html[data-tema="roxo"] {
   --radius: 8px;
   --radius-lg: 12px;
   --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Roxo claro: mesma marca do Padrão em fundo claro. Botão roxo com texto branco (9:1); links roxo escuro (10:1). */
+html[data-tema="roxo-claro"] {
+  color-scheme: light;
+  --bg: #f6f3fa;
+  --surface: #ffffff;
+  --surface-2: #f0eaf7;
+  --border: #e3d9ef;
+  --border-strong: #c9b8de;
+  --text: #1f1828;
+  --muted: #6f6580;
+  --muted-2: #4c4260;
+  --primary: #6b3e92;
+  --on-primary: #ffffff;
+  --secondary: #d9481f;
+  --link: #5b2d86;
+  --active-bg: #ece1f8;
+  --ok: #1d7a45;
+  --warn: #9a5b00;
+  --danger: #c0392b;
+  --logo: url("../img/marca/logo-roxo-claro.svg");
 }
 
 html[data-tema="verde"] {
@@ -116,11 +139,11 @@ html[data-tema="azul"] {
   --logo: url("../img/marca/logo-azul.svg");
 }
 
-/* Ajustes do tema claro (Timeline) */
-html[data-tema="rosa"] a:hover, html[data-tema="rosa"] .btn-link:hover { color: var(--text); }
-html[data-tema="rosa"] .side { background: #fff7fa; }
-html[data-tema="rosa"] .selo-sit.sit-pagamento_solicitado { background: #e9d9ff; color: #3b1a66; }
-html[data-tema="rosa"] table.memoria td.bloq,
-html[data-tema="rosa"] .lu-faixa.fora { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0, 0, 0, .04) 6px 12px); }
-html[data-tema="rosa"] .legenda i.bloq { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(0, 0, 0, .15) 3px 6px); }
-html[data-tema="rosa"] .lu-faixa { border-top-color: rgba(0, 0, 0, .06); }
+/* Ajustes dos temas claros (Roxo light mode e Timeline): peças que só existiam no escuro */
+html[data-modo="claro"] a:hover, html[data-modo="claro"] .btn-link:hover { color: var(--text); }
+html[data-modo="claro"] .side { background: color-mix(in srgb, var(--bg) 50%, #fff); }
+html[data-modo="claro"] .selo-sit.sit-pagamento_solicitado { background: #e9d9ff; color: #3b1a66; }
+html[data-modo="claro"] table.memoria td.bloq,
+html[data-modo="claro"] .lu-faixa.fora { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0, 0, 0, .04) 6px 12px); }
+html[data-modo="claro"] .legenda i.bloq { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(0, 0, 0, .15) 3px 6px); }
+html[data-modo="claro"] .lu-faixa { border-top-color: rgba(0, 0, 0, .06); }
