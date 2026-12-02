@@ -76,20 +76,26 @@ html[data-tema="pb"] {
 }
 html[data-tema="pb"] a { text-decoration-thickness: 1px; }
 
-/* Rosa (#ffc5d3): fundo escuro puxado para o rosa; botão rosa claro com texto escuro (contraste 13:1) */
+/* Timeline (rosa #ffc5d3): o único tema CLARO. Fundo rosa bem claro, cartões brancos, botão rosa com texto escuro (12:1).
+   Sinais (ok, atenção, perigo) em tons escuros para ler no fundo claro. Ajustes de peças que só existiam no escuro: fim deste arquivo. */
 html[data-tema="rosa"] {
-  --bg: #151013;
-  --surface: #1f181c;
-  --surface-2: #2a2126;
-  --border: #3a2d34;
-  --border-strong: #54424c;
-  --muted: #9a8a92;
-  --muted-2: #c4b3bb;
+  color-scheme: light;
+  --bg: #fdf3f6;
+  --surface: #ffffff;
+  --surface-2: #fbeaf0;
+  --border: #f1d5de;
+  --border-strong: #dcadbd;
+  --text: #2a1a20;
+  --muted: #7a6069;
+  --muted-2: #5a434c;
   --primary: #ffc5d3;
-  --on-primary: #2a0f18;
-  --secondary: #ff8fab;
-  --link: #ffc5d3;
-  --active-bg: #3d2731;
+  --on-primary: #3a1220;
+  --secondary: #d4466f;
+  --link: #a8264f;
+  --active-bg: #ffdbe5;
+  --ok: #1d7a45;
+  --warn: #9a5b00;
+  --danger: #c0392b;
   --logo: url("../img/marca/logo-rosa.svg");
 }
 
@@ -109,3 +115,12 @@ html[data-tema="azul"] {
   --active-bg: #1d2c4d;
   --logo: url("../img/marca/logo-azul.svg");
 }
+
+/* Ajustes do tema claro (Timeline) */
+html[data-tema="rosa"] a:hover, html[data-tema="rosa"] .btn-link:hover { color: var(--text); }
+html[data-tema="rosa"] .side { background: #fff7fa; }
+html[data-tema="rosa"] .selo-sit.sit-pagamento_solicitado { background: #e9d9ff; color: #3b1a66; }
+html[data-tema="rosa"] table.memoria td.bloq,
+html[data-tema="rosa"] .lu-faixa.fora { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0, 0, 0, .04) 6px 12px); }
+html[data-tema="rosa"] .legenda i.bloq { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(0, 0, 0, .15) 3px 6px); }
+html[data-tema="rosa"] .lu-faixa { border-top-color: rgba(0, 0, 0, .06); }

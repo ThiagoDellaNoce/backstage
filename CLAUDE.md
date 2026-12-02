@@ -45,7 +45,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Pagamentos | **Fora do MVP.** A EXP já tem um sistema de pagamentos em Apps Script. A aba aparece desabilitada ("em breve") e no fim dos menus. No banco há só `pagamento_ref_externa`. Tentativa de iframe foi descartada (exige `setXFrameOptionsMode(ALLOWALL)` e há problemas de login/cookie). |
 | Tarefas (no lugar do Asana) | Módulo próprio (02/12/2026, `docs/tarefas.md`): tarefas automáticas Negociar → Aprovar → Contratar → Pagamento ligadas à situação do item da planilha (novas situações **Contratado**, **Pagamento solicitado** e **Concluído**), mais tarefas manuais. Prazo padrão 3 dias; aprovação para qualquer gestor/planejamento; item sem Resp. → quem criou o item; contrato > R$ 2.000 avisa sem travar. Painel "Minhas tarefas", aba Tarefas do evento, painel lateral. Migrations 14–16. **Custos do artista** (migrations 22–23): cada atração gera 6 itens na categoria Artístico (Hotel, Van, Ônibus, Aérea, Cachê, Diária de alimentação), editados só na aba Artístico (travados na planilha), com as mesmas tarefas; responsável = **produtor de logística** da equipe (papel `produtor_logistica`), sem ele o grupo Planejamento; "Não necessário" = Cancelado. |
 | Layout | **Desktop primeiro**. Responsividade/celular fica para depois (o uso principal será celular, mas não agora). |
-| Visual | Dark mode. Fonte Inter. Dois temas selecionáveis (ver Design). |
+| Visual | Dark mode (exceto o tema Timeline, claro). Fonte Inter. Dois temas selecionáveis (ver Design). |
 | Datas | Evento tem **dia 0** (`data_evento`). Cronograma e prazos guardam **dia relativo** (D-x / D+x). Mudou a data do evento, tudo acompanha. Evento tem também **horário de início e de término** (`hora_inicio`, `hora_fim`, migration 21): termina em `data_fim` (ou dia 0) às `hora_fim`; se não passar do início, é no dia seguinte (22:00 às 08:00). `periodoEvento()`/`horarioEvento()` em `util.js`. |
 | Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a futura aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
 | Checklist de telas | Ao criar evento escolhe-se quais telas ele terá (`evento_modulos`). Desligar só esconde, não apaga. Visão geral e Planilha são fixas. |
@@ -79,7 +79,10 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   `--border-strong #434349`, `--primary #d1192e`, `--on-primary #fff`, `--secondary #ff4d4d`, `--link #ff9ca3`, `--active-bg #3a1216`.
 - Quarto tema **P&B** (preto e branco, 30/11/2026, `data-tema="pb"`): cinzas, `--primary #f2f2f2` com texto preto, links brancos sublinhados;
   ok/atenção/perigo continuam coloridos.
-- Quinto e sexto temas (02/12/2026): **Rosa** (`data-tema="rosa"`, `--primary #ffc5d3` com texto escuro `#2a0f18`, fundo escuro puxado para o rosa `#151013`)
+- **Nomes dos temas no seletor** (02/12/2026; os códigos `data-tema` não mudaram): roxo = **Padrão**, verde = **Palmeiras**, vermelho = **Flamengo**,
+  pb = **Corinthians**, rosa = **Timeline**, azul = **Cruzeiro**.
+- Quinto e sexto temas (02/12/2026): **Timeline** (`data-tema="rosa"`), o único **claro**: fundo `#fdf3f6`, cartões brancos, `--primary #ffc5d3` com texto `#3a1220`,
+  links `#a8264f`, ok/atenção/perigo em tons escuros; ajustes de peças só-escuro no fim de `tokens.css`; logo com fita escura e CK rosa `#f28daa`
   e **Azul** (`data-tema="azul"`, `--primary #2f529e` com texto branco, links `#a9c2ff`, fundo `#0e1118`). Logos `logo-rosa.svg` e `logo-azul.svg`. Seletor de tema em grade 2×3.
 - Barras de rolagem finas nas cores do tema (`--border-strong`, `--muted` ao passar o mouse), em `base.css`.
 - **Marca** (30/11/2026, detalhes em `docs/marca.md`): logo "BACKSTAGE" montada com pedaços de fita gaffer, CK na fita da cor de destaque;

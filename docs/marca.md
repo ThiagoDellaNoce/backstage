@@ -29,7 +29,7 @@ O **CK** sai na fita da cor de destaque: lido em voz alta, é o check do backsta
 - Arquivos em `app/img/marca/`: `logo-roxo.svg`, `logo-verde.svg`, `logo-vermelho.svg`, `logo-pb.svg`, `logo-rosa.svg`, `logo-azul.svg`, `favicon.svg`, `favicon.ico`,
   `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`.
 - A logo troca com o tema pela variável **`--logo`** em `css/tokens.css` (uma por tema). O CK usa a cor de destaque:
-  Roxo → laranja `#f1613a` · Verde → `#1db954` · Vermelho → `#ff4d4d` · P&B → branco (letras em cinza) · Rosa → `#ffc5d3` · Azul → `#2f529e`.
+  Roxo → laranja `#f1613a` · Verde → `#1db954` · Vermelho → `#ff4d4d` · P&B → branco (letras em cinza) · Timeline (rosa, fundo claro) → fita escura e CK `#f28daa` · Azul → `#2f529e`.
 - Menu lateral: `.side .marca` (layout.css) mostra a imagem; o texto "backstage" continua no HTML para leitores de tela.
 - Login: o `<h1>` usa a mesma imagem (login.css).
 - Todas as páginas têm `favicon.ico`, `favicon.svg` e `apple-touch-icon.png` no `<head>`. Página nova: copie essas 3 linhas.

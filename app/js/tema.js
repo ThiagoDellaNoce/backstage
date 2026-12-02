@@ -20,12 +20,12 @@
     w.setAttribute('role', 'group');
     w.setAttribute('aria-label', 'Tema');
     w.innerHTML = '<span>Tema</span><div>' +
-      '<button type="button" data-t="roxo"><i style="background:#6b3e92"></i>Roxo</button>' +
-      '<button type="button" data-t="verde"><i style="background:#1db954"></i>Verde</button>' +
-      '<button type="button" data-t="vermelho" title="Preto e vermelho"><i style="background:#d1192e"></i>Vermelho</button>' +
-      '<button type="button" data-t="pb" title="Preto e branco"><i style="background:#f2f2f2;box-shadow:inset 0 0 0 2px #000"></i>P&amp;B</button>' +
-      '<button type="button" data-t="rosa"><i style="background:#ffc5d3"></i>Rosa</button>' +
-      '<button type="button" data-t="azul"><i style="background:#2f529e"></i>Azul</button></div>';
+      '<button type="button" data-t="roxo" title="Roxo"><i style="background:#6b3e92"></i>Padrão</button>' +
+      '<button type="button" data-t="verde" title="Verde"><i style="background:#1db954"></i>Palmeiras</button>' +
+      '<button type="button" data-t="vermelho" title="Preto e vermelho"><i style="background:#d1192e"></i>Flamengo</button>' +
+      '<button type="button" data-t="pb" title="Preto e branco"><i style="background:#f2f2f2;box-shadow:inset 0 0 0 2px #000"></i>Corinthians</button>' +
+      '<button type="button" data-t="rosa" title="Rosa, fundo claro"><i style="background:#ffc5d3;box-shadow:inset 0 0 0 1px #d98ca0"></i>Timeline</button>' +
+      '<button type="button" data-t="azul" title="Azul"><i style="background:#2f529e"></i>Cruzeiro</button></div>';
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) { e.preventDefault(); set(b.dataset.t); }
