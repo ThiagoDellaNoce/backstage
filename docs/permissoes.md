@@ -57,3 +57,10 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 - **Registrar movimentos:** Qualquer usuário da empresa registra, edita ou apaga movimentos, mesmo fora da equipe do evento
 - **Permissões por função:** arquiteto, produtores e freelance têm as mesmas permissões.
 - **Apagar dentro do evento:** membros apagam documentos, atrações, linhas do cronograma e anexos.
+
+## Custos do artista (02/12/2026, migration 23)
+
+- Itens da categoria Artístico seguem as mesmas regras dos outros itens da planilha (trava de aprovado, aprovação só gestor/planejamento).
+  A trava "editar só na aba Artístico" é da tela; o banco não diferencia.
+- Papel novo **Produtor de logística** (`produtor_logistica`): membro comum; recebe as tarefas dos custos do artista no evento em que está na equipe.
+- Tarefas sem responsável de custo do artista: qualquer pessoa com papel planejamento vê e responde.

@@ -10,7 +10,7 @@ let main = montarLayout(usuario, 'eventos');
 const p = new URLSearchParams(location.search);
 const id = Number(p.get('id')), itemId = Number(p.get('item'));
 
-const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total';
+const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total, atracao_id';
 
 async function carregar() {
   const [ev, it] = await Promise.all([
@@ -61,6 +61,8 @@ try {
   const dados = id && itemId ? await carregar() : null;
   if (!dados) {
     main.innerHTML = `<div class="msg msg-info">Item não encontrado (pode ter sido tirado da planilha), ou você não está na equipe do evento. <a href="${id ? `planilha.html?id=${id}` : 'eventos.html'}">Voltar</a></div>`;
+  } else if (dados.item.atracao_id) {
+    location.replace(`artistico.html?id=${id}&at=${dados.item.atracao_id}`);   // custo do artista: só se edita no Artístico
   } else {
     document.title = `Backstage · ${dados.item.item_nome} · ${dados.evento.nome}`;
     main = montarLayout(usuario, 'eventos', { evento: dados.evento, abas: dados.abas, aba: 'planilha', memorias: dados.memorias });

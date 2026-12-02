@@ -36,6 +36,16 @@ Regras:
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 7. Nova situação **Pagamento solicitado** depois de Contratado: preenchida quando a tarefa Pagamento é concluída (ou mudando na planilha, o que conclui a tarefa). Mesma trava do Aprovado; conta como valor fechado.
 8. Nova situação **Concluído** depois de Pagamento solicitado (02/12/2026): marcada na planilha, fecha o item de vez; não gera tarefa.
+9. **Custos do artista na planilha** (02/12/2026, migrations 22 e 23): cada atração criada no Artístico gera 6 itens na categoria **Artístico**
+   (Hotel, Van, Ônibus, Aérea, Cachê, Diária de alimentação), com descritivo = nome da atração. A aba Artístico é a "memória" deles:
+   na planilha ficam travados (só leitura, link "♪ Artístico ↗"). Seguem o mesmo ciclo e geram as mesmas tarefas dos outros itens.
+   - Responsável: o **produtor de logística** da equipe do evento (papel novo `produtor_logistica`; se houver mais de um, o primeiro em ordem alfabética).
+     Sem ele, as tarefas ficam com o grupo **Planejamento** (sem responsável; todo mundo com papel planejamento vê em Minhas tarefas).
+     Quando alguém de logística entra na equipe, as tarefas abertas passam para ele; se sair, voltam para o Planejamento.
+   - "Aprovar" continua com gestão/planejamento.
+   - Item que o artista não usa: **Não necessário** na aba Artístico = situação Cancelado (tarefa fecha, valor não soma). Voltar para Necessário reabre (Estimado se tem valor, senão Sem valor).
+   - Na tarefa Negociar de um custo do artista também se informa **quantidade e diárias** (nascem em 0).
+   - Os antigos `atracao_custos` (cachê e alimentação) foram migrados para os itens Cachê e Diária de alimentação; a tabela fica sem uso.
 
 ## Banco (migrations 14, 15 e 16, aplicadas no Supabase em 02/12/2026)
 

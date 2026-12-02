@@ -91,7 +91,7 @@ export const PERIODO = { manha: 'manhã', tarde: 'tarde', noite: 'noite' };
 export const PAPEL = {
   gestor: 'Gestor', planejamento: 'Planejamento', arquiteto: 'Arquiteto',
   produtor_bar: 'Produtor de bar', produtor_palco: 'Produtor de palco',
-  produtor_geral: 'Produtor geral', freelance: 'Freelance',
+  produtor_geral: 'Produtor geral', produtor_logistica: 'Produtor de logística', freelance: 'Freelance',
 };
 
 /** Aviso de uma tela para a próxima (ex.: "Evento criado"). */

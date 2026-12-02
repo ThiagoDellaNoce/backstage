@@ -10,33 +10,43 @@ let main = montarLayout(usuario, 'eventos');
 const id = Number(new URLSearchParams(location.search).get('id'));
 
 const ok = (r) => { if (r.error) throw r.error; return r.data; };
+// custos do artista = itens da planilha ligados à atração
+const ITEM = 'id, atracao_id, catalogo_item_id, artistico, item_nome, descritivo, fornecedor_nome, fornecedor_id, responsavel_id, unidade, quantidade, quantidade_final, frequencia, valor_unitario, valor_total, situacao, ordem';
 
 async function carregar() {
   const ev = ok(await supabase.from('eventos').select('id, nome, data_evento, cidade').eq('id', id).maybeSingle());
   if (!ev) return null;
-  const [mod, atr, hot, forn] = await Promise.all([
+  const [mod, atr, hot, forn, itens, usu] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('atracoes').select('*').eq('evento_id', id),
     supabase.from('hoteis').select('id, nome, cidade, endereco, contato').order('nome'),
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
+    supabase.from('v_planilha').select(ITEM).eq('evento_id', id).not('atracao_id', 'is', null),
+    supabase.from('usuarios').select('id, nome'),
   ]).then((rs) => rs.map(ok));
   const ids = atr.map((a) => a.id);
-  const [custos, hosp, transp] = ids.length ? await Promise.all([
-    supabase.from('atracao_custos').select('*').in('atracao_id', ids),
+  const [hosp, transp] = ids.length ? await Promise.all([
     supabase.from('hospedagens').select('*').in('atracao_id', ids),
     supabase.from('transportes').select('*').in('atracao_id', ids),
-  ]).then((rs) => rs.map(ok)) : [[], [], []];
+  ]).then((rs) => rs.map(ok)) : [[], []];
   const hids = hosp.map((h) => h.id);
   const room = hids.length ? ok(await supabase.from('roomlist').select('*').in('hospedagem_id', hids)) : [];
   const ativos = mod.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev, abas: abasDoEvento(ativos), ligada: ativos.includes('artistico'),
     memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
-    atracoes: atr, custos, hospedagens: hosp, transportes: transp, roomlist: room, hoteis: hot, fornecedores: forn,
+    atracoes: atr, custos: itens, usuarios: usu, hospedagens: hosp, transportes: transp, roomlist: room, hoteis: hot, fornecedores: forn,
   };
 }
 
 const acoes = {
+  async salvarItem(itemId, campos) {
+    ok(await supabase.from('planilha_itens').update(campos).eq('id', itemId).eq('evento_id', id));
+    return ok(await supabase.from('v_planilha').select(ITEM).eq('id', itemId).single());
+  },
+  async itensDaAtracao(atracaoId) {
+    return ok(await supabase.from('v_planilha').select(ITEM).eq('atracao_id', atracaoId));
+  },
   async criar(tabela, campos) {
     return ok(await supabase.from(tabela).insert(campos).select('*').single());
   },

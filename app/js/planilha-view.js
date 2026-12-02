@@ -147,7 +147,31 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       aria-label="Ponto de atenção em ${esc(i.item_nome)}">${ICONE}${ps.length ? `<small>${ps.length}</small>` : ''}</button>`;
   }
 
+  /** Custo do artista: só se vê aqui; edita na aba Artístico (a memória dele). */
+  function linhaArtistico(i) {
+    const fixa = (txt) => `<span class="cel-fixa" title="Edite na aba Artístico">${txt}</span>`;
+    const resp = dados.usuarios.find((u) => u.id === i.responsavel_id)?.nome || 'Planejamento';
+    const sit = i.situacao === 'cancelado' ? 'Não necessário' : SITUACAO[i.situacao]?.nome || '';
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item">
+      <td><span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
+        <a class="selo-mem" href="artistico.html?id=${evento.id}&at=${i.atracao_id}" title="Custo do artista: edite na aba Artístico">♪ Artístico ↗</a>
+        ${seloSituacao(i).replace(/<button[^>]*>✓ Aprovar<\/button>/, '<span class="selo-sit sit-orcado">Aguardando aprovação</span>')}</td>
+      <td class="w-desc">${fixa(esc(i.descritivo || '—')).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
+      <td class="w-forn">${fixa(esc(i.fornecedor_nome || '—')).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
+      <td class="w-num num">${fixa(numBr(i.quantidade_final))}</td>
+      <td class="w-num num">${fixa(numBr(i.frequencia))}</td>
+      <td>${esc(i.unidade || '')}</td>
+      <td class="w-num num">${fixa(Number(i.valor_unitario) ? dinBr(i.valor_unitario) : '')}</td>
+      <td class="num" data-total><b>${brl.format(Number(i.valor_total) || 0)}</b></td>
+      <td class="w-st">${fixa(esc(sit)).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
+      <td class="w-st">${fixa(STATUS_ETAPA[i.status_producao]?.nome || '').replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
+      <td class="w-resp">${fixa(esc(resp)).replace('cel-fixa"', 'cel-fixa" style="text-align:left" title="Produtor de logística do evento (sem ele: Planejamento)"').replace(' title="Edite na aba Artístico"', '')}</td>
+      <td class="w-acoes">${botaoPonto(i)}</td>
+    </tr>`;
+  }
+
   function linha(i) {
+    if (i.atracao_id) return linhaArtistico(i);
     const ed = editaveis(i, admin);
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)

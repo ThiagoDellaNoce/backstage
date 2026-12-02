@@ -1,11 +1,10 @@
 // Artístico do evento: lista de atrações e, da selecionada, cachê, hospedagem, roomlist e transporte. Sem acesso ao banco.
-import { esc, diasEntre, somarDias, dx, brl, numBr } from './util.js';
+import { esc, diasEntre, somarDias, dx, brl, numBr, SITUACAO, FECHADO } from './util.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
 import { montarLineup, linhasLineup, PASSOS, COLUNAS } from './lineup.js';
 
 export const TIPO_ATRACAO = { artistico: 'Artístico', staff: 'Staff', fornecedor: 'Fornecedor', esportivo: 'Esportivo' };
-export const TIPO_CUSTO = { cache: 'Cachê', alimentacao: 'Alimentação', outro: 'Outro' };
 export const TIPO_QUARTO = { single: 'Single', duplo: 'Duplo', triplo: 'Triplo', quadruplo: 'Quádruplo' };
 export const VEICULO = { carro: 'Carro', van: 'Van', onibus: 'Ônibus', aviao: 'Avião' };
 export const TRECHO = {
@@ -46,8 +45,8 @@ export function csvRoomlist(linhas, cab) {
 }
 
 /**
- * @param dados { evento, abas, ligada, atracoes, custos, hospedagens, transportes, roomlist, hoteis, fornecedores }
- * @param acoes { criar(tabela, campos), criarVarios(tabela, linhas), salvar(tabela, id, campos), apagar(tabela, id), novoHotel(campos) }
+ * @param dados { evento, abas, ligada, atracoes, custos (v_planilha dos itens do artista), usuarios, hospedagens, transportes, roomlist, hoteis, fornecedores }
+ * @param acoes { salvarItem(id, campos), itensDaAtracao(atracao_id), criar(tabela, campos), criarVarios(tabela, linhas), salvar(tabela, id, campos), apagar(tabela, id), novoHotel(campos) }
  */
 export function desenharArtistico(main, usuario, dados, acoes) {
   const { evento } = dados;
@@ -88,13 +87,13 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   const hotel = (id) => dados.hoteis.find((h) => h.id === id);
   const forn = (id) => dados.fornecedores.find((f) => f.id === id);
   const atual = () => dados.atracoes.find((a) => a.id === atSel);
-  const custosDe = (a) => dados.custos.filter((c) => c.atracao_id === a.id).sort((x, y) => ORDEM_C(x) - ORDEM_C(y) || x.id - y.id);
-  const ORDEM_C = (c) => Object.keys(TIPO_CUSTO).indexOf(c.tipo);
+  // custos = itens da planilha (v_planilha) ligados à atração
+  const custosDe = (a) => dados.custos.filter((c) => c.atracao_id === a.id).sort((x, y) => (x.ordem ?? 0) - (y.ordem ?? 0) || x.id - y.id);
   const hospDe = (a) => dados.hospedagens.filter((h) => h.atracao_id === a.id).sort((x, y) => (x.checkin || '9').localeCompare(y.checkin || '9') || x.id - y.id);
   const roomDe = (h) => dados.roomlist.filter((r) => r.hospedagem_id === h.id).sort((x, y) => x.id - y.id);
   const transpDe = (a) => dados.transportes.filter((t) => t.atracao_id === a.id)
     .sort((x, y) => (x.saida_em || '9').localeCompare(y.saida_em || '9') || ORDEM_TRECHO.indexOf(x.trecho) - ORDEM_TRECHO.indexOf(y.trecho));
-  const total = (c) => Number(c.valor_total ?? (Number(c.quantidade) || 0) * (Number(c.valor_unit) || 0));
+  const total = (c) => (c.situacao === 'cancelado' ? 0 : Number(c.valor_total) || 0);   // não necessário não soma
   const ordenadas = () => [...dados.atracoes].sort((a, b) => (a.show_em || '9').localeCompare(b.show_em || '9') || a.ordem - b.ordem || a.nome.localeCompare(b.nome));
   const quando = (iso) => (iso ? `${dataHoraBr(iso)} · ${dx(diasEntre(evento.data_evento, paraLocal(iso).slice(0, 10)))}` : '—');
 
@@ -135,7 +134,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   // ---------- desenho ----------
   function desenharKpis() {
     const custo = dados.custos.reduce((s, c) => s + total(c), 0);
-    const cache = dados.custos.filter((c) => c.tipo === 'cache').reduce((s, c) => s + total(c), 0);
+    const cache = dados.custos.filter((c) => c.artistico === 'cache').reduce((s, c) => s + total(c), 0);
     $('#kpis').innerHTML = `
       <div class="box kpi"><span class="muted">Atrações</span><b>${dados.atracoes.length}</b></div>
       <div class="box kpi"><span class="muted">Custo do artístico</span><b>${brl.format(custo)}</b>${cache ? `<span class="muted" style="font-size:12px">cachês ${brl.format(cache)}</span>` : ''}</div>
@@ -153,14 +152,27 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   function boxCustos(a) {
     const cs = custosDe(a);
     const soma = cs.reduce((s, c) => s + total(c), 0);
+    const resp = cs.find((c) => c.situacao !== 'cancelado') || cs[0];
+    const quem = resp ? (dados.usuarios.find((u) => u.id === resp.responsavel_id)?.nome
+      ? `<b>${esc(dados.usuarios.find((u) => u.id === resp.responsavel_id).nome)}</b> (produtor de logística)` : '<b>Planejamento</b> (o evento não tem produtor de logística na equipe)') : '';
+    const sit = (c) => (c.situacao === 'cancelado' ? '<span class="muted">—</span>'
+      : `<span class="selo-sit sit-${c.situacao}">${esc(SITUACAO[c.situacao]?.nome || c.situacao)}</span>`);
     return `<section class="box">
-      <div class="cab-box"><h3>Cachê e alimentação</h3><button type="button" class="btn btn-ghost btn-sm" data-novo-custo>+ Custo</button></div>
-      ${cs.length ? `<div class="tw"><table class="art-tab">
-        <thead><tr><th>Tipo</th><th>Descrição</th><th class="num">Qtd</th><th class="num">Unitário</th><th class="num">Total</th></tr></thead>
-        <tbody>${cs.map((c) => `<tr class="clicavel" data-custo="${c.id}" tabindex="0" title="Editar"><td>${TIPO_CUSTO[c.tipo]}</td><td>${esc(c.descricao || '')}</td>
-          <td class="num">${numBr(c.quantidade)}</td><td class="num">${brl.format(c.valor_unit || 0)}</td><td class="num"><b>${brl.format(total(c))}</b></td></tr>`).join('')}</tbody>
-        ${cs.length > 1 ? `<tfoot><tr><td colspan="4">Total</td><td class="num"><b>${brl.format(soma)}</b></td></tr></tfoot>` : ''}</table></div>`
-        : '<div class="vazio">Nenhum custo. Use “+ Custo” para o cachê, alimentação (diárias) e outros.</div>'}
+      <div class="cab-box"><h3>Custos do artista</h3><a class="muted" style="font-size:12px" href="planilha.html?id=${evento.id}">Na Planilha de trabalho (categoria Artístico) ↗</a></div>
+      ${cs.length ? `<div class="tw"><table class="art-tab art-custos">
+        <thead><tr><th>Item</th><th>Necessário?</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Diárias</th><th class="num">Unitário</th><th class="num">Total</th><th>Situação</th></tr></thead>
+        <tbody>${cs.map((c) => { const nao = c.situacao === 'cancelado'; return `<tr class="${nao ? 'nao-nec' : 'clicavel'}" data-custo="${c.id}"${nao ? '' : ' tabindex="0" title="Editar valores"'}>
+          <td><b>${esc(c.item_nome)}</b></td>
+          <td><button type="button" class="nec${nao ? '' : ' on'}" data-nec="${c.id}" aria-pressed="${!nao}" title="${nao ? 'Marcar como necessário' : 'Marcar como não necessário (fica Cancelado na planilha)'}">${nao ? 'Não necessário' : '✓ Necessário'}</button></td>
+          <td>${esc(c.fornecedor_nome || '—')}</td>
+          <td class="num">${nao ? '' : `${numBr(c.quantidade_final)} <span class="muted">${esc(c.unidade || '')}</span>`}</td>
+          <td class="num">${nao ? '' : numBr(c.frequencia)}</td>
+          <td class="num">${nao || !Number(c.valor_unitario) ? '' : brl.format(c.valor_unitario)}</td>
+          <td class="num"><b>${nao ? '' : brl.format(total(c))}</b></td>
+          <td>${sit(c)}</td></tr>`; }).join('')}</tbody>
+        <tfoot><tr><td colspan="6">Total (sem os não necessários)</td><td class="num"><b>${brl.format(soma)}</b></td><td></td></tr></tfoot></table></div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Tarefas destes itens: ${quem}. Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).</div>`
+        : '<div class="vazio">Os itens de custo ainda não foram criados para esta atração.</div>'}
     </section>`;
   }
 
@@ -255,7 +267,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
             <button type="button" class="btn btn-ghost btn-sm" data-editar-atracao>✎ Editar</button>
           </div>
         </section>
-        <div class="art-dupla">${boxCustos(a)}${boxHospedagem(a)}</div>
+        ${boxCustos(a)}${boxHospedagem(a)}
         ${boxRoomlist()}
         ${boxTransporte(a)}
         <div class="muted" style="font-size:12px">Passagem de som e show aparecem como marcos no Cronograma.</div>
@@ -323,7 +335,9 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     if (validarAtracao(r)) return mostrar(validarAtracao(r), 'erro');
     try {
       const a = await acoes.criar('atracoes', { evento_id: evento.id, ordem: dados.atracoes.length, ...inteiros(r) });
-      dados.atracoes.push(a); atSel = a.id; desenhar(); mostrar(`${a.nome} adicionada.`);
+      dados.atracoes.push(a); atSel = a.id;
+      dados.custos.push(...await acoes.itensDaAtracao(a.id).catch(() => []));   // o banco cria os 6 itens na planilha
+      desenhar(); mostrar(`${a.nome} adicionada. Os custos (hotel, van, ônibus, aérea, cachê e alimentação) já estão na planilha.`);
     } catch (e) { erro(e, 'Não foi possível adicionar a atração.'); }
   }
 
@@ -331,7 +345,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     const r = await formulario(`Editar ${a.nome}`, camposAtracao(a), { apagar: true });
     if (!r) return;
     if (r === 'apagar') {
-      const n = [custosDe(a).length && `${custosDe(a).length} custo(s)`, hospDe(a).length && `${hospDe(a).length} hospedagem(ns) com a roomlist`, transpDe(a).length && `${transpDe(a).length} trecho(s)`].filter(Boolean);
+      const n = [custosDe(a).length && `${custosDe(a).length} itens de custo da planilha (e as tarefas deles)`, hospDe(a).length && `${hospDe(a).length} hospedagem(ns) com a roomlist`, transpDe(a).length && `${transpDe(a).length} trecho(s)`].filter(Boolean);
       if (!confirm(`Apagar ${a.nome}?${n.length ? `\nVai junto: ${n.join(', ')}.` : ''}\nNão dá para desfazer.`)) return;
       try {
         await acoes.apagar('atracoes', a.id);
@@ -352,24 +366,46 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     } catch (e) { erro(e, 'Não foi possível salvar a atração.'); }
   }
 
-  // ---------- custos ----------
-  async function custo(a, c) {
-    const r = await formulario(c ? `Editar ${TIPO_CUSTO[c.tipo].toLowerCase()}` : 'Novo custo', [
-      { n: 'tipo', rot: 'Tipo', tipo: 'select', opcoes: Object.entries(TIPO_CUSTO), v: c?.tipo || (custosDe(a).some((x) => x.tipo === 'cache') ? 'alimentacao' : 'cache') },
-      { n: 'descricao', rot: 'Descrição', v: c?.descricao, ph: 'Ex.: diárias de alimentação da equipe' },
-      { n: 'quantidade', rot: 'Quantidade', tipo: 'num', v: c?.quantidade ?? 1, obrig: true, dica: 'Alimentação: nº de diárias (pessoas × dias).' },
-      { n: 'valor_unit', rot: 'Valor unitário (R$)', tipo: 'num', v: c?.valor_unit ?? '', obrig: true },
-    ], { apagar: !!c, botao: c ? 'Salvar' : 'Adicionar' });
+  // ---------- custos (itens da planilha) ----------
+  async function salvarCusto(c, campos, ok) {
+    try { Object.assign(c, await acoes.salvarItem(c.id, campos)); desenhar(); mostrar(ok); }
+    catch (e) { erro(e, `Não foi possível salvar ${c.item_nome}.`); }
+  }
+
+  async function custo(c) {
+    const fechado = FECHADO.has(c.situacao) && !usuario.admin;
+    if (fechado) return mostrar(`${c.item_nome} já foi aprovado: só gestor e planejamento alteram o valor.`, 'erro');
+    const sits = Object.entries(SITUACAO).filter(([k]) => k !== 'cancelado' && (usuario.admin || !FECHADO.has(k) || k === c.situacao));
+    const r = await formulario(`${c.item_nome} · ${c.descritivo || ''}`, [
+      { n: 'fornecedor_nome', rot: 'Fornecedor', v: c.fornecedor_nome, largo: true, ph: 'Ex.: Hotel Centro, Viação X' },
+      { n: 'quantidade', rot: `Quantidade (${c.unidade || 'UND'})`, tipo: 'num', v: c.quantidade ?? 0,
+        dica: { hotel: 'Nº de quartos.', van: 'Nº de vans.', onibus: 'Nº de ônibus.', aerea: 'Nº de passagens (trechos).', cache: '', alimentacao: 'Nº de pessoas.' }[c.artistico] || '' },
+      { n: 'frequencia', rot: 'Diárias', tipo: 'num', v: c.frequencia ?? 1, dica: 'Total = quantidade × diárias × unitário.' },
+      { n: 'valor_unitario', rot: 'Valor unitário (R$)', tipo: 'num', v: Number(c.valor_unitario) || '' },
+      { n: 'situacao', rot: 'Situação', tipo: 'select', opcoes: sits.map(([k, v]) => [k, v.nome]), v: c.situacao,
+        dica: usuario.admin ? '' : 'Aprovar é com gestor/planejamento (pela tarefa Aprovar).' },
+    ], {
+      extra: (corpo) => {
+        corpo.querySelector('[name="fornecedor_nome"]').setAttribute('list', 'art-fornecedores');
+        corpo.insertAdjacentHTML('beforeend', `<datalist id="art-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}">`).join('')}</datalist>`);
+      },
+    });
     if (!r) return;
-    try {
-      if (r === 'apagar') {
-        await acoes.apagar('atracao_custos', c.id);
-        dados.custos = dados.custos.filter((x) => x.id !== c.id); desenhar(); mostrar('Custo apagado.'); return;
-      }
-      if (c) Object.assign(c, await acoes.salvar('atracao_custos', c.id, r));
-      else dados.custos.push(await acoes.criar('atracao_custos', { atracao_id: a.id, ...r }));
-      desenhar(); mostrar('Custo salvo.');
-    } catch (e) { erro(e, 'Não foi possível salvar o custo.'); }
+    if (r.frequencia != null && !(r.frequencia > 0)) return mostrar('Diárias precisa ser maior que zero.', 'erro');
+    const campos = { fornecedor_nome: r.fornecedor_nome, quantidade: r.quantidade ?? 0, frequencia: r.frequencia ?? 1, valor_unitario: r.valor_unitario ?? 0, situacao: r.situacao };
+    // lançou valor num item sem valor: passa a Estimado (liberado para negociar)
+    if (campos.situacao === 'sem_valor' && c.situacao === 'sem_valor' && campos.quantidade * campos.frequencia * campos.valor_unitario > 0) campos.situacao = 'estimado';
+    if (campos.situacao === c.situacao) delete campos.situacao;
+    await salvarCusto(c, campos, `${c.item_nome} salvo.`);
+  }
+
+  /** Necessário / Não necessário: não necessário = Cancelado na planilha (não soma, tarefa fecha). */
+  async function necessario(c) {
+    const nao = c.situacao !== 'cancelado';
+    if (nao && FECHADO.has(c.situacao) && !usuario.admin) return mostrar(`${c.item_nome} já foi aprovado: só gestor e planejamento podem marcar como não necessário.`, 'erro');
+    const volta = Number(c.quantidade) * Number(c.frequencia) * Number(c.valor_unitario) > 0 ? 'estimado' : 'sem_valor';
+    await salvarCusto(c, { situacao: nao ? 'cancelado' : volta },
+      nao ? `${c.item_nome}: não necessário (Cancelado na planilha).` : `${c.item_nome}: necessário de novo.`);
   }
 
   // ---------- hospedagem ----------
@@ -511,7 +547,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   // ---------- eventos da tela ----------
   main.addEventListener('click', async (e) => {
     const a = atual();
-    const b = e.target.closest('[data-ver], [data-copiar-lineup], [data-imprimir], .art-lista [data-at], [data-nova-atracao], [data-editar-atracao], [data-novo-custo], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
+    const b = e.target.closest('[data-ver], [data-copiar-lineup], [data-imprimir], .art-lista [data-at], [data-nova-atracao], [data-editar-atracao], [data-nec], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
     if (!b) return;
     const d = b.dataset;
     if (d.ver) { ver = d.ver; localStorage.setItem('backstage-artistico-ver', ver); desenhar(); }
@@ -520,8 +556,8 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     else if (d.at) { atSel = Number(d.at); hospSel = null; desenhar(); }
     else if ('novaAtracao' in d) novaAtracao();
     else if ('editarAtracao' in d) editarAtracao(a);
-    else if ('novoCusto' in d) custo(a);
-    else if (d.custo) custo(a, dados.custos.find((c) => c.id === Number(d.custo)));
+    else if (d.nec) necessario(dados.custos.find((c) => c.id === Number(d.nec)));
+    else if (d.custo && b.classList.contains('clicavel')) custo(dados.custos.find((c) => c.id === Number(d.custo)));
     else if ('novaHosp' in d) hospedagem(a);
     else if (d.editarHosp) hospedagem(a, dados.hospedagens.find((h) => h.id === Number(d.editarHosp)));
     else if (d.hosp) { hospSel = Number(d.hosp); desenhar(); }

@@ -28,10 +28,13 @@ export function prazoInfo(t, h = hoje()) {
 }
 
 /** Quem responde: o responsável; a Aprovar é de todos os gestores e planejamento. */
-export const nomeResponsavel = (t) => (t.tipo === 'aprovar' ? 'Gestão' : t.responsavel_nome || 'sem responsável');
+export const nomeResponsavel = (t) => (t.tipo === 'aprovar' ? 'Gestão' : t.responsavel_nome || (ehDoPlanejamento(t) ? 'Planejamento' : 'sem responsável'));
+
+/** Custo do artista sem produtor de logística no evento: fica com o Planejamento (todos do papel). */
+export const ehDoPlanejamento = (t) => t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && !!t.atracao_id;
 
 /** A tarefa está na fila desta pessoa? */
-export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprovar' && u.admin);
+export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprovar' && u.admin) || (ehDoPlanejamento(t) && u.papel === 'planejamento');
 
 /** Pode responder (concluir, devolver…)? Mesmas regras do banco (fn_tarefa_responder). */
 export function podeResponder(t, u) {
@@ -72,6 +75,7 @@ export const tarefasBanco = {
       base().eq('concluida_por', u.id).gte('concluida_em', somarDias(hoje(), -30)).order('concluida_em', { ascending: false }).limit(30),
     ];
     if (u.admin) qs.push(base().eq('status', 'aberta').eq('tipo', 'aprovar'));
+    if (u.papel === 'planejamento') qs.push(base().eq('status', 'aberta').is('responsavel_id', null).not('atracao_id', 'is', null).neq('tipo', 'aprovar'));
     const rs = await Promise.all(qs);
     const m = new Map();
     for (const r of rs) { if (r.error) throw r.error; for (const t of r.data) m.set(t.id, t); }
@@ -230,6 +234,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
       ${aviso ? `<div class="msg msg-${aviso.tipo || 'info'}" role="status">${esc(aviso.texto)}</div>` : ''}
       <dl class="g-campos">
         <dt>Responsável</dt><dd>${t.tipo === 'aprovar' ? 'Gestores e planejamento <span class="muted">(qualquer um aprova)</span>'
+          : t.atracao_id ? `${esc(t.responsavel_nome || 'Planejamento')} <span class="muted">(${t.responsavel_id ? 'produtor de logística do evento' : 'evento sem produtor de logística'} · custo do artista ${esc(t.atracao_nome || '')})</span>`
           : `${esc(t.responsavel_nome || '—')}${auto ? (t.item_responsavel_id ? ' <span class="muted">(Resp. do item)</span>' : ' <span class="txt-warn">(item sem Resp.: veio para quem criou o item)</span>') : ''}`}</dd>
         <dt>Prazo</dt><dd>${editaPrazo ? `<input type="date" id="g-prazo" value="${t.prazo}" aria-label="Prazo"> ` : ''}<span class="${p.cls}">${esc(p.texto)}</span></dd>
         ${t.evento_id ? `<dt>Evento</dt><dd><a href="evento.html?id=${t.evento_id}">${esc(t.evento_nome)}</a> <span class="muted">· ${dataCurta(t.data_evento)}</span></dd>` : ''}
@@ -288,20 +293,26 @@ export async function abrirTarefa(id, u, ctx = {}) {
       m.textContent = txt;
     };
     const unitIn = $('#g-unit'), totalEl = $('#g-total');
+    // custo do artista: a quantidade e as diárias também são combinadas na tarefa
+    const qtdIn = $('#g-qtd'), freqIn = $('#g-freq');
+    const qtdDe = () => (qtdIn ? lerNumero(qtdIn.value) : Number(t.item_quantidade)) || 0;
+    const freqDe = () => (freqIn ? lerNumero(freqIn.value) : Number(t.item_frequencia)) || 1;
     const calcTotal = () => {
       const n = lerNumero(unitIn.value);
-      const tot = (Number(t.item_quantidade) || 0) * (Number(t.item_frequencia) || 1) * (n || 0);
+      const tot = qtdDe() * freqDe() * (n || 0);
       const est = Number(t.item_valor) || 0;
       totalEl.innerHTML = n ? `Total: <b>${brl.format(tot)}</b>${est ? ` <span class="${tot > est ? 'txt-bad' : 'txt-ok'}">(${brl.format(Math.abs(tot - est))} ${tot > est ? 'acima' : 'abaixo'} do estimado)</span>` : ''}` : '';
     };
-    if (unitIn && totalEl) { unitIn.addEventListener('input', calcTotal); calcTotal(); }
+    if (unitIn && totalEl) { [unitIn, qtdIn, freqIn].forEach((x) => x?.addEventListener('input', calcTotal)); calcTotal(); }
     $('[data-negociar]')?.addEventListener('click', (e) => {
       const forn = $('#g-forn').value.trim();
       const unit = $('#g-unit') ? lerNumero($('#g-unit').value) : undefined;
       if (!forn) return erroForm('Diga o fornecedor.');
+      if (qtdIn && !(qtdDe() > 0)) return erroForm('Diga a quantidade.');
       if (unit !== undefined && (unit == null || Number.isNaN(unit) || unit <= 0)) return erroForm('Diga o valor unitário negociado.');
+      const qtd = qtdIn ? { quantidade: qtdDe(), frequencia: freqDe() } : {};
       agir(e.target, async () => {
-        await tarefasBanco.salvarItem(t.planilha_item_id, { fornecedor_nome: forn, ...(unit !== undefined ? { valor_unitario: unit } : {}) });
+        await tarefasBanco.salvarItem(t.planilha_item_id, { fornecedor_nome: forn, ...qtd, ...(unit !== undefined ? { valor_unitario: unit } : {}) });
         await tarefasBanco.responder(t.id, 'concluir', motivo());
       }, 'Enviado para aprovação: o item virou Orçado.');
     });
@@ -355,6 +366,9 @@ function formResposta(t, u, pode, v) {
         ${memValor ? `<div class="campo"><label>Valor</label><div class="muted">Vem da memória ${esc(MEMORIAS[t.tipo_memoria])}: ${brl.format(v)}. <a href="memoria.html?id=${t.evento_id}&tipo=${t.tipo_memoria}">Ajustar na memória →</a></div></div>`
           : `<div class="campo"><label for="g-unit">Valor unitário (R$${t.item_unidade ? ` / ${esc(t.item_unidade)}` : ''})</label><input id="g-unit" inputmode="decimal" value="${Number(t.item_valor_unitario) ? dinBr(t.item_valor_unitario) : ''}"></div>`}
       </div>
+      ${t.atracao_id ? `<div class="grade-2">
+        <div class="campo"><label for="g-qtd">Quantidade (${esc(t.item_unidade || 'UND')})</label><input id="g-qtd" inputmode="decimal" value="${Number(t.item_quantidade) ? numBr(t.item_quantidade) : ''}"></div>
+        <div class="campo"><label for="g-freq">Diárias</label><input id="g-freq" inputmode="decimal" value="${numBr(t.item_frequencia || 1)}"></div></div>` : ''}
       ${memValor ? '' : `<div class="muted" id="g-total"></div>`}
       ${motivo('Observação <span class="muted">(opcional, vai para a atividade)</span>', 'Ex.: incluso transporte')}
       <div class="g-botoes"><button type="button" class="btn btn-primary" data-negociar>Enviar para aprovação → item vira Orçado</button></div>
@@ -411,10 +425,11 @@ export function desempenhoDe(t, h = hoje()) {
 /** Produtor a quem a tarefa conta: o responsável; Aprovar conta para quem aprovou (aberta: "gestao"). */
 export function produtorDe(t) {
   if (t.tipo === 'aprovar') return t.status !== 'aberta' && t.concluida_por ? t.concluida_por : 'gestao';
-  return t.responsavel_id || '';
+  return t.responsavel_id || (ehDoPlanejamento(t) ? 'planejamento' : '');
 }
 export function nomeProdutor(id, usuarios) {
   if (id === 'gestao') return 'Gestão (aprovações)';
+  if (id === 'planejamento') return 'Planejamento (artístico sem logística)';
   if (!id) return 'Sem responsável';
   return usuarios.find((x) => x.id === id)?.nome || 'Usuário removido';
 }

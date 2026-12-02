@@ -660,3 +660,12 @@ dialog.gaveta::backdrop { background: rgba(0, 0, 0, .45); }
   .lu-bloco span { color: #333; }
   .cabecalho .lado { display: none; }
 }
+
+/* Artístico · custos do artista (itens da planilha) */
+.art-custos td { vertical-align: middle; }
+.art-custos tr.nao-nec td { color: var(--muted); }
+.art-custos tr.nao-nec td b { text-decoration: line-through; font-weight: 500; }
+.nec { height: 26px; padding: 0 10px; border-radius: 99px; border: 1px dashed var(--border-strong); background: transparent; color: var(--muted-2); font: 600 12px var(--font); cursor: pointer; white-space: nowrap; }
+.nec.on { border: 1px solid rgba(127, 224, 166, .5); background: rgba(127, 224, 166, .12); color: var(--ok); }
+.nec:hover { border-color: var(--text); }
+table.planilha tr.art-item .cel-fixa { cursor: default; }
