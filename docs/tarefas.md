@@ -33,7 +33,7 @@ Regras:
 3. Nova situação **Contratado**: Sem valor → Estimado → Orçado → Aprovado → Contratado · Cancelado.
 4. Acima de R$ 2.000: aviso em destaque de que o contrato é importante, mas **não trava** a conclusão de Contratar.
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
-6. Item sem Resp.: a tarefa vai para **quem criou o item** (resposta "Sim"; confirmar).
+6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 
 ## Próximos passos
 
