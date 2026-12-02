@@ -49,7 +49,7 @@ Regras:
   - RLS: vê quem está no evento (admin vê tudo); tarefa sem evento: quem criou, o responsável e admin. Automática: a pessoa só muda prazo e comenta. Manual: quem criou, o responsável ou admin alteram; apagar só quem criou ou admin.
   - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
 - `20261202020000_tarefas_permissoes.sql`: tira da API a função interna `fn_tarefas_sync` e deixa `fn_tarefa_responder` só para quem fez login.
-- `20261202030000_situacao_pagamento_solicitado.sql` (17, sozinha) e `20261202040000_pagamento_solicitado.sql` (18): situação Pagamento solicitado; só item Contratado pode passar para ela; concluir Pagamento leva o item para lá; mudar na planilha conclui a tarefa. **Ainda não aplicadas.**
+- `20261202030000_situacao_pagamento_solicitado.sql` (17, sozinha) e `20261202040000_pagamento_solicitado.sql` (18): situação Pagamento solicitado; só item Contratado pode passar para ela; concluir Pagamento leva o item para lá; mudar na planilha conclui a tarefa. Aplicadas no Supabase em 02/12/2026.
 - Teste: `supabase/tests/tarefas.sql` (21 casos, todos passando em Postgres local).
 
 ## Telas (branch tarefas)
