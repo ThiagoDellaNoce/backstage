@@ -1,5 +1,5 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
-import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO } from './util.js';
+import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO } from './util.js';
 import { htmlAbas } from './layout.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
@@ -8,7 +8,7 @@ import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
 export function editaveis(item, admin) {
   const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
   const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
-  const travado = item.situacao === 'aprovado' && !admin; // aprovado: só gestor/planejamento mexem no valor
+  const travado = FECHADO.has(item.situacao) && !admin; // aprovado/contratado: só gestor/planejamento mexem no valor
   return { quantidade: !mem && !travado, frequencia: !memValor && !travado, valor_unitario: !memValor && !travado, situacao: !travado, remover: !travado };
 }
 
@@ -40,6 +40,7 @@ const FILTROS_SIT = [
   { id: 'estimado', nome: 'Para negociar' },
   { id: 'orcado', nome: 'Esperando aprovação' },
   { id: 'aprovado', nome: 'Aprovados' },
+  { id: 'contratado', nome: 'Contratados' },
   { id: 'cancelado', nome: 'Cancelados' },
 ];
 
@@ -55,7 +56,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     lista.map((x) => `<option value="${x.id}"${String(x.id) === String(sel ?? '') ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
   const opcoesStatus = (sel) => Object.entries(STATUS_ETAPA).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${v.nome}</option>`).join('');
   const opcoesSituacao = (sel) => Object.entries(SITUACAO).map(([k, v]) =>
-    `<option value="${k}"${k === sel ? ' selected' : ''}${k === 'aprovado' && !admin && sel !== 'aprovado' ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
+    `<option value="${k}"${k === sel ? ' selected' : ''}${FECHADO.has(k) && !admin && !FECHADO.has(sel) ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
 
   main.innerHTML = `
     <div class="cabecalho">
@@ -128,6 +129,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
         : '<span class="selo-sit sit-orcado" title="Esperando aprovação do gestor/planejamento">Aguardando aprovação</span>';
     }
     if (i.situacao === 'aprovado') return '<span class="selo-sit sit-aprovado">Aprovado</span>';
+    if (i.situacao === 'contratado') return '<span class="selo-sit sit-contratado">Contratado</span>';
     return '';
   }
 

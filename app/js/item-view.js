@@ -1,5 +1,5 @@
 // Detalhe do item da planilha: contratação, quantidade e valor, memória, cronograma e anexos (sem acesso ao banco).
-import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE } from './util.js';
+import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE, FECHADO } from './util.js';
 import { editaveis, precisaContrato } from './planilha-view.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
@@ -30,8 +30,8 @@ export function desenharItem(main, usuario, dados, acoes) {
   const memNome = MEMORIAS[item.tipo_memoria];
 
   function seloSituacao(i) {
-    const cls = { estimado: 'sit-estimado', orcado: 'sit-orcado', aprovado: 'sit-aprovado', cancelado: 'sit-cancelado' }[i.situacao];
-    const txt = { estimado: 'Liberado para negociar', orcado: 'Esperando aprovação', aprovado: 'Aprovado', cancelado: 'Cancelado' }[i.situacao];
+    const cls = { estimado: 'sit-estimado', orcado: 'sit-orcado', aprovado: 'sit-aprovado', contratado: 'sit-contratado', cancelado: 'sit-cancelado' }[i.situacao];
+    const txt = { estimado: 'Liberado para negociar', orcado: 'Esperando aprovação', aprovado: 'Aprovado', contratado: 'Contratado', cancelado: 'Cancelado' }[i.situacao];
     return cls ? `<span class="selo-sit ${cls}">${txt}</span>` : '';
   }
 
@@ -41,7 +41,7 @@ export function desenharItem(main, usuario, dados, acoes) {
     const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
     const cron = resumoCronograma(dados.cronograma);
     const opcoesSit = Object.entries(SITUACAO).map(([k, v]) =>
-      `<option value="${k}"${k === item.situacao ? ' selected' : ''}${k === 'aprovado' && !admin && item.situacao !== 'aprovado' ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
+      `<option value="${k}"${k === item.situacao ? ' selected' : ''}${FECHADO.has(k) && !admin && !FECHADO.has(item.situacao) ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
     const unidades = [...new Set([...UNIDADES, item.unidade].filter(Boolean))];
     const motivoTrava = (campo) => (!ed[campo]
       ? (memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}` : 'item aprovado: só gestor e planejamento alteram') : '');
@@ -90,7 +90,7 @@ export function desenharItem(main, usuario, dados, acoes) {
                 <input id="i-qtd" name="quantidade" inputmode="decimal" value="${esc(numBr(item.quantidade_final))}"${ed.quantidade ? '' : ' readonly class="travado"'}>
                 ${motivoTrava('quantidade') ? `<span class="dica">${esc(motivoTrava('quantidade'))}</span>` : ''}</div>
               <div class="campo"><label for="i-und">Unidade</label>
-                <select id="i-und" name="unidade"${item.situacao === 'aprovado' && !admin ? ' disabled' : ''}>${unidades.map((u) => `<option${u === item.unidade ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></div>
+                <select id="i-und" name="unidade"${FECHADO.has(item.situacao) && !admin ? ' disabled' : ''}>${unidades.map((u) => `<option${u === item.unidade ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></div>
               <div class="campo"><label for="i-freq">Frequência (diárias)</label>
                 <input id="i-freq" name="frequencia" inputmode="decimal" value="${esc(numBr(item.frequencia))}"${ed.frequencia ? '' : ' readonly class="travado"'}>
                 ${motivoTrava('frequencia') ? `<span class="dica">${esc(motivoTrava('frequencia'))}</span>` : ''}</div>

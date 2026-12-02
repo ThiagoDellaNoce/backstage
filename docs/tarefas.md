@@ -49,9 +49,23 @@ Regras:
   - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
 - Teste: `supabase/tests/tarefas.sql` (20 casos, todos passando em Postgres local).
 
+## Telas (branch tarefas)
+
+- **Painel**: seção *Minhas tarefas* logo abaixo dos cartões, agrupada por evento; filtros Abertas · Atrasadas · Para hoje · Que eu criei · Concluídas (30 dias); "+ Nova tarefa". Gestor/planejamento veem também as aprovações abertas (Gestão).
+- **Menu lateral**: "Minhas tarefas" (leva ao Painel) com o número de tarefas abertas. O item "Asana em breve" saiu.
+- **Aba Tarefas do evento** (`tarefas.html?id=`, fixa, depois de Pontos de atenção): quadro Negociar · Aprovar · Contratar · Pagamento · Geral, filtro por responsável (e Gestão), "Ver lista" com concluídas.
+- **Painel lateral da tarefa** (abre à direita, nas duas telas): responsável, prazo editável, evento, item, descrição montada da planilha, resposta da etapa
+  (Negociar: fornecedor + valor unitário ou link para a memória; Aprovar: estimado × orçado, Aprovar / Devolver com motivo / Cancelar o item;
+  Contratar: aviso de contrato acima de R$ 2.000 sem travar; Pagamento: link para o sistema de pagamentos da EXP e "Solicitação feita"), atividade e comentários.
+  Tarefa geral: concluir, editar, apagar.
+- **Contratado** nas telas que já existiam: planilha (selo, filtro, trava igual a Aprovado), Detalhe do item, memórias, Visão geral (conta como valor fechado), último valor orçado.
+- Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`; `PAGAMENTOS_URL` em `js/config.js`.
+- Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
+
 ## Próximos passos
 
 - Della revisa o wireframe.
 - Aplicar as migrations 14 e 15 no Supabase (com o Della).
-- Front: telas que mostram a situação passam a conhecer "Contratado" (planilha, detalhe do item, memória, Visão geral: Contratado conta como fechado).
-- Telas: card no Painel, painel lateral da tarefa, aba Tarefas do evento, selo da tarefa na Planilha.
+- Selo da tarefa aberta em cada item da Planilha e histórico das 4 etapas no Detalhe do item.
+- Histórico: nomes das tabelas de tarefas.
+- Juntar a branch na main e publicar (quando o Della aprovar).

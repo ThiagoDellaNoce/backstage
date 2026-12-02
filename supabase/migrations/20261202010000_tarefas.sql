@@ -508,6 +508,8 @@ SELECT
   pi.frequencia     AS item_frequencia,
   pi.valor_unitario AS item_valor_unitario,
   pi.responsavel_id AS item_responsavel_id,
+  ir.nome           AS item_responsavel_nome,
+  pi.tipo_memoria,
   coalesce(f.nome, pi.fornecedor_nome) AS item_fornecedor,
   coalesce(mr.quantidade, pi.quantidade) AS item_quantidade,
   coalesce(mr.valor, coalesce(mr.quantidade, pi.quantidade) * pi.frequencia * pi.valor_unitario)::NUMERIC(14,2) AS item_valor,
@@ -520,6 +522,7 @@ LEFT JOIN eventos e         ON e.id = t.evento_id
 LEFT JOIN usuarios u        ON u.id = t.responsavel_id
 LEFT JOIN usuarios cr       ON cr.id = t.criado_por
 LEFT JOIN planilha_itens pi ON pi.id = t.planilha_item_id
+LEFT JOIN usuarios ir       ON ir.id = pi.responsavel_id
 LEFT JOIN catalogo_itens c  ON c.id = pi.catalogo_item_id
 LEFT JOIN categorias cat    ON cat.id = c.categoria_id
 LEFT JOIN fornecedores f    ON f.id = pi.fornecedor_id

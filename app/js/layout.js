@@ -1,5 +1,6 @@
 // Menu lateral comum às telas internas (+ submenu e abas quando se está dentro de um evento).
 import { sair } from './auth.js';
+import { supabase } from './supabase.js';
 import { esc, MEMORIAS } from './util.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
@@ -7,6 +8,7 @@ import { MEMORIAS_PRONTAS } from './memoria-config.js';
 const MENU = [
   { id: 'painel', nome: 'Painel', href: 'painel.html' },
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },
+  { id: 'tarefas', nome: 'Minhas tarefas', href: 'painel.html#tarefas' },
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
@@ -17,6 +19,7 @@ const MENU = [
 export const ABAS_EVENTO = [
   { codigo: 'visao_geral', nome: 'Visão geral', href: 'evento.html' },
   { codigo: 'pontos', nome: 'Pontos de atenção', href: 'pontos.html', fixa: true },   // não depende do checklist
+  { codigo: 'tarefas', nome: 'Tarefas', href: 'tarefas.html', fixa: true },
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
   { codigo: 'artistico', nome: 'Artístico', href: null },
@@ -74,8 +77,7 @@ export function montarLayout(usuario, ativo, noEvento) {
     const link = `<a href="${m.href}"${on ? ' class="on" aria-current="page"' : m.id === ativo ? ' class="par"' : ''}>${esc(m.nome)}</a>`;
     return m.id === ativo ? link + sub : link;
   }).join('') +
-    '<div class="espaco"></div>' +
-    '<span class="item-off"><span class="ponto"></span>Asana<span class="breve">em breve</span></span>';
+    '<div class="espaco"></div>';
 
   if (window.BackstageTema) nav.appendChild(window.BackstageTema.box());
 
@@ -87,5 +89,19 @@ export function montarLayout(usuario, ativo, noEvento) {
   nav.appendChild(s);
 
   if (novo) app.prepend(nav);
+  contarTarefas(nav, usuario);
   return app.querySelector('main');
+}
+
+/** Número de tarefas abertas da pessoa no item "Minhas tarefas" (sem travar a tela; sem a migration, não mostra nada). */
+async function contarTarefas(nav, usuario) {
+  try {
+    const qs = [supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('status', 'aberta').eq('responsavel_id', usuario.id)];
+    if (usuario.admin) qs.push(supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('status', 'aberta').eq('tipo', 'aprovar'));
+    const rs = await Promise.all(qs);
+    if (rs.some((r) => r.error)) return;
+    const n = rs.reduce((s, r) => s + (r.count || 0), 0);
+    const a = nav.querySelector('a[href="painel.html#tarefas"]');
+    if (a && n) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${n} tarefa(s) aberta(s)">${n}</span>`);
+  } catch { /* sem tarefas ainda */ }
 }
