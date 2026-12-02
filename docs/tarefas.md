@@ -17,7 +17,7 @@ Wireframe: https://claude.ai/artifact/95Y6BWBMPPJgzkP5VN4ZKQ
 | 1 Negociar — "Negocie o item [X] no evento [Y]" | item criado ou ganha Resp., situação Sem valor/Estimado | Resp. do item; **sem Resp. → quem criou o item** | fornecedor + valor → item vira **Orçado** |
 | 2 Aprovar — "Aprove o item [X] no evento [Y]" | item vira Orçado | **todos com papel gestor ou planejamento** (qualquer um aprova) | Aprovar → **Aprovado**; Devolver (com motivo) → Estimado e reabre Negociar; Cancelar o item |
 | 3 Contratar — "Contrate o item [X] no evento [Y]" | item vira Aprovado | Resp. do item | item vira **Contratado** |
-| 4 Pagamento — "Gere a solicitação de pagamento do item [X] no evento [Y]" | Contratar concluída | Resp. do item | só marca como feita. Fim do ciclo |
+| 4 Pagamento — "Gere a solicitação de pagamento do item [X] no evento [Y]" | Contratar concluída | Resp. do item | item vira **Pagamento solicitado**. Fim do ciclo |
 
 Regras:
 
@@ -34,6 +34,7 @@ Regras:
 4. Acima de R$ 2.000: aviso em destaque de que o contrato é importante, mas **não trava** a conclusão de Contratar.
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
+7. Nova situação **Pagamento solicitado** depois de Contratado: preenchida quando a tarefa Pagamento é concluída (ou mudando na planilha, o que conclui a tarefa). Mesma trava do Aprovado; conta como valor fechado.
 
 ## Banco (migrations 14, 15 e 16, aplicadas no Supabase em 02/12/2026)
 
@@ -48,7 +49,8 @@ Regras:
   - RLS: vê quem está no evento (admin vê tudo); tarefa sem evento: quem criou, o responsável e admin. Automática: a pessoa só muda prazo e comenta. Manual: quem criou, o responsável ou admin alteram; apagar só quem criou ou admin.
   - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
 - `20261202020000_tarefas_permissoes.sql`: tira da API a função interna `fn_tarefas_sync` e deixa `fn_tarefa_responder` só para quem fez login.
-- Teste: `supabase/tests/tarefas.sql` (20 casos, todos passando em Postgres local).
+- `20261202030000_situacao_pagamento_solicitado.sql` (17, sozinha) e `20261202040000_pagamento_solicitado.sql` (18): situação Pagamento solicitado; só item Contratado pode passar para ela; concluir Pagamento leva o item para lá; mudar na planilha conclui a tarefa. **Ainda não aplicadas.**
+- Teste: `supabase/tests/tarefas.sql` (21 casos, todos passando em Postgres local).
 
 ## Telas (branch tarefas)
 
@@ -60,6 +62,7 @@ Regras:
   Contratar: aviso de contrato acima de R$ 2.000 sem travar; Pagamento: link para o sistema de pagamentos da EXP e "Solicitação feita"), atividade e comentários.
   Tarefa geral: concluir, editar, apagar.
 - **Contratado** nas telas que já existiam: planilha (selo, filtro, trava igual a Aprovado), Detalhe do item, memórias, Visão geral (conta como valor fechado), último valor orçado.
+- **Ajustes de 02/12/2026**: contagem de concluídas no filtro do Painel e em cada coluna do quadro (✓ n); grupos de evento em *Minhas tarefas* recolhem/abrem como gaveta (▸/▾, lembrado no navegador, + "Recolher todos"); botão **☠ Levantar ponto de atenção** no painel lateral da tarefa (cria o ponto no evento/item e registra na atividade); botão **↻ Atualizar** no menu lateral de todas as telas internas.
 - Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`; `PAGAMENTOS_URL` em `js/config.js`.
 - Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
 

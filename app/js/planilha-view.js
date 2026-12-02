@@ -8,7 +8,7 @@ import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
 export function editaveis(item, admin) {
   const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
   const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
-  const travado = FECHADO.has(item.situacao) && !admin; // aprovado/contratado: só gestor/planejamento mexem no valor
+  const travado = FECHADO.has(item.situacao) && !admin; // aprovado/contratado/pagamento solicitado: só gestor/planejamento mexem no valor
   return { quantidade: !mem && !travado, frequencia: !memValor && !travado, valor_unitario: !memValor && !travado, situacao: !travado, remover: !travado };
 }
 
@@ -41,6 +41,7 @@ const FILTROS_SIT = [
   { id: 'orcado', nome: 'Esperando aprovação' },
   { id: 'aprovado', nome: 'Aprovados' },
   { id: 'contratado', nome: 'Contratados' },
+  { id: 'pagamento_solicitado', nome: 'Pagamento solicitado' },
   { id: 'cancelado', nome: 'Cancelados' },
 ];
 
@@ -130,6 +131,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     }
     if (i.situacao === 'aprovado') return '<span class="selo-sit sit-aprovado">Aprovado</span>';
     if (i.situacao === 'contratado') return '<span class="selo-sit sit-contratado">Contratado</span>';
+    if (i.situacao === 'pagamento_solicitado') return '<span class="selo-sit sit-pagamento_solicitado">Pagamento solicitado</span>';
     return '';
   }
 

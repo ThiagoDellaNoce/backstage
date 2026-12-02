@@ -7,7 +7,7 @@ const FILTROS = [
   { id: 'atrasadas', nome: 'Atrasadas' },
   { id: 'hoje', nome: 'Para hoje' },
   { id: 'criei', nome: 'Que eu criei' },
-  { id: 'concluidas', nome: 'Concluídas' },
+  { id: 'concluidas', nome: 'Concluídas' },   // últimos 30 dias
 ];
 
 /**
@@ -17,6 +17,9 @@ const FILTROS = [
 export async function montarMinhasTarefas(sec, u, ctx) {
   let tarefas = [];
   let filtro = 'abertas';
+  const CHAVE = 'backstage-tarefas-recolhidas';
+  const recolhidos = new Set((() => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } })());
+  const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify([...recolhidos])); } catch {} };
   const h = hoje();
 
   const grupos = {
@@ -52,16 +55,22 @@ export async function montarMinhasTarefas(sec, u, ctx) {
       <div class="cabecalho" style="align-items:center">
         <h2 style="margin:0">Minhas tarefas</h2>
         <div class="lado">
-          <div class="chips">${FILTROS.map((f) => `<button type="button" class="chip" data-f="${f.id}" aria-pressed="${f.id === filtro}">${f.nome}${f.id !== 'concluidas' ? ` (${n(f.id)})` : ''}</button>`).join('')}</div>
+          <div class="chips">${FILTROS.map((f) => `<button type="button" class="chip" data-f="${f.id}" aria-pressed="${f.id === filtro}">${f.nome} (${n(f.id)})</button>`).join('')}</div>
+          ${evs.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-todos>${evs.every((g) => recolhidos.has(g.id)) ? '▾ Abrir todos' : '▸ Recolher todos'}</button>` : ''}
           <button type="button" class="btn btn-primary btn-sm" data-nova>+ Nova tarefa</button>
         </div>
       </div>
       ${evs.length ? `<div class="tarefas-lista">${evs.map((g) => {
         const ev = ctx.eventos.find((e) => e.id === g.id);
         const f = ev ? faltam(ev, h).texto : '';
-        return `<div class="tarefas-grupo"><div><b>${esc(g.nome)}</b> <span class="muted">${g.data ? `· ${dataCurta(g.data)}${f ? ` · ${f}` : ''} ` : ''}· ${g.itens.length} ${g.itens.length === 1 ? 'tarefa' : 'tarefas'}</span></div>
+        const fechado = recolhidos.has(g.id);
+        const atras = g.itens.filter((t) => prazoInfo(t, h).atrasada).length;
+        return `<div class="tarefas-grupo${fechado ? ' recolhido' : ''}">
+          <button type="button" class="grupo-gaveta" data-gaveta="${g.id}" aria-expanded="${!fechado}" title="${fechado ? 'Mostrar' : 'Recolher'} as tarefas deste evento">
+            <span class="seta" aria-hidden="true">${fechado ? '▸' : '▾'}</span><b>${esc(g.nome)}</b>
+            <span class="muted">${g.data ? `· ${dataCurta(g.data)}${f ? ` · ${f}` : ''} ` : ''}· ${g.itens.length} ${g.itens.length === 1 ? 'tarefa' : 'tarefas'}${atras ? ` · <span class="txt-bad">${atras} atrasada${atras > 1 ? 's' : ''}</span>` : ''}</span></button>
           ${g.id ? `<a href="tarefas.html?id=${g.id}" style="font-size:13px">Tarefas do evento →</a>` : ''}</div>
-          ${g.itens.map((t) => linhaTarefa(t, u)).join('')}`;
+          ${fechado ? '' : g.itens.map((t) => linhaTarefa(t, u)).join('')}`;
       }).join('')}</div>`
         : `<div class="vazio">${{ abertas: 'Nenhuma tarefa aberta com você. 🎉', atrasadas: 'Nada atrasado.', hoje: 'Nada para hoje.', criei: 'Você não tem tarefas abertas que criou para outras pessoas.', concluidas: 'Nenhuma concluída nos últimos 30 dias.' }[filtro]}</div>`}
       <div class="muted" style="font-size:13px;margin-top:10px">Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.</div>`;
@@ -69,6 +78,13 @@ export async function montarMinhasTarefas(sec, u, ctx) {
   }
 
   sec.addEventListener('click', async (e) => {
+    const gv = e.target.closest('[data-gaveta]');
+    if (gv) { const k = Number(gv.dataset.gaveta); recolhidos.has(k) ? recolhidos.delete(k) : recolhidos.add(k); guardar(); desenhar(); return; }
+    if (e.target.closest('[data-todos]')) {
+      const ids = [...new Set(tarefas.filter(grupos[filtro]).map((t) => t.evento_id || 0))];
+      const todos = ids.every((k) => recolhidos.has(k));
+      ids.forEach((k) => (todos ? recolhidos.delete(k) : recolhidos.add(k))); guardar(); desenhar(); return;
+    }
     const f = e.target.closest('[data-f]');
     if (f) { filtro = f.dataset.f; desenhar(); return; }
     if (e.target.closest('[data-nova]')) {

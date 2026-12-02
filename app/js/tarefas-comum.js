@@ -4,6 +4,7 @@ import { supabase } from './supabase.js';
 import { esc, brl, numBr, dinBr, lerNumero, hoje, somarDias, diasEntre, dataCurta, MEMORIAS, MEMORIA_COM_VALOR, LIMITE_CONTRATO, SITUACAO } from './util.js';
 import { PAGAMENTOS_URL } from './config.js';
 import { abrirJanela } from './janela.js';
+import { janelaPonto, pontosBanco, ICONE } from './pontos-comum.js';
 
 /** Tipos de tarefa: nome do selo, cor e etapa do ciclo automático. */
 export const TIPO = {
@@ -238,6 +239,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
       ${auto ? descricaoAuto(t, v) : t.descricao ? `<div class="g-desc">${esc(t.descricao).replace(/\n/g, '<br>')}</div>` : ''}
       ${t.status === 'aberta' ? formResposta(t, u, pode, v) : ''}
       ${!auto && pode ? '<div class="g-acoes-manual"><button type="button" class="btn-link" data-editar>✎ Editar tarefa</button>' + (u.admin || t.criado_por === u.id ? ' · <button type="button" class="btn-link txt-bad" data-apagar>Apagar</button>' : '') + '</div>' : ''}
+      ${t.evento_id ? `<div class="g-acoes-manual"><button type="button" class="btn btn-ghost btn-sm" data-ponto>${ICONE} Levantar ponto de atenção</button></div>` : ''}
       <div class="g-ativ">
         <h3>Atividade</h3>
         ${ativ.map((a) => a.sistema
@@ -263,6 +265,14 @@ export async function abrirTarefa(id, u, ctx = {}) {
     $('[data-editar]')?.addEventListener('click', async () => {
       const r = await janelaTarefa({ tarefa: t, usuarios: ctx.usuarios || [], eu: u });
       if (r) agir(null, () => tarefasBanco.editar(t.id, r), 'Tarefa alterada.');
+    });
+    $('[data-ponto]')?.addEventListener('click', async () => {
+      const r = await janelaPonto(null, { itemNome: t.item_nome || t.titulo_final, linkAba: `pontos.html?id=${t.evento_id}${t.planilha_item_id ? `&item=${t.planilha_item_id}` : ''}` });
+      if (!r) return;
+      agir(null, async () => {
+        await pontosBanco.criar({ evento_id: t.evento_id, planilha_item_id: t.planilha_item_id || null, ...r });
+        await tarefasBanco.comentar(t.id, `${ICONE} Levantou ponto de atenção (prioridade ${r.prioridade}): ${r.mensagem}`);
+      }, `${ICONE} Ponto de atenção levantado no evento ${t.evento_nome}.`);
     });
     $('[data-apagar]')?.addEventListener('click', async () => {
       if (!confirm(`Apagar a tarefa "${t.titulo_final}"?`)) return;
@@ -296,7 +306,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
       }, 'Enviado para aprovação: o item virou Orçado.');
     });
     $('[data-concluir]')?.addEventListener('click', (e) => agir(e.target, () => tarefasBanco.responder(t.id, 'concluir', motivo()),
-      { aprovar: 'Aprovado: o item virou Aprovado e o responsável recebeu a tarefa Contratar.', contratar: 'Contratado: o item virou Contratado e nasceu a tarefa de pagamento.', pagamento: 'Pronto: ciclo do item encerrado.' }[t.tipo] || 'Tarefa concluída.'));
+      { aprovar: 'Aprovado: o item virou Aprovado e o responsável recebeu a tarefa Contratar.', contratar: 'Contratado: o item virou Contratado e nasceu a tarefa de pagamento.', pagamento: 'Pagamento solicitado: o item virou Pagamento solicitado e o ciclo terminou.' }[t.tipo] || 'Tarefa concluída.'));
     $('[data-devolver]')?.addEventListener('click', (e) => {
       if (!motivo()) return erroForm('Para devolver, escreva o motivo.');
       agir(e.target, () => tarefasBanco.responder(t.id, 'devolver', motivo()), 'Devolvido: o item voltou a Estimado e a negociação foi reaberta.');
@@ -368,7 +378,7 @@ function formResposta(t, u, pode, v) {
   if (t.tipo === 'pagamento') {
     return `<form class="g-resp" onsubmit="return false"><h3>Responder</h3>
       <div>Gere a solicitação no <a href="${PAGAMENTOS_URL}" target="_blank" rel="noopener">sistema de pagamentos da EXP ↗</a> e marque aqui.</div>
-      <div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Solicitação feita</button></div></form>`;
+      <div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Solicitação feita → item Pagamento solicitado</button></div></form>`;
   }
   return `<div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Concluir tarefa</button></div>`;
 }

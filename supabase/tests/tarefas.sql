@@ -80,11 +80,11 @@ SELECT fn_tarefa_responder((SELECT id FROM tarefas WHERE planilha_item_id=1 AND 
 SELECT 'T10 contratado → Pagamento' AS teste,
        (SELECT situacao::TEXT FROM planilha_itens WHERE id=1) || ' · ' || (SELECT titulo_final FROM v_tarefas WHERE planilha_item_id=1 AND status='aberta') AS r;
 SELECT fn_tarefa_responder((SELECT id FROM tarefas WHERE planilha_item_id=1 AND status='aberta'), 'concluir');
-SELECT 'T11 fim do ciclo: nenhuma aberta, item continua Contratado' AS teste,
+SELECT 'T11 fim do ciclo: nenhuma aberta, item vira Pagamento solicitado' AS teste,
        (SELECT situacao::TEXT FROM planilha_itens WHERE id=1) || ' · abertas=' ||
        (SELECT count(*) FROM tarefas WHERE planilha_item_id=1 AND status='aberta') || ' · total=' ||
        (SELECT count(*) FROM tarefas WHERE planilha_item_id=1) AS r;
-SELECT 'T12 Diego não volta item contratado para Estimado' AS teste,
+SELECT 'T12 Diego não volta o item para Estimado' AS teste,
        t_bloqueia($$UPDATE planilha_itens SET situacao='estimado' WHERE id=1$$) AS r;
 
 -- Cancelar item Seguranças: tarefa cancelada
@@ -113,6 +113,17 @@ SELECT 'T18 Bruno (gestor) vê tudo, inclusive a geral do Diego' AS teste, count
 SELECT fn_tarefa_responder((SELECT id FROM tarefas WHERE titulo='Confirmar portão 2'), 'concluir');
 SELECT 'T19 manual concluída pelo gestor' AS teste, status::TEXT || ' por ' || (SELECT nome FROM usuarios WHERE id = concluida_por) AS r
   FROM tarefas WHERE titulo='Confirmar portão 2';
+
+-- Pagamento solicitado direto na planilha conclui a tarefa Pagamento
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+INSERT INTO planilha_itens (evento_id, catalogo_item_id, responsavel_id, quantidade, valor_unitario)
+  SELECT 1, id, '00000000-0000-0000-0000-000000000002', 1, 800 FROM catalogo_itens WHERE nome='Brigadistas';
+UPDATE planilha_itens SET situacao='orcado' WHERE id=(SELECT max(id) FROM planilha_itens);
+UPDATE planilha_itens SET situacao='aprovado' WHERE id=(SELECT max(id) FROM planilha_itens);
+UPDATE planilha_itens SET situacao='contratado' WHERE id=(SELECT max(id) FROM planilha_itens);
+UPDATE planilha_itens SET situacao='pagamento_solicitado' WHERE id=(SELECT max(id) FROM planilha_itens);
+SELECT 'T21 planilha → Pagamento solicitado conclui a tarefa' AS teste,
+       string_agg(tipo || ':' || status, ', ' ORDER BY id) AS r FROM tarefas WHERE planilha_item_id=(SELECT max(id) FROM planilha_itens);
 
 -- Apagar o evento leva as tarefas junto
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';

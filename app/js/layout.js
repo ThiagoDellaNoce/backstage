@@ -70,7 +70,7 @@ export function montarLayout(usuario, ativo, noEvento) {
           : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
-  nav.innerHTML = '<div class="marca">backstage</div>' + MENU.filter((m) => !m.papel || m.papel === usuario.papel).map((m) => {
+  nav.innerHTML = '<div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Recarregar os dados desta tela">↻ Atualizar</button>' + MENU.filter((m) => !m.papel || m.papel === usuario.papel).map((m) => {
     if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
     if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
     const on = m.id === ativo && !noEvento;
@@ -88,6 +88,7 @@ export function montarLayout(usuario, ativo, noEvento) {
   s.addEventListener('click', (e) => { e.preventDefault(); sair(); });
   nav.appendChild(s);
 
+  nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Atualizando…'; location.reload(); });
   if (novo) app.prepend(nav);
   contarTarefas(nav, usuario);
   return app.querySelector('main');

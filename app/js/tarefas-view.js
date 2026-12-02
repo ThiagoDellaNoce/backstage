@@ -76,7 +76,7 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
     const abertas = ts.filter((t) => t.status === 'aberta').sort((a, b) => a.prazo.localeCompare(b.prazo));
     $('#conteudo').innerHTML = `<div class="kanban">${COLUNAS.map((c) => {
       const col = abertas.filter((t) => t.tipo === c);
-      return `<div class="col"><div class="col-cab"><span class="tt-${c}">${TIPO[c].nome}</span><span class="muted">${col.length}</span></div>
+      return `<div class="col"><div class="col-cab"><span class="tt-${c}">${TIPO[c].nome}</span><span class="muted">${col.length}${(() => { const k = ts.filter((t) => t.tipo === c && t.status === 'concluida').length; return k ? ` <span class="feitas txt-ok" title="${k} concluída(s)">· ✓ ${k}</span>` : ''; })()}</span></div>
         ${col.map(cartao).join('') || '<div class="vazio">Nada aqui.</div>'}</div>`;
     }).join('')}</div>`;
   }

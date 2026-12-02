@@ -122,9 +122,10 @@ export const SITUACAO = {
   orcado: { nome: 'Orçado' },
   aprovado: { nome: 'Aprovado' },
   contratado: { nome: 'Contratado' },
+  pagamento_solicitado: { nome: 'Pagamento solicitado' },
   cancelado: { nome: 'Cancelado' },
 };
-/** Aprovado ou contratado: valor fechado (só gestor/planejamento mexem no valor). */
-export const FECHADO = new Set(['aprovado', 'contratado']);
+/** Aprovado, contratado ou com pagamento solicitado: valor fechado (só gestor/planejamento mexem no valor). */
+export const FECHADO = new Set(['aprovado', 'contratado', 'pagamento_solicitado']);
 /** Acima deste valor (R$) o item precisa de contrato formalizado. */
 export const LIMITE_CONTRATO = 2000;
