@@ -49,6 +49,28 @@ export function faltam(ev, h = hoje()) {
   return { texto: `D+${-n}` };
 }
 
+/** Hora 'HH:MM:SS' → 'HH:MM'. */
+export const hhmm = (t) => (t ? String(t).slice(0, 5) : '');
+
+/** Início e fim do evento como 'AAAA-MM-DDTHH:MM' (hora local). Término: data_fim (ou dia 0) às hora_fim; se não passar do início, dia seguinte. */
+export function periodoEvento(e) {
+  if (!e?.hora_inicio) return null;
+  const ini = `${e.data_evento}T${hhmm(e.hora_inicio)}`;
+  if (!e.hora_fim) return { ini, fim: null };
+  const base = e.data_fim || e.data_evento;
+  let fim = `${base}T${hhmm(e.hora_fim)}`;
+  if (fim <= ini) fim = `${somarDias(base, 1)}T${hhmm(e.hora_fim)}`;
+  return { ini, fim };
+}
+
+/** Ex.: '22:00 às 08:00 (dia seguinte)'. Vazio se não tiver horário. */
+export function horarioEvento(e) {
+  if (!e?.hora_inicio && !e?.hora_fim) return '';
+  const p = periodoEvento(e);
+  const vira = p?.fim && p.fim.slice(0, 10) !== (e.data_fim || e.data_evento);
+  return `${hhmm(e.hora_inicio) || '?'} às ${hhmm(e.hora_fim) || '?'}${vira ? ' (dia seguinte)' : ''}`;
+}
+
 export function faltamHtml(ev, h = hoje()) {
   const f = faltam(ev, h);
   return f.tag ? `<span class="tag ${f.tag}">${f.texto}</span>` : f.texto;

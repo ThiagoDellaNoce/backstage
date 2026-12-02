@@ -12,7 +12,7 @@ const main = montarLayout(usuario, 'eventos');
 
 async function carregar() {
   const ev = await supabase.from('eventos')
-    .select('id, nome, contratante, local, cidade, data_evento, data_fim, status')
+    .select('id, nome, contratante, local, cidade, data_evento, data_fim, hora_inicio, hora_fim, status')
     .order('data_evento');
   if (ev.error) throw ev.error;
 

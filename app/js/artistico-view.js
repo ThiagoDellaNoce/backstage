@@ -2,6 +2,7 @@
 import { esc, diasEntre, somarDias, dx, brl, numBr } from './util.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
+import { montarLineup, linhasLineup, PASSOS, COLUNAS } from './lineup.js';
 
 export const TIPO_ATRACAO = { artistico: 'Artístico', staff: 'Staff', fornecedor: 'Fornecedor', esportivo: 'Esportivo' };
 export const TIPO_CUSTO = { cache: 'Cachê', alimentacao: 'Alimentação', outro: 'Outro' };
@@ -53,6 +54,8 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   const url = new URL(location.href);
   let atSel = Number(url.searchParams.get('at')) || null;
   let hospSel = null;
+  let ver = localStorage.getItem('backstage-artistico-ver') === 'lineup' ? 'lineup' : 'atracoes';
+  let passo = Number(localStorage.getItem('backstage-lineup-passo')) || 10;
 
   main.innerHTML = `
     <div class="cabecalho">
@@ -65,7 +68,17 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     <div id="aviso" class="msg" role="status" hidden></div>
     ${dados.ligada ? '' : '<div class="msg msg-info">A tela Artístico está desligada neste evento: os dados ficam guardados. Para ligar, use “Editar evento”.</div>'}
     ${htmlAbas(evento, dados.abas, 'artistico')}
-    <div class="kpis" id="kpis"></div>
+    <div class="kpis sem-print" id="kpis"></div>
+    <div class="chips sem-print" id="ver">
+      <button type="button" class="chip" data-ver="atracoes">Atrações</button>
+      <button type="button" class="chip" data-ver="lineup">Lineup (grade de horários)</button>
+      <span class="espaco"></span>
+      <span class="lu-ferr" hidden>
+        <label class="muted" style="font-size:13px">Faixas de <select id="lu-passo" aria-label="Tamanho da faixa">${PASSOS.map((p) => `<option value="${p}">${p} min</option>`).join('')}</select></label>
+        <button type="button" class="btn btn-ghost btn-sm" data-copiar-lineup title="Copia a grade para colar no Excel">Copiar p/ Excel</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-imprimir>Imprimir</button>
+      </span>
+    </div>
     <div class="art" id="art"></div>`;
   const $ = (s) => main.querySelector(s);
   const aviso = $('#aviso');
@@ -208,6 +221,23 @@ export function desenharArtistico(main, usuario, dados, acoes) {
 
   function desenhar() {
     desenharKpis();
+    main.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ver === ver)));
+    main.querySelector('.lu-ferr').hidden = ver !== 'lineup';
+    main.querySelector('#lu-passo').value = String(passo);
+    if (ver === 'lineup') {
+      $('#art').className = 'art-lineup';
+      montarLineup($('#art'), {
+        evento, passo, atracoes: () => dados.atracoes, redesenhar: desenhar,
+        abrir: (a) => editarAtracao(a), escolher: escolherNaGrade,
+        salvar: async (a, campos) => {
+          try { Object.assign(a, await acoes.salvar('atracoes', a.id, campos)); mostrar(`${a.nome}: horário salvo.`); }
+          catch (e) { erro(e, 'Não foi possível salvar o horário.'); }
+          desenhar();
+        },
+      });
+      return;
+    }
+    $('#art').className = 'art';
     const lista = ordenadas();
     if (!lista.some((a) => a.id === atSel)) atSel = lista[0]?.id ?? null;
     url.searchParams[atSel ? 'set' : 'delete']('at', atSel); history.replaceState(null, '', url);
@@ -220,7 +250,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
           <div><h2>${esc(a.nome)} <span class="tag">${TIPO_ATRACAO[a.tipo]}</span></h2>
             <div class="muted">Contato produção: ${esc(a.contato_producao || '—')}${a.telefone_producao ? ` · ${esc(a.telefone_producao)}` : ''}</div></div>
           <div class="art-horas">
-            <div><span class="muted">♪ Passagem de som</span><b>${quando(a.passagem_som_em)}</b></div>
+            <div><span class="muted">♪ Passagem de som</span><b>${quando(a.passagem_som_em)}${a.passagem_som_min ? ` · ${a.passagem_som_min} min` : ''}</b></div>
             <div><span class="muted">★ Show</span><b>${quando(a.show_em)}${a.duracao_min ? ` · ${a.duracao_min} min` : ''}</b></div>
             <button type="button" class="btn btn-ghost btn-sm" data-editar-atracao>✎ Editar</button>
           </div>
@@ -236,20 +266,63 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   const camposAtracao = (a = {}) => [
     { n: 'nome', rot: 'Nome', v: a.nome, obrig: true, largo: true, ph: 'Ex.: Banda X' },
     { n: 'tipo', rot: 'Tipo', tipo: 'select', opcoes: Object.entries(TIPO_ATRACAO), v: a.tipo || 'artistico' },
-    { n: 'duracao_min', rot: 'Duração do show (min)', tipo: 'num', v: a.duracao_min },
     { n: 'passagem_som_em', rot: 'Passagem de som', tipo: 'datetime', v: paraLocal(a.passagem_som_em) },
+    { n: 'passagem_som_min', rot: 'Duração da passagem (min)', tipo: 'num', v: a.passagem_som_min },
     { n: 'show_em', rot: 'Show', tipo: 'datetime', v: paraLocal(a.show_em) },
+    { n: 'duracao_min', rot: 'Duração do show (min)', tipo: 'num', v: a.duracao_min },
     { n: 'contato_producao', rot: 'Contato da produção', v: a.contato_producao },
     { n: 'telefone_producao', rot: 'Telefone da produção', v: a.telefone_producao },
   ];
-  const validarAtracao = (r) => (r.duracao_min != null && !(r.duracao_min > 0) ? 'A duração precisa ser maior que zero.' : null);
+  const validarAtracao = (r) => ([r.duracao_min, r.passagem_som_min].some((v) => v != null && !(v > 0)) ? 'A duração precisa ser maior que zero.' : null);
+  const inteiros = (r) => ({ ...r, duracao_min: r.duracao_min ? Math.round(r.duracao_min) : null, passagem_som_min: r.passagem_som_min ? Math.round(r.passagem_som_min) : null });
+
+  /** Arrastou numa faixa vazia da grade: quem toca (ou passa o som) nesse horário? */
+  async function escolherNaGrade(col, iniIso, dur) {
+    const c = COLUNAS[col];
+    const fim = new Date(Date.parse(iniIso) + dur * 60000).toISOString();
+    const opc = [...ordenadas().map((a) => [a.id, a[c.ini] ? `${a.nome} (muda de ${dataHoraBr(a[c.ini])})` : a.nome]), ['__nova', '+ Nova atração…']];
+    const semHora = ordenadas().find((a) => !a[c.ini]);
+    const r = await formulario(`${col === 'show' ? 'Show' : 'Passagem de som'} · ${dataHoraBr(iniIso)} às ${horaBr(fim)} (${dur} min)`, [
+      { n: 'at', rot: 'Atração', tipo: 'select', opcoes: opc, v: semHora?.id ?? '__nova', largo: true },
+      { n: 'nome', rot: 'Nome da nova atração', obrig: true, largo: true, oculto: !!semHora, ph: 'Ex.: DJ X' },
+    ], {
+      botao: 'Colocar na grade',
+      extra: (corpo) => {
+        const sel = corpo.querySelector('[name="at"]');
+        sel.addEventListener('change', () => { corpo.querySelector('[data-campo="nome"]').hidden = sel.value !== '__nova'; });
+      },
+    });
+    if (!r) return false;
+    const campos = { [c.ini]: iniIso, [c.dur]: dur };
+    try {
+      if (r.at === '__nova') {
+        const a = await acoes.criar('atracoes', { evento_id: evento.id, ordem: dados.atracoes.length, nome: r.nome, ...campos });
+        dados.atracoes.push(a); mostrar(`${a.nome} adicionada na grade.`);
+      } else {
+        const a = dados.atracoes.find((x) => x.id === Number(r.at));
+        Object.assign(a, await acoes.salvar('atracoes', a.id, campos)); mostrar(`${a.nome}: horário salvo.`);
+      }
+    } catch (e) { erro(e, 'Não foi possível salvar o horário.'); }
+    desenhar();
+    return true;
+  }
+
+  /** Copia as duas colunas (horário + atração) como na planilha, para colar no Excel. */
+  async function copiarLineup() {
+    const sh = linhasLineup(evento, dados.atracoes, 'show', passo), ps = linhasLineup(evento, dados.atracoes, 'passagem', passo);
+    const n = Math.max(sh.length, ps.length);
+    const linhas = [`${evento.nome}\t\t\tPassagens de som`, 'Horário\tShow\t\tHorário\tPassagem'];
+    for (let i = 0; i < n; i++) linhas.push([sh[i]?.hora ?? '', sh[i]?.nome ?? '', '', ps[i]?.hora ?? '', ps[i]?.nome ?? ''].join('\t'));
+    try { await navigator.clipboard.writeText(linhas.join('\n')); mostrar('Lineup copiada: é só colar no Excel.'); }
+    catch (e) { erro(e, 'Não foi possível copiar.'); }
+  }
 
   async function novaAtracao() {
     const r = await formulario('Nova atração', camposAtracao(), { botao: 'Adicionar' });
     if (!r) return;
     if (validarAtracao(r)) return mostrar(validarAtracao(r), 'erro');
     try {
-      const a = await acoes.criar('atracoes', { evento_id: evento.id, ordem: dados.atracoes.length, ...r, duracao_min: r.duracao_min ? Math.round(r.duracao_min) : null });
+      const a = await acoes.criar('atracoes', { evento_id: evento.id, ordem: dados.atracoes.length, ...inteiros(r) });
       dados.atracoes.push(a); atSel = a.id; desenhar(); mostrar(`${a.nome} adicionada.`);
     } catch (e) { erro(e, 'Não foi possível adicionar a atração.'); }
   }
@@ -274,7 +347,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     }
     if (validarAtracao(r)) return mostrar(validarAtracao(r), 'erro');
     try {
-      Object.assign(a, await acoes.salvar('atracoes', a.id, { ...r, duracao_min: r.duracao_min ? Math.round(r.duracao_min) : null }));
+      Object.assign(a, await acoes.salvar('atracoes', a.id, { ...inteiros(r) }));
       desenhar(); mostrar(`${a.nome} salva.`);
     } catch (e) { erro(e, 'Não foi possível salvar a atração.'); }
   }
@@ -438,10 +511,13 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   // ---------- eventos da tela ----------
   main.addEventListener('click', async (e) => {
     const a = atual();
-    const b = e.target.closest('[data-at], [data-nova-atracao], [data-editar-atracao], [data-novo-custo], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
+    const b = e.target.closest('[data-ver], [data-copiar-lineup], [data-imprimir], .art-lista [data-at], [data-nova-atracao], [data-editar-atracao], [data-novo-custo], [data-custo], [data-nova-hosp], [data-editar-hosp], [data-hosp], [data-importar], [data-exportar], [data-apagar-room], [data-novo-trecho], [data-trecho]');
     if (!b) return;
     const d = b.dataset;
-    if (d.at) { atSel = Number(d.at); hospSel = null; desenhar(); }
+    if (d.ver) { ver = d.ver; localStorage.setItem('backstage-artistico-ver', ver); desenhar(); }
+    else if ('copiarLineup' in d) copiarLineup();
+    else if ('imprimir' in d) window.print();
+    else if (d.at) { atSel = Number(d.at); hospSel = null; desenhar(); }
     else if ('novaAtracao' in d) novaAtracao();
     else if ('editarAtracao' in d) editarAtracao(a);
     else if ('novoCusto' in d) custo(a);
@@ -471,7 +547,10 @@ export function desenharArtistico(main, usuario, dados, acoes) {
       if (prox) prox.querySelector(`[data-c="${el.dataset.c}"]`)?.focus(); else el.blur();
     }
   });
-  main.addEventListener('change', (e) => { if (e.target.matches('#roomlist .cel')) salvarCelula(e.target); });
+  main.addEventListener('change', (e) => {
+    if (e.target.matches('#roomlist .cel')) salvarCelula(e.target);
+    if (e.target.id === 'lu-passo') { passo = Number(e.target.value); localStorage.setItem('backstage-lineup-passo', passo); desenhar(); }
+  });
   // colar várias linhas do Excel na roomlist
   main.addEventListener('paste', (e) => {
     if (!e.target.matches('#roomlist .cel')) return;

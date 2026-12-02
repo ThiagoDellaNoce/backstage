@@ -10,7 +10,7 @@ export function desenharEditarEvento(main, usuario, dados, salvar) {
   const original = dados.evento;
   const ev = {
     nome: original.nome, contratante: original.contratante ?? '', local: original.local ?? '', cidade: original.cidade ?? '',
-    data_evento: original.data_evento, data_fim: original.data_fim ?? '', publico_estimado: original.publico_estimado ?? '', status: original.status,
+    data_evento: original.data_evento, data_fim: original.data_fim ?? '', hora_inicio: original.hora_inicio?.slice(0, 5) ?? '', hora_fim: original.hora_fim?.slice(0, 5) ?? '', publico_estimado: original.publico_estimado ?? '', status: original.status,
   };
   const ligadas = new Set(dados.ativos);
   const ligadasAntes = new Set(dados.ativos);

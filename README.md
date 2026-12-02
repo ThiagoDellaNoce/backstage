@@ -39,6 +39,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   18. `supabase/migrations/20261202040000_pagamento_solicitado.sql`
   19. `supabase/migrations/20261202050000_situacao_concluido.sql` (rode sozinha e só depois a 20)
   20. `supabase/migrations/20261202060000_concluido.sql`
+  21. `supabase/migrations/20261202070000_horarios_evento_lineup.sql` (horário de início/término do evento, duração da passagem de som)
   14. `supabase/seed.sql`
   15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.

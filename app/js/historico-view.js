@@ -36,7 +36,7 @@ const areaDe = (t) => Object.keys(AREAS).find((a) => AREAS[a].includes(t)) || 'O
 
 const IGNORAR = new Set(['atualizado_em', 'alterado_em', 'alterado_por', 'criado_em', 'edicoes']);
 const ROTULO = { situacao: 'Situação', valor_unitario: 'V. unit.', quantidade: 'Qtd', frequencia: 'Freq.', fornecedor_nome: 'Fornecedor',
-  responsavel_id: 'Responsável', status_producao: 'Produção', data_evento: 'Data do evento', data_fim: 'Término', publico_estimado: 'Público',
+  responsavel_id: 'Responsável', status_producao: 'Produção', data_evento: 'Data do evento', data_fim: 'Término', hora_inicio: 'Início (hora)', hora_fim: 'Término (hora)', publico_estimado: 'Público',
   prazo_dia_relativo: 'Prazo (D-x)', depende_de_id: 'Depende de', setor_id: 'Setor', arquivado: 'Tirado da planilha', ativo: 'Ligada/ativo',
   mensagem: 'Mensagem', prioridade: 'Prioridade', resolvido_por: 'Resolvido por', resolvido_em: 'Resolvido em' };
 const rotulo = (k) => ROTULO[k] || k.replace(/_id$/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());

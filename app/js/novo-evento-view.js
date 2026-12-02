@@ -1,6 +1,6 @@
 // Assistente "Novo evento": 1 Dados · 2 Telas · 3 Equipe · Resumo.
 // Não acessa o banco: recebe os cadastros em `dados` e chama `criar(payload)` no fim.
-import { esc, PAPEL } from './util.js';
+import { esc, horarioEvento, PAPEL } from './util.js';
 import { validarDados, montarDados, montarChecklist } from './evento-form.js';
 
 export { dimensionar, validarDados } from './evento-form.js';
@@ -20,7 +20,7 @@ export function desenharNovoEvento(main, usuario, dados, criar) {
 
   const st = {
     passo: 0,
-    evento: { nome: '', contratante: '', local: '', cidade: '', data_evento: '', data_fim: '', publico_estimado: '' },
+    evento: { nome: '', contratante: '', local: '', cidade: '', data_evento: '', data_fim: '', hora_inicio: '', hora_fim: '', publico_estimado: '' },
     modulos: new Set(),
     equipe: [], // [{ usuario_id, papel }]
     erros: {},
@@ -105,7 +105,7 @@ export function desenharNovoEvento(main, usuario, dados, criar) {
     corpo.innerHTML = `
       <dl class="resumo form-grid">
         <div><dt>Evento</dt><dd><b>${esc(e.nome.trim())}</b></dd></div>
-        <div><dt>Data</dt><dd>${datas}</dd></div>
+        <div><dt>Data</dt><dd>${datas}${horarioEvento(e) ? ` · ${horarioEvento(e)}` : ''}</dd></div>
         <div><dt>Local</dt><dd>${esc([e.local, e.cidade].map((x) => x.trim()).filter(Boolean).join(', ') || '—')}</dd></div>
         <div><dt>Contratante · Público</dt><dd>${esc(e.contratante.trim() || '—')} · ${e.publico_estimado ? `${num.format(Number(String(e.publico_estimado).replace(/\./g, '')))} pessoas` : '—'}</dd></div>
         <div class="largo" style="grid-column:1/-1"><dt>Telas (${telas.length})</dt><dd>${telas.map((t) => `<span class="tag" style="margin:0 4px 4px 0">${esc(t)}</span>`).join('')}</dd></div>
@@ -143,7 +143,7 @@ export function desenharNovoEvento(main, usuario, dados, criar) {
       await criar({
         evento: {
           nome: e.nome.trim(), contratante: e.contratante, local: e.local, cidade: e.cidade,
-          data_evento: e.data_evento, data_fim: e.data_fim || '',
+          data_evento: e.data_evento, data_fim: e.data_fim || '', hora_inicio: e.hora_inicio || '', hora_fim: e.hora_fim || '',
           publico_estimado: String(e.publico_estimado).replace(/\./g, ''),
         },
         modulos: [...st.modulos],

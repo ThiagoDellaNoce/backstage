@@ -25,6 +25,7 @@ export function validarDados(d) {
     const ano = +d.data_evento.slice(0, 4), agora = new Date().getFullYear();
     if (ano < agora - 1 || ano > agora + 5) e.data_evento = `Confira o ano (${ano}).`;
   }
+  if (d.hora_fim && !d.hora_inicio) e.hora_inicio = 'Informe também o horário de início.';
   if (d.data_fim && d.data_evento && d.data_fim < d.data_evento) e.data_fim = 'O término não pode ser antes do início.';
   if (d.publico_estimado !== '' && d.publico_estimado != null && !/^\d+$/.test(String(d.publico_estimado).replace(/\./g, ''))) e.publico_estimado = 'Use só números.';
   return e;
@@ -36,6 +37,7 @@ export function limparDados(d) {
   return {
     nome: d.nome.trim(), contratante: t(d.contratante), local: t(d.local), cidade: t(d.cidade),
     data_evento: d.data_evento, data_fim: d.data_fim || null,
+    hora_inicio: d.hora_inicio || null, hora_fim: d.hora_fim || null,
     publico_estimado: d.publico_estimado === '' || d.publico_estimado == null ? null : Number(String(d.publico_estimado).replace(/\./g, '')),
   };
 }
@@ -74,6 +76,8 @@ export function montarDados(container, evento, opc) {
         ${campo('cidade', 'Cidade', 'text', { ph: 'Ex.: Uberaba' })}
         ${campo('data_evento', 'Data do evento', 'date', { obrig: true, dica: 'É o dia 0 (D0): prazos e cronograma contam a partir dele.' })}
         ${campo('data_fim', 'Data de término', 'date', { dica: 'Só se durar mais de um dia.' })}
+        ${campo('hora_inicio', 'Horário de início', 'time', { dica: 'Abertura dos portões / início da programação.' })}
+        ${campo('hora_fim', 'Horário de término', 'time', { dica: 'Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).' })}
       </div>
       <aside class="box" style="background:var(--bg)">
         <h2>Dimensionamento</h2>

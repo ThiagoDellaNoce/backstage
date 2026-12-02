@@ -1,5 +1,5 @@
 // Visão geral do evento (sem acesso ao banco: recebe dados e ações).
-import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO } from './util.js';
+import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO } from './util.js';
 import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
 
@@ -167,6 +167,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
   const onde = [evento.local, evento.cidade].filter(Boolean).join(', ');
   const datas = evento.data_fim && evento.data_fim !== evento.data_evento
     ? `${dataBr(evento.data_evento)} a ${dataBr(evento.data_fim)}` : dataBr(evento.data_evento);
+  const horario = horarioEvento(evento);
 
   const sv = somasPorSituacao(dados.planilha);
   const dif = sv.aprovadosComEstimativa - sv.estimadoDosAprovados;
@@ -183,7 +184,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       <div>
         <div class="muted"><a href="eventos.html">Eventos</a> / ${esc(evento.nome)}</div>
         <h1>${esc(evento.nome)}</h1>
-        <div class="muted">${datas}${onde ? ` · ${esc(onde)}` : ''} · ${faltamHtml(evento, h)}</div>
+        <div class="muted">${datas}${horario ? ` · ${horario}` : ""}${onde ? ` · ${esc(onde)}` : ''} · ${faltamHtml(evento, h)}</div>
       </div>
       <div class="lado">
         <label for="status" class="muted">Status</label>
@@ -223,7 +224,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
         <dl class="ficha">
           <dt>Local</dt><dd>${esc(evento.local || '—')}</dd>
           <dt>Cidade</dt><dd>${esc(evento.cidade || '—')}</dd>
-          <dt>Data</dt><dd>${datas}</dd>
+          <dt>Data</dt><dd>${datas}${horario ? `<br><span class="muted">${horario}</span>` : ""}</dd>
           <dt>Público estimado</dt><dd>${evento.publico_estimado != null ? num.format(evento.publico_estimado) : '—'}</dd>
           <dt>Contratante</dt><dd>${esc(evento.contratante || '—')}</dd>
         </dl>

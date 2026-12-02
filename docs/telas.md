@@ -730,6 +730,10 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
 - **Hospedagem:** “+ Hotel” escolhe um hotel do cadastro; gestor/planejamento podem cadastrar um hotel novo ali mesmo (os demais pedem a eles). Clique na linha mostra a roomlist dela.
 - **Roomlist:** grade estilo Excel (Enter desce, última linha vazia inclui, colar várias linhas do Excel); “Importar lista” (colar Hóspede ⇥ Função ⇥ Tipo de quarto ⇥ Nº; aceita SGL/DBL/TPL); “Exportar p/ hotel” baixa um CSV que abre no Excel.
 - **Transporte:** “+ Trecho” sugere o próximo trecho que falta, o veículo e Evento como destino/origem; ordenado pela saída.
+- **Lineup (02/12/2026):** botões “Atrações | Lineup (grade de horários)”. Duas colunas como a planilha de lineup da EXP: **Shows** (do horário de início ao de término do evento; fora dele fica hachurado) e **Passagens de som** (10 h antes do início). Faixas de 5, 10, 15 ou 30 min.
+  Arrastar numa faixa vazia cria o horário (escolhe a atração ou cria uma nova); arrastar o bloco muda o horário; puxar a borda de baixo muda a duração; clicar abre a edição.
+  Intervalo entre dois shows aparece como **Troca de palco** (amarelo); linha **FIM** no término; horários encavalados ficam em vermelho com ⚠. “Copiar p/ Excel” copia as duas colunas faixa a faixa; “Imprimir”.
+  Cada atração tem um show e uma passagem de som (duração da passagem nova: `passagem_som_min`).
 
 **Memória Mobília — na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (cadastro de fornecedores em breve).
 

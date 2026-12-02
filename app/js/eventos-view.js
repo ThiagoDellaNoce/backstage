@@ -1,5 +1,5 @@
 // Desenho da tela Eventos (filtros + cartões), sem acesso ao banco.
-import { esc, hoje, diasEntre, somarDias, faltamHtml, STATUS_EVENTO } from './util.js';
+import { esc, hoje, diasEntre, somarDias, faltamHtml, horarioEvento, STATUS_EVENTO } from './util.js';
 
 export const PERIODOS = { proximos: 'Próximos', mes: 'Este mês', passados: 'Passados', todos: 'Todos os períodos' };
 
@@ -60,7 +60,8 @@ export function selosDocumentos(ev, docs, h = hoje()) {
 
 function dataEvento(e) {
   const f = (iso) => iso.split('-').reverse().join('/');
-  return e.data_fim && e.data_fim !== e.data_evento ? `${f(e.data_evento)} a ${f(e.data_fim)}` : f(e.data_evento);
+  const datas = e.data_fim && e.data_fim !== e.data_evento ? `${f(e.data_evento)} a ${f(e.data_fim)}` : f(e.data_evento);
+  return horarioEvento(e) ? `${datas} · ${horarioEvento(e)}` : datas;
 }
 
 function cartao(e, docs, h, admin) {

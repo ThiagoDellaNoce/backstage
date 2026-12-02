@@ -16,7 +16,7 @@ async function carregar() {
   // O RLS já limita aos eventos que a pessoa pode ver
   const [ev, fr] = await Promise.all([
     supabase.from('eventos')
-      .select('id, nome, local, cidade, data_evento, data_fim, status')
+      .select('id, nome, local, cidade, data_evento, data_fim, hora_inicio, hora_fim, status')
       .in('status', ['planejamento', 'montagem', 'operacao', 'desmontagem'])
       .order('data_evento'),
     supabase.from('frases_do_dia').select('id, texto').eq('ativa', true),

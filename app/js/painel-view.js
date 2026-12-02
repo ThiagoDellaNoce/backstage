@@ -1,5 +1,5 @@
 // Desenho do Painel a partir dos dados já carregados (sem acesso ao banco).
-import { esc, hoje, diasEntre, somarDias, dx, dataCurta, dataPorExtenso, faltamHtml, STATUS_EVENTO, FASE, PERIODO } from './util.js';
+import { esc, hoje, diasEntre, somarDias, dx, dataCurta, dataPorExtenso, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO } from './util.js';
 
 const ATIVOS = ['planejamento', 'montagem', 'operacao', 'desmontagem'];
 
@@ -99,7 +99,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
     const onde = [e.local, e.cidade].filter(Boolean).join(', ');
     return `<tr>
       <td><b>${esc(e.nome)}</b>${onde ? `<div class="muted">${esc(onde)}</div>` : ''}</td>
-      <td>${dataCurta(e.data_evento)}${e.data_fim && e.data_fim !== e.data_evento ? ` a ${dataCurta(e.data_fim)}` : ''}</td>
+      <td>${dataCurta(e.data_evento)}${e.data_fim && e.data_fim !== e.data_evento ? ` a ${dataCurta(e.data_fim)}` : ''}${horarioEvento(e) ? `<div class="muted">${horarioEvento(e)}</div>` : ''}</td>
       <td>${faltamHtml(e, h)}</td>
       <td><span class="tag ${s.tag}">${s.nome}</span></td>
       <td class="dir"><a class="btn btn-ghost btn-sm" href="editar-evento.html?id=${e.id}" title="Editar evento">✎ Editar</a>
