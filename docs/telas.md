@@ -905,6 +905,22 @@ Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão r
 
 **Dados:** `historico` (+ `usuarios`, `eventos`, `catalogo_itens`, `tipos_documento` para os nomes).
 
+---
+## 28. Novos usuários (só planejamento)
+Arquivo: `app/novos-usuarios.html` (02/12/2026, migration 24). Menu **Controle geral** (só planejamento) → Novos usuários, com selo de pedidos pendentes.
+
+**Como funciona:** quem entra com o Google da EXP e não está em `usuarios` vira um pedido (`acesso_pedidos`, pela função `fn_pedir_acesso`) e vê
+"Pedido de acesso enviado". Novo login só atualiza o pedido (último login, nº de tentativas).
+
+**Blocos:**
+- **Esperando liberação:** Nome (editável, vem do Google) · E-mail · Pediu em · Último login · Papel · Aceitar / Recusar. Aceitar exige o papel.
+- **Usuários com acesso:** trocar o papel na hora; "Revogar acesso" (pede confirmação). O próprio usuário não se revoga nem troca o próprio papel.
+- **Acesso revogado:** "Devolver acesso" com o papel escolhido.
+- **Recusados:** quem recusou e quando; avisa se a pessoa tentou entrar de novo; pode aceitar depois.
+
+**Regras:** revogar = `usuarios.ativo = false` (nada é apagado). Recusado/revogado que tenta entrar vê a mensagem correspondente no login.
+Tudo passa pelas funções `fn_aceitar_acesso`, `fn_recusar_acesso`, `fn_revogar_acesso` (só planejamento) e fica no Histórico (tabela `usuarios`).
+
 **Quem pode:** Só planejamento (o banco também só entrega o histórico a ele, e só da própria empresa).
 
 ## Telas ainda não desenhadas

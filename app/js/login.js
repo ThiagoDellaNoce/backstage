@@ -23,10 +23,27 @@ async function conferir() {
   ocupado(false);
   if (r.motivo === 'sem_sessao') return;
 
-  // Tem sessão do Google, mas não pode entrar: encerra a sessão e explica.
+  // Tem sessão do Google, mas não pode entrar: registra o pedido de acesso, encerra a sessão e explica.
+  let pedido = null;
+  if (r.motivo === 'nao_cadastrado') {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const md = session?.user?.user_metadata || {};
+      const { data, error } = await supabase.rpc('fn_pedir_acesso', { p_nome: md.full_name || md.name || null });
+      if (!error) pedido = data;
+    } catch { /* sem a migration 24: mensagem antiga */ }
+  }
   await supabase.auth.signOut();
   if (r.motivo === 'dominio') {
     mostrar(`A conta ${r.email} não é da EXP. Entre com uma conta @exp.rec.br.`);
+  } else if (pedido === 'pendente') {
+    mostrar(`Pedido de acesso enviado para a conta ${r.email}. Assim que o planejamento liberar, é só entrar de novo.`, 'info');
+  } else if (pedido === 'recusado') {
+    mostrar(`O planejamento recusou o acesso da conta ${r.email}. Se for engano, fale com eles.`);
+  } else if (pedido === 'revogado') {
+    mostrar(`O acesso da conta ${r.email} foi revogado. Se for engano, fale com o planejamento.`);
+  } else if (pedido === 'ativo') {
+    mostrar('Seu acesso acabou de ser liberado. Entre de novo.', 'info');
   } else if (r.motivo === 'nao_cadastrado') {
     mostrar(`A conta ${r.email} ainda não tem acesso ao Backstage. Peça o cadastro ao gestor ou ao planejamento.`);
   } else {

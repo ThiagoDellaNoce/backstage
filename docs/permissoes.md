@@ -64,3 +64,9 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
   A trava "editar só na aba Artístico" é da tela; o banco não diferencia.
 - Papel novo **Produtor de logística** (`produtor_logistica`): membro comum; recebe as tarefas dos custos do artista no evento em que está na equipe.
 - Tarefas sem responsável de custo do artista: qualquer pessoa com papel planejamento vê e responde.
+
+## Pedidos de acesso (02/12/2026, migration 24)
+
+- Ver pedidos, aceitar (com papel), recusar, revogar e devolver acesso, trocar papel pela tela: **só planejamento** (gestor não).
+- O próprio planejamento não revoga o próprio acesso.
+- Fora do domínio exp.rec.br não gera pedido.

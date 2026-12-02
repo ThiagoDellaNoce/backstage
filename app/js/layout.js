@@ -13,7 +13,9 @@ const MENU = [
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
-  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },   // só o planejamento vê
+  { sec: 'Controle geral', papel: 'planejamento' },   // seção só do planejamento
+  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
+  { id: 'novos-usuarios', nome: 'Novos usuários', href: 'novos-usuarios.html', papel: 'planejamento' },
 ];
 
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
@@ -92,7 +94,17 @@ export function montarLayout(usuario, ativo, noEvento) {
   nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Atualizando…'; location.reload(); });
   if (novo) app.prepend(nav);
   contarTarefas(nav, usuario);
+  if (usuario.papel === 'planejamento') contarPedidos(nav);
   return app.querySelector('main');
+}
+
+/** Pedidos de acesso esperando o planejamento, no item "Novos usuários" (sem a migration 24, não mostra nada). */
+async function contarPedidos(nav) {
+  try {
+    const { count, error } = await supabase.from('acesso_pedidos').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
+    const a = nav.querySelector('a[href="novos-usuarios.html"]');
+    if (!error && a && count) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${count} pedido(s) de acesso">${count}</span>`);
+  } catch { /* sem pedidos ainda */ }
 }
 
 /** Número de tarefas abertas da pessoa no item "Minhas tarefas" (sem travar a tela; sem a migration, não mostra nada). */

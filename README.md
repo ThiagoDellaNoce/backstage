@@ -42,6 +42,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   21. `supabase/migrations/20261202070000_horarios_evento_lineup.sql` (horário de início/término do evento, duração da passagem de som)
   22. `supabase/migrations/20261202080000_papel_produtor_logistica.sql` (rode sozinha e só depois a 23)
   23. `supabase/migrations/20261202090000_artistico_na_planilha.sql` (custos do artista viram itens da planilha, categoria Artístico)
+  24. `supabase/migrations/20261202100000_pedidos_acesso.sql` (pedidos de acesso: Controle geral → Novos usuários)
   14. `supabase/seed.sql`
   15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
@@ -69,7 +70,8 @@ FROM auth.users u, empresas e
 WHERE u.email = 'seu-email@exp.rec.br' AND e.nome = 'EXP Produções';
 ```
 
-Os próximos usuários serão cadastrados pela tela de Cadastros → Usuários (a construir).
+Só o primeiro precisa disso. Os próximos (migration 24): a pessoa entra com o Google da EXP, vira um pedido de acesso e o planejamento
+aceita (escolhendo o papel), recusa ou revoga em **Controle geral → Novos usuários**. Sem SQL.
 
 ### 5. Cloudflare (Workers)
 - O projeto é um Worker com arquivos estáticos; a configuração está em `wrangler.jsonc` (publica só a pasta `app`).
