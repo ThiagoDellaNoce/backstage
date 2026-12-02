@@ -35,7 +35,7 @@ Regras:
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 
-## Banco (migrations 14 e 15, branch tarefas, ainda não aplicadas no Supabase)
+## Banco (migrations 14, 15 e 16; 14 e 15 aplicadas no Supabase em 02/12/2026)
 
 - `20261202000000_situacao_contratado.sql`: `contratado` entra em `situacao_valor` depois de `aprovado` (arquivo separado: o Postgres só usa valor novo de enum depois do commit).
 - `20261202010000_tarefas.sql`:
@@ -47,6 +47,7 @@ Regras:
   - Visão `v_tarefas`: título montado na hora ("Negocie o item X no evento Y"), atrasada, dados atuais do item (qtd, valor, estimado, fornecedor), nº de comentários.
   - RLS: vê quem está no evento (admin vê tudo); tarefa sem evento: quem criou, o responsável e admin. Automática: a pessoa só muda prazo e comenta. Manual: quem criou, o responsável ou admin alteram; apagar só quem criou ou admin.
   - Ao aplicar, abre as tarefas dos itens que já existem (eventos não encerrados/cancelados).
+- `20261202020000_tarefas_permissoes.sql`: tira da API a função interna `fn_tarefas_sync` e deixa `fn_tarefa_responder` só para quem fez login.
 - Teste: `supabase/tests/tarefas.sql` (20 casos, todos passando em Postgres local).
 
 ## Telas (branch tarefas)
@@ -65,7 +66,7 @@ Regras:
 ## Próximos passos
 
 - Della revisa o wireframe.
-- Aplicar as migrations 14 e 15 no Supabase (com o Della).
+- Aplicar a migration 16 no Supabase.
 - Selo da tarefa aberta em cada item da Planilha e histórico das 4 etapas no Detalhe do item.
 - Histórico: nomes das tabelas de tarefas.
 - Juntar a branch na main e publicar (quando o Della aprovar).
