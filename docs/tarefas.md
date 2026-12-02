@@ -35,7 +35,7 @@ Regras:
 5. Pagamento **sem nº de solicitação**: a tarefa só é marcada como feita.
 6. Item sem Resp.: a tarefa vai para **quem criou o item** (confirmado).
 
-## Banco (migrations 14, 15 e 16; 14 e 15 aplicadas no Supabase em 02/12/2026)
+## Banco (migrations 14, 15 e 16, aplicadas no Supabase em 02/12/2026)
 
 - `20261202000000_situacao_contratado.sql`: `contratado` entra em `situacao_valor` depois de `aprovado` (arquivo separado: o Postgres só usa valor novo de enum depois do commit).
 - `20261202010000_tarefas.sql`:
@@ -66,7 +66,6 @@ Regras:
 ## Próximos passos
 
 - Della revisa o wireframe.
-- Aplicar a migration 16 no Supabase.
 - Selo da tarefa aberta em cada item da Planilha e histórico das 4 etapas no Detalhe do item.
 - Histórico: nomes das tabelas de tarefas.
 - Juntar a branch na main e publicar (quando o Della aprovar).
