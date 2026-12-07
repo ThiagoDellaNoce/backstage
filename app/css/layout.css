@@ -220,6 +220,13 @@ table.planilha th.num, table.planilha td.num { text-align: right; }
 table.planilha td { padding: 4px 6px; vertical-align: middle; }
 table.planilha tr.cat td { background: var(--surface-2); font-size: 12px; font-weight: 600; letter-spacing: .03em; padding: 8px; }
 table.planilha tr.cat td .sub { font-weight: 600; }
+table.planilha tr.cat { cursor: pointer; user-select: none; }
+table.planilha tr.cat:hover td { background: var(--active-bg); }
+.cat-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; letter-spacing: inherit; }
+.cat-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.cat-toggle .seta { display: inline-block; width: 12px; transition: transform .15s; color: var(--muted-2); }
+tr.cat.recolhida .cat-toggle .seta { transform: rotate(-90deg); }
+.cat-toggle .cat-n { font-weight: 400; color: var(--muted); }
 table.planilha tr.total td { font-weight: 700; padding: 10px 8px; border-top: 2px solid var(--border-strong); }
 table.planilha tr.salvando { opacity: .6; }
 table.planilha tr.erro-linha td { background: rgba(255, 154, 133, .08); }

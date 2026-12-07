@@ -217,6 +217,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - **Selecionar e somar** (07/12/2026): caixinha antes do nome de cada item (e na linha da categoria, para marcar todos dela);
   Shift+clique marca um intervalo. A soma das linhas marcadas aparece no fim da barra de abas ("4 selecionados R$ …  Limpar");
   cancelados não somam. A seleção continua com filtro e não é gravada (some ao recarregar).
+- **Recolher/expandir categoria** (07/12/2026): clique na linha da categoria (▾ NOME · N itens, subtotal) esconde ou mostra os itens dela;
+  a caixinha da categoria continua só selecionando. Ao abrir a tela todas vêm expandidas (não é gravado).
 - **⧉ Duplicar** (07/12/2026): cria outra linha do mesmo item do catálogo logo abaixo (ex.: Seguranças 1ª e 2ª parcela). A janela pede o
   descritivo desta linha e o da nova e se copia fornecedor, responsável, unidade, quantidade e valores (linhas de memória não são copiadas).
   Cada linha tem situação, tarefas e última alteração próprias; os cartões de tarefa mostram o descritivo para diferenciar.

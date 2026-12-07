@@ -167,6 +167,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   // ---------- Seleção de linhas: soma no fim da barra de abas ----------
   const sel = new Set();   // ids selecionados (continua valendo com filtro; some se o item sair da planilha)
   let ultimoSel = null;    // para Shift+clique selecionar um intervalo
+  const recolhidas = new Set();   // categorias recolhidas (ao abrir a tela, todas expandidas)
+  const oculta = (i) => (recolhidas.has(i.categoria_id) ? ' hidden' : '');
   const caixaSel = (i) => `<input type="checkbox" class="sel" data-sel="${i.id}"${sel.has(i.id) ? ' checked' : ''} title="Selecionar para somar (Shift+clique seleciona um intervalo)" aria-label="Selecionar ${esc(i.item_nome)}">`;
   main.querySelector('nav.abas')?.insertAdjacentHTML('beforeend', '<div class="soma-sel" id="soma-sel" role="status" hidden></div>');
   function atualizarSelecao() {
@@ -196,13 +198,24 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     if (c) {
       const id = Number(c.dataset.sel);
       if (e.shiftKey && ultimoSel != null) {   // intervalo, na ordem da tela
-        const ids = [...boxTabela.querySelectorAll('tr[data-id]')].map((tr) => Number(tr.dataset.id));
+        const ids = [...boxTabela.querySelectorAll('tr[data-id]:not([hidden])')].map((tr) => Number(tr.dataset.id));
         const [a, b] = [ids.indexOf(ultimoSel), ids.indexOf(id)].sort((x, y) => x - y);
         if (a >= 0) ids.slice(a, b + 1).forEach((x) => (c.checked ? sel.add(x) : sel.delete(x)));
       }
       if (c.checked) sel.add(id); else sel.delete(id);
       ultimoSel = id;
       atualizarSelecao();
+      return;
+    }
+    // Recolher/expandir: clique na linha da categoria (menos na caixinha)
+    const cat = e.target.closest('tr.cat');
+    if (cat && !e.target.closest('[data-sel-cat]')) {
+      const id = Number(cat.dataset.cat);
+      const fechar = !recolhidas.has(id);
+      if (fechar) recolhidas.add(id); else recolhidas.delete(id);
+      cat.classList.toggle('recolhida', fechar);
+      cat.querySelector('[data-toggle-cat]')?.setAttribute('aria-expanded', String(!fechar));
+      boxTabela.querySelectorAll(`tr[data-cat-item="${id}"]`).forEach((tr) => { tr.hidden = fechar; });
       return;
     }
     const cc = e.target.closest('[data-sel-cat]');
@@ -257,7 +270,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const fixa = (txt) => `<span class="cel-fixa" title="Edite na aba Artístico">${txt}</span>`;
     const resp = dados.usuarios.find((u) => u.id === i.responsavel_id)?.nome || 'Planejamento';
     const sit = i.situacao === 'cancelado' ? 'Não necessário' : SITUACAO[i.situacao]?.nome || '';
-    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item${sel.has(i.id) ? ' selecionada' : ''}">
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item${sel.has(i.id) ? ' selecionada' : ''}"${oculta(i)}>
       <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
         <a class="selo-mem" href="artistico.html?id=${evento.id}&at=${i.atracao_id}" title="Custo do artista: edite na aba Artístico">♪ Artístico ↗</a>
         ${seloSituacao(i).replace(/<button[^>]*>✓ Aprovar<\/button>/, '<span class="selo-sit sit-orcado">Aguardando aprovação</span>')}</td>
@@ -282,7 +295,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
-    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}${sel.has(i.id) ? ' selecionada' : ''}">
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}${sel.has(i.id) ? ' selecionada' : ''}"${oculta(i)}>
       <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
@@ -320,7 +333,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <thead><tr><th>Item</th><th>Descritivo</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Freq.</th><th>Und</th>
         <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th title="Última alteração do item (inclui a memória de cálculo)">Alterado</th><th></th></tr></thead>
       <tbody>${grupos.length ? grupos.map((g) => `
-        <tr class="cat" data-cat="${g.id}"><td colspan="7"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
+        <tr class="cat${recolhidas.has(g.id) ? ' recolhida' : ''}" data-cat="${g.id}"><td colspan="7"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}"><button type="button" class="cat-toggle" data-toggle-cat="${g.id}" aria-expanded="${!recolhidas.has(g.id)}" title="Recolher ou expandir a categoria"><span class="seta" aria-hidden="true">▾</span>${esc(g.nome.toUpperCase())} <span class="cat-n">· ${g.itens.length} ${g.itens.length === 1 ? 'item' : 'itens'}</span></button></td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="13" class="vazio">Nenhum item com esses filtros.</td></tr>'}
         <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size || filtro.q.trim() ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
           <td class="num" id="total"></td><td colspan="5"></td></tr>
