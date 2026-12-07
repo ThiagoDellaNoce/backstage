@@ -700,3 +700,29 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
 .abas .soma-sel b { font-size: 14px; color: var(--text); }
 /* Planilha: busca por nome */
 .busca-planilha input { width: 100%; max-width: 380px; }
+/* Planilha: filtros numa linha (busca · categoria · situação · limpar) */
+.filtros-pl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filtros-pl #busca-pl { flex: 1 1 260px; max-width: 340px; }
+.filtros-pl #filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filtros-pl select, .f-sit-btn { height: 36px; border-radius: 8px; font-size: 13px; }
+.filtros-pl select { max-width: 240px; }
+.filtros-pl select.on, .f-sit-btn.on { border-color: var(--primary); background: var(--active-bg); color: var(--text); }
+.f-sit { position: relative; }
+.f-sit-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--muted-2); cursor: pointer; font: inherit; font-size: 13px; }
+.f-sit-btn b { color: var(--text); font-weight: 600; }
+.f-sit-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 250px; padding: 6px; display: flex; flex-direction: column; gap: 1px;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.f-sit-menu[hidden] { display: none; }
+.f-sit-menu label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.f-sit-menu label:hover { background: var(--surface-2); }
+.f-sit-menu label.vazio { opacity: .5; }
+.f-sit-menu label .muted { margin-left: auto; font-size: 12px; }
+.f-sit-menu input { accent-color: var(--primary); margin: 0; }
+.f-sit-menu .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: 0 0 8px; }
+.f-sit-menu .sit-sem_valor .pt { background: transparent; border: 1px dashed var(--muted-2); }
+.f-sit-menu .sit-estimado .pt { background: var(--warn); } .f-sit-menu .sit-orcado .pt { background: var(--link); }
+.f-sit-menu .sit-aprovado .pt, .f-sit-menu .sit-contratado .pt, .f-sit-menu .sit-pagamento_solicitado .pt, .f-sit-menu .sit-concluido .pt { background: var(--ok); }
+.f-sit-menu .sit-cancelado .pt { background: var(--border-strong); }
+.f-sit-menu .btn-link { align-self: flex-start; margin: 4px 8px 2px; font-size: 12px; }
+.filtros-pl .f-conta { font-size: 12px; }

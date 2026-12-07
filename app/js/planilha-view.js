@@ -77,10 +77,11 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     </div>
     <div id="aviso" class="msg" role="status" hidden></div>
     ${htmlAbas(evento, dados.abas, 'planilha')}
-    <div class="busca-planilha"><input id="busca-pl" type="search" placeholder="Filtrar por nome: segurança, tenda, gerador…" aria-label="Filtrar itens por nome"
-      title="Procura no nome do item, no descritivo e no fornecedor"></div>
-    <div class="chips" id="filtros"></div>
-    <div class="chips" id="filtros-sit"></div>
+    <div class="filtros-pl">
+      <input id="busca-pl" type="search" placeholder="Buscar item, descritivo ou fornecedor…" aria-label="Filtrar itens por nome"
+        title="Procura no nome do item, no descritivo e no fornecedor">
+      <div id="filtros"></div>
+    </div>
     <section class="box" style="padding:8px">
       <div class="tw congela" id="tabela"></div>
     </section>
@@ -93,24 +94,50 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
 
   const aviso = main.querySelector('#aviso');
   const mostrar = (texto, tipo = 'info') => { aviso.className = `msg msg-${tipo}`; aviso.textContent = texto; aviso.hidden = false; };
-  const boxFiltros = main.querySelector('#filtros'), boxSit = main.querySelector('#filtros-sit'), boxTabela = main.querySelector('#tabela');
+  const boxFiltros = main.querySelector('#filtros'), boxTabela = main.querySelector('#tabela');
 
+  // Filtros numa linha: busca · categoria (lista) · situação (menu com caixinhas) · limpar
+  let sitAberto = false;
   function desenharFiltros() {
     const cats = dados.categorias.filter((c) => dados.itens.some((i) => i.categoria_id === c.id));
-    boxFiltros.innerHTML = `<button type="button" class="chip" data-cat="" aria-pressed="${!filtro.cat}">Todas</button>` +
-      cats.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${String(filtro.cat) === String(c.id)}">${esc(c.nome)}</button>`).join('');
-    boxSit.innerHTML = FILTROS_SIT.map((f) => {
-      const n = dados.itens.filter((i) => i.situacao === f.id).length;
-      return `<button type="button" class="chip chip-sit sit-${f.id}" data-sit="${f.id}" aria-pressed="${filtro.sit.has(f.id)}">${f.nome} (${n})</button>`;
-    }).join('') + (filtro.sit.size ? '<button type="button" class="btn-link" data-sit="">Limpar filtro</button>' : '');
+    const nCat = (id) => dados.itens.filter((i) => i.categoria_id === id).length;
+    const marcadas = FILTROS_SIT.filter((f) => filtro.sit.has(f.id));
+    const rotSit = !marcadas.length ? 'todas' : marcadas.length === 1 ? marcadas[0].nome : `${marcadas[0].nome} +${marcadas.length - 1}`;
+    const ativo = filtro.cat || filtro.sit.size || filtro.q.trim();
+    const n = visiveis().length;
+    boxFiltros.innerHTML = `
+      <select data-f-cat aria-label="Categoria" class="${filtro.cat ? 'on' : ''}">
+        <option value="">Todas as categorias</option>
+        ${cats.map((c) => `<option value="${c.id}"${String(filtro.cat) === String(c.id) ? ' selected' : ''}>${esc(c.nome)} (${nCat(c.id)})</option>`).join('')}
+      </select>
+      <div class="f-sit">
+        <button type="button" class="f-sit-btn${filtro.sit.size ? ' on' : ''}" data-f-sit aria-haspopup="true" aria-expanded="${sitAberto}">Situação: <b>${esc(rotSit)}</b> <span aria-hidden="true">▾</span></button>
+        <div class="f-sit-menu" role="group" aria-label="Situação"${sitAberto ? '' : ' hidden'}>
+          ${FILTROS_SIT.map((f) => {
+            const k = dados.itens.filter((i) => i.situacao === f.id).length;
+            return `<label class="sit-${f.id}${k ? '' : ' vazio'}"><input type="checkbox" data-sit="${f.id}"${filtro.sit.has(f.id) ? ' checked' : ''}><i class="pt"></i>${f.nome}<span class="muted">${k}</span></label>`;
+          }).join('')}
+          ${filtro.sit.size ? '<button type="button" class="btn-link" data-sit-limpar>Todas as situações</button>' : ''}
+        </div>
+      </div>
+      ${ativo ? `<span class="muted f-conta">${n} de ${dados.itens.length} itens</span><button type="button" class="btn-link" data-f-limpar>Limpar filtros</button>` : ''}`;
   }
-  boxFiltros.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; filtro.cat = b.dataset.cat; desenharFiltros(); desenharTabela(); });
-  boxSit.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-sit]'); if (!b) return;
-    const k = b.dataset.sit;
-    if (!k) filtro.sit.clear(); else if (filtro.sit.has(k)) filtro.sit.delete(k); else filtro.sit.add(k);
-    desenharFiltros(); desenharTabela();
+  boxFiltros.addEventListener('change', (e) => {
+    if (e.target.matches('[data-f-cat]')) { filtro.cat = e.target.value; desenharFiltros(); desenharTabela(); return; }
+    const c = e.target.closest('[data-sit]');
+    if (c) { if (c.checked) filtro.sit.add(c.dataset.sit); else filtro.sit.delete(c.dataset.sit); desenharFiltros(); desenharTabela(); }
   });
+  boxFiltros.addEventListener('click', (e) => {
+    if (e.target.closest('[data-f-sit]')) { sitAberto = !sitAberto; desenharFiltros(); return; }
+    if (e.target.closest('[data-sit-limpar]')) { filtro.sit.clear(); desenharFiltros(); desenharTabela(); return; }
+    if (e.target.closest('[data-f-limpar]')) {
+      filtro.cat = ''; filtro.sit.clear(); filtro.q = ''; sitAberto = false;
+      main.querySelector('#busca-pl').value = '';
+      desenharFiltros(); desenharTabela();
+    }
+  });
+  document.addEventListener('click', (e) => { if (sitAberto && !e.target.closest('.f-sit')) { sitAberto = false; desenharFiltros(); } });
+  document.addEventListener('keydown', (e) => { if (sitAberto && e.key === 'Escape') { sitAberto = false; desenharFiltros(); } });
 
   // ---------- Última alteração (por item e geral) ----------
   const alteracoes = dados.alteracoes || new Map();
@@ -467,7 +494,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     } catch (err) { console.error(err); mostrar(`Não foi possível duplicar. ${err?.message || ''}`.trim(), 'erro'); }
   }
 
-  main.querySelector('#busca-pl').addEventListener('input', (e) => { filtro.q = e.target.value; desenharTabela(); });
+  main.querySelector('#busca-pl').addEventListener('input', (e) => { filtro.q = e.target.value; desenharFiltros(); desenharTabela(); });
 
   desenharFiltros();
   desenharTabela();
