@@ -1,5 +1,5 @@
 // Detalhe do item da planilha: contratação, quantidade e valor, memória, cronograma e anexos (sem acesso ao banco).
-import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE, FECHADO } from './util.js';
+import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE, FECHADO, quandoFoi, quandoCompleto } from './util.js';
 import { editaveis, precisaContrato } from './planilha-view.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 
@@ -51,6 +51,7 @@ export function desenharItem(main, usuario, dados, acoes) {
         <div>
           <div class="muted"><a href="planilha.html?id=${evento.id}">← Planilha</a> · ${esc(evento.nome)} · ${esc(item.categoria_nome)}</div>
           <h1>${esc(item.item_nome)} ${seloSituacao(item)}</h1>
+          ${dados.alteracao ? `<div class="muted ultima-geral">Última alteração: <b title="${esc(quandoCompleto(dados.alteracao.em))}">${esc(quandoFoi(dados.alteracao.em))}</b>${dados.alteracao.por ? ` por ${esc(dados.alteracao.por)}` : ''}</div>` : ''}
         </div>
         <div class="lado">${ed.remover ? '<button type="button" class="btn btn-ghost" id="tirar">Tirar da planilha</button>' : ''}</div>
       </div>
@@ -204,6 +205,7 @@ export function desenharItem(main, usuario, dados, acoes) {
       if (situacao && !situacaoAntes) item = { ...item, ...(await acoes.salvar({ situacao })) };
       if (!situacao && item.situacao === 'sem_valor' && Number(item.valor_total) > 0) item = { ...item, ...(await acoes.salvar({ situacao: 'estimado' })) };
       sujo = false; salvando = false;
+      dados.alteracao = { em: new Date().toISOString(), por: dados.usuarios.find((u) => u.id === usuario.id)?.nome || usuario.nome || '' };
       desenhar();
       mostrar(extra?.situacao === 'aprovado' ? `Aprovado: ${brl.format(Number(item.valor_total) || 0)}.` : 'Alterações salvas.');
     } catch (e) {

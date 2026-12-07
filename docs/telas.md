@@ -210,6 +210,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
   de quem alterou; data, hora e nome completo ao passar o mouse) e, embaixo do nome do evento, **Última atualização** geral da planilha
   (quando, por quem e qual item). Conta editar o item e as linhas da memória de cálculo dele; mudar só a ordem não conta. Tirar um item
   da planilha também atualiza a geral. Tabela `planilha_alteracoes`, gravada só por gatilho; lê quem acessa o evento.
+  O **Detalhe do item** mostra "Última alteração: … por …" embaixo do nome do item.
 - **Ordem manual:** passe o mouse na linha e arraste pela alça ⋮⋮ (antes do nome do item), dentro da mesma categoria. Vale para toda a equipe
   e fica salva (`planilha_itens.ordem`). Itens ainda não ordenados (ex.: recém-adicionados) ficam no fim da categoria, por nome.
   Com filtro de situação ligado, a ordem não muda (avisa para tirar o filtro).
