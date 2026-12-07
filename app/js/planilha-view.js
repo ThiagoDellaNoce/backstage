@@ -134,6 +134,54 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     desenharUltimaGeral();
   }
 
+  // ---------- Seleção de linhas: soma no fim da barra de abas ----------
+  const sel = new Set();   // ids selecionados (continua valendo com filtro; some se o item sair da planilha)
+  let ultimoSel = null;    // para Shift+clique selecionar um intervalo
+  const caixaSel = (i) => `<input type="checkbox" class="sel" data-sel="${i.id}"${sel.has(i.id) ? ' checked' : ''} title="Selecionar para somar (Shift+clique seleciona um intervalo)" aria-label="Selecionar ${esc(i.item_nome)}">`;
+  main.querySelector('nav.abas')?.insertAdjacentHTML('beforeend', '<div class="soma-sel" id="soma-sel" role="status" hidden></div>');
+  function atualizarSelecao() {
+    for (const id of [...sel]) if (!dados.itens.some((x) => x.id === id)) sel.delete(id);
+    const itens = dados.itens.filter((x) => sel.has(x.id));
+    const box = main.querySelector('#soma-sel');
+    if (box) {
+      box.hidden = !itens.length;
+      const total = itens.reduce((t, x) => t + valorQueConta(x), 0);
+      const canc = itens.filter((x) => x.situacao === 'cancelado').length;
+      box.innerHTML = itens.length ? `<span>${itens.length} ${itens.length === 1 ? 'selecionado' : 'selecionados'}</span><b>${brl.format(total)}</b>${canc ? `<span class="muted" title="Cancelados não somam">· ${canc} cancelado${canc > 1 ? 's' : ''}</span>` : ''}<button type="button" class="btn-link" data-limpar-sel>Limpar</button>` : '';
+    }
+    for (const tr of boxTabela.querySelectorAll('tr[data-id]')) {
+      const on = sel.has(Number(tr.dataset.id));
+      tr.classList.toggle('selecionada', on);
+      const c = tr.querySelector('[data-sel]'); if (c) c.checked = on;
+    }
+    for (const c of boxTabela.querySelectorAll('[data-sel-cat]')) {
+      const ids = [...boxTabela.querySelectorAll(`tr[data-cat-item="${c.dataset.selCat}"]`)].map((tr) => Number(tr.dataset.id));
+      const n = ids.filter((id) => sel.has(id)).length;
+      c.checked = ids.length > 0 && n === ids.length; c.indeterminate = n > 0 && n < ids.length;
+    }
+  }
+  main.querySelector('#soma-sel')?.addEventListener('click', (e) => { if (e.target.closest('[data-limpar-sel]')) { sel.clear(); atualizarSelecao(); } });
+  boxTabela.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-sel]');
+    if (c) {
+      const id = Number(c.dataset.sel);
+      if (e.shiftKey && ultimoSel != null) {   // intervalo, na ordem da tela
+        const ids = [...boxTabela.querySelectorAll('tr[data-id]')].map((tr) => Number(tr.dataset.id));
+        const [a, b] = [ids.indexOf(ultimoSel), ids.indexOf(id)].sort((x, y) => x - y);
+        if (a >= 0) ids.slice(a, b + 1).forEach((x) => (c.checked ? sel.add(x) : sel.delete(x)));
+      }
+      if (c.checked) sel.add(id); else sel.delete(id);
+      ultimoSel = id;
+      atualizarSelecao();
+      return;
+    }
+    const cc = e.target.closest('[data-sel-cat]');
+    if (cc) {
+      boxTabela.querySelectorAll(`tr[data-cat-item="${cc.dataset.selCat}"]`).forEach((tr) => (cc.checked ? sel.add(Number(tr.dataset.id)) : sel.delete(Number(tr.dataset.id))));
+      atualizarSelecao();
+    }
+  });
+
   const seloForn = (i) => (i.fornecedor_sem_cadastro
     ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : '');
 
@@ -179,8 +227,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const fixa = (txt) => `<span class="cel-fixa" title="Edite na aba Artístico">${txt}</span>`;
     const resp = dados.usuarios.find((u) => u.id === i.responsavel_id)?.nome || 'Planejamento';
     const sit = i.situacao === 'cancelado' ? 'Não necessário' : SITUACAO[i.situacao]?.nome || '';
-    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item">
-      <td><span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item${sel.has(i.id) ? ' selecionada' : ''}">
+      <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
         <a class="selo-mem" href="artistico.html?id=${evento.id}&at=${i.atracao_id}" title="Custo do artista: edite na aba Artístico">♪ Artístico ↗</a>
         ${seloSituacao(i).replace(/<button[^>]*>✓ Aprovar<\/button>/, '<span class="selo-sit sit-orcado">Aguardando aprovação</span>')}</td>
       <td class="w-desc">${fixa(esc(i.descritivo || '—')).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
@@ -204,8 +252,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const mem = i.tipo_memoria && i.tipo_memoria !== 'nenhuma';
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
-    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}">
-      <td><span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
+    return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}${sel.has(i.id) ? ' selecionada' : ''}">
+      <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
@@ -240,7 +288,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <thead><tr><th>Item</th><th>Descritivo</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Freq.</th><th>Und</th>
         <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th title="Última alteração do item (inclui a memória de cálculo)">Alterado</th><th></th></tr></thead>
       <tbody>${grupos.length ? grupos.map((g) => `
-        <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
+        <tr class="cat" data-cat="${g.id}"><td colspan="7"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="13" class="vazio">Nenhum item com esses filtros.</td></tr>'}
         <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
           <td class="num" id="total"></td><td colspan="5"></td></tr>
@@ -255,6 +303,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     }
     const t = boxTabela.querySelector('#total');
     if (t) t.textContent = brl.format(visiveis().reduce((s, i) => s + valorQueConta(i), 0));
+    atualizarSelecao();
   }
 
   /** Redesenha uma linha mantendo o foco onde estava. */
