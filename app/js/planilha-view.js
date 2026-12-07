@@ -1,5 +1,5 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
-import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO } from './util.js';
+import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO, quandoFoi, quandoCompleto } from './util.js';
 import { htmlAbas } from './layout.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
@@ -65,6 +65,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <div>
         <div class="muted"><a href="eventos.html">Eventos</a> / <a href="evento.html?id=${evento.id}">${esc(evento.nome)}</a></div>
         <h1>${esc(evento.nome)}</h1>
+        <div class="muted ultima-geral" id="ultima-geral"></div>
       </div>
       <div class="lado">
         <a class="btn btn-ghost" aria-disabled="true" title="Conferência em campo: em breve">Conferência</a>
@@ -106,6 +107,31 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     if (!k) filtro.sit.clear(); else if (filtro.sit.has(k)) filtro.sit.delete(k); else filtro.sit.add(k);
     desenharFiltros(); desenharTabela();
   });
+
+  // ---------- Última alteração (por item e geral) ----------
+  const alteracoes = dados.alteracoes || new Map();
+  const nomeUsu = (id) => (id ? dados.nomes?.get(id) || dados.usuarios.find((u) => u.id === id)?.nome || '' : '');
+  function celAlterado(i) {
+    const a = alteracoes.get(i.id);
+    if (!a) return '<td class="w-alt muted">—</td>';
+    const quem = nomeUsu(a.por);
+    return `<td class="w-alt" title="Última alteração: ${esc(quandoCompleto(a.em))}${quem ? ` por ${esc(quem)}` : ''}">${esc(quandoFoi(a.em))}${quem ? `<small>${esc(quem.split(' ')[0])}</small>` : ''}</td>`;
+  }
+  function desenharUltimaGeral() {
+    const el = main.querySelector('#ultima-geral');
+    let max = null, idMax = null;
+    for (const [id, a] of alteracoes) if (!max || a.em > max.em) { max = a; idMax = id; }
+    if (!max) { el.textContent = ''; return; }
+    const quem = nomeUsu(max.por);
+    const item = dados.itens.find((x) => x.id === idMax);
+    el.innerHTML = `Última atualização: <b title="${esc(quandoCompleto(max.em))}">${esc(quandoFoi(max.em))}</b>${quem ? ` por ${esc(quem)}` : ''}` +
+      (item ? ` · ${esc(item.item_nome)}` : ' · item tirado da planilha');
+  }
+  /** Registra na tela uma alteração feita agora por quem está logado (o banco grava o mesmo). */
+  function marcarAlterado(id) {
+    alteracoes.set(id, { em: new Date().toISOString(), por: usuario.id });
+    desenharUltimaGeral();
+  }
 
   const seloForn = (i) => (i.fornecedor_sem_cadastro
     ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : '');
@@ -166,6 +192,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-st">${fixa(esc(sit)).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
       <td class="w-st">${fixa(STATUS_ETAPA[i.status_producao]?.nome || '').replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
       <td class="w-resp">${fixa(esc(resp)).replace('cel-fixa"', 'cel-fixa" style="text-align:left" title="Produtor de logística do evento (sem ele: Planejamento)"').replace(' title="Edite na aba Artístico"', '')}</td>
+      ${celAlterado(i)}
       <td class="w-acoes">${botaoPonto(i)}</td>
     </tr>`;
   }
@@ -193,6 +220,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-st"><select class="cel sel-sit sit-${i.situacao}" data-campo="situacao" aria-label="Situação"${ed.situacao ? '' : ' disabled title="Item aprovado: só gestor e planejamento alteram"'}>${opcoesSituacao(i.situacao)}</select></td>
       <td class="w-st"><select class="cel st-${i.status_producao}" data-campo="status_producao" aria-label="Produção">${opcoesStatus(i.status_producao)}</select></td>
       <td class="w-resp"><select class="cel" data-campo="responsavel_id" aria-label="Responsável">${opcoes(dados.usuarios, i.responsavel_id)}</select></td>
+      ${celAlterado(i)}
       <td class="w-acoes">${botaoPonto(i)}${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
     </tr>`;
   }
@@ -209,12 +237,12 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const grupos = agrupar(visiveis());
     boxTabela.innerHTML = `<table class="planilha">
       <thead><tr><th>Item</th><th>Descritivo</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Freq.</th><th>Und</th>
-        <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th></th></tr></thead>
+        <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th title="Última alteração do item (inclui a memória de cálculo)">Alterado</th><th></th></tr></thead>
       <tbody>${grupos.length ? grupos.map((g) => `
-        <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="4"></td></tr>
-        ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="12" class="vazio">Nenhum item com esses filtros.</td></tr>'}
+        <tr class="cat" data-cat="${g.id}"><td colspan="7">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
+        ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="13" class="vazio">Nenhum item com esses filtros.</td></tr>'}
         <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
-          <td class="num" id="total"></td><td colspan="4"></td></tr>
+          <td class="num" id="total"></td><td colspan="5"></td></tr>
       </tbody></table>`;
     atualizarTotais();
   }
@@ -275,6 +303,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     tr.classList.add('salvando'); tr.classList.remove('erro-linha');
     try {
       await salvar(item, { [campo]: valor });
+      marcarAlterado(item.id);
       aviso.hidden = true;
     } catch (e) {
       console.error(e);
@@ -314,7 +343,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     if (ap) {
       const item = dados.itens.find((x) => x.id === Number(ap.closest('tr').dataset.id));
       ap.disabled = true;
-      try { await salvar(item, { situacao: 'aprovado' }); mostrar(`"${item.item_nome}" aprovado: ${brl.format(Number(item.valor_total) || 0)}.`); }
+      try { await salvar(item, { situacao: 'aprovado' }); marcarAlterado(item.id); mostrar(`"${item.item_nome}" aprovado: ${brl.format(Number(item.valor_total) || 0)}.`); }
       catch (err) { console.error(err); mostrar(`Não foi possível aprovar. ${err?.message || ''}`.trim(), 'erro'); }
       redesenharLinha(item); atualizarTotais(); desenharFiltros();
       return;
@@ -326,6 +355,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     if (!confirm(`Tirar "${item.item_nome}" da planilha?\n\nO item é arquivado (não é apagado): se for adicionado de novo pelo catálogo, volta com os dados que tinha.`)) return;
     try {
       await acoes.remover(id);
+      marcarAlterado(id);
       dados.itens = dados.itens.filter((x) => x.id !== id);
       desenharFiltros(); desenharTabela();
       mostrar(`"${item.item_nome}" saiu da planilha.`);
@@ -334,6 +364,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
 
   desenharFiltros();
   desenharTabela();
+  desenharUltimaGeral();
   // ---------- Ordem manual: arrastar pela alça ⋮⋮, dentro da mesma categoria ----------
   let arrastando = null;
   boxTabela.addEventListener('mousedown', (e) => {

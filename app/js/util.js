@@ -35,6 +35,18 @@ export function dataCurta(iso) {
   return a === hoje().slice(0, 4) ? `${d}/${m}` : `${d}/${m}/${a}`;
 }
 
+/** Data e hora (timestamptz) → 'hoje 14:20', 'ontem 09:10' ou '26/11' (completa com hora em quandoCompleto). */
+export function quandoFoi(ts) {
+  if (!ts) return '';
+  const d = new Date(ts), h = new Date(); h.setHours(0, 0, 0, 0);
+  const dias = Math.round((h - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (dias <= 0) return `hoje ${hora}`;
+  if (dias === 1) return `ontem ${hora}`;
+  return d.toLocaleDateString('pt-BR', d.getFullYear() === h.getFullYear() ? { day: '2-digit', month: '2-digit' } : { day: '2-digit', month: '2-digit', year: '2-digit' });
+}
+export const quandoCompleto = (ts) => (ts ? new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+
 /** Ex.: 'quarta-feira, 26 de novembro'. */
 export function dataPorExtenso(d = new Date()) {
   return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });

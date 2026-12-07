@@ -680,3 +680,9 @@ table.planilha tr.art-item .cel-fixa { cursor: default; }
 .nu-acoes { text-align: right; white-space: nowrap; }
 .nu-revogar { color: var(--danger); }
 .nu-revogar:hover { border-color: var(--danger); color: var(--danger); }
+
+/* Planilha: última alteração do item e da planilha (migration 26) */
+td.w-alt { white-space: nowrap; font-size: 12px; color: var(--muted-2); }
+td.w-alt small { display: block; color: var(--muted); font-size: 11px; }
+.ultima-geral { font-size: 13px; margin-top: 2px; }
+.ultima-geral b { color: var(--text); font-weight: 600; }

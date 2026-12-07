@@ -26,6 +26,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ver e editar itens da planilha | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_itens` |
 | Aprovar valor do item (situação Aprovado) | Total | Total | Não | Não | Não | Não | Não | `planilha_itens` |
 | Alterar valor/situação ou tirar item aprovado | Total | Total | Não | Não | Não | Não | Não | `planilha_itens` |
+| Ver a última alteração dos itens | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_alteracoes` (só leitura; grava por gatilho) |
 | Apagar itens da planilha ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_itens` |
 | Preencher as 10 memórias de cálculo | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `mem_*` |
 | Conferência em campo | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `conferencias` |
