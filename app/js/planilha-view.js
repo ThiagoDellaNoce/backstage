@@ -54,7 +54,8 @@ const FILTROS_SIT = [
 export function desenharPlanilha(main, usuario, dados, acoes) {
   const { evento } = dados;
   const admin = !!usuario.admin;
-  const filtro = { cat: '', sit: new Set() };   // sit: várias situações ao mesmo tempo
+  const filtro = { cat: '', sit: new Set(), q: '' };   // sit: várias situações ao mesmo tempo · q: busca por nome (sem acento)
+  const semAcento = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const opcoes = (lista, sel, vazio = '—') => `<option value="">${vazio}</option>` +
     lista.map((x) => `<option value="${x.id}"${String(x.id) === String(sel ?? '') ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
   const opcoesStatus = (sel) => Object.entries(STATUS_ETAPA).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${v.nome}</option>`).join('');
@@ -76,6 +77,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     </div>
     <div id="aviso" class="msg" role="status" hidden></div>
     ${htmlAbas(evento, dados.abas, 'planilha')}
+    <div class="busca-planilha"><input id="busca-pl" type="search" placeholder="Filtrar por nome: segurança, tenda, gerador…" aria-label="Filtrar itens por nome"
+      title="Procura no nome do item, no descritivo e no fornecedor"></div>
     <div class="chips" id="filtros"></div>
     <div class="chips" id="filtros-sit"></div>
     <section class="box" style="padding:8px">
@@ -275,7 +278,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   }
 
   function visiveis() {
-    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.sit.size || filtro.sit.has(i.situacao)));
+    const q = semAcento(filtro.q.trim());
+    return dados.itens.filter((i) => (!filtro.cat || String(i.categoria_id) === String(filtro.cat)) && (!filtro.sit.size || filtro.sit.has(i.situacao))
+      && (!q || semAcento(`${i.item_nome} ${i.descritivo || ''} ${i.fornecedor_nome || ''}`).includes(q)));
   }
 
   function desenharTabela() {
@@ -290,7 +295,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <tbody>${grupos.length ? grupos.map((g) => `
         <tr class="cat" data-cat="${g.id}"><td colspan="7"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}">${esc(g.nome.toUpperCase())}</td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="13" class="vazio">Nenhum item com esses filtros.</td></tr>'}
-        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
+        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size || filtro.q.trim() ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
           <td class="num" id="total"></td><td colspan="5"></td></tr>
       </tbody></table>`;
     atualizarTotais();
@@ -462,6 +467,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     } catch (err) { console.error(err); mostrar(`Não foi possível duplicar. ${err?.message || ''}`.trim(), 'erro'); }
   }
 
+  main.querySelector('#busca-pl').addEventListener('input', (e) => { filtro.q = e.target.value; desenharTabela(); });
+
   desenharFiltros();
   desenharTabela();
   desenharUltimaGeral();
@@ -470,7 +477,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   boxTabela.addEventListener('mousedown', (e) => {
     const alca = e.target.closest('.alca');
     if (!alca) return;
-    if (filtro.sit.size) { mostrar('Para mudar a ordem, tire o filtro de situação (a ordem vale para a categoria inteira).', 'erro'); return; }
+    if (filtro.sit.size || filtro.q.trim()) { mostrar('Para mudar a ordem, tire o filtro de situação e a busca por nome (a ordem vale para a categoria inteira).', 'erro'); return; }
     alca.closest('tr').draggable = true;
   });
   boxTabela.addEventListener('dragstart', (e) => {

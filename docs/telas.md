@@ -211,6 +211,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
   (quando, por quem e qual item). Conta editar o item e as linhas da memória de cálculo dele; mudar só a ordem não conta. Tirar um item
   da planilha também atualiza a geral. Tabela `planilha_alteracoes`, gravada só por gatilho; lê quem acessa o evento.
   O **Detalhe do item** mostra "Última alteração: … por …" embaixo do nome do item.
+- **Filtrar por nome** (07/12/2026): campo acima dos filtros de categoria; procura no nome do item, no descritivo e no fornecedor,
+  sem diferenciar acento e maiúsculas. Soma-se aos outros filtros (TOTAL fica "(filtrado)"); com busca ligada, a ordem não muda.
 - **Selecionar e somar** (07/12/2026): caixinha antes do nome de cada item (e na linha da categoria, para marcar todos dela);
   Shift+clique marca um intervalo. A soma das linhas marcadas aparece no fim da barra de abas ("4 selecionados R$ …  Limpar");
   cancelados não somam. A seleção continua com filtro e não é gravada (some ao recarregar).

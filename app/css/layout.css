@@ -698,3 +698,5 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
   border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); margin-bottom: 4px; }
 .abas .soma-sel[hidden] { display: none; }
 .abas .soma-sel b { font-size: 14px; color: var(--text); }
+/* Planilha: busca por nome */
+.busca-planilha input { width: 100%; max-width: 380px; }
