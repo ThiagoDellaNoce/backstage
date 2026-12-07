@@ -76,7 +76,7 @@ export function desenharAdicionarItens(main, usuario, dados, acoes) {
         itens.map((i) => {
           const ja = dados.naPlanilha.has(i.id), on = ja || marcados.has(i.id);
           const mem = i.tipo_memoria !== 'nenhuma' ? ` · memória: ${MEMORIAS[i.tipo_memoria]}` : '';
-          const selo = ja ? '<span class="tag">Já na planilha</span>'
+          const selo = ja ? '<span class="tag" title="Para ter mais de uma linha deste item (ex.: parcelas), use ⧉ Duplicar na planilha">Já na planilha · ⧉ duplica lá</span>'
             : i.tipo_memoria !== 'nenhuma' ? '<span class="tag info" title="Quantidade calculada pela memória de cálculo">Calcula</span>' : '';
           return `<label class="row${ja ? ' dis' : on ? ' sel' : ''}">
             <input type="checkbox" value="${i.id}"${on ? ' checked' : ''}${ja ? ' disabled' : ''}>

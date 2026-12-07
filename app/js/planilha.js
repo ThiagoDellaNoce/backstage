@@ -52,6 +52,14 @@ const acoes = {
     const erro = rs.find((r) => r.error);
     if (erro) throw erro.error;
   },
+  /** Nova linha do mesmo item do catálogo (ex.: 2ª parcela). Devolve a linha da v_planilha. */
+  async duplicar(campos) {
+    const n = await supabase.from('planilha_itens').insert({ ...campos, evento_id: id }).select('id').single();
+    if (n.error) throw n.error;
+    const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', n.data.id).single();
+    if (r.error) throw r.error;
+    return r.data;
+  },
   criarPonto: (campos) => pontosBanco.criar(campos),
   async remover(itemId) {
     const { error } = await supabase.from('planilha_itens').update({ arquivado: true }).eq('id', itemId).eq('evento_id', id);

@@ -211,6 +211,10 @@ Arquivo do protótipo: `prototipo/Planilha.html`
   (quando, por quem e qual item). Conta editar o item e as linhas da memória de cálculo dele; mudar só a ordem não conta. Tirar um item
   da planilha também atualiza a geral. Tabela `planilha_alteracoes`, gravada só por gatilho; lê quem acessa o evento.
   O **Detalhe do item** mostra "Última alteração: … por …" embaixo do nome do item.
+- **⧉ Duplicar** (07/12/2026): cria outra linha do mesmo item do catálogo logo abaixo (ex.: Seguranças 1ª e 2ª parcela). A janela pede o
+  descritivo desta linha e o da nova e se copia fornecedor, responsável, unidade, quantidade e valores (linhas de memória não são copiadas).
+  Cada linha tem situação, tarefas e última alteração próprias; os cartões de tarefa mostram o descritivo para diferenciar.
+  Em Adicionar itens, o item já na planilha continua travado, com a dica "⧉ duplica lá".
 - **Ordem manual:** passe o mouse na linha e arraste pela alça ⋮⋮ (antes do nome do item), dentro da mesma categoria. Vale para toda a equipe
   e fica salva (`planilha_itens.ordem`). Itens ainda não ordenados (ex.: recém-adicionados) ficam no fim da categoria, por nome.
   Com filtro de situação ligado, a ordem não muda (avisa para tirar o filtro).

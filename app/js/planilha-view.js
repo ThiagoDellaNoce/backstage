@@ -1,6 +1,7 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
 import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO, quandoFoi, quandoCompleto } from './util.js';
 import { htmlAbas } from './layout.js';
+import { abrirJanela } from './janela.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
 
@@ -221,7 +222,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-st"><select class="cel st-${i.status_producao}" data-campo="status_producao" aria-label="Produção">${opcoesStatus(i.status_producao)}</select></td>
       <td class="w-resp"><select class="cel" data-campo="responsavel_id" aria-label="Responsável">${opcoes(dados.usuarios, i.responsavel_id)}</select></td>
       ${celAlterado(i)}
-      <td class="w-acoes">${botaoPonto(i)}${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
+      <td class="w-acoes">${botaoPonto(i)}<button type="button" class="btn-x btn-dup" data-duplicar title="Duplicar: outra linha do mesmo item (ex.: 2ª parcela)" aria-label="Duplicar ${esc(i.item_nome)}">⧉</button>${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
     </tr>`;
   }
 
@@ -339,6 +340,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       } catch (err) { console.error(err); mostrar(`Não foi possível levantar o ponto. ${err?.message || ''}`.trim(), 'erro'); }
       return;
     }
+    const bd = e.target.closest('[data-duplicar]');
+    if (bd) { duplicar(dados.itens.find((x) => x.id === Number(bd.closest('tr').dataset.id))); return; }
     const ap = e.target.closest('[data-aprovar]');
     if (ap) {
       const item = dados.itens.find((x) => x.id === Number(ap.closest('tr').dataset.id));
@@ -361,6 +364,54 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       mostrar(`"${item.item_nome}" saiu da planilha.`);
     } catch (err) { console.error(err); mostrar(`Não foi possível tirar o item da planilha. ${err?.message || ''}`.trim(), 'erro'); }
   });
+
+  // ---------- Duplicar: mesmo item do catálogo em mais de uma linha (ex.: parcelas) ----------
+  function janelaDuplicar(item) {
+    const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
+    return abrirJanela({
+      titulo: `Duplicar ${item.item_nome}`,
+      rodape: '<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>Duplicar</button>',
+    }, (corpo, fechar, dlg) => {
+      corpo.innerHTML = `<p class="muted" style="margin-top:0">Cria outra linha de <b>${esc(item.item_nome)}</b> logo abaixo desta, com situação e tarefas próprias. Use o descritivo para diferenciar as duas.</p>
+        <div class="form-grid">
+          <div class="campo largo"><label for="d-atual">Descritivo desta linha</label><input id="d-atual" value="${esc(item.descritivo ?? '')}" placeholder="ex.: 1ª parcela"></div>
+          <div class="campo largo"><label for="d-nova">Descritivo da nova linha</label><input id="d-nova" placeholder="ex.: 2ª parcela"></div>
+          <label class="campo largo" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="d-copiar" checked>
+            Copiar fornecedor, responsável, unidade${mem ? '' : ', quantidade'} e valores${mem ? ' <span class="muted">(as linhas da memória não são copiadas)</span>' : ''}</label>
+        </div>`;
+      corpo.querySelector('#d-nova').focus();
+      corpo.addEventListener('keydown', (e) => { if (e.key === 'Enter') dlg.querySelector('[data-sim]').click(); });
+      dlg.querySelector('[data-nao]').addEventListener('click', () => fechar(null));
+      dlg.querySelector('[data-sim]').addEventListener('click', () => fechar({
+        atual: corpo.querySelector('#d-atual').value.trim() || null,
+        nova: corpo.querySelector('#d-nova').value.trim() || null,
+        copiar: corpo.querySelector('#d-copiar').checked,
+      }));
+    });
+  }
+
+  async function duplicar(item) {
+    const r = await janelaDuplicar(item);
+    if (!r) return;
+    const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
+    const campos = { catalogo_item_id: item.catalogo_item_id, descritivo: r.nova, unidade: item.unidade,
+      ordem: item.ordem ? item.ordem + 1 : 0, quantidade: mem ? 0 : 1 };
+    if (r.copiar) {
+      Object.assign(campos, { fornecedor_nome: item.fornecedor_nome, responsavel_id: item.responsavel_id, frequencia: item.frequencia,
+        valor_unitario: item.valor_unitario });
+      if (!mem) campos.quantidade = item.quantidade;
+    }
+    try {
+      if ((r.atual ?? null) !== (item.descritivo ?? null)) { await salvar(item, { descritivo: r.atual }); marcarAlterado(item.id); }
+      const nova = await acoes.duplicar(campos);
+      dados.itens.push(nova);
+      if (Number(nova.valor_total) > 0) await salvar(nova, { situacao: 'estimado' });   // com valor: liberado para negociar
+      marcarAlterado(nova.id);
+      desenharFiltros(); desenharTabela();
+      boxTabela.querySelector(`tr[data-id="${nova.id}"]`)?.classList.add('destaque');
+      mostrar(`Nova linha de "${item.item_nome}"${r.nova ? ` (${r.nova})` : ''} criada logo abaixo.`, 'ok');
+    } catch (err) { console.error(err); mostrar(`Não foi possível duplicar. ${err?.message || ''}`.trim(), 'erro'); }
+  }
 
   desenharFiltros();
   desenharTabela();

@@ -49,11 +49,13 @@ export function resumoItem(t) {
   const qtd = Number(t.item_quantidade) ? `${numBr(t.item_quantidade)} ${t.item_unidade || ''}${Number(t.item_frequencia) > 1 ? ` × ${numBr(t.item_frequencia)} diárias` : ''}` : 'sem quantidade';
   const v = Number(t.item_valor) || 0;
   const forn = t.item_fornecedor ? `${t.item_fornecedor} · ` : '';
+  // descritivo curto na frente: separa linhas do mesmo item (ex.: Seguranças 1ª e 2ª parcela)
+  const desc = t.item_descritivo && !t.atracao_id ? `${t.item_descritivo.length > 40 ? `${t.item_descritivo.slice(0, 39)}…` : t.item_descritivo} · ` : '';
   const partes = {
-    negociar: `${t.categoria_nome} · ${qtd} · ${v ? `estimado ${brl.format(v)}` : 'sem valor ainda'}`,
-    aprovar: `${forn}orçado ${brl.format(v)}${t.item_valor_estimado ? ` (estimado ${brl.format(t.item_valor_estimado)}${diferenca(t)})` : ''}`,
-    contratar: `${forn}aprovado ${brl.format(v)}${v > LIMITE_CONTRATO ? ' · contrato importante' : ''}`,
-    pagamento: `${forn}${brl.format(v)}`,
+    negociar: `${desc}${t.categoria_nome} · ${qtd} · ${v ? `estimado ${brl.format(v)}` : 'sem valor ainda'}`,
+    aprovar: `${desc}${forn}orçado ${brl.format(v)}${t.item_valor_estimado ? ` (estimado ${brl.format(t.item_valor_estimado)}${diferenca(t)})` : ''}`,
+    contratar: `${desc}${forn}aprovado ${brl.format(v)}${v > LIMITE_CONTRATO ? ' · contrato importante' : ''}`,
+    pagamento: `${desc}${forn}${brl.format(v)}`,
   };
   return partes[t.tipo];
 }
