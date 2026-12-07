@@ -85,6 +85,10 @@ Regras:
 - Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`, `controle-tarefas.html` + `js/controle-tarefas*.js`, `desempenho.html` + `js/desempenho*.js`; `PAGAMENTOS_URL` em `js/config.js`.
 - Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
 
+- **Botão flutuante +** (07/12/2026, `js/flutuante.js`): canto inferior direito de todas as telas internas, abre um menu de atalhos
+  com **Criar tarefa** (mesma janela da tarefa manual; dentro de um evento ele já vem escolhido). Ao criar, abre o painel lateral da tarefa
+  e as listas de Minhas tarefas e da aba Tarefas se atualizam (evento `backstage:tarefa-criada`).
+
 ## Próximos passos
 
 - Della revisa o wireframe.

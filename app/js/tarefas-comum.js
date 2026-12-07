@@ -155,7 +155,7 @@ export const tituloCurto = (t) => (t.tipo === 'manual' ? t.titulo_final : t.titu
 // ---------------------------------------------------------------- nova tarefa
 /**
  * Janela de tarefa manual.
- * @param ctx { eventos?: [{id,nome}] (escolher), evento?: {id,nome} (fixo), usuarios: [{id,nome}], eu: usuario, tarefa?: (editar) }
+ * @param ctx { eventos?: [{id,nome}] (escolher; eventoId = já escolhido), evento?: {id,nome} (fixo), usuarios: [{id,nome}], eu: usuario, tarefa?: (editar) }
  * @returns Promise<null | campos>
  */
 export function janelaTarefa(ctx) {
@@ -177,7 +177,7 @@ export function janelaTarefa(ctx) {
         <div class="campo"><label for="t-prazo">Prazo</label><input id="t-prazo" type="date" value="${pr}"></div>
       </div>
       ${ctx.evento ? `<div class="muted">Evento: <b style="color:var(--text)">${esc(ctx.evento.nome)}</b></div>`
-        : t ? '' : `<div class="campo"><label for="t-ev">Evento</label><select id="t-ev"><option value="">Nenhum (tarefa geral)</option>${(ctx.eventos || []).map((e) => `<option value="${e.id}">${esc(e.nome)}</option>`).join('')}</select></div>`}
+        : t ? '' : `<div class="campo"><label for="t-ev">Evento</label><select id="t-ev"><option value="">Nenhum (tarefa geral)</option>${(ctx.eventos || []).map((e) => `<option value="${e.id}"${e.id === ctx.eventoId ? ' selected' : ''}>${esc(e.nome)}</option>`).join('')}</select></div>`}
       <div class="msg msg-erro" id="t-erro" role="alert" hidden></div>`;
     dlg.querySelector('[data-nao]').addEventListener('click', () => fechar(null));
     dlg.querySelector('[data-sim]').addEventListener('click', () => {

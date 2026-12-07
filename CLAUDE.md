@@ -93,6 +93,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
+- **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
 - Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; anexos em breve).

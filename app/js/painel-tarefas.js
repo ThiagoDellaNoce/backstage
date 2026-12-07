@@ -112,5 +112,6 @@ export async function montarMinhasTarefas(sec, u, ctx) {
   });
 
   sec.innerHTML = '<h2>Minhas tarefas</h2><span class="sk sk-linha" style="height:28px;margin:14px 0"></span><span class="sk sk-linha" style="height:28px;margin:14px 0"></span><span class="sk sk-linha" style="height:28px;margin:14px 0"></span>';
+  document.addEventListener('backstage:tarefa-criada', () => carregar());   // criada pelo botão flutuante
   await carregar();
 }

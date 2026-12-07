@@ -3,6 +3,7 @@ import { sair } from './auth.js';
 import { supabase } from './supabase.js';
 import { esc, MEMORIAS } from './util.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
+import { montarFlutuante } from './flutuante.js';
 
 // href nulo = tela ainda não construída (aparece como "em breve")
 const MENU = [
@@ -95,6 +96,7 @@ export function montarLayout(usuario, ativo, noEvento) {
   if (novo) app.prepend(nav);
   contarTarefas(nav, usuario);
   if (usuario.papel === 'planejamento') contarPedidos(nav);
+  montarFlutuante(usuario, noEvento?.evento);   // botão + flutuante (Criar tarefa)
   return app.querySelector('main');
 }
 

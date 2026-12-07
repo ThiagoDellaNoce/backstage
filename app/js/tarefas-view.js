@@ -85,6 +85,7 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
     try { dados.tarefas = await acoes.recarregar(); } catch (e) { console.error(e); }
     desenharFiltros(); desenharConteudo();
   }
+  document.addEventListener('backstage:tarefa-criada', (e) => { if (e.detail.evento_id === evento.id) recarregar(); });   // botão flutuante
   const abrir = (id) => abrirTarefa(id, u, { usuarios: dados.usuarios, aoMudar: recarregar });
 
   main.addEventListener('click', async (e) => {
