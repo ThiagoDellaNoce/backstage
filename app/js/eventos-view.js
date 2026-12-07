@@ -1,7 +1,7 @@
 // Desenho da tela Eventos (filtros + cartões), sem acesso ao banco.
 import { esc, hoje, diasEntre, somarDias, faltamHtml, horarioEvento, STATUS_EVENTO } from './util.js';
 
-export const PERIODOS = { proximos: 'Próximos', mes: 'Este mês', passados: 'Passados', todos: 'Todos os períodos' };
+export const PERIODOS = { proximos: 'Próximos e recentes', mes: 'Este mês', passados: 'Passados', todos: 'Todos os períodos' };
 
 /** Lê os filtros da URL (?q=&status=&periodo=), para sobreviver ao voltar da página. */
 export function filtrosDaUrl() {
@@ -21,6 +21,8 @@ function salvarNaUrl(f) {
   history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : ''));
 }
 
+const RECENTES = 14;   // dias que um evento concluído continua na lista padrão
+
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Aplica busca, status e período; devolve a lista já ordenada. */
@@ -30,7 +32,8 @@ export function filtrar(eventos, f, h = hoje()) {
   const lista = eventos.filter((e) => {
     const fim = e.data_fim || e.data_evento;
     if (f.status && e.status !== f.status) return false;
-    if (f.periodo === 'proximos' && fim < h) return false;
+    // Próximos e recentes: os que ainda vão acontecer e os que terminaram há até 2 semanas
+    if (f.periodo === 'proximos' && fim < somarDias(h, -RECENTES)) return false;
     if (f.periodo === 'passados' && fim >= h) return false;
     if (f.periodo === 'mes' && !(e.data_evento.slice(0, 7) <= mes && fim.slice(0, 7) >= mes)) return false;
     if (termo && !semAcento([e.nome, e.local, e.cidade, e.contratante].join(' ')).includes(termo)) return false;
@@ -68,10 +71,13 @@ function cartao(e, docs, h, admin) {
   const s = STATUS_EVENTO[e.status];
   const onde = [e.local, e.cidade].filter(Boolean).join(', ');
   const selos = selosDocumentos(e, docs, h);
-  return `<div class="box card${['encerrado', 'cancelado'].includes(e.status) ? ' apagado' : ''}">
+  const fim = e.data_fim || e.data_evento;
+  const passou = fim < h;   // já terminou (fica na lista padrão por 2 semanas)
+  const quando = passou ? `<span class="tag">Concluído há ${diasEntre(fim, h)} ${diasEntre(fim, h) === 1 ? 'dia' : 'dias'}</span>` : faltamHtml(e, h);
+  return `<div class="box card${['encerrado', 'cancelado'].includes(e.status) || passou ? ' apagado' : ''}">
     <a class="card-link" href="evento.html?id=${e.id}" aria-label="Abrir ${esc(e.nome)}"></a>
     <div class="topo"><b>${esc(e.nome)}</b><span class="tag ${s.tag}">${s.nome}</span></div>
-    <div class="muted">${dataEvento(e)}${onde ? ` · ${esc(onde)}` : ''} · ${faltamHtml(e, h)}</div>
+    <div class="muted">${dataEvento(e)}${onde ? ` · ${esc(onde)}` : ''} · ${quando}</div>
     ${e.contratante ? `<div class="muted">Contratante: ${esc(e.contratante)}</div>` : ''}
     ${selos.length ? `<div class="selos">${selos.map((x) => `<span class="tag ${x.tag}">${x.texto}</span>`).join('')}</div>` : ''}
     <div class="acao-card">

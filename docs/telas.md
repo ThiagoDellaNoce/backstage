@@ -67,7 +67,7 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 
 **Blocos:**
 - **Topo:** Título e botão “+ Novo evento”.
-- **Filtros:** Busca por texto, status (Todos, Planejamento, Montagem, Operação, Encerrado) e período (Próximos, Este mês, Passados).
+- **Filtros:** Busca por texto, status (Todos, Planejamento, Montagem, Operação, Encerrado) e período (Próximos e recentes, Este mês, Passados). **Próximos e recentes** (padrão, 07/12/2026): os que ainda vão acontecer e os concluídos há até 2 semanas (cartão apagado com "Concluído há N dias").
 - **Cartões de evento:** Nome, selo de status, data · local, cidade · D-x e alertas de documentos (pendentes, atrasados, indeferidos, Docs em dia).
   Rodapé do cartão: “✎ Editar” (todos que veem o evento) e “🗑 Excluir” (só gestor e planejamento; mesma confirmação da Visão geral).
 
