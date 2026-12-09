@@ -39,15 +39,15 @@ Arquivo do protótipo: `prototipo/Main.html`
 - **Saudação e frase do dia:** “[Usuário] · [dia da semana, data]”, frase sorteada da lista de frases da empresa e botão “+ Novo evento”.
   Gestor e planejamento veem “✎ Frases do dia”, que abre uma janela para incluir, editar, ligar/desligar (sai do sorteio sem apagar) e apagar frases; grava na hora.
 - **Indicadores:** Eventos ativos · Eventos esta semana (seg a dom, com os nomes) · Pontos de atenção (total, quantos atrasados/indeferidos; clica e desce até a lista).
-- **Minhas tarefas no Asana:** Três cartões: Tarefas para hoje (com quantas já concluídas), Tarefas atrasadas (a mais antiga há N dias) e Na sua fila (em aberto atribuídas à pessoa). Mostra “Sincronizado há N min” e o botão “Abrir no Asana”.
+- **Minhas tarefas:** Três cartões: Tarefas para hoje (com quantas já concluídas), Tarefas atrasadas (a mais antiga há N dias) e Na sua fila (em aberto atribuídas à pessoa), com link para Minhas tarefas (módulo Tarefas, `docs/tarefas.md`).
 - **Próximos eventos:** Tabela Evento · Data · Faltam (D-x) · Status · “✎ Editar” · “Entrar no evento →”.
 - **Pontos de atenção:** Selos coloridos: Atrasado, Vence em 5d, Sem NF, Hoje, cada um com o item e o evento.
 - **Pagamentos da semana:** Tabela Vencimento · Evento · Item · Fornecedor · Parcela · Valor · Status.
-- **Menu lateral:** Painel, Eventos, Empresa (Estoque, Cadastros), Projeto (Mapa do banco), indicador “Asana conectado”, seletor de tema e Sair.
+- **Menu lateral:** Painel, Eventos, Empresa (Estoque, Cadastros), Projeto (Mapa do banco), Minhas tarefas, seletor de tema e Sair.
 
 **Regras:**
 - A lista mostra só os eventos que a pessoa pode ver (equipe) ou todos, para gestor/planejamento.
-- As tarefas vêm do Asana por uma função no servidor; o token nunca chega ao navegador.
+- As tarefas vêm do módulo Tarefas do próprio Backstage.
 - “+ Novo evento” e “✎ Frases do dia” só aparecem para gestor e planejamento.
 - Pontos de atenção de documentos só contam eventos com a tela Documentação ligada.
 
@@ -950,7 +950,6 @@ Tudo passa pelas funções `fn_aceitar_acesso`, `fn_recusar_acesso`, `fn_revogar
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
-- **Conectar Asana:** Autorização da conta e confirmação.
 - **Cadastros · Catálogo, Hotéis e Usuários:** Abas citadas na tela de Cadastros.
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
 - ~~Histórico~~: feita (`app/historico.html`, só planejamento).

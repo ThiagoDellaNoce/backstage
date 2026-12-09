@@ -8,7 +8,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 |---|---|---|---|---|---|---|---|---|
 | **Acesso e painel** | | | | | | | | |
 | Entrar, ver o painel, escolher tema | Total | Total | Total | Total | Total | Total | Total | `todas` |
-| Conectar a própria conta do Asana | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | `usuario_integracoes` |
+| Ver e concluir as próprias tarefas | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | `tarefas` |
 | Ver colegas da empresa (nome, papel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `usuarios` |
 | Cadastrar, editar e desativar usuários ⚠ | Total | Total | Não | Não | Não | Não | Não | `usuarios` |
 | Consultar histórico de alterações (tela Histórico) | Não | Ler | Não | Não | Não | Não | Não | `historico` |

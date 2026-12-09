@@ -25,9 +25,12 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - Protótipo navegável com **26 telas** (pasta `prototipo/`, abrir `prototipo/index.html`), temas Roxo e Verde.
 - Banco **v0.3** pronto e testado em PostgreSQL 16 (`supabase/migrations/…_schema_v0_3.sql` + `supabase/seed.sql`).
-- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.4.pdf`, 129 páginas, 30/11/2026): casos de uso, classes, fluxogramas,
-  relações do banco, permissões e todas as telas. A v0.4 mantém as páginas da v0.3 e acrescenta as marcadas "v0.4": novidades, casos de uso
-  novos, migrations 2–13, permissões alteradas, temas e capturas das telas publicadas (com dados de exemplo). Estude-o bem.
+- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.5.pdf`, 131 páginas, 09/12/2026): casos de uso, classes, fluxogramas,
+  relações do banco, permissões e todas as telas. A v0.5 parte da v0.4: tira o Asana de todo o documento (UC03/UC04 viraram “Criar e concluir tarefas”
+  e “Consultar minhas tarefas”), atualiza módulos, tecnologia, arquitetura, atores e telas publicadas (Artístico publicado) e acrescenta
+  “Novidades da v0.5” e “9. O que falta desenvolver”. Páginas alteradas levam o selo “v0.5” no sumário. Gerado por script (Chrome headless +
+  PyMuPDF) que edita a v0.4; a v0.4 fica no histórico do git. Estude-o bem.
+- **Checklist do que falta desenvolver** (lista do Della, 09/12/2026): `docs/superpowers/plans/2026-12-09-roteiro.md`.
 
 - **Próximo passo combinado: subir a primeira versão real** (ver "Primeira versão" abaixo).
 
@@ -52,7 +55,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Memórias | Cada uma tem tabela própria; o banco calcula; **só o resultado sobe** para o item da planilha. |
 | Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” com “Subir assinado” (anexo do tipo Contrato → “Contrato anexado”). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados. |
 | Dimensionamento | Pelo público, sempre arredondando para cima: baias 1/250, banheiros 1/80, seguranças 1/100, bar 1 m/100. Parâmetros editáveis (`parametros_dimensionamento`). |
-| Painel | Frase do dia aleatória e divertida, editável ali mesmo por gestor/planejamento ("✎ Frases do dia"); cards Eventos ativos · Eventos esta semana · Pontos de atenção; "Pontos de atenção" (não "Atenção"); seção Asana; Próximos eventos com "Entrar no evento". |
+| Painel | Frase do dia aleatória e divertida, editável ali mesmo por gestor/planejamento ("✎ Frases do dia"); cards Eventos ativos · Eventos esta semana · Pontos de atenção; "Pontos de atenção" (não "Atenção"); Minhas tarefas; Próximos eventos com "Entrar no evento". |
 
 ## Design
 
@@ -141,7 +144,6 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - **Anexos** (migration 27, 09/12/2026): bucket privado `anexos` (25 MB), arquivo em `{evento_id}/{entidade}/{entidade_id}/{código}-{nome-seguro}`;
   políticas do Storage por `fn_acesso_arquivo(nome)` (= acesso ao evento da 1ª pasta); `anexos.tipo` (contrato/orcamento/foto/outro), `tamanho_bytes`;
   gatilho confere que o anexo é de algo do mesmo evento. Front: `anexos-nome.js` (puro, testado com `node --test`), `anexos.js` (dados), `anexos-view.js` (bloco usado no Detalhe do item e na Documentação).
-- Ainda não existe: Edge Function do Asana (substituída pelo módulo Tarefas).
 
 Regras: nunca edite uma migration já aplicada; crie outra. Nomes em português, snake_case, sem acento no banco.
 
@@ -150,7 +152,7 @@ Regras: nunca edite uma migration já aplicada; crie outra. Nomes em português,
 1. Configuração (com o Della, ver README): repositório GitHub, projeto Supabase (região São Paulo), login Google restrito a exp.rec.br, Cloudflare Pages ligado ao repo.
 2. Aplicar schema + seed; cadastrar o Della como primeiro usuário (SQL no README).
 3. Telas, nesta ordem: Login (Google) → Painel (sem Asana ainda) → Eventos → Criar evento (assistente + checklist, **tela ainda não desenhada: proponha antes**) → Visão geral com dimensionamento → Planilha de trabalho com Adicionar itens do catálogo e Detalhe do item → memórias **Piso e fechamentos** e **Gradil e tendas**.
-4. Depois: demais memórias, Cronograma, Documentação, Artístico, Conferência, Estoque, Cadastros, Asana.
+4. Depois: demais memórias, Cronograma, Documentação, Artístico, Conferência, Estoque, Cadastros.
 
 Use `prototipo/*.html` como referência visual exata e `docs/telas.md` como especificação de cada tela.
 Não copie restos de pagamentos do protótipo (ver pendências).
@@ -182,7 +184,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
 10. Botão "+ Cadastrar fornecedor" aparece para quem o banco bloqueia ("Cadastrar novo item" já resolvido).
 11. Estoque: saída deve baixar a reserva? 12. ~~Filtro de status em Eventos~~ feito.
-13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Conectar Asana, Cadastros (hotéis, usuários), Configurações, Mão de obra, celular.
+13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros (hotéis, usuários), Administração da empresa, Configurações, Mão de obra, Relatório do evento, celular.
 
 ## Histórico das versões do banco
 

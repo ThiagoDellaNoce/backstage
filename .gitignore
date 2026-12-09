@@ -8,3 +8,8 @@ supabase/.temp/
 supabase/.branches/
 .wrangler/
 .superpowers/
+
+# PDF: intermediarios dos scripts
+docs/pdf/*.html
+docs/pdf/*.pdf
+docs/pdf/__pycache__/
