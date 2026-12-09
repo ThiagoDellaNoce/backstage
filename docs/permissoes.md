@@ -58,6 +58,9 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 - **Registrar movimentos:** Qualquer usuário da empresa registra, edita ou apaga movimentos, mesmo fora da equipe do evento
 - **Permissões por função:** arquiteto, produtores e freelance têm as mesmas permissões.
 - **Apagar dentro do evento:** membros apagam documentos, atrações, linhas do cronograma e anexos.
+- **Arquivos dos anexos** (Storage, migration 27): bucket privado `anexos`; o arquivo fica na pasta do evento (`{evento}/{entidade}/{id}/…`)
+  e só quem acessa o evento lê, envia e apaga. O anexo precisa ser de um item/documento do mesmo evento. Links de arquivo valem 5 min.
+  Excluir o evento apaga os arquivos dele antes.
 
 ## Custos do artista (02/12/2026, migration 23)
 

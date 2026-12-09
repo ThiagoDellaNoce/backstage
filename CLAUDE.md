@@ -50,7 +50,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a futura aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
 | Checklist de telas | Ao criar evento escolhe-se quais telas ele terá (`evento_modulos`). Desligar só esconde, não apaga. Visão geral e Planilha são fixas. |
 | Memórias | Cada uma tem tabela própria; o banco calcula; **só o resultado sobe** para o item da planilha. |
-| Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” (upload em breve). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados. |
+| Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” com “Subir assinado” (anexo do tipo Contrato → “Contrato anexado”). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados. |
 | Dimensionamento | Pelo público, sempre arredondando para cima: baias 1/250, banheiros 1/80, seguranças 1/100, bar 1 m/100. Parâmetros editáveis (`parametros_dimensionamento`). |
 | Painel | Frase do dia aleatória e divertida, editável ali mesmo por gestor/planejamento ("✎ Frases do dia"); cards Eventos ativos · Eventos esta semana · Pontos de atenção; "Pontos de atenção" (não "Atenção"); seção Asana; Próximos eventos com "Entrar no evento". |
 
@@ -96,7 +96,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas (blocos `.sk` no formato da tela, direto no HTML; o menu lateral também).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
-- Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; anexos em breve).
+- Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; Anexar abre os arquivos do documento, “📎 N” no cartão).
 - Artístico: `artistico.html?id=&at=` (02/12/2026: atrações, custos do artista = itens da planilha com Necessário/Não necessário, hospedagem com hotel do cadastro — hotel novo só gestor/planejamento —, roomlist estilo Excel com importar/exportar CSV, transporte por trecho; sem status de pagamento). Botões **Atrações | Lineup**: a Lineup (`js/lineup.js`) é a grade de horários do print do Della — Shows (início → término do evento) e Passagens de som (até 10 h antes), faixas de 5/10/15/30 min, clica e arrasta para criar, arrasta o bloco para mover, puxa a borda para mudar a duração, clique edita; intervalo entre shows = Troca de palco; linha FIM; horário encavalado fica vermelho; Copiar p/ Excel e Imprimir.
 - Cronograma: `cronograma.html?id=` (clique/arraste M→O→D, marcos, setores ↑↓, + Estrutura/+ Atividade, ▸ linhas da memória, imprimir).
 - Planilha: coluna **Alterado** (última alteração do item, inclusive na memória) e **Última atualização** geral sob o nome do evento (migration 26, `planilha_alteracoes`); o Detalhe do item também mostra a última alteração. Campo de filtro por nome (nome, descritivo, fornecedor). Caixinhas para selecionar linhas, com a soma no fim da barra de abas. Linha da categoria recolhe/expande os itens (abre tudo expandido). **⧉ Duplicar** cria outra linha do mesmo item (parcelas); o banco não limita repetição.
@@ -138,7 +138,10 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).
   Admin vê/edita tudo; demais só eventos em que estão na equipe; checklist, criar/excluir evento e cadastros só admin.
 - Testes: `supabase/tests/` (rodar num Postgres local com o stub de `auth`). Todos passaram na v0.3.
-- Ainda não existe: bucket do Storage para anexos (criar `anexos`, privado, com políticas por evento) e Edge Function do Asana.
+- **Anexos** (migration 27, 09/12/2026): bucket privado `anexos` (25 MB), arquivo em `{evento_id}/{entidade}/{entidade_id}/{código}-{nome-seguro}`;
+  políticas do Storage por `fn_acesso_arquivo(nome)` (= acesso ao evento da 1ª pasta); `anexos.tipo` (contrato/orcamento/foto/outro), `tamanho_bytes`;
+  gatilho confere que o anexo é de algo do mesmo evento. Front: `anexos-nome.js` (puro, testado com `node --test`), `anexos.js` (dados), `anexos-view.js` (bloco usado no Detalhe do item e na Documentação).
+- Ainda não existe: Edge Function do Asana (substituída pelo módulo Tarefas).
 
 Regras: nunca edite uma migration já aplicada; crie outra. Nomes em português, snake_case, sem acento no banco.
 

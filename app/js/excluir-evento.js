@@ -3,6 +3,7 @@
 import { supabase } from './supabase.js';
 import { esc, avisar } from './util.js';
 import { abrirJanela } from './janela.js';
+import { apagarArquivosDoEvento } from './anexos.js';
 
 // [tabela, singular, plural]
 const CONTAR = [
@@ -47,6 +48,14 @@ export async function excluirEvento(evento) {
     sim.addEventListener('click', async () => {
       if (!igual()) return;
       sim.disabled = true; sim.textContent = 'Excluindo…';
+      // Arquivos primeiro: depois de excluído o evento, o Storage não deixa mais apagar a pasta dele
+      try { await apagarArquivosDoEvento(evento.id); } catch (e) {
+        console.error(e);
+        erro.textContent = `Não foi possível apagar os arquivos do evento, por isso ele não foi excluído. ${e?.message || ''}`.trim();
+        erro.hidden = false;
+        sim.textContent = 'Excluir definitivamente'; sim.disabled = false;
+        return;
+      }
       const { error, count } = await supabase.from('eventos').delete({ count: 'exact' }).eq('id', evento.id);
       if (error || !count) {
         console.error(error);

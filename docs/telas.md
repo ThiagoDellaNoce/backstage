@@ -239,7 +239,8 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - **Item aprovado:** só gestor/planejamento mudam situação, quantidade, frequência, valor unitário ou tiram da planilha (regra no banco);
   descritivo, fornecedor, produção e responsável seguem livres. Ao sair de Estimado, o valor estimado fica guardado (ⓘ no V. total mostra).
 - **Quantidade:** item novo sem memória entra com Qtd 1. Item com valor unitário e Qtd 0 mostra ⚠ “Falta a quantidade: o total fica zero”.
-- **Contrato:** item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado (em breve)”.
+- **Contrato:** item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado” (o link abre os Anexos do item);
+  com um anexo do tipo Contrato a linha mostra “📄 Contrato anexado” (09/12/2026, migration 27).
 - **Fornecedor em texto livre** com sugestões dos cadastrados. Nome sem cadastro grava normalmente e ganha o marcador **⚠**
   (não trava nada). A lista dos sem cadastro aparece na Visão geral.
 - Edição direto na tabela, como Excel: Descritivo, Fornecedor, Qtd, Freq., V. unit., Contrato, Produção e Resp.; grava ao sair da célula;
@@ -348,13 +349,17 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
   Responsável e **Observação** (só existe aqui).
 - **Quantidade e valor:** Qtd, Unidade, Frequência, Valor unitário com as travas (memória / item aprovado) e o motivo embaixo;
   conta “Qtd × Freq. × R$ = total”; estimativa guardada com a diferença; alertas de quantidade faltando e de contrato.
-- **Memória de cálculo** (nº de linhas e resultado que sobe), **No cronograma** (fases com D-x) e **Anexos**: só leitura, telas em breve.
+- **Memória de cálculo** (nº de linhas e resultado que sobe) e **No cronograma** (fases com D-x): só leitura.
+- **Anexos** (09/12/2026, migration 27): “+ Arquivo” (ou soltar os arquivos na caixa), com o tipo Contrato, Orçamento, Foto ou Outro;
+  até 25 MB por arquivo; lista com nome, tipo, tamanho, quando e quem enviou; clicar abre o arquivo (link de 5 min); × apaga.
+  “Subir contrato assinado” no alerta de contrato abre a escolha já com o tipo Contrato; com contrato anexado o alerta vira “📄 Contrato anexado ✓”.
+  `item.html?…#anexos` abre rolado nos anexos.
 - **Salvar** grava só o que mudou (aviso ao sair sem salvar). Ao sair de Estimado grava a situação antes dos valores (a estimativa
   guardada é a de antes); ao aprovar, grava os valores antes.
 - “Remover item” virou **“Tirar da planilha”** (arquiva; não aparece em item aprovado para quem não é gestor/planejamento).
 
 **Pendências:**
-- Cadastro de fornecedor, anexos e telas de memória/cronograma (links em breve).
+- Cadastro de fornecedor (em breve).
 
 ## 9. Memória · Comunicação visual
 Arquivo do protótipo: `prototipo/ComVisual.html`
@@ -790,7 +795,7 @@ Arquivo do protótipo: `prototipo/Documentacao.html`
 - “Depende de”: aviso “⏳ Aguardando X aprovado” (não trava; ao protocolar pergunta). Não deixa criar dependência em círculo.
   Apagar um documento tira a dependência de quem dependia dele.
 - **+ Documento**: tipos que ainda não estão no evento; gestor/planejamento podem criar um tipo novo (vale para todos os eventos, não é padrão).
-- Anexar / Ver arquivo: em breve (falta o Storage).
+- **Anexar** (09/12/2026): o botão do cartão abre os anexos do documento (protocolo, laudo, alvará…) e mostra “📎 N” quando há arquivos.
 - Se a tela Documentação estiver desligada no evento, aparece um aviso (dados guardados, sem alertas).
 
 **Dados:** `documentos, tipos_documento, anexos`

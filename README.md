@@ -45,6 +45,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   24. `supabase/migrations/20261202100000_pedidos_acesso.sql` (pedidos de acesso: Controle geral → Novos usuários)
   25. `supabase/migrations/20261202110000_ultimo_acesso.sql` (último acesso dos usuários)
   26. `supabase/migrations/20261207000000_planilha_alteracoes.sql` (última alteração de cada item da planilha)
+  27. `supabase/migrations/20261209000000_anexos_storage.sql` (anexos: cria o bucket privado `anexos` no Storage, até 25 MB por arquivo, e as regras de acesso pelo evento)
   14. `supabase/seed.sql`
   15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
@@ -99,5 +100,6 @@ aceita (escolhendo o papel), recusa ou revoga em **Controle geral → Novos usu�
 
 ## Testes do banco
 `supabase/tests/`: `stub.sql` simula o `auth` do Supabase num PostgreSQL local; `test.sql` cria um evento de exemplo e confere
-cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar.
+cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar; `anexos.sql` confere o Storage (o `stub.sql` também simula o schema `storage`).
+Teste do front: `node --test "tests/js/*.test.mjs"` (nomes de arquivo dos anexos).
 Ordem: stub → migrations (em ordem) → seed → test → fail.
