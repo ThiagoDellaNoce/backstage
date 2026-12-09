@@ -747,3 +747,7 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
 .anexo-nome:hover { text-decoration: underline; }
 .anexo-nome:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 .anexo-info { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.link-btn { all: unset; cursor: pointer; color: var(--link); text-decoration: underline; }
+.link-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+.alerta-contrato.contrato-ok { color: var(--ok); }
+.alerta-contrato a { color: var(--link); }

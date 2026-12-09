@@ -4,6 +4,7 @@ import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { avisar, MEMORIAS } from './util.js';
 import { desenharItem } from './item-view.js';
+import { montarAnexos } from './anexos-view.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -22,12 +23,11 @@ async function carregar() {
   if (!ev.data || !it.data) return null;
   const item = it.data;
   const tabelaMem = item.tipo_memoria !== 'nenhuma' ? `mem_${item.tipo_memoria}` : null;
-  const [mod, usu, forn, cro, anx, mem, alt] = await Promise.all([
+  const [mod, usu, forn, cro, mem, alt] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('v_cronograma').select('dia_relativo, fase').eq('evento_id', id).eq('planilha_item_id', itemId),
-    supabase.from('anexos').select('nome_arquivo, enviado_em').eq('evento_id', id).eq('entidade', 'planilha_item').eq('entidade_id', itemId).order('enviado_em'),
     tabelaMem ? supabase.from(tabelaMem).select('*', { count: 'exact', head: true }).eq('planilha_item_id', itemId) : Promise.resolve({ count: 0 }),
     supabase.from('planilha_alteracoes').select('alterado_em, alterado_por').eq('planilha_item_id', itemId).maybeSingle(),
   ]);
@@ -40,19 +40,21 @@ async function carregar() {
       || (await supabase.from('usuarios').select('nome').eq('id', a.alterado_por).maybeSingle()).data?.nome) : null;
     alteracao = { em: a.alterado_em, por: nome || '' };
   }
-  for (const r of [mod, usu, forn, cro, anx]) if (r.error) throw r.error;
+  for (const r of [mod, usu, forn, cro]) if (r.error) throw r.error;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev.data, item,
     abas: abasDoEvento(ativos),
     memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
-    usuarios: usu.data, fornecedores: forn.data, cronograma: cro.data, anexos: anx.data,
+    usuarios: usu.data, fornecedores: forn.data, cronograma: cro.data,
     memoria: tabelaMem ? { linhas: mem.count ?? 0 } : null,
     alteracao,
   };
 }
 
 const acoes = {
+  /** Bloco de anexos do item (Storage, migration 27). */
+  anexos: (el, ctx) => montarAnexos(el, { eventoId: id, entidade: 'planilha_item', entidadeId: itemId, ...ctx }),
   async salvar(campos) {
     const u = await supabase.from('planilha_itens').update(campos).eq('id', itemId).eq('evento_id', id);
     if (u.error) throw u.error;

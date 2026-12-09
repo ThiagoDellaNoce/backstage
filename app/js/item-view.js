@@ -18,14 +18,21 @@ export function resumoCronograma(linhas) {
 }
 
 /**
- * @param dados { evento, item (linha da v_planilha + observacao), usuarios, fornecedores, cronograma, memoria: { linhas } | null, anexos }
- * @param acoes { salvar(campos) → Promise<item atualizado>, tirar() → Promise }
+ * @param dados { evento, item (linha da v_planilha + observacao), usuarios, fornecedores, cronograma, memoria: { linhas } | null }
+ * @param acoes { salvar(campos) → Promise<item atualizado>, tirar() → Promise, anexos(el, ctx) → Promise<{ escolherArquivo(tipo) }> }
  */
 export function desenharItem(main, usuario, dados, acoes) {
   const { evento } = dados;
   let item = { ...dados.item };
   const admin = !!usuario.admin;
   let sujo = false, salvando = false;
+  // Anexos: montados uma vez e reaproveitados a cada redesenho (não perdem o estado)
+  const anexosEl = document.createElement('div');
+  let temContrato = false, blocoAnexos = null;
+  const htmlContrato = () => (!precisaContrato(item) ? ''
+    : temContrato ? '<div class="alerta-contrato contrato-ok" style="margin-top:8px">📄 Contrato anexado ✓</div>'
+    : `<div class="alerta-contrato" style="margin-top:8px">📄 Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado ·
+        <button type="button" class="link-btn" data-subir-contrato>Subir contrato assinado</button></div>`);
 
   const memNome = MEMORIAS[item.tipo_memoria];
 
@@ -106,8 +113,7 @@ export function desenharItem(main, usuario, dados, acoes) {
             ${item.situacao !== 'estimado' && item.valor_estimado != null ? `<div class="muted" style="margin-top:6px">Estimado: ${brl.format(Number(item.valor_estimado))}
               ${Number(item.valor_estimado) !== Number(item.valor_total) ? ` · diferença ${Number(item.valor_total) - Number(item.valor_estimado) <= 0 ? '−' : '+'}${brl.format(Math.abs(Number(item.valor_total) - Number(item.valor_estimado)))}` : ''}</div>` : ''}
             ${!Number(item.quantidade_final) && Number(item.valor_unitario) > 0 && !memValor ? '<div class="falta-qtd" style="margin-top:8px">⚠ Falta a quantidade: o total fica zero.</div>' : ''}
-            ${precisaContrato(item) ? `<div class="alerta-contrato" style="margin-top:8px">📄 Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado ·
-              <span class="link-off" title="Em breve">Subir contrato assinado</span> <span class="breve">em breve</span></div>` : ''}
+            <div id="alerta-contrato">${htmlContrato()}</div>
           </section>
         </div>
 
@@ -125,10 +131,9 @@ export function desenharItem(main, usuario, dados, acoes) {
             ${cron.length ? cron.map((c) => `<div class="linha-info"><span>${FASE[c.fase]}</span><b>${c.de === c.ate ? dx(c.de) : `${dx(c.de)} a ${dx(c.ate)}`}</b></div>`).join('')
               : '<div class="vazio">Ainda não está no cronograma.</div>'}
           </section>
-          <section class="box">
-            <div class="cab-box"><h2>Anexos</h2><button type="button" class="btn btn-ghost btn-sm" disabled title="Anexos: em breve">+ Arquivo</button></div>
-            ${dados.anexos.length ? dados.anexos.map((a) => `<div class="linha-info"><span>${esc(a.nome_arquivo)}</span><span class="muted">${new Date(a.enviado_em).toLocaleDateString('pt-BR')}</span></div>`).join('')
-              : '<div class="vazio">Orçamentos, contratos e fotos poderão ser anexados aqui (em breve).</div>'}
+          <section class="box" id="anexos">
+            <div class="cab-box"><h2>Anexos</h2></div>
+            <div id="anexos-lugar"></div>
           </section>
         </div>
       </div>
@@ -177,7 +182,9 @@ export function desenharItem(main, usuario, dados, acoes) {
       main.querySelector('#salvar').disabled = !sujo;
       main.querySelector('#estado').textContent = sujo ? 'Alterações não salvas' : '';
     };
-    main.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', marcar));
+    main.querySelectorAll('input, select, textarea').forEach((el) => { if (!el.closest('.anexos')) el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', marcar); });
+    main.querySelector('#anexos-lugar')?.replaceWith(anexosEl);
+    main.querySelector('#alerta-contrato').addEventListener('click', (e) => { if (e.target.closest('[data-subir-contrato]')) blocoAnexos?.escolherArquivo('contrato'); });
 
     main.querySelector('#salvar').addEventListener('click', () => salvar());
     main.querySelector('#aprovar')?.addEventListener('click', () => salvar({ situacao: 'aprovado' }));
@@ -217,5 +224,15 @@ export function desenharItem(main, usuario, dados, acoes) {
 
   window.addEventListener('beforeunload', (e) => { if (sujo && !salvando) { e.preventDefault(); e.returnValue = ''; } });
   desenhar();
+  if (acoes.anexos) {
+    acoes.anexos(anexosEl, {
+      tipoPadrao: precisaContrato(item) ? 'contrato' : 'orcamento', usuarios: dados.usuarios,
+      aoMudar: (lista) => {
+        temContrato = lista.some((a) => a.tipo === 'contrato');
+        const el = main.querySelector('#alerta-contrato'); if (el) el.innerHTML = htmlContrato();
+      },
+    }).then((b) => { blocoAnexos = b; if (location.hash === '#anexos') main.querySelector('#anexos')?.scrollIntoView({ block: 'start' }); })
+      .catch((e) => console.error(e));
+  }
   return { mostrar };
 }

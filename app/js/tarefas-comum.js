@@ -349,7 +349,7 @@ function descricaoAuto(t, v) {
       <div class="dest"><span class="muted">Orçado</span><b>${brl.format(v)}</b></div>
       <div><span class="muted">Diferença</span><b class="${v > est ? 'txt-bad' : 'txt-ok'}">${v >= est ? '+' : '−'}${brl.format(Math.abs(v - est))}${diferenca(t)}</b></div></div>` : '';
   const contrato = ['aprovar', 'contratar'].includes(t.tipo) && v > LIMITE_CONTRATO
-    ? `<div class="msg msg-aviso">⚠ Acima de ${brl.format(LIMITE_CONTRATO)}: o contrato é importante. Anexe o contrato assinado quando tiver (anexos em breve). Isso não impede concluir.</div>` : '';
+    ? `<div class="msg msg-aviso">⚠ Acima de ${brl.format(LIMITE_CONTRATO)}: o contrato é importante. Anexe o contrato assinado quando tiver${t.planilha_item_id ? ` (<a href="item.html?id=${t.evento_id}&item=${t.planilha_item_id}#anexos">anexar no item</a>)` : ''}. Isso não impede concluir.</div>` : '';
   return `${cartoes}<div class="g-desc"><div class="muted g-rot">DESCRIÇÃO (vem da planilha e se atualiza sozinha)</div>${linhas.join('<br>')}
     ${t.descricao ? `<div class="g-obs">${esc(t.descricao)}</div>` : ''}</div>${contrato}`;
 }

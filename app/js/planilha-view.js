@@ -300,8 +300,10 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
-        ${precisaContrato(i) ? `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
-          <span class="link-off" title="Subir contrato assinado: em breve">Subir assinado</span> <span class="breve">em breve</span></div>` : ''}</td>
+        ${!precisaContrato(i) ? '' : dados.comContrato?.has(i.id)
+          ? '<div class="alerta-contrato contrato-ok" title="Contrato assinado anexado no detalhe do item">📄 Contrato anexado</div>'
+          : `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
+          <a href="item.html?id=${evento.id}&item=${i.id}#anexos">Subir assinado</a></div>`}</td>
       <td class="w-desc"><input class="cel" data-campo="descritivo" value="${esc(i.descritivo ?? '')}" placeholder="—" aria-label="Descritivo"></td>
       <td class="w-forn"><div class="forn">${seloForn(i)}<input class="cel" data-campo="fornecedor_nome" list="lista-fornecedores" value="${esc(i.fornecedor_nome ?? '')}" placeholder="—" aria-label="Fornecedor"></div></td>
       <td class="w-num num">${celNum(i, 'quantidade', ed)}</td>

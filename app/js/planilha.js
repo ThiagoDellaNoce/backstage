@@ -16,7 +16,7 @@ async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
-  const [mod, itens, cat, forn, usu, pontos, alt] = await Promise.all([
+  const [mod, itens, cat, forn, usu, pontos, alt, ctr] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('v_planilha').select(COLUNAS).eq('evento_id', id),
     supabase.from('categorias').select('id, nome, ordem').order('ordem'),
@@ -24,8 +24,10 @@ async function carregar() {
     supabase.from('usuarios').select('id, nome, ativo').order('nome'),
     pontosBanco.doEvento(id).catch((e) => { console.warn('Pontos de atenção indisponíveis (migration 13?)', e); return []; }),
     supabase.from('planilha_alteracoes').select('planilha_item_id, alterado_em, alterado_por').eq('evento_id', id),
+    supabase.from('anexos').select('entidade_id').eq('evento_id', id).eq('entidade', 'planilha_item').eq('tipo', 'contrato'),
   ]);
   if (alt.error) console.warn('Última alteração indisponível (migration 26?)', alt.error);
+  if (ctr.error) console.warn('Contratos anexados indisponíveis (migration 27?)', ctr.error);
   for (const r of [mod, itens, cat, forn, usu]) if (r.error) throw r.error;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
@@ -34,6 +36,8 @@ async function carregar() {
     itens: itens.data, categorias: cat.data, fornecedores: forn.data, pontos,
     usuarios: usu.data.filter((u) => u.ativo), nomes: new Map(usu.data.map((u) => [u.id, u.nome])),
     // última alteração de cada item (inclui itens já tirados da planilha, para a atualização geral)
+    // itens com contrato anexado (migration 27)
+    comContrato: new Set((ctr.data || []).map((a) => a.entidade_id)),
     alteracoes: new Map((alt.data || []).map((a) => [a.planilha_item_id, { em: a.alterado_em, por: a.alterado_por }])),
   };
 }
