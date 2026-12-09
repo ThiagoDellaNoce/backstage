@@ -33,6 +33,7 @@ export async function enviarAnexo({ eventoId, entidade, entidadeId, arquivo, tip
 /** Abre o arquivo numa aba nova (link temporário de 5 minutos). */
 export async function abrirAnexo(anexo) {
   const aba = window.open('', '_blank');   // abre já no clique, para o navegador não bloquear
+  if (aba) aba.opener = null;              // o arquivo aberto não consegue mexer na aba do Backstage
   try {
     const { signedUrl } = ok(await supabase.storage.from(BUCKET).createSignedUrl(anexo.storage_path, 300));
     if (aba) aba.location = signedUrl; else window.location.assign(signedUrl);
