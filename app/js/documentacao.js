@@ -4,6 +4,8 @@ import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { MEMORIAS } from './util.js';
 import { desenharDocumentacao } from './documentacao-view.js';
+import { listarAnexos } from './anexos.js';
+import { montarAnexos } from './anexos-view.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -14,11 +16,12 @@ async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome, data_evento').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
-  const [mod, doc, tip, usu] = await Promise.all([
+  const [mod, doc, tip, usu, anx] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('documentos').select(COLUNAS).eq('evento_id', id),
     supabase.from('tipos_documento').select('id, nome').order('nome'),
     supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
+    listarAnexos(id, 'documento').catch((e) => { console.warn('Anexos indisponíveis (migration 27?)', e); return []; }),
   ]);
   for (const r of [mod, doc, tip, usu]) if (r.error) throw r.error;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
@@ -26,10 +29,14 @@ async function carregar() {
     evento: ev.data, ativos, abas: abasDoEvento(ativos), ligada: ativos.includes('documentacao'),
     memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
     documentos: doc.data, tipos: tip.data, usuarios: usu.data,
+    // quantos arquivos cada documento tem
+    anexos: anx.reduce((m, a) => m.set(a.entidade_id, (m.get(a.entidade_id) || 0) + 1), new Map()),
   };
 }
 
 const acoes = {
+  /** Bloco de anexos de um documento (Storage, migration 27). */
+  anexos: (el, ctx) => montarAnexos(el, { eventoId: id, entidade: 'documento', ...ctx }),
   async salvar(docId, campos) {
     const r = await supabase.from('documentos').update(campos).eq('id', docId).eq('evento_id', id).select(COLUNAS).single();
     if (r.error) throw r.error;

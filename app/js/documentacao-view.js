@@ -35,6 +35,8 @@ export function desenharDocumentacao(main, usuario, dados, acoes, h = hoje()) {
   let docs = dados.documentos.map((d) => ({ ...d }));
   const nomeDoc = (d) => d.tipos_documento?.nome || d.descricao || 'Documento';
   const usuarioNome = (id) => dados.usuarios.find((u) => u.id === id)?.nome || '—';
+  const nAnexos = dados.anexos || new Map();
+  const botaoAnexos = (docId) => (nAnexos.get(docId) ? `📎 ${nAnexos.get(docId)}` : 'Anexar');
 
   main.innerHTML = `
     <div class="cabecalho">
@@ -98,7 +100,7 @@ export function desenharDocumentacao(main, usuario, dados, acoes, h = hoje()) {
         ${d.status === 'pendente' ? `<button type="button" class="btn btn-primary btn-sm" data-protocolar="${d.id}">Protocolar</button>` : ''}
         ${proxima ? `<button type="button" class="btn btn-ghost btn-sm" data-avancar="${d.id}" data-para="${proxima}">→ ${STATUS_DOC[proxima].nome}</button>` : ''}
         <button type="button" class="btn btn-ghost btn-sm" data-editar="${d.id}">✎ Editar</button>
-        <button type="button" class="btn btn-ghost btn-sm" disabled title="Anexos: em breve">Anexar</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-anexar="${d.id}" title="Arquivos do documento (protocolo, laudo, alvará…)">${botaoAnexos(d.id)}</button>
       </div>
     </section>`;
   }
@@ -185,7 +187,7 @@ export function desenharDocumentacao(main, usuario, dados, acoes, h = hoje()) {
   boxDocs.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const d = docs.find((x) => x.id === Number(b.dataset.protocolar || b.dataset.avancar || b.dataset.editar));
+    const d = docs.find((x) => x.id === Number(b.dataset.protocolar || b.dataset.avancar || b.dataset.editar || b.dataset.anexar));
     if (!d) return;
     if (b.dataset.protocolar) {
       const dep = d.depende_de_id ? docs.find((x) => x.id === d.depende_de_id) : null;
@@ -197,6 +199,17 @@ export function desenharDocumentacao(main, usuario, dados, acoes, h = hoje()) {
       const para = b.dataset.para;
       await salvar(d, { status: para, ...(para === 'aprovado' && !d.data_emissao ? { data_emissao: h } : {}) }, `${nomeDoc(d)}: ${STATUS_DOC[para].nome}.`);
     } else if (b.dataset.editar) editar(d);
+    else if (b.dataset.anexar && acoes.anexos) {
+      abrirJanela({ titulo: `Anexos · ${nomeDoc(d)}` }, (corpo) => {
+        acoes.anexos(corpo, {
+          entidadeId: d.id, tipoPadrao: 'outro', usuarios: dados.usuarios,
+          aoMudar: (lista) => {
+            nAnexos.set(d.id, lista.length);
+            const btn = boxDocs.querySelector(`[data-anexar="${d.id}"]`); if (btn) btn.textContent = botaoAnexos(d.id);
+          },
+        }).catch((err) => console.error(err));
+      });
+    }
   });
 
   main.querySelector('#novo').addEventListener('click', async () => {
