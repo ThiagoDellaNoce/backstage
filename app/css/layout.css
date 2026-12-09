@@ -733,3 +733,17 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
 .f-sit-menu .sit-cancelado .pt { background: var(--border-strong); }
 .f-sit-menu .btn-link { align-self: flex-start; margin: 4px 8px 2px; font-size: 12px; }
 .filtros-pl .f-conta { font-size: 12px; }
+
+/* Anexos (anexos-view.js) */
+.anexos { border: 1px dashed transparent; border-radius: 10px; transition: border-color .15s, background .15s; }
+.anexos.soltar { border-color: var(--link); background: var(--active-bg); }
+.anexos-envio { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.anexos-envio select { height: 34px; }
+.anexos-dica { color: var(--muted); font-size: 12px; }
+.anexos-lista { list-style: none; margin: 0; padding: 0; }
+.anexos-lista li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.anexos-lista li:first-child { border-top: 0; }
+.anexo-nome { all: unset; cursor: pointer; color: var(--link); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anexo-nome:hover { text-decoration: underline; }
+.anexo-nome:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.anexo-info { color: var(--muted); font-size: 12px; white-space: nowrap; }
