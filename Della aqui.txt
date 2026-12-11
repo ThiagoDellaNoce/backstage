@@ -1,0 +1,8 @@
+# Subir o projeto para o cloudflare:
+
+$ git status
+$ npx wrangler deploy
+
+# Banco de dados no supabase;
+
+# 
