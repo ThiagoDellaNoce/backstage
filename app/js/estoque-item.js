@@ -63,7 +63,7 @@ const acoes = {
     if (antigo) await supabase.storage.from('anexos').remove([antigo]);
   },
   async excluir() {
-    conferir(await supabase.from('estoque_posicoes').delete().eq('estoque_item_id', id).select('id'));
+    // os lugares saem junto (ON DELETE CASCADE); se o item tiver movimentos o banco recusa e nada se perde
     const r = await supabase.from('estoque_itens').delete().eq('id', id).select('id');
     conferir(r);
     if (!r.data.length) throw new Error('Você não tem permissão para excluir itens.');

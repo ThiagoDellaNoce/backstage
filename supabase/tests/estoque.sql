@@ -157,6 +157,9 @@ UPDATE frete_itens SET separado = true WHERE nome = 'Gelo';
 SELECT 'P4b separado por Diego' AS teste, t_ok(separado_por = '00000000-0000-0000-0000-000000000002' AND separado_em IS NOT NULL) AS r
   FROM frete_itens WHERE nome = 'Gelo';
 INSERT INTO estoque_necessidades (empresa_id, nome) VALUES (1, 'Lacres');
+INSERT INTO frete_listas (evento_id, imagem) VALUES (1, '{"fita":"SÁB 12.12"}')
+  ON CONFLICT (evento_id) DO UPDATE SET imagem = excluded.imagem;
+SELECT 'H2 Diego salva as opções da imagem' AS teste, t_ok(imagem->>'fita' = 'SÁB 12.12') AS r FROM frete_listas WHERE evento_id = 1;
 SELECT 'P5 Diego pede necessidade' AS teste, t_ok(criado_por = '00000000-0000-0000-0000-000000000002') AS r FROM estoque_necessidades WHERE nome = 'Lacres';
 SELECT 'S1a Diego lê foto do estoque' AS teste, t_ok(fn_acesso_foto_estoque('estoque/5/x.jpg', false)) AS r;
 SELECT 'S1b Diego envia foto' AS teste,
