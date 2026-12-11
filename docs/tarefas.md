@@ -26,6 +26,29 @@ Regras:
 - Voltou a situação: fecha a tarefa atual e reabre a da etapa certa. Cancelado ou item removido: tarefas abertas canceladas.
 - Nunca duas tarefas automáticas abertas para o mesmo item. Tudo vai para a atividade da tarefa.
 
+## Tarefa do frete (11/12/2026, migrations 30 e 31)
+
+Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fases, com o título montado na hora:
+
+| Lista de frete | Título | Prazo |
+|---|---|---|
+| sem itens do estoque | Crie a lista de frete do evento *X* | D-15 |
+| com itens, nem todos saíram | Faça o frete do evento *X* · *3* de *9* itens saíram | D-1 |
+| todos saíram | — (conclui sozinha) | |
+
+- **Nasce** quando a tela **Lista de frete** é ligada no checklist (mesma regra dos documentos padrão).
+- **Responsável**: o **produtor geral** da equipe (primeiro em ordem alfabética); sem ele, fica com o **Planejamento**
+  (sem responsável). Mudou a equipe, a tarefa acompanha.
+- **Anda sozinha**: ninguém responde por ela (`fn_tarefa_responder` recusa). O painel lateral mostra o andamento e leva à
+  aba Lista de frete. Prazo e comentários funcionam como nas outras automáticas.
+- Desligou a tela ou o evento foi cancelado → cancelada. Encerrado → concluída se tudo saiu, senão cancelada.
+  Desfez a saída → reabre. Nunca duas abertas no mesmo evento. O prazo nunca nasce atrasado (no mínimo, hoje).
+- Itens avulsos (bebidas, copos) não entram na conta de "saíram": não mexem no estoque.
+- Banco: `fn_frete_sync(evento)` chamada por gatilho em `evento_modulos`, `frete_itens`, `estoque_movimentos`,
+  `evento_equipe` e `eventos`; coluna `tarefas.frete_fase`; `v_tarefas` ganhou `frete_itens`, `frete_saidos`, `frete_avulsos`.
+  Teste: `supabase/tests/frete-tarefas.sql` (28 casos).
+- Telas: coluna **Frete** no quadro da aba Tarefas (depois de Pagamento) e nos filtros do Controle de tarefas.
+
 ## Decisões (02/12/2026)
 
 1. Aprovação aberta a qualquer um com papel **gestor ou planejamento** (não só o criador do evento).

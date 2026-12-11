@@ -861,6 +861,9 @@ muda a ordem e o grupo; filtros; Copiar de outro evento.
 - **Imagem p/ celular:** papel de parede 1080×2340 (ou 1080×1920) em canvas, temas escuro/claro, baixar, copiar, compartilhar (opções salvas em `frete_listas.imagem`).
 - **Imprimir folha A4** (`frete-folha.html?id=`, ou sem id em branco): réplica da FolhaEstoque, 30 linhas por folha.
 
+**Tarefa:** ligar a tela cria a tarefa automática do frete (aba Tarefas, coluna Frete): "Crie a lista de frete" vira "Faça o frete ·
+*n* de *m* itens saíram" e conclui quando tudo sai (ver `docs/tarefas.md`).
+
 **Dados:** `frete_listas, frete_grupos, frete_itens, v_frete_itens`. **Quem pode:** quem acessa o evento.
 
 ## 25. Cadastros

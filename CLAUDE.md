@@ -46,6 +46,10 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Dados da planilha em `supabase/dados/20261211_estoque_planilha.sql` (rodar uma vez; itens sem depósito na planilha entram no 4º andar).
   Telas `estoque.html`, `estoque-item.html`, aba do evento `frete.html` (imagem p/ celular em canvas com fontes/logos em `app/fonts` e `app/img/frete`)
   e `frete-folha.html` (A4). Regras puras em `js/estoque-regras.js` e `js/frete-imagem-calc.js` (testadas). Teste do banco: `supabase/tests/estoque.sql`.
+- **Tarefa automática do frete (11/12/2026)**: migrations 30 e 31 (`20261211020000_tipo_tarefa_frete.sql` = só o valor novo do enum,
+  `20261211030000_tarefa_frete.sql` = o resto). Tipo `frete` em `tipo_tarefa`: uma tarefa por evento, "Crie a lista de frete" (D-15) que vira
+  "Faça o frete · 3 de 9 itens saíram" (D-1) e conclui sozinha quando todos os itens do estoque da lista saem. Responsável: produtor geral da
+  equipe; sem ele, Planejamento. Detalhes em `docs/tarefas.md`; design em `docs/superpowers/specs/2026-12-11-tarefa-frete-design.md`.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
