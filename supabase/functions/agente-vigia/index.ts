@@ -9,6 +9,10 @@
 // Segredos (Supabase → Edge Functions → Secrets, ou `supabase secrets set`):
 //   ANTHROPIC_API_KEY  chave da API do Claude (console.anthropic.com). Nunca no código.
 //   AGENTE_MODELO      opcional; padrão em vigia.js (MODELO_PADRAO).
+//
+// Publicada com verify_jwt desligado (`supabase functions deploy agente-vigia --no-verify-jwt`):
+// o login é conferido aqui dentro (auth.getUser), o que funciona com as chaves novas do Supabase
+// (sb_publishable_…). Sem login válido a função responde 401 e não lê nada.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { LIMITE_IA_POR_DIA, MODELO_PADRAO, lerResposta, montarPedido, resumoSemIA, temFatos } from './vigia.js';
 
@@ -30,12 +34,17 @@ Deno.serve(async (req) => {
   const auth = req.headers.get('Authorization');
   if (!auth) return json({ erro: 'Entre no sistema.' }, 401);
 
+  // Chave pública do projeto: a que o navegador mandou (apikey = a publicável do config.js) ou a do ambiente
+  const chavePublica = req.headers.get('apikey') || Deno.env.get('SUPABASE_ANON_KEY');
+  if (!chavePublica) return json({ erro: 'Chave pública do Supabase ausente.' }, 500);
+
   // Cliente com o login de quem chamou (nunca a service_role): vale o RLS
-  const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const sb = createClient(Deno.env.get('SUPABASE_URL')!, chavePublica, {
     global: { headers: { Authorization: auth } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { data: { user } } = await sb.auth.getUser();
+  const token = auth.replace(/^Bearer\s+/i, '');
+  const { data: { user } } = await sb.auth.getUser(token);   // confere o login no servidor de autenticação
   if (!user) return json({ erro: 'Entre no sistema.' }, 401);
 
   // 1. Fatos (só regras)

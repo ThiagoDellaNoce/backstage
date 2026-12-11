@@ -2,7 +2,8 @@
 
 Agentes que olham os eventos e **sugerem**; uma pessoa da equipe **aprova**. Inspirado no ShowOps.AI
 (produtor de eventos que trocou a planilha por um sistema com agentes). Feito na branch `agentes` e levado
-para a `main` em 11/12/2026 a pedido do Della. Para ligar: ver "Como ligar" (banco, chave, função e só então a `deploy`).
+para a `main` em 11/12/2026 a pedido do Della. **Ligado em 11/12/2026**: migration 28 aplicada, função `agente-vigia`
+publicada (versão 1) e site publicado. Falta só a chave do Claude (opcional; sem ela vale o resumo automático).
 
 ## Regras de todos os agentes
 
@@ -76,8 +77,9 @@ Modelo padrão `claude-haiku-5-5` (rápido e barato para resumo); troque com o s
 2. **Chave do Claude**: em console.anthropic.com, criar uma API key. No Supabase → Edge Functions → Secrets, criar
    `ANTHROPIC_API_KEY` com ela (opcional: `AGENTE_MODELO`). A chave nunca vai para o código nem para o GitHub.
    Sem a chave o Vigia funciona com o resumo automático.
-3. **Função**: `supabase functions deploy agente-vigia --project-ref yhholpjhwvkvmmgewxjz`
-   (ou pedir ao Claude para publicar pelo conector do Supabase).
+3. **Função**: `supabase functions deploy agente-vigia --no-verify-jwt --project-ref yhholpjhwvkvmmgewxjz`
+   (ou pedir ao Claude para publicar pelo conector do Supabase). O `--no-verify-jwt` é de propósito: a função confere
+   o login por dentro (`auth.getUser`), o que funciona com as chaves novas (`sb_publishable_…`); sem login, responde 401.
 4. **Telas**: para testar antes de publicar, rodar a branch no computador (`npx http-server app -p 5500 -c-1`; o README
    manda liberar `http://localhost:5500/**` nas Redirect URLs do login). Para pôr no ar: juntar a `agentes` na `main` e levar para a `deploy`.
 

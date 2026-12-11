@@ -36,8 +36,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - **Agentes (11/12/2026)**: agentes que sugerem e uma pessoa aprova. Plano em 4 blocos e bloco 1 pronto
   (base + **Vigia**: cartão no Painel e tela "Sugestões dos agentes", migration 28 que só acrescenta, Edge Function `agente-vigia`,
-  script em `supabase/desfazer/`). Tudo em `docs/agentes.md`. Na `main` desde 11/12 (pedido do Della). **Migration 28 aplicada no Supabase em 11/12**
-  (pelo conector, nome `agentes_base`). Falta publicar a função `agente-vigia` e levar a `main` para a `deploy`.
+  script em `supabase/desfazer/`). Tudo em `docs/agentes.md`. Na `main` desde 11/12 (pedido do Della) e **no ar desde 11/12**: migration 28 aplicada no Supabase
+  (pelo conector, nome `agentes_base`), função `agente-vigia` publicada sem verify_jwt (confere o login por dentro) e `main` → `deploy`.
+  Falta a chave `ANTHROPIC_API_KEY` nos Secrets (opcional). Próximo: bloco 2, depois do Della testar.
 
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
