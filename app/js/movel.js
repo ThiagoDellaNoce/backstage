@@ -13,7 +13,7 @@ const icone = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none
 
 const TITULO = {
   painel: 'Painel', eventos: 'Eventos', tarefas: 'Minhas tarefas', controle: 'Controle de tarefas', sugestoes: 'Sugestões',
-  cadastros: 'Cadastros', historico: 'Histórico', 'novos-usuarios': 'Novos usuários',
+  cadastros: 'Cadastros', historico: 'Histórico', 'novos-usuarios': 'Novos usuários', estoque: 'Estoque',
 };
 
 let escutando = false;

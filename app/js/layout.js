@@ -14,7 +14,7 @@ const MENU = [
   { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
   { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html' },                   // agentes (branch agentes)
   { sec: 'Empresa' },
-  { id: 'estoque', nome: 'Estoque', href: null },
+  { id: 'estoque', nome: 'Estoque', href: 'estoque.html' },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
   { sec: 'Controle geral', papel: 'planejamento' },   // seção só do planejamento
   { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
@@ -30,6 +30,7 @@ export const ABAS_EVENTO = [
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
   { codigo: 'artistico', nome: 'Artístico', href: 'artistico.html' },
   { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
+  { codigo: 'frete', nome: 'Lista de frete', href: 'frete.html' },
 ];
 
 /** Abas visíveis de um evento, conforme o checklist (evento_modulos ativos). */

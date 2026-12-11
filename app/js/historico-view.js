@@ -17,6 +17,8 @@ const TABELA = {
   fornecedores: 'Fornecedor', hoteis: 'Hotel', categorias: 'Categoria', catalogo_itens: 'Item do catálogo',
   pontos_atencao: 'Ponto de atenção', pontos_atencao_comentarios: 'Comentário em ponto de atenção',
   modelos_evento: 'Modelo de evento', modelo_modulos: 'Tela do modelo', estoque_itens: 'Material do estoque', estoque_movimentos: 'Movimento de estoque',
+  estoque_depositos: 'Depósito', estoque_posicoes: 'Lugar do item no depósito', estoque_necessidades: 'Necessidade (compra)',
+  frete_listas: 'Lista de frete', frete_grupos: 'Grupo da lista de frete', frete_itens: 'Item da lista de frete',
 };
 for (const [k, v] of Object.entries(MEMORIAS)) TABELA[`mem_${k}`] = `Memória · ${v}`;
 
@@ -29,7 +31,7 @@ export const AREAS = {
   'Documentação': ['documentos', 'tipos_documento'],
   'Artístico': ['atracoes', 'atracao_custos', 'hospedagens', 'roomlist', 'transportes'],
   'Conferência e anexos': ['conferencias', 'anexos'],
-  Estoque: ['estoque_itens', 'estoque_movimentos'],
+  Estoque: ['estoque_itens', 'estoque_movimentos', 'estoque_depositos', 'estoque_posicoes', 'estoque_necessidades', 'frete_listas', 'frete_grupos', 'frete_itens'],
   Cadastros: ['usuarios', 'frases_do_dia', 'parametros_dimensionamento', 'fornecedores', 'hoteis', 'categorias', 'catalogo_itens', 'modelos_evento', 'modelo_modulos'],
 };
 const areaDe = (t) => Object.keys(AREAS).find((a) => AREAS[a].includes(t)) || 'Outros';

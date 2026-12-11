@@ -242,7 +242,7 @@ WITH q AS (
   UNION SELECT item_id, deposito_id FROM r
   UNION SELECT estoque_item_id, deposito_id FROM estoque_posicoes
 )
-SELECT c.item_id, c.deposito_id, p.local, p.prateleira, p.caixa,
+SELECT c.item_id, c.deposito_id, p.id IS NOT NULL AS guardado, p.local, p.prateleira, p.caixa,
        coalesce(q.qtd, 0) AS qtd,
        coalesce(r.reservado, 0) AS reservado,
        coalesce(q.qtd, 0) - coalesce(r.reservado, 0) AS disponivel

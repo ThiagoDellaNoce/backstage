@@ -14,7 +14,7 @@ const CONTAR = [
   ['atracoes', 'atração', 'atrações (com custos, hospedagem e transporte)'],
   ['conferencias', 'conferência em campo', 'conferências em campo'],
   ['anexos', 'anexo', 'anexos'],
-  ['estoque_movimentos', 'movimento de estoque', 'movimentos de estoque (reservas e saídas)'],
+  ['frete_itens', 'item da lista de frete', 'itens da lista de frete (reservas do estoque)'],
   ['evento_equipe', 'pessoa na equipe', 'pessoas na equipe'],
 ];
 
@@ -37,7 +37,7 @@ export async function excluirEvento(evento) {
       <p style="margin:0">Isto apaga <b>${esc(evento.nome)}</b> e <b>tudo</b> o que pertence a ele. <b>Não dá para desfazer.</b></p>
       ${itens.length ? `<ul class="lista-apagar">${itens.map((x) => `<li>${x.n} ${esc(x.nome)}</li>`).join('')}</ul>`
         : '<div class="muted">O evento ainda não tem planilha, documentos nem cronograma.</div>'}
-      <div class="muted" style="font-size:12px">O registro no histórico de alterações é mantido.</div>
+      <div class="muted" style="font-size:12px">O registro no histórico de alterações é mantido. Saídas e retornos de estoque também ficam (com o nome do evento).</div>
       <div class="campo"><label for="conf">Para confirmar, digite o nome do evento:</label>
         <input id="conf" type="text" autocomplete="off" placeholder="${esc(evento.nome)}"></div>
       <div id="erro-exc" class="msg msg-erro" role="alert" hidden></div>`;

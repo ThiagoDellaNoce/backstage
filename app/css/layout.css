@@ -1023,3 +1023,27 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
   #tabela > table.planilha tr[data-id] td:nth-child(12) { grid-column: 7 / 10; }
   #tabela > table.planilha tr[data-id] td:nth-child(13) { grid-column: 10 / 13; }
 }
+
+/* ---------- Estoque e Lista de frete (11/12/2026) ---------- */
+dialog.janela.janela-larga { width: min(760px, calc(100vw - 32px)); }
+tr.apagado td { opacity: .55; }
+.estq-itens td.estq-nome { white-space: normal; min-width: 180px; font-weight: 600; }
+.estq-onde .muted, .estq-obs { white-space: normal; }
+.estq-onde .muted { font-size: 12px; }
+td.estq-disp { font-weight: 700; }
+.estq-dep h2 { font-size: 17px; }
+.estq-dep-n { display: flex; gap: 18px; font-size: 13px; color: var(--muted-2); }
+.estq-dep-n b { font-size: 20px; color: var(--text); margin-right: 4px; }
+.estq-dep .acoes { margin-top: auto; justify-content: flex-start; }
+.estq-conteudo { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 760px) {
+  /* Itens do estoque no celular: nome e status, tipo e onde está, números numa linha */
+  table.estq-itens tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 8px; align-items: start; }
+  table.estq-itens td:nth-child(1), table.estq-itens td:nth-child(4) { display: none; }
+  table.estq-itens td.estq-nome { grid-column: 1 / 4; grid-row: 1; min-width: 0; font-size: 15px; }
+  table.estq-itens td:nth-child(11) { grid-column: 4 / 6; grid-row: 1; text-align: right; }
+  table.estq-itens td.estq-nome::before, table.estq-itens td:nth-child(11)::before { display: none !important; }
+  table.estq-itens td:nth-child(3) { grid-column: 1 / 3; grid-row: 2; }
+  table.estq-itens td.estq-onde { grid-column: 3 / 6; grid-row: 2; }
+  table.estq-itens td.dir { grid-row: 3; display: block; margin: 0; font-size: 15px; }
+}
