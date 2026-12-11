@@ -1,8 +1,8 @@
-# Agentes do Backstage (branch `agentes`, experimental)
+# Agentes do Backstage
 
 Agentes que olham os eventos e **sugerem**; uma pessoa da equipe **aprova**. Inspirado no ShowOps.AI
-(produtor de eventos que trocou a planilha por um sistema com agentes). Tudo fica na branch `agentes`
-até o Della decidir: a `main` e a `deploy` não mudam, e o site no ar continua igual.
+(produtor de eventos que trocou a planilha por um sistema com agentes). Feito na branch `agentes` e levado
+para a `main` em 11/12/2026 a pedido do Della. Para ligar: ver "Como ligar" (banco, chave, função e só então a `deploy`).
 
 ## Regras de todos os agentes
 
@@ -88,7 +88,7 @@ O passo 1 é seguro mesmo com o site antigo no ar: só cria coisas novas, e as t
 1. SQL Editor: rodar `supabase/desfazer/20261211000000_agentes_base.sql` (apaga só o que a migration 28 criou;
    testado: o esquema volta exatamente ao de antes). Pontos de atenção que alguém aprovou ficam (são pontos normais).
 2. Terminal: `supabase functions delete agente-vigia` e `supabase secrets unset ANTHROPIC_API_KEY AGENTE_MODELO`.
-3. Git: apagar a branch (`git push origin --delete agentes`). A `main` nunca foi tocada.
+3. Git: reverter o commit dos agentes na `main` (`git revert <commit>`) e apagar a branch (`git push origin --delete agentes`).
 
 ## Testes
 
