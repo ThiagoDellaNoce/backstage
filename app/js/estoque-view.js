@@ -1,5 +1,5 @@
 // Tela Estoque: desenho das 5 abas (sem acesso ao banco; tudo passa por `acoes`).
-import { esc, numBr, brl, hoje, diasEntre, dataCurta, quandoFoi, quandoCompleto } from './util.js';
+import { esc, numBr, brl, hoje, diasEntre, dataCurta, quandoFoi, quandoCompleto, lerAviso } from './util.js';
 import { abrirJanela } from './janela.js';
 import { TIPOS_ITEM, TIPO_MOV, SITUACAO_NEC, ETAPAS_FRETE, statusItem, etapaFrete } from './estoque-regras.js';
 
@@ -371,4 +371,6 @@ export function desenharEstoque(main, usuario, inicial, acoes) {
   }
 
   render();
+  const recado = lerAviso();
+  if (recado) aviso(recado);
 }

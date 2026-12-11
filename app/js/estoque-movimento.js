@@ -60,7 +60,9 @@ export function abrirMovimento(base, usuario, opcoes = {}) {
 
     const opt = (v, txt, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${esc(txt)}</option>`;
     const selDeps = (lista, rotulo) => lista.length ? lista.map((x) => opt(`d:${x.id}`, rotulo(x))).join('') : '<option value="">(nenhum)</option>';
-    const deDeposito = () => selDeps(depsComItem(), (x) => `${x.nome} · ${numBr(dispDep(x.id))} disponível${dispDep(x.id) === 1 ? '' : 'eis'}${dispDep(x.id) !== noDep(x.id) ? ` (${numBr(noDep(x.id))} no depósito)` : ''}`);
+    const disponiveis = (n) => `${numBr(n)} ${n === 1 ? 'disponível' : 'disponíveis'}`;
+    const deDeposito = () => selDeps([...depsComItem()].sort((a, b) => dispDep(b.id) - dispDep(a.id)),
+      (x) => `${x.nome} · ${disponiveis(dispDep(x.id))}${dispDep(x.id) !== noDep(x.id) ? ` (${numBr(noDep(x.id))} no depósito)` : ''}`);
     const paraDeposito = () => depsAtivos.map((x) => opt(`d:${x.id}`, x.nome)).join('');
     const deEvento = () => foraPor().map((l) => opt(`e:${l.evento_id ?? 0}`, `${evNome(l.evento_id)} · ${numBr(l.qtd)} fora`)).join('');
     const campo = (id, rotulo, html, largo) => `<div class="campo${largo ? ' largo' : ''}"><label for="${id}">${rotulo}</label>${html}</div>`;
