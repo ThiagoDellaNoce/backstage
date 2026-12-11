@@ -138,7 +138,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
     <section class="box">
       <h2>Próximos eventos</h2>
       ${proximos.length
-        ? `<div class="tw"><table>
+        ? `<div class="tw"><table class="cartoes-movel">
             <thead><tr><th>Evento</th><th>Data</th><th>Faltam</th><th>Status</th><th></th></tr></thead>
             <tbody>${linhas}</tbody></table></div>`
         : `<div class="vazio">${vazioEventos}</div>`}

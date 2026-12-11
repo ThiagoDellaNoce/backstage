@@ -1,5 +1,6 @@
 // Planilha de trabalho: tabela por categoria, editável como Excel (sem acesso ao banco).
 import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO, quandoFoi, quandoCompleto } from './util.js';
+import { arrastarComToque } from './arrastar-toque.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
@@ -516,10 +517,13 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   desenharUltimaGeral();
   // ---------- Ordem manual: arrastar pela alça ⋮⋮, dentro da mesma categoria ----------
   let arrastando = null;
+  const podeOrdenar = () => {
+    if (filtro.sit.size || filtro.q.trim()) { mostrar('Para mudar a ordem, tire o filtro de situação e a busca por nome (a ordem vale para a categoria inteira).', 'erro'); return false; }
+    return true;
+  };
   boxTabela.addEventListener('mousedown', (e) => {
     const alca = e.target.closest('.alca');
-    if (!alca) return;
-    if (filtro.sit.size || filtro.q.trim()) { mostrar('Para mudar a ordem, tire o filtro de situação e a busca por nome (a ordem vale para a categoria inteira).', 'erro'); return; }
+    if (!alca || !podeOrdenar()) return;
     alca.closest('tr').draggable = true;
   });
   boxTabela.addEventListener('dragstart', (e) => {
@@ -544,6 +548,11 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     arrastando = null;
     tr.classList.remove('arrastando');
     tr.draggable = false;
+    await salvarOrdem(tr);
+  });
+  arrastarComToque(boxTabela, { podeComecar: podeOrdenar, soltar: salvarOrdem });   // celular: arrastar pela alça com o dedo
+
+  async function salvarOrdem(tr) {
     // Renumera a categoria inteira (10, 20, 30…) na ordem que ficou na tela e grava só o que mudou
     const ids = [...boxTabela.querySelectorAll(`tr[data-cat-item="${tr.dataset.catItem}"]`)].map((x) => Number(x.dataset.id));
     const mudou = [];
@@ -556,7 +565,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       console.error(err);
       mostrar(`Não foi possível salvar a nova ordem. ${err?.message || ''}`.trim(), 'erro');
     }
-  });
+  }
 
   return { mostrar };
 }

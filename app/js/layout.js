@@ -4,6 +4,7 @@ import { supabase } from './supabase.js';
 import { esc, MEMORIAS } from './util.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { montarFlutuante } from './flutuante.js';
+import { montarMovel, marcarConta } from './movel.js';
 
 // href nulo = tela ainda não construída (aparece como "em breve")
 const MENU = [
@@ -97,6 +98,7 @@ export function montarLayout(usuario, ativo, noEvento) {
 
   nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Atualizando…'; location.reload(); });
   if (novo) app.prepend(nav);
+  montarMovel(app, nav, usuario, ativo, noEvento);   // celular: barra do topo, gaveta e barra de baixo
   contarTarefas(nav, usuario);
   contarSugestoes(nav);
   if (usuario.papel === 'planejamento') contarPedidos(nav);
@@ -108,8 +110,7 @@ export function montarLayout(usuario, ativo, noEvento) {
 async function contarPedidos(nav) {
   try {
     const { count, error } = await supabase.from('acesso_pedidos').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
-    const a = nav.querySelector('a[href="novos-usuarios.html"]');
-    if (!error && a && count) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${count} pedido(s) de acesso">${count}</span>`);
+    if (!error) marcarConta('novos-usuarios.html', count, `${count} pedido(s) de acesso`);
   } catch { /* sem pedidos ainda */ }
 }
 
@@ -117,8 +118,7 @@ async function contarPedidos(nav) {
 async function contarSugestoes(nav) {
   try {
     const { count, error } = await supabase.from('agente_sugestoes').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
-    const a = nav.querySelector('a[href="sugestoes.html"]');
-    if (!error && a && count) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${count} sugestão(ões) para aprovar">${count}</span>`);
+    if (!error) marcarConta('sugestoes.html', count, `${count} sugestão(ões) para aprovar`);
   } catch { /* sem agentes ainda */ }
 }
 
@@ -130,7 +130,6 @@ async function contarTarefas(nav, usuario) {
     const rs = await Promise.all(qs);
     if (rs.some((r) => r.error)) return;
     const n = rs.reduce((s, r) => s + (r.count || 0), 0);
-    const a = nav.querySelector('a[href="painel.html#tarefas"]');
-    if (a && n) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${n} tarefa(s) aberta(s)">${n}</span>`);
+    marcarConta('painel.html#tarefas', n, `${n} tarefa(s) aberta(s)`);
   } catch { /* sem tarefas ainda */ }
 }

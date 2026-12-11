@@ -15,4 +15,4 @@
 | 11 | Estoque | Definir se a saída baixa a reserva. | Estoque · v_estoque_saldo |
 | 12 | Eventos | ✅ Feito (26/11/2026): filtro de status com todos os 6 status. | Eventos |
 | 13 | Login | ✅ Decidido (26/11/2026): só Google (conta exp.rec.br). E-mail e senha removidos. | Login |
-| 14 | Telas a desenhar | Cadastros (fornecedores, hotéis, usuários; catálogo feito), Administração da empresa, Configurações, Mão de obra, Relatório do evento, versão celular. Lista completa em `docs/superpowers/plans/2026-12-09-roteiro.md` (checklist). | Protótipo |
+| 14 | Telas a desenhar | Cadastros (fornecedores, hotéis, usuários; catálogo feito), Administração da empresa, Configurações, Mão de obra, Relatório do evento. Versão celular: ✅ feita (11/12/2026, docs/celular.md). Lista completa em `docs/superpowers/plans/2026-12-09-roteiro.md` (checklist). | Protótipo |

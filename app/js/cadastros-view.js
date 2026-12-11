@@ -1,5 +1,6 @@
 // Cadastros · Catálogo de itens: lista, busca, novo, editar, tirar/voltar ao catálogo e último valor orçado (sem acesso direto ao banco).
 import { esc, MEMORIAS } from './util.js';
+import { arrastarComToque } from './arrastar-toque.js';
 import { janelaItemCatalogo, textoUltimo, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -106,10 +107,13 @@ export function desenharCadastros(main, usuario, dados) {
   // ---------- Ordem manual: arrastar pela alça ⋮⋮, dentro da categoria ----------
   let arrastando = null;
   const lista = $('#lista');
+  const podeOrdenar = () => {
+    if (filtro.q.trim() || filtro.ver !== 'ativos') { mostrar('Para mudar a ordem, limpe a busca e mostre "No catálogo".', 'erro'); return false; }
+    return true;
+  };
   lista.addEventListener('mousedown', (e) => {
     const alca = e.target.closest('.alca');
-    if (!alca) return;
-    if (filtro.q.trim() || filtro.ver !== 'ativos') { mostrar('Para mudar a ordem, limpe a busca e mostre "No catálogo".', 'erro'); return; }
+    if (!alca || !podeOrdenar()) return;
     alca.closest('tr').draggable = true;
   });
   lista.addEventListener('dragstart', (e) => {
@@ -131,6 +135,11 @@ export function desenharCadastros(main, usuario, dados) {
     if (!arrastando) return;
     const tr = arrastando; arrastando = null;
     tr.classList.remove('arrastando'); tr.draggable = false;
+    await salvarOrdem(tr);
+  });
+  arrastarComToque(lista, { podeComecar: podeOrdenar, soltar: salvarOrdem });   // celular: arrastar pela alça com o dedo
+
+  async function salvarOrdem(tr) {
     const ids = [...lista.querySelectorAll(`tr[data-cat-item="${tr.dataset.catItem}"]`)].map((x) => Number(x.dataset.id));
     const mudou = [];
     ids.forEach((id, k) => {
@@ -142,7 +151,7 @@ export function desenharCadastros(main, usuario, dados) {
       console.error(err);
       mostrar(`Não foi possível salvar a nova ordem. ${err?.message || ''}`.trim(), 'erro');
     }
-  });
+  }
 
   desenharCats(); desenharLista();
 }

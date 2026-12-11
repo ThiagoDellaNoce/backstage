@@ -89,7 +89,17 @@
       + '<div class="espaco"></div>' + sk('height:56px;margin:4px 0;border-radius:10px') + item(9);
   }
 
+  // Celular: barra do topo e barra de baixo já no lugar (o layout troca pelas de verdade)
+  function barrasMovel(app) {
+    if (!app || app.querySelector(':scope > .topo-movel')) return;
+    app.insertAdjacentHTML('afterbegin', `<header class="topo-movel" data-sk aria-hidden="true">${sk('width:24px;height:18px;margin:0 10px')}
+      <span class="marca-movel"></span><span class="topo-titulo"></span></header>`);
+    app.insertAdjacentHTML('beforeend', `<div class="barra-movel" data-sk aria-hidden="true">${vezes(5, () =>
+      `<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">${sk('width:22px;height:22px;border-radius:6px')}${sk('width:34px;height:8px')}</span>`)}</div>`);
+  }
+
   function montar() {
+    barrasMovel(document.querySelector('.app'));
     const nav = document.querySelector('nav.side[aria-busy="true"]');
     if (nav && !nav.dataset.sk) { nav.dataset.sk = '1'; nav.insertAdjacentHTML('beforeend', menu(nav)); }
 

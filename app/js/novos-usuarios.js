@@ -52,7 +52,7 @@ function desenhar() {
       <div><h1>Novos usuários</h1><div class="muted">Quem entra com o Google da EXP e ainda não tem acesso aparece aqui. Escolha o papel e aceite, ou recuse. Só o planejamento vê esta tela.</div></div>
     </div>
     ${aviso ? `<div class="msg msg-${aviso[1]}" role="status">${esc(aviso[0])}</div>` : ''}
-    ${caixa('Esperando liberação', pend.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Pediu em</th><th>Último login</th><th>Papel</th><th></th></tr></thead><tbody>
+    ${caixa('Esperando liberação', pend.length, `<table class="nu-tabela cartoes-movel"><thead><tr><th>Nome</th><th>E-mail</th><th>Pediu em</th><th>Último login</th><th>Papel</th><th></th></tr></thead><tbody>
       ${pend.map((p) => `<tr data-id="${p.id}">
         <td><input data-nome value="${esc(p.nome || '')}" placeholder="${esc(p.email.split('@')[0])}" aria-label="Nome"></td>
         <td>${esc(p.email)}</td><td>${quando(p.pedido_em)}</td>
@@ -60,7 +60,7 @@ function desenhar() {
         <td>${selPapel(p.id)}</td>
         <td class="nu-acoes"><button type="button" class="btn btn-primary" data-aceitar>Aceitar</button> <button type="button" class="btn" data-recusar>Recusar</button></td></tr>`).join('')}
       </tbody></table>`, 'Nenhum pedido esperando.')}
-    ${caixa('Usuários com acesso', ativos.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Último acesso</th><th>Desde</th><th></th></tr></thead><tbody>
+    ${caixa('Usuários com acesso', ativos.length, `<table class="nu-tabela cartoes-movel"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Último acesso</th><th>Desde</th><th></th></tr></thead><tbody>
       ${ativos.map((u) => `<tr data-id="${u.id}">
         <td><b>${esc(u.nome)}</b>${u.id === usuario.id ? ' <span class="muted">(você)</span>' : ''}</td><td>${esc(u.email)}</td>
         <td>${u.id === usuario.id ? esc(PAPEL[u.papel] || u.papel) : selPapel(u.id, u.papel, ' data-trocar')}</td>
@@ -68,11 +68,11 @@ function desenhar() {
         <td>${quando(u.criado_em)}</td>
         <td class="nu-acoes">${u.id === usuario.id ? '' : '<button type="button" class="btn nu-revogar" data-revogar>Revogar acesso</button>'}</td></tr>`).join('')}
       </tbody></table>`, 'Ninguém.')}
-    ${caixa('Acesso revogado', revog.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Último acesso</th><th>Papel ao voltar</th><th></th></tr></thead><tbody>
+    ${caixa('Acesso revogado', revog.length, `<table class="nu-tabela cartoes-movel"><thead><tr><th>Nome</th><th>E-mail</th><th>Último acesso</th><th>Papel ao voltar</th><th></th></tr></thead><tbody>
       ${revog.map((u) => `<tr data-id="${u.id}"><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${acessoDe(u.id)}</td><td>${selPapel(u.id, u.papel)}</td>
         <td class="nu-acoes"><button type="button" class="btn" data-aceitar>Devolver acesso</button></td></tr>`).join('')}
       </tbody></table>`, 'Ninguém com acesso revogado.')}
-    ${caixa('Recusados', recus.length, `<table class="nu-tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Recusado em</th><th>Papel</th><th></th></tr></thead><tbody>
+    ${caixa('Recusados', recus.length, `<table class="nu-tabela cartoes-movel"><thead><tr><th>Nome</th><th>E-mail</th><th>Recusado em</th><th>Papel</th><th></th></tr></thead><tbody>
       ${recus.map((p) => `<tr data-id="${p.id}"><td>${esc(p.nome || '—')}</td><td>${esc(p.email)}</td>
         <td>${quando(p.decidido_em)} <span class="muted">por ${esc(nomeDe(p.decidido_por))}</span>${p.ultimo_login > p.decidido_em ? ` <span class="txt-warn">· tentou de novo em ${quando(p.ultimo_login)}</span>` : ''}</td>
         <td>${selPapel(p.id)}</td>
