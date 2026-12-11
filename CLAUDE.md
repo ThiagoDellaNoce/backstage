@@ -40,6 +40,12 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   (pelo conector, nome `agentes_base`), função `agente-vigia` publicada sem verify_jwt (confere o login por dentro) e `main` → `deploy`.
   Falta a chave `ANTHROPIC_API_KEY` nos Secrets (opcional). Próximo: bloco 2, depois do Della testar.
 
+- **Estoque e Lista de frete (11/12/2026)**: design `docs/superpowers/specs/2026-12-11-estoque-design.md`, plano `docs/superpowers/plans/2026-12-11-estoque.md`.
+  Migration 29 (`20261211010000_estoque.sql`): depósitos, itens com os campos da planilha CONTROLE_DE_ESTOQUE, lugares por depósito, **livro de movimentos**
+  (de um lugar para outro; o banco barra saldo negativo), lista de frete por evento (grupos, itens do estoque reservam, avulsos não), necessidades.
+  Dados da planilha em `supabase/dados/20261211_estoque_planilha.sql` (rodar uma vez; itens sem depósito na planilha entram no 4º andar).
+  Telas `estoque.html`, `estoque-item.html`, aba do evento `frete.html` (imagem p/ celular em canvas com fontes/logos em `app/fonts` e `app/img/frete`)
+  e `frete-folha.html` (A4). Regras puras em `js/estoque-regras.js` e `js/frete-imagem-calc.js` (testadas). Teste do banco: `supabase/tests/estoque.sql`.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -101,7 +107,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
-- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, Pagamentos (desabilitada, última).
+- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, **Lista de frete** (módulo `frete`), Pagamentos (desabilitada, última).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
   carregado antes do módulo da tela; cada tela só declara as peças em ordem no `<main data-esqueleto="cab:m2 abas kpis:4 lista:3">`
@@ -136,7 +142,7 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - Gatilho `fn_evento_criado`: liga telas fixas e põe o criador na equipe. Documentos padrão só nascem quando a tela
   Documentação é ligada (gatilho `fn_documentacao_ligada`, migration 2).
 - Excluir evento apaga tudo dele (migration 3): memórias perdem só o setor se um setor for apagado (`ON DELETE SET NULL (setor_id)`);
-  movimentos de estoque do evento vão junto. `historico` é mantido.
+  a lista de frete vai junto; **movimentos de estoque ficam** (`evento_id` nulo, nome em `evento_nome`, migration 29). `historico` é mantido.
 - Fornecedor do item em texto livre (migration 4): `planilha_itens.fornecedor_nome`; gatilho liga ao `fornecedor_id` quando o nome bate
   com um cadastro da empresa (sem diferenciar maiúsculas) e, ao cadastrar/renomear fornecedor, liga os itens sem cadastro.
   `v_planilha.fornecedor_sem_cadastro` = nome preenchido e sem cadastro.
@@ -193,7 +199,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 8. Setor nas memórias deve ser lista dos setores do evento.
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
 10. Botão "+ Cadastrar fornecedor" aparece para quem o banco bloqueia ("Cadastrar novo item" já resolvido).
-11. Estoque: saída deve baixar a reserva? 12. ~~Filtro de status em Eventos~~ feito.
+11. ~~Estoque: saída baixa a reserva?~~ decidido: sim (11/12/2026). 12. ~~Filtro de status em Eventos~~ feito.
 13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros (hotéis, usuários), Administração da empresa, Configurações, Mão de obra, Relatório do evento (celular: feito em 11/12/2026, ver docs/celular.md).
 
 ## Histórico das versões do banco

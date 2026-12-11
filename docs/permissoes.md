@@ -16,7 +16,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |
 | Editar dados e status do evento ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
-| Excluir evento (apaga tudo do evento, inclusive movimentos de estoque; histórico mantido) | Total | Total | Não | Não | Não | Não | Não | `eventos` |
+| Excluir evento (apaga tudo do evento, inclusive a lista de frete; movimentos de estoque e histórico ficam) | Total | Total | Não | Não | Não | Não | Não | `eventos` |
 | Ligar e desligar telas do evento (checklist) | Total | Total | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | `evento_modulos` |
 | Adicionar e remover pessoas da equipe ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `evento_equipe` |
 | Criar e ordenar setores | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `setores` |
@@ -42,9 +42,12 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Tipos de documento, modelos de evento ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `tipos_documento · modelos_evento · modelo_modulos` |
 | Parâmetros de dimensionamento e frases do dia (frases: pelo Painel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `parametros_dimensionamento · frases_do_dia` |
 | **Estoque** | | | | | | | | |
-| Consultar estoque | Total | Total | Ler | Ler | Ler | Ler | Ler | `estoque_itens` |
-| Cadastrar e editar materiais | Total | Total | Não | Não | Não | Não | Não | `estoque_itens` |
+| Consultar estoque, depósitos, movimentos e reservas | Total | Total | Ler | Ler | Ler | Ler | Ler | `estoque_* · v_estoque_*` |
+| Cadastrar e editar itens, lugares, depósitos e foto | Total | Total | Não | Não | Não | Não | Não | `estoque_itens · estoque_posicoes · estoque_depositos` |
 | Registrar movimentos ⚠ | Total | Total | Total | Total | Total | Total | Total | `estoque_movimentos` |
+| Desfazer (apagar) movimento | Total | Total | Não | Não | Não | Não | Não | `estoque_movimentos` |
+| Necessidades (lista de compras) | Total | Total | Total | Total | Total | Total | Total | `estoque_necessidades` |
+| Lista de frete do evento | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `frete_listas · frete_grupos · frete_itens` |
 
 ## Pontos de atenção
 

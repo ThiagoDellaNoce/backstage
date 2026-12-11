@@ -12,7 +12,7 @@
 | 8 | Setor nas memórias | ✅ Feito (29/11/2026): nas 10 memórias o setor é a lista dos setores do evento + “Novo setor”. Banheiros e Barricadas usam setor em texto; deve virar a lista dos setores do evento em todas as memórias. | Memórias |
 | 9 | Permissões | (Planilha: o “×” já só arquiva o item, não apaga.) Decidir: equipe gerenciada só por administradores; apagar só por administradores; trava no apagar dos modelos; estoque só para a equipe; usuário editar o próprio perfil; perfis por função. | Banco (RLS) |
 | 10 | Botões de cadastro | Esconder “+ Cadastrar fornecedor” de quem não é administrador, ou liberar no banco. (“Cadastrar novo item” já feito: só gestor/planejamento.) | Detalhe do item · Mobília · Catálogo |
-| 11 | Estoque | Definir se a saída baixa a reserva. | Estoque · v_estoque_saldo |
+| 11 | Estoque | ✅ Decidido (11/12/2026): **saída baixa a reserva**. A reserva vem da lista de frete (qtd − o que já saiu por ela). | Estoque · Lista de frete |
 | 12 | Eventos | ✅ Feito (26/11/2026): filtro de status com todos os 6 status. | Eventos |
 | 13 | Login | ✅ Decidido (26/11/2026): só Google (conta exp.rec.br). E-mail e senha removidos. | Login |
 | 14 | Telas a desenhar | Cadastros (fornecedores, hotéis, usuários; catálogo feito), Administração da empresa, Configurações, Mão de obra, Relatório do evento. Versão celular: ✅ feita (11/12/2026, docs/celular.md). Lista completa em `docs/superpowers/plans/2026-12-09-roteiro.md` (checklist). | Protótipo |

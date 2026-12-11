@@ -123,7 +123,7 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 - **⚠ Fornecedores sem cadastro:** bloco que só aparece quando a planilha tem fornecedor digitado que não está cadastrado;
   lista cada nome (iguais sem diferenciar maiúsculas) com os itens. Ao cadastrar o fornecedor com o mesmo nome, os itens se ligam sozinhos.
 - **Excluir** (só gestor e planejamento): janela que lista o que será apagado (itens da planilha, documentos, cronograma,
-  setores, atrações, conferências, anexos, movimentos de estoque, equipe) e pede para digitar o nome do evento.
+  setores, atrações, conferências, anexos, lista de frete, equipe; movimentos de estoque ficam) e pede para digitar o nome do evento.
   Apaga tudo do evento; o histórico de alterações é mantido. Não dá para desfazer.
 
 **Pendências:**
@@ -822,28 +822,46 @@ Arquivo do protótipo: `prototipo/Pagamentos.html`
 
 **Quem pode:** —
 
-## 24. Estoque
-Arquivo do protótipo: `prototipo/Estoque.html`
+## 24. Estoque (feito em 11/12/2026)
+Design: `docs/superpowers/specs/2026-12-11-estoque-design.md` · wireframes "Estoque · …" no canvas.
 
-**Objetivo:** Material próprio da EXP e por onde ele anda.
+**Objetivo:** Material próprio da EXP, onde está guardado e por onde anda (saídas e retornos por evento).
 
-**Como chegar:** Menu lateral → Estoque.
+**Como chegar:** Menu lateral → Estoque (`estoque.html?aba=itens|movimentos|fretes|depositos|necessidades`).
 
 **Blocos:**
-- **Ações e filtros:** “Registrar movimento”, “+ Material”, busca, categoria e situação (Disponível, Em evento, Manutenção).
-- **Tabela de materiais:** Material · Categoria · Und · Total · Disponível · Reservado · Em evento · Manutenção · Local.
-- **Movimentos recentes:** Data · Material · Tipo · Qtd · Evento · Por · Obs.
+- **Itens:** indicadores (itens/peças, fora agora, reservadas, manutenção, custo do estoque), chips por depósito, busca, tipo e situação;
+  tabela ID · Item · Tipo · Grupo/subgrupo · Onde está · Total · Disponível · Reservado · Fora · Manutenção · Status; Necessidades e Fora agora.
+- **Saídas e retornos:** indicadores, "Por evento" (fora/reservado, volta prevista, atrasado), filtros (tipo, depósito, evento, período) e
+  tabela Data · Tipo · Item · Qtd · Depósito · Evento · Responsável · Lançado por · Obs. (reservas das listas aparecem como "Reserva"). Gestor/planejamento desfazem (×).
+- **Listas de frete:** uma linha por evento com lista (etapa, itens, reservadas, saíram, última alteração).
+- **Depósitos:** cartões e edição (nome, endereço, responsável, contato, como chegar/chave, ativo). Só desativa vazio.
+- **Necessidades:** lista de compras (a comprar, comprado, cancelado).
+- **Item** (`estoque-item.html?id=` / `?novo`): dados da planilha (tipo, tipo de produto, grupo, subgrupo, valor, custo und., lote, validade, status,
+  observação, foto), onde está guardado (depósito, local, prateleira/gaveta, caixa), Transferir, reservas e saídas, histórico.
+- **Registrar movimento** (janela): saída, retorno, manutenção, volta da manutenção, perda, entrada (compra), transferência, ajuste de contagem;
+  responsável (texto livre) e "lançado por" (usuário). Passar do disponível avisa e pede confirmação; o banco barra saldo negativo.
 
-**Regras:**
-- Tipos de movimento: reserva, saída, retorno, manutenção, retorno de manutenção e perda.
-- Saldo calculado pela visão v_estoque_saldo.
+**Regras:** livro de movimentos (cada um leva quantidade de um lugar para outro); total = no depósito + fora + manutenção; reservado = linhas
+da lista de frete ainda não saídas (eventos não encerrados/cancelados); disponível = no depósito − reservado. **Saída baixa a reserva.**
 
-**Dados:** `estoque_itens, estoque_movimentos, v_estoque_saldo`
+**Dados:** `estoque_depositos, estoque_itens, estoque_posicoes, estoque_movimentos, estoque_necessidades, v_estoque_saldo, v_estoque_deposito,
+v_estoque_lugares, v_estoque_reservas` (migration 29).
 
-**Quem pode:** Todos consultam e movimentam; materiais só gestor/planejamento.
+**Quem pode:** todos da empresa consultam e registram movimentos; itens, lugares, depósitos e foto só gestor/planejamento; desfazer movimento só gestor/planejamento.
 
-**Pendências:**
-- Definir se a saída baixa a reserva (hoje as duas somam).
+## 24b. Lista de frete do evento (feito em 11/12/2026)
+**Como chegar:** Evento → aba **Lista de frete** (`frete.html?id=`; módulo `frete` do checklist).
+
+**Blocos:** etapas Montando → Separando → Saiu → Voltou (calculadas); indicadores; grupos (↑↓, renomear, apagar); linhas Qtd · Item · Origem
+(Estoque/Avulso) · Sai de (depósito + disponível) · Separado · Saiu · Voltou · Obs.; adicionar pela busca (Enter sem achar = avulso); arrastar ⋮⋮
+muda a ordem e o grupo; filtros; Copiar de outro evento.
+- **Registrar saída:** responsável, data/hora, transporte, volta prevista; por linha ☑ e qtd (até o que há no depósito). Desmarcado continua reservado.
+- **Registrar retorno:** por linha voltou ok / com avaria → manutenção / não voltou → perda e "volta para". Em branco = continua fora.
+- **Imagem p/ celular:** papel de parede 1080×2340 (ou 1080×1920) em canvas, temas escuro/claro, baixar, copiar, compartilhar (opções salvas em `frete_listas.imagem`).
+- **Imprimir folha A4** (`frete-folha.html?id=`, ou sem id em branco): réplica da FolhaEstoque, 30 linhas por folha.
+
+**Dados:** `frete_listas, frete_grupos, frete_itens, v_frete_itens`. **Quem pode:** quem acessa o evento.
 
 ## 25. Cadastros
 Arquivo do protótipo: `prototipo/Cadastros.html`
