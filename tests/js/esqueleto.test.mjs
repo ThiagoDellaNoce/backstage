@@ -9,7 +9,9 @@ const contexto = { window: {}, document: { querySelector: () => null } };
 vm.runInNewContext(readFileSync(new URL('js/esqueleto.js', APP), 'utf8'), contexto);
 const { PECAS } = contexto.window.BackstageEsqueleto;
 
-const telas = readdirSync(APP).filter((f) => f.endsWith('.html') && f !== 'index.html');
+// fora do app (sem menu nem esqueleto): login e a folha A4 de impressão
+const FORA = ['index.html', 'frete-folha.html'];
+const telas = readdirSync(APP).filter((f) => f.endsWith('.html') && !FORA.includes(f));
 
 test('toda tela interna usa o kit e carrega esqueleto.js antes do módulo', () => {
   for (const f of telas) {
