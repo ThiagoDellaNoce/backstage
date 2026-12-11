@@ -52,13 +52,13 @@ export async function montarVigia(sec, usuario) {
     .order('criado_em', { ascending: false }).limit(1);
   if (ult.error) { sec.remove(); return; }
 
-  sec.hidden = false;
   const pendentes = async () => {
     const r = await supabase.from('agente_sugestoes').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
     return r.error ? 0 : r.count || 0;
   };
   const desenhar = async (dados) => {
     sec.innerHTML = htmlVigia({ ...dados, pendentes: await pendentes() });
+    sec.removeAttribute('aria-busy');
     sec.querySelector('[data-vigia-atualizar]').addEventListener('click', olhar);
   };
 
@@ -77,6 +77,7 @@ export async function montarVigia(sec, usuario) {
     const f = await supabase.rpc('fn_vigia_fatos');
     if (f.error) {
       sec.innerHTML = '<h2>Vigia</h2><div class="msg msg-erro">Não foi possível olhar os eventos agora.</div>';
+      sec.removeAttribute('aria-busy');
       return;
     }
     const prioridades = prioridadesDosFatos(f.data);

@@ -65,7 +65,9 @@ export function montarLayout(usuario, ativo, noEvento) {
     nav.setAttribute('aria-label', 'Menu principal');
   }
   nav.removeAttribute('aria-busy');
-  app.querySelector('main')?.removeAttribute('aria-busy');
+  // O <main> continua "carregando" enquanto tiver o esqueleto (js/esqueleto.js tira o aviso quando a tela o substituir)
+  const principal = app.querySelector('main');
+  if (principal && !principal.querySelector(':scope > [data-sk]')) principal.removeAttribute('aria-busy');
 
   const sub = noEvento
     ? `<div class="sub"><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
