@@ -12,6 +12,7 @@ export const TIPO = {
   aprovar: { nome: 'Aprovar', cor: 'var(--danger)', etapa: 2 },
   contratar: { nome: 'Contratar', cor: 'var(--ok)', etapa: 3 },
   pagamento: { nome: 'Pagamento', cor: 'var(--link)', etapa: 4 },
+  frete: { nome: 'Frete', cor: 'var(--secondary)', etapa: 0 },
   manual: { nome: 'Geral', cor: 'var(--muted-2)', etapa: 0 },
 };
 export const seloTipo = (t) => `<span class="selo-tarefa tt-${t}">${TIPO[t].nome}</span>`;
@@ -30,8 +31,8 @@ export function prazoInfo(t, h = hoje()) {
 /** Quem responde: o responsável; a Aprovar é de todos os gestores e planejamento. */
 export const nomeResponsavel = (t) => (t.tipo === 'aprovar' ? 'Gestão' : t.responsavel_nome || (ehDoPlanejamento(t) ? 'Planejamento' : 'sem responsável'));
 
-/** Custo do artista sem produtor de logística no evento: fica com o Planejamento (todos do papel). */
-export const ehDoPlanejamento = (t) => t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && !!t.atracao_id;
+/** Sem o produtor do evento (logística no custo do artista, geral no frete): fica com o Planejamento (todos do papel). */
+export const ehDoPlanejamento = (t) => t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && (!!t.atracao_id || t.tipo === 'frete');
 
 /** A tarefa está na fila desta pessoa? */
 export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprovar' && u.admin) || (ehDoPlanejamento(t) && u.papel === 'planejamento');
@@ -39,6 +40,7 @@ export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprov
 /** Pode responder (concluir, devolver…)? Mesmas regras do banco (fn_tarefa_responder). */
 export function podeResponder(t, u) {
   if (t.status !== 'aberta') return false;
+  if (t.tipo === 'frete') return false;   // anda sozinha com a lista de frete
   if (t.tipo === 'aprovar') return u.admin;
   return u.admin || t.responsavel_id === u.id || t.criado_por === u.id;
 }
@@ -46,6 +48,7 @@ export function podeResponder(t, u) {
 /** Linha de resumo do item para a lista (ex.: "Técnica · 2 UND · estimado R$ 3.000,00"). */
 export function resumoItem(t) {
   if (t.tipo === 'manual') return [t.criado_por_nome && `criada por ${t.criado_por_nome}`, t.comentarios ? `${t.comentarios} comentário(s)` : ''].filter(Boolean).join(' · ');
+  if (t.tipo === 'frete') return resumoFrete(t);
   const qtd = Number(t.item_quantidade) ? `${numBr(t.item_quantidade)} ${t.item_unidade || ''}${Number(t.item_frequencia) > 1 ? ` × ${numBr(t.item_frequencia)} diárias` : ''}` : 'sem quantidade';
   const v = Number(t.item_valor) || 0;
   const forn = t.item_fornecedor ? `${t.item_fornecedor} · ` : '';
@@ -59,6 +62,14 @@ export function resumoItem(t) {
   };
   return partes[t.tipo];
 }
+/** "3 de 9 itens do estoque saíram · 5 avulsos" */
+export function resumoFrete(t) {
+  const n = Number(t.frete_itens) || 0, s = Number(t.frete_saidos) || 0, a = Number(t.frete_avulsos) || 0;
+  const avulsos = a ? ` · ${a} ${a === 1 ? 'avulso' : 'avulsos'}` : '';
+  if (!n) return `lista sem itens do estoque ainda${avulsos}`;
+  return `${s} de ${n} ${n === 1 ? 'item do estoque saiu' : 'itens do estoque saíram'}${avulsos}`;
+}
+
 function diferenca(t) {
   const e = Number(t.item_valor_estimado), v = Number(t.item_valor);
   if (!e) return '';
@@ -77,7 +88,10 @@ export const tarefasBanco = {
       base().eq('concluida_por', u.id).gte('concluida_em', somarDias(hoje(), -30)).order('concluida_em', { ascending: false }).limit(30),
     ];
     if (u.admin) qs.push(base().eq('status', 'aberta').eq('tipo', 'aprovar'));
-    if (u.papel === 'planejamento') qs.push(base().eq('status', 'aberta').is('responsavel_id', null).not('atracao_id', 'is', null).neq('tipo', 'aprovar'));
+    if (u.papel === 'planejamento') {
+      qs.push(base().eq('status', 'aberta').is('responsavel_id', null).not('atracao_id', 'is', null).neq('tipo', 'aprovar'));
+      qs.push(base().eq('status', 'aberta').is('responsavel_id', null).eq('tipo', 'frete'));
+    }
     const rs = await Promise.all(qs);
     const m = new Map();
     for (const r of rs) { if (r.error) throw r.error; for (const t of r.data) m.set(t.id, t); }
@@ -150,7 +164,7 @@ export function linhaTarefa(t, u, { mostrarEvento = false } = {}) {
   </div>`;
 }
 /** Título sem "no evento X" (quando a lista já está agrupada pelo evento). */
-export const tituloCurto = (t) => (t.tipo === 'manual' ? t.titulo_final : t.titulo_final.replace(/ no evento .*$/, ''));
+export const tituloCurto = (t) => (t.tipo === 'manual' ? t.titulo_final : t.titulo_final.replace(/ (?:no|do) evento .*?(?= ·|$)/, ''));
 
 // ---------------------------------------------------------------- nova tarefa
 /**
@@ -229,13 +243,14 @@ export async function abrirTarefa(id, u, ctx = {}) {
 
     d.innerHTML = `<div class="g-corpo">
       <div class="g-cab">
-        <div>${seloTipo(t.tipo)} <span class="muted">${auto ? `tarefa automática · etapa ${TIPO[t.tipo].etapa} de 4` : 'tarefa'}${t.status !== 'aberta' ? ` · <b>${t.status === 'concluida' ? 'concluída' : 'cancelada'}</b>` : ''}</span></div>
+        <div>${seloTipo(t.tipo)} <span class="muted">${t.tipo === 'frete' ? 'tarefa automática · anda com a lista de frete' : auto ? `tarefa automática · etapa ${TIPO[t.tipo].etapa} de 4` : 'tarefa'}${t.status !== 'aberta' ? ` · <b>${t.status === 'concluida' ? 'concluída' : 'cancelada'}</b>` : ''}</span></div>
         <button type="button" class="btn-x" data-fechar aria-label="Fechar">×</button>
       </div>
       <h2 class="g-titulo">${esc(t.titulo_final)}</h2>
       ${aviso ? `<div class="msg msg-${aviso.tipo || 'info'}" role="status">${esc(aviso.texto)}</div>` : ''}
       <dl class="g-campos">
         <dt>Responsável</dt><dd>${t.tipo === 'aprovar' ? 'Gestores e planejamento <span class="muted">(qualquer um aprova)</span>'
+          : t.tipo === 'frete' ? `${esc(t.responsavel_nome || 'Planejamento')} <span class="muted">(${t.responsavel_id ? 'produtor geral do evento' : 'evento sem produtor geral'})</span>`
           : t.atracao_id ? `${esc(t.responsavel_nome || 'Planejamento')} <span class="muted">(${t.responsavel_id ? 'produtor de logística do evento' : 'evento sem produtor de logística'} · custo do artista ${esc(t.atracao_nome || '')})</span>`
           : `${esc(t.responsavel_nome || '—')}${auto ? (t.item_responsavel_id ? ' <span class="muted">(Resp. do item)</span>' : ' <span class="txt-warn">(item sem Resp.: veio para quem criou o item)</span>') : ''}`}</dd>
         <dt>Prazo</dt><dd>${editaPrazo ? `<input type="date" id="g-prazo" value="${t.prazo}" aria-label="Prazo"> ` : ''}<span class="${p.cls}">${esc(p.texto)}</span></dd>
@@ -335,6 +350,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
 }
 
 function descricaoAuto(t, v) {
+  if (t.tipo === 'frete') return descricaoFrete(t);
   const qtd = `${numBr(t.item_quantidade) || 0} ${esc(t.item_unidade || '')}${Number(t.item_frequencia) !== 1 ? ` × ${numBr(t.item_frequencia)} diárias` : ''}`;
   const est = Number(t.item_valor_estimado) || 0;
   const linhas = [
@@ -354,7 +370,23 @@ function descricaoAuto(t, v) {
     ${t.descricao ? `<div class="g-obs">${esc(t.descricao)}</div>` : ''}</div>${contrato}`;
 }
 
+function descricaoFrete(t) {
+  const n = Number(t.frete_itens) || 0, s = Number(t.frete_saidos) || 0, a = Number(t.frete_avulsos) || 0;
+  const pc = n ? Math.round((s / n) * 100) : 0;
+  const passos = n
+    ? `<div class="g-barra"><span style="width:${pc}%"></span></div><div class="muted">${s} de ${n} ${n === 1 ? 'item do estoque saiu' : 'itens do estoque saíram'}${a ? ` · ${a} ${a === 1 ? 'avulso' : 'avulsos'} (não mexem no estoque)` : ''}</div>`
+    : `<div class="muted">A lista ainda não tem nenhum item do estoque${a ? ` (só ${a} ${a === 1 ? 'avulso' : 'avulsos'})` : ''}.</div>`;
+  return `<div class="g-desc"><div class="muted g-rot">ANDAMENTO (vem da lista de frete e se atualiza sozinho)</div>
+    ${n ? '<b>Faça o frete:</b> registre a saída do material na aba Lista de frete do evento.'
+        : '<b>Crie a lista de frete:</b> adicione os itens do estoque (e os avulsos) na aba Lista de frete do evento.'}
+    ${passos}${t.descricao ? `<div class="g-obs">${esc(t.descricao)}</div>` : ''}</div>`;
+}
+
 function formResposta(t, u, pode, v) {
+  if (t.tipo === 'frete') {
+    return `<div class="g-botoes"><a class="btn btn-primary" href="frete.html?id=${t.evento_id}">Abrir a lista de frete</a></div>
+      <div class="muted">Esta tarefa fecha sozinha quando todos os itens do estoque da lista saírem. Dá para mudar o prazo e comentar aqui.</div>`;
+  }
   if (!pode) {
     return `<div class="msg msg-info">${t.tipo === 'aprovar' ? 'Só gestor e planejamento respondem aprovações.' : 'Só o responsável (ou gestor/planejamento) responde esta tarefa. Você pode comentar.'}</div>`;
   }

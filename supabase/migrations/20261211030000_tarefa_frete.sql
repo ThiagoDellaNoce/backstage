@@ -77,7 +77,8 @@ BEGIN
     END IF;
   ELSE
     v_resp  := fn_produtor_geral_evento(p_evento);
-    v_prazo := CASE WHEN v_fase = 'criar' THEN e.data_evento - 15 ELSE e.data_evento - 1 END;
+    -- D-15 para montar a lista, D-1 para o frete; nunca um prazo que já nasce atrasado
+    v_prazo := greatest(CASE WHEN v_fase = 'criar' THEN e.data_evento - 15 ELSE e.data_evento - 1 END, fn_hoje());
     IF t.id IS NULL THEN
       INSERT INTO tarefas (empresa_id, evento_id, tipo, responsavel_id, prazo, frete_fase)
       VALUES (e.empresa_id, e.id, 'frete', v_resp, v_prazo, v_fase);
@@ -250,7 +251,7 @@ DO $$
 DECLARE v_id BIGINT;
 BEGIN
   FOR v_id IN SELECT e.id FROM eventos e JOIN evento_modulos m ON m.evento_id = e.id AND m.modulo = 'frete' AND m.ativo
-               WHERE e.status NOT IN ('encerrado', 'cancelado') LOOP
+               WHERE e.status NOT IN ('encerrado', 'cancelado') AND e.data_evento >= fn_hoje() - 7 LOOP
     PERFORM fn_frete_sync(v_id);
   END LOOP;
 END $$;

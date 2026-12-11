@@ -116,3 +116,10 @@ SELECT 'T11c evento encerrado com tudo fora: concluída' AS teste,
 DELETE FROM eventos WHERE nome = 'Festa B';
 SELECT 'T12 evento excluído: nenhuma tarefa órfã' AS teste, t_ok(count(*) = 0) AS r FROM tarefas t JOIN eventos e ON e.id = t.evento_id WHERE e.nome = 'Festa B';
 RESET ROLE;
+
+-- T13 evento daqui a 3 dias: o prazo não nasce atrasado
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+INSERT INTO eventos (empresa_id, nome, data_evento, criado_por)
+  VALUES (1, 'Festa C', fn_hoje() + 3, '00000000-0000-0000-0000-000000000001');
+INSERT INTO evento_modulos (evento_id, modulo, ativo) SELECT id, 'frete', true FROM eventos WHERE nome = 'Festa C';
+SELECT 'T13 prazo nunca nasce atrasado' AS teste, t_ok(prazo = fn_hoje() AND NOT atrasada) AS r FROM t_frete(t_ev('Festa C'));

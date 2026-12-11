@@ -1,9 +1,9 @@
 // Aba Tarefas do evento: quadro com uma coluna por etapa (Negociar → Pagamento + Geral) e lista completa.
 import { esc, brl } from './util.js';
 import { htmlAbas } from './layout.js';
-import { TIPO, ehDoPlanejamento, linhaTarefa, abrirTarefa, janelaTarefa, prazoInfo, nomeResponsavel, tarefasBanco, podeResponder, textoErro, tituloCurto } from './tarefas-comum.js';
+import { TIPO, ehDoPlanejamento, resumoFrete, linhaTarefa, abrirTarefa, janelaTarefa, prazoInfo, nomeResponsavel, tarefasBanco, podeResponder, textoErro, tituloCurto } from './tarefas-comum.js';
 
-const COLUNAS = ['negociar', 'aprovar', 'contratar', 'pagamento', 'manual'];
+const COLUNAS = ['negociar', 'aprovar', 'contratar', 'pagamento', 'frete', 'manual'];
 
 /**
  * @param dados { evento, abas, tarefas (v_tarefas), usuarios: [{id,nome}], equipe: [{id,nome}] }
@@ -27,7 +27,9 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
     <div class="box" style="font-size:14px;color:var(--muted-2);line-height:1.6">
       <b style="color:var(--text)">Como funciona:</b> as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a
       situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha.
-      Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento.</div>`;
+      Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento.
+      A tarefa <b style="color:var(--text)">Frete</b> nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque
+      e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.</div>`;
 
   const $ = (s) => main.querySelector(s);
 
@@ -50,12 +52,14 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
   function cartao(t) {
     const p = prazoInfo(t);
     const v = Number(t.item_valor) || 0;
-    const semResp = t.tipo !== 'manual' && t.tipo !== 'aprovar' && !t.item_responsavel_id && !t.atracao_id;
-    const detalhe = t.tipo === 'manual'
+    const semResp = t.tipo !== 'manual' && t.tipo !== 'aprovar' && t.tipo !== 'frete' && !t.item_responsavel_id && !t.atracao_id;
+    const detalhe = t.tipo === 'frete'
+      ? `${esc(nomeResponsavel(t).split(' ')[0])} · ${esc(resumoFrete(t))}`
+      : t.tipo === 'manual'
       ? `${esc(nomeResponsavel(t))}${t.criado_por !== t.responsavel_id && t.criado_por_nome ? ` · por ${esc(t.criado_por_nome.split(' ')[0])}` : ''}`
       : `${esc(nomeResponsavel(t).split(' ')[0])}${semResp ? ' (criou o item)' : ''} · ${v ? brl.format(v) : 'sem valor'}${['contratar', 'aprovar'].includes(t.tipo) && v > 2000 ? ' · <span class="txt-warn">contrato</span>' : ''}`;
     return `<button type="button" class="cartao-t${p.atrasada ? ' atrasada' : ''}${semResp ? ' sem-resp' : ''}" data-tarefa="${t.id}">
-      <b>${esc(t.tipo === 'manual' ? t.titulo_final : t.item_nome)}${t.atracao_nome ? ` <span class="muted">· ${esc(t.atracao_nome)}</span>` : ''}</b>
+      <b>${esc(t.tipo === 'manual' || t.tipo === 'frete' ? tituloCurto(t) : t.item_nome)}${t.atracao_nome ? ` <span class="muted">· ${esc(t.atracao_nome)}</span>` : ''}</b>
       <span class="muted">${detalhe}</span>
       ${semResp ? '<span class="txt-warn" style="font-size:12px">sem Resp. na planilha</span>' : ''}
       <span class="${p.cls || 'muted'}" style="font-size:12px">${esc(p.texto)}</span>

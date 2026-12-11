@@ -536,7 +536,9 @@ input[type=range] { width: 100%; accent-color: var(--primary); padding: 0; }
 /* Tarefas (substituem o Asana) */
 .selo-tarefa { display: inline-block; font: 600 12px var(--font); padding: 2px 10px; border-radius: 99px; border: 1px solid; white-space: nowrap; justify-self: start; }
 .tt-negociar { color: var(--warn); } .tt-aprovar { color: var(--danger); } .tt-contratar { color: var(--ok); }
-.tt-pagamento { color: var(--link); } .tt-manual { color: var(--muted-2); border-color: var(--border-strong); }
+.tt-pagamento { color: var(--link); } .tt-frete { color: var(--secondary); } .tt-manual { color: var(--muted-2); border-color: var(--border-strong); }
+.g-barra { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 8px 0 6px; }
+.g-barra span { display: block; height: 100%; background: var(--secondary); border-radius: 99px; }
 .tarefas-lista { display: flex; flex-direction: column; }
 .tarefas-grupo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border); padding: 14px 0 6px; }
 .tarefas-grupo b { font-size: 15px; }
@@ -553,7 +555,7 @@ input[type=range] { width: 100%; accent-color: var(--primary); padding: 0; }
   font-size: 12px; color: var(--on-primary); }
 button.t-check { cursor: pointer; } button.t-check:hover { border-color: var(--ok); background: rgba(127, 224, 166, .2); }
 .t-check.ok { background: var(--ok); border-color: var(--ok); color: #0d1a12; }
-.kanban { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .kanban .col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 .kanban .col-cab { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; padding: 2px 4px; }
 .cartao-t { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 4px;
