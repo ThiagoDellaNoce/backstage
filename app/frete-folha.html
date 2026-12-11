@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Backstage · Folha de controle de estoque</title>
+  <link rel="icon" href="img/marca/favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/marca/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/folha.css">
+</head>
+<body>
+  <div class="barra">
+    <button type="button" onclick="window.print()">Imprimir</button>
+    <span id="info">Carregando…</span>
+  </div>
+  <main id="folhas" aria-busy="true"></main>
+  <script type="module" src="js/frete-folha.js"></script>
+</body>
+</html>
