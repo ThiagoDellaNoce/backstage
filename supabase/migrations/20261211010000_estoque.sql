@@ -219,13 +219,24 @@ LEFT JOIN (
   FROM estoque_movimentos WHERE frete_item_id IS NOT NULL GROUP BY frete_item_id
 ) m ON m.frete_item_id = f.id;
 
+-- Reservas de todos os eventos da empresa (o saldo vale para todos, mesmo quem não está na equipe do evento;
+-- a lista de frete em si continua só para quem acessa o evento)
+CREATE FUNCTION fn_estoque_reservas() RETURNS TABLE (
+  frete_item_id BIGINT, evento_id BIGINT, evento_nome TEXT, data_evento DATE,
+  estoque_item_id BIGINT, deposito_id BIGINT, reservado NUMERIC, criado_em TIMESTAMPTZ, criado_por UUID)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT f.id, f.evento_id, e.nome, e.data_evento, f.estoque_item_id, f.deposito_id, f.reservado, f.criado_em, f.criado_por
+  FROM v_frete_itens f JOIN eventos e ON e.id = f.evento_id
+  WHERE f.reservado > 0 AND e.empresa_id = fn_minha_empresa()
+$$;
+CREATE VIEW v_estoque_reservas WITH (security_invoker = true) AS SELECT * FROM fn_estoque_reservas();
+
 -- Item × depósito: quantidade, reservado, disponível e onde fica
 CREATE VIEW v_estoque_deposito WITH (security_invoker = true) AS
 WITH q AS (
   SELECT item_id, deposito_id, sum(qtd) AS qtd FROM v_estoque_lugares WHERE lugar = 'deposito' GROUP BY 1, 2
 ), r AS (
-  SELECT estoque_item_id AS item_id, deposito_id, sum(reservado) AS reservado
-  FROM v_frete_itens WHERE estoque_item_id IS NOT NULL GROUP BY 1, 2
+  SELECT estoque_item_id AS item_id, deposito_id, sum(reservado) AS reservado FROM fn_estoque_reservas() GROUP BY 1, 2
 ), chaves AS (
   SELECT item_id, deposito_id FROM q
   UNION SELECT item_id, deposito_id FROM r
@@ -260,8 +271,7 @@ LEFT JOIN (
   FROM v_estoque_lugares GROUP BY item_id
 ) l ON l.item_id = i.id
 LEFT JOIN (
-  SELECT estoque_item_id AS item_id, sum(reservado) AS reservado FROM v_frete_itens
-  WHERE estoque_item_id IS NOT NULL GROUP BY 1
+  SELECT estoque_item_id AS item_id, sum(reservado) AS reservado FROM fn_estoque_reservas() GROUP BY 1
 ) r ON r.item_id = i.id;
 
 -- ---------------------------------------------------------------------

@@ -131,7 +131,17 @@ SELECT 'B10 posição sem peças' AS teste, t_ok(qtd = 0 AND prateleira = 'P4') 
 
 -- ---------------------------------------------------------------------
 -- Permissões
+-- Evento C (sem o Diego) reserva 3 cestos
+INSERT INTO eventos (empresa_id, nome, data_evento, criado_por) VALUES (1,'Evento C','2026-12-28','00000000-0000-0000-0000-000000000001');
+INSERT INTO frete_itens (evento_id, estoque_item_id, quantidade, deposito_id) SELECT id, 2, 3, t_dep('4º andar') FROM eventos WHERE nome = 'Evento C';
+
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT 'P8a Diego vê a reserva de um evento fora da equipe no saldo' AS teste,
+  t_ok(reservado = 3 AND disponivel = 7) AS r FROM v_estoque_saldo WHERE id = 2;
+SELECT 'P8b e no depósito' AS teste, t_ok(reservado = 3) AS r FROM v_estoque_deposito WHERE item_id = 2 AND deposito_id = t_dep('4º andar');
+SELECT 'P8c reservas com o nome do evento' AS teste, t_ok(count(*) = 1 AND min(evento_nome) = 'Evento C') AS r
+  FROM v_estoque_reservas WHERE estoque_item_id = 2;
+SELECT 'P8d mas não a linha da lista' AS teste, t_ok(count(*) = 0) AS r FROM frete_itens WHERE estoque_item_id = 2;
 SELECT 'P1a Diego cria item' AS teste, t_bloqueia($$INSERT INTO estoque_itens (empresa_id, nome) VALUES (1, 'X')$$) AS r;
 SELECT 'P1b Diego cria depósito' AS teste, t_bloqueia($$INSERT INTO estoque_depositos (empresa_id, nome) VALUES (1, 'X')$$) AS r;
 SELECT 'P1c Diego vê o estoque' AS teste, t_ok(count(*) = 5) AS r FROM v_estoque_saldo;
