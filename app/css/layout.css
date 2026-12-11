@@ -1047,3 +1047,55 @@ td.estq-disp { font-weight: 700; }
   table.estq-itens td.estq-onde { grid-column: 3 / 6; grid-row: 2; }
   table.estq-itens td.dir { grid-row: 3; display: block; margin: 0; font-size: 15px; }
 }
+/* Lista de frete */
+.frete-ultima { font-size: 12px; margin-top: -8px; }
+.frete-barra { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.frete-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+table.frete td { vertical-align: middle; }
+table.frete input:not([type=checkbox]), table.frete select { padding: 6px 8px; font-size: 13px; min-height: 0; }
+table.frete .frete-qtd input { width: 64px; text-align: right; }
+table.frete .frete-item { min-width: 200px; font-weight: 600; white-space: normal; }
+table.frete .frete-item input { width: 100%; font-weight: 600; }
+table.frete .frete-dep select { max-width: 220px; }
+table.frete .frete-obs input { width: 100%; min-width: 120px; }
+table.frete .frete-alca { width: 18px; padding-right: 0; }
+table.frete .alca { cursor: grab; color: var(--muted); opacity: 0; font-size: 12px; letter-spacing: -2px; user-select: none; }
+table.frete tr:hover .alca { opacity: 1; }
+table.frete tr.arrastando { opacity: .5; }
+table.frete .frete-falta { font-size: 12px; margin-top: 2px; }
+.frete-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.frete-check span { display: none; }
+tr.frete-grupo td { background: var(--surface-2); padding: 8px 12px; }
+.frete-grupo-cab { display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: .04em; font-size: 13px; }
+.frete-losango { color: var(--secondary); }
+.frete-grupo-acoes { margin-left: auto; display: flex; gap: 2px; text-transform: none; }
+.frete-grupo-acoes .btn-x:disabled { opacity: .3; cursor: default; }
+tr.frete-add td { border-bottom: 1px dashed var(--border); }
+tr.frete-add input { width: 100%; background: transparent; border-style: dashed; }
+tr.frete-add .frete-qtd input { width: 64px; }
+.frete-ajuda ul { margin: 0; padding-left: 18px; color: var(--muted-2); font-size: 13px; display: grid; gap: 4px; }
+@media (max-width: 760px) {
+  .frete-etapas li { padding: 6px 10px; font-size: 12px; }
+  table.frete tr[data-id] { display: grid; grid-template-columns: 40px 72px minmax(0, 1fr) 40px; gap: 6px 8px; align-items: center; }
+  table.frete tr[data-id] td { display: block; padding: 0; margin: 0; border: 0; }
+  table.frete tr[data-id] td::before { display: none !important; }
+  table.frete tr[data-id] .frete-sep { grid-column: 1; grid-row: 1; }
+  table.frete tr[data-id] .frete-sep input { width: 26px; height: 26px; }
+  table.frete tr[data-id] .frete-qtd { grid-column: 2; grid-row: 1; }
+  table.frete tr[data-id] .frete-item { grid-column: 3; grid-row: 1; min-width: 0; font-size: 15px; }
+  table.frete tr[data-id] .frete-x { grid-column: 4; grid-row: 1; text-align: right; }
+  table.frete tr[data-id] .frete-origem { grid-column: 1 / 3; grid-row: 2; }
+  table.frete tr[data-id] .frete-dep { grid-column: 3 / 5; grid-row: 2; }
+  table.frete tr[data-id] .frete-dep select { max-width: none; width: 100%; }
+  table.frete tr[data-id] .frete-alca { grid-column: 4; grid-row: 3; text-align: right; }
+  table.frete tr[data-id] .frete-saiu { grid-column: 1 / 3; grid-row: 3; font-size: 12px; }
+  table.frete tr[data-id] .frete-voltou { grid-column: 3; grid-row: 3; font-size: 12px; }
+  table.frete tr[data-id] .frete-obs { grid-column: 1 / 5; grid-row: 4; }
+  table.frete tr.frete-grupo, table.frete tr.frete-add { display: flex; gap: 8px; }
+  table.frete tr.frete-grupo td { width: 100%; }
+  table.frete tr.frete-add td::before { display: none !important; }
+  table.frete tr.frete-add td { padding: 0; border: 0; }
+  table.frete tr.frete-add td:first-child { display: none; }
+  table.frete tr.frete-add td:last-child { flex: 1; }
+}
+.frete-grupo-cab .muted { white-space: nowrap; }
