@@ -34,6 +34,10 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - **Próximo passo combinado: subir a primeira versão real** (ver "Primeira versão" abaixo).
 
+- **Agentes (11/12/2026, branch `agentes`, experimental)**: agentes que sugerem e uma pessoa aprova. Plano em 4 blocos e bloco 1 pronto
+  (base + **Vigia**: cartão no Painel e tela "Sugestões dos agentes", migration 28 que só acrescenta, Edge Function `agente-vigia`,
+  script em `supabase/desfazer/`). Tudo em `docs/agentes.md`. Não levar para a `main` sem o Della pedir.
+
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)

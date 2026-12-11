@@ -11,6 +11,7 @@ const MENU = [
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },
   { id: 'tarefas', nome: 'Minhas tarefas', href: 'painel.html#tarefas' },
   { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
+  { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html' },                   // agentes (branch agentes)
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: null },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
@@ -95,6 +96,7 @@ export function montarLayout(usuario, ativo, noEvento) {
   nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Atualizando…'; location.reload(); });
   if (novo) app.prepend(nav);
   contarTarefas(nav, usuario);
+  contarSugestoes(nav);
   if (usuario.papel === 'planejamento') contarPedidos(nav);
   montarFlutuante(usuario, noEvento?.evento);   // botão + flutuante (Criar tarefa)
   return app.querySelector('main');
@@ -107,6 +109,15 @@ async function contarPedidos(nav) {
     const a = nav.querySelector('a[href="novos-usuarios.html"]');
     if (!error && a && count) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${count} pedido(s) de acesso">${count}</span>`);
   } catch { /* sem pedidos ainda */ }
+}
+
+/** Sugestões dos agentes esperando aprovação (sem a migration 28, não mostra nada). */
+async function contarSugestoes(nav) {
+  try {
+    const { count, error } = await supabase.from('agente_sugestoes').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
+    const a = nav.querySelector('a[href="sugestoes.html"]');
+    if (!error && a && count) a.insertAdjacentHTML('beforeend', `<span class="conta" title="${count} sugestão(ões) para aprovar">${count}</span>`);
+  } catch { /* sem agentes ainda */ }
 }
 
 /** Número de tarefas abertas da pessoa no item "Minhas tarefas" (sem travar a tela; sem a migration, não mostra nada). */

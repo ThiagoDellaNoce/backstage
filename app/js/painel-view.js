@@ -130,6 +130,8 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
         <span class="muted">${[levantados ? `${levantados} ☠ prioridade alta` : '', urgentes ? `${urgentes} atrasado(s) ou indeferido(s)` : ''].filter(Boolean).join(' · ') || (pontos.length ? 'nenhum atrasado' : 'tudo em dia')}</span></a>
     </div>
 
+    <section class="box vigia" id="vigia" hidden></section>
+
     <section class="box" id="tarefas"></section>
 
     <section class="box">

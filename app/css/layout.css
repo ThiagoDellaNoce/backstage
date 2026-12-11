@@ -751,3 +751,23 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
 .link-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
 .alerta-contrato.contrato-ok { color: var(--ok); }
 .alerta-contrato a { color: var(--link); }
+
+/* Agentes (branch agentes · docs/agentes.md): cartão do Vigia no Painel e tela Sugestões dos agentes */
+.vigia { border-top: 3px solid var(--primary); }
+.vigia-topo { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.vigia-topo h2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.vigia-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.vigia-resumo { margin: 10px 0 12px; font-size: 14px; line-height: 1.5; }
+.vigia .atencao .tag { min-width: 80px; }
+.vigia-rodape { margin-top: 12px; font-size: 12px; }
+.sug-grupo { display: flex; flex-direction: column; gap: 10px; }
+.sug-grupo h2 { margin: 8px 0 0; font-size: 16px; }
+.sug-grupo h2 a { color: var(--text); text-decoration: none; }
+.sug-grupo h2 a:hover { color: var(--link); }
+.sug-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.sug-card { display: flex; flex-direction: column; gap: 8px; }
+.sug-card.sug-decidida { opacity: .8; }
+.sug-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.sug-topo .selos { display: flex; gap: 6px; align-items: center; }
+.sug-titulo { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.sug-acoes, .sug-decisao { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: 13px; }

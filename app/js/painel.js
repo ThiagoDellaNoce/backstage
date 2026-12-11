@@ -6,6 +6,7 @@ import { hoje } from './util.js';
 import { desenharPainel } from './painel-view.js';
 import { editarFrases } from './frases.js';
 import { montarMinhasTarefas } from './painel-tarefas.js';
+import { montarVigia } from './vigia-painel.js';
 
 const usuario = await exigirLogin();
 const main = montarLayout(usuario, 'painel');
@@ -58,6 +59,7 @@ async function carregar() {
 try {
   const dados = await carregar();
   desenharPainel(main, usuario, dados, hoje(), { editarFrases: () => editarFrases(usuario) });
+  montarVigia(main.querySelector('#vigia'), usuario).catch((e) => console.warn('Vigia indisponível', e));   // agentes (não trava o Painel)
   const usu = await supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome');
   const sec = main.querySelector('#tarefas');
   const tarefasPronto = montarMinhasTarefas(sec, usuario, { eventos: dados.eventos, usuarios: usu.data || [] });

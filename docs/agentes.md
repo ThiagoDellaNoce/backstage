@@ -1,0 +1,98 @@
+# Agentes do Backstage (branch `agentes`, experimental)
+
+Agentes que olham os eventos e **sugerem**; uma pessoa da equipe **aprova**. Inspirado no ShowOps.AI
+(produtor de eventos que trocou a planilha por um sistema com agentes). Tudo fica na branch `agentes`
+até o Della decidir: a `main` e a `deploy` não mudam, e o site no ar continua igual.
+
+## Regras de todos os agentes
+
+1. **O agente sugere, uma pessoa aprova.** Nada muda no evento sem um clique em "Aprovar".
+2. **Conta é regra fixa no banco, nunca IA.** Quantidade, prazo e valor continuam nas regras de sempre.
+   A IA só escreve: resume, explica, lê documentos.
+3. **Cada execução fica registrada** (`agente_execucoes`): quem pediu, quando, modelo, tokens, erro, o que entrou e o que saiu.
+4. **O agente vê só o que a pessoa vê.** A Edge Function usa o login de quem chamou (nunca a `service_role`), então vale o RLS.
+5. **Funciona sem IA.** Sem a chave da API, com erro ou passado o limite do dia, vale o resumo automático (só regras).
+6. **Sugestão recusada não volta.** Cada sugestão tem uma chave (ex.: `documento_atrasado:12`).
+
+## Plano (blocos)
+
+| Bloco | Agentes | Situação |
+|---|---|---|
+| 1 | **Base** (sugestões, aprovar/recusar, registro) + **Vigia** | ✅ feito (migration 28) |
+| 2 | **Documentação** (lê validade dos anexos) · **Mudança de data** (hospedagem e transporte; regra fixa, sem IA — cronograma e prazos já seguem o dia 0) | a fazer |
+| 3 | **Briefing** (briefing → módulos + rascunho da planilha) · **Dimensionamento** (preenche as entradas das memórias) · **Cronograma reverso** | a fazer |
+| 4 | **Rider** (rider da atração → itens, hospedagem, transporte) · **Check** (foto da montagem × item da planilha) · **Fechamento** (orçado × realizado, preços de volta ao catálogo) | a fazer |
+
+Cada bloco é testado pelo Della antes do próximo.
+
+## Bloco 1: Vigia
+
+Toda manhã (na primeira vez que a pessoa abre o Painel no dia) o Vigia olha os eventos dela e mostra um resumo no Painel.
+
+**O que ele olha** (`fn_vigia_fatos()`, só regras), nos eventos ativos que a pessoa vê, que ainda não terminaram e começam nos próximos 30 dias:
+
+| Fato | Gravidade | Sugere ponto de atenção? |
+|---|---|---|
+| Tarefa atrasada (até 10 por evento) | alta se ≥ 3 dias de atraso ou evento em ≤ 7 dias | sim, quando alta (☠ 80) |
+| Documento indeferido · atrasado (Documentação ligada) | alta | sim (☠ 90 · ☠ 85) |
+| Documento vencendo em até 5 dias | média | não (o Painel já mostra) |
+| Itens sem fornecedor (evento em ≤ 15 dias; custos do artista ficam de fora) | alta se evento em ≤ 7 dias | sim, quando alta (☠ 75) |
+| Itens sem valor ou só estimados (evento em ≤ 15 dias) | alta se evento em ≤ 7 dias | sim, quando alta (☠ 70) |
+| Itens fechados acima de R$ 2.000 sem contrato anexado | alta se evento em ≤ 10 dias | sim, quando alta (☠ 80) |
+| Conferência divergente | alta | sim (☠ 85) |
+| Itens a conferir (evento em montagem/operação) | média | não |
+| Planilha mexida por outras pessoas nas últimas 24 h | informação | não |
+
+Os pontos de atenção já abertos vão junto, para o resumo não repetir o que a equipe já levantou.
+
+**Fluxo**
+
+```
+Painel ──(1ª visita do dia ou "↻ Olhar de novo")──► Edge Function agente-vigia
+   fn_vigia_fatos()  (login da pessoa, RLS)
+   Claude resume os fatos (se houver ANTHROPIC_API_KEY; até 8 vezes por pessoa por dia)
+   fn_vigia_registrar()  grava a execução e as sugestões novas
+Painel mostra o resumo · menu "Sugestões dos agentes" mostra as pendentes
+Aprovar ──► fn_sugestao_decidir() cria o ponto de atenção em nome de quem aprovou,
+            com o comentário "Sugerido pelo agente Vigia em dd/mm e aprovado aqui."
+```
+
+**Telas**
+
+- Painel: cartão **Vigia** (saudação, resumo, até 6 prioridades com link para o evento, "N sugestões para aprovar", "↻ Olhar de novo").
+  Sem a migration 28, o cartão não aparece. Sem a função publicada, mostra os fatos direto do banco (sem resumo e sem sugestões).
+- **Sugestões dos agentes** (`sugestoes.html`, no menu com o número de pendentes): Pendentes · Aprovadas · Recusadas, agrupadas por evento.
+
+**Banco** (migration 28, `supabase/migrations/20261211000000_agentes_base.sql`): só acrescenta.
+`agente_execucoes`, `agente_sugestoes`, `fn_vigia_fato`, `fn_vigia_lista`, `fn_vigia_fatos`, `fn_vigia_registrar`, `fn_sugestao_decidir`.
+Ninguém grava direto nas tabelas novas (só leitura + RLS); tudo passa pelas funções. Decisões entram no `historico`.
+
+**Edge Function**: `supabase/functions/agente-vigia/` (`index.ts` + `vigia.js`, a parte pura, testada com `node --test`).
+Modelo padrão `claude-haiku-5-5` (rápido e barato para resumo); troque com o segredo `AGENTE_MODELO`.
+
+## Como ligar (quando o Della liberar)
+
+1. **Banco**: Supabase → SQL Editor → rodar `supabase/migrations/20261211000000_agentes_base.sql`.
+2. **Chave do Claude**: em console.anthropic.com, criar uma API key. No Supabase → Edge Functions → Secrets, criar
+   `ANTHROPIC_API_KEY` com ela (opcional: `AGENTE_MODELO`). A chave nunca vai para o código nem para o GitHub.
+   Sem a chave o Vigia funciona com o resumo automático.
+3. **Função**: `supabase functions deploy agente-vigia --project-ref yhholpjhwvkvmmgewxjz`
+   (ou pedir ao Claude para publicar pelo conector do Supabase).
+4. **Telas**: para testar antes de publicar, rodar a branch no computador (`npx http-server app -p 5500 -c-1`; o README
+   manda liberar `http://localhost:5500/**` nas Redirect URLs do login). Para pôr no ar: juntar a `agentes` na `main` e levar para a `deploy`.
+
+O passo 1 é seguro mesmo com o site antigo no ar: só cria coisas novas, e as telas antigas não as usam.
+
+## Como desfazer
+
+1. SQL Editor: rodar `supabase/desfazer/20261211000000_agentes_base.sql` (apaga só o que a migration 28 criou;
+   testado: o esquema volta exatamente ao de antes). Pontos de atenção que alguém aprovou ficam (são pontos normais).
+2. Terminal: `supabase functions delete agente-vigia` e `supabase secrets unset ANTHROPIC_API_KEY AGENTE_MODELO`.
+3. Git: apagar a branch (`git push origin --delete agentes`). A `main` nunca foi tocada.
+
+## Testes
+
+- Banco: `supabase/tests/agentes.sql` (depois de stub → migrations → seed): fatos por pessoa, permissões, sugestões sem repetição,
+  aprovar/recusar, histórico. Todos os testes antigos continuam passando com a migration 28.
+- Desfazer: aplicar a 28, rodar o desfazer e comparar o esquema (`pg_dump -s`) com o de antes: igual.
+- Função: `node --test "tests/js/*.test.mjs"` (pedido ao Claude, leitura da resposta, resumo automático).
