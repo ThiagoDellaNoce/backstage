@@ -19,6 +19,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |
 | Importar planilha (cria evento novo, itens, memórias e cronograma) | Total | Total | Não | Não | Não | Não | Não | `fn_importar_planilha` |
+| Relatório do evento e tela Relatórios (beta) | Total | Total | Não | Não | Não | Não | Não | `v_relatorio_medidas` (+ leituras normais) |
 | Editar dados e status do evento ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Mudar o "Exigir contratos?" do evento | Total | Total | Não | Não | Não | Não | Não | `eventos.exige_contratos` (gatilho) |
 | Excluir evento (apaga tudo do evento, inclusive a lista de frete; movimentos de estoque e histórico ficam) | Total | Total | Não | Não | Não | Não | Não | `eventos` |

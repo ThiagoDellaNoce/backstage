@@ -62,3 +62,11 @@ SELECT t_ok(count(*) = 1) AS catalogo_sem_duplicar FROM catalogo_itens WHERE nom
 UPDATE planilha_itens SET situacao = 'orcado'
  WHERE evento_id = (SELECT id FROM eventos WHERE nome = 'Importado sem tarefas') AND situacao = 'estimado';
 SELECT t_ok(count(*) = 1) AS tarefa_nasce_depois FROM tarefas WHERE evento_id = (SELECT id FROM eventos WHERE nome = 'Importado sem tarefas');
+
+-- 5. Relatório (migration 39): medidas das memórias do evento importado; produtor não lê
+SELECT t_ok(quantidade = 400) AS rel_piso FROM v_relatorio_medidas
+ WHERE evento_id = (SELECT id FROM eventos WHERE nome = 'Importado sem tarefas') AND medida = 'piso_m2';
+SELECT t_ok(quantidade = 23) AS rel_fechamento FROM v_relatorio_medidas
+ WHERE evento_id = (SELECT id FROM eventos WHERE nome = 'Importado sem tarefas') AND medida = 'fechamento_ml';
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT t_ok(count(*) = 0) AS rel_produtor_nao_le FROM v_relatorio_medidas;

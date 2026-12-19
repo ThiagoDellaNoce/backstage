@@ -1068,6 +1068,45 @@ um pouco no molde. Do Google Planilhas: Arquivo → Fazer download → Microsoft
 **Quem pode:** gestor e planejamento (o banco confere em `fn_importar_planilha`).
 
 ---
+## 31. Evento · Relatório (beta) (gestão e planejamento)
+Arquivo: `app/relatorio.html?id=` (19/12/2026, item 9, migration 39). Aba **Relatório (beta)** do evento, depois de Lista de frete; só aparece para gestor e planejamento.
+
+**Objetivo:** Os mesmos números para todo evento, para dar para comparar (inclusive os importados da planilha).
+
+**Blocos** (botão **Fechado | Estimado** no topo: Fechado = aprovado, contratado, pagamento solicitado e concluído; Estimado = tudo menos cancelado):
+- Indicadores: Valor estimado, Valor orçado, Valor fechado (% do estimado) e **Custo por pessoa** (valor do modo ÷ público).
+- Valor por categoria (barras) e os 10 itens mais caros.
+- **Medidas físicas** das memórias: m² de piso, metros de fechamento, área e quantidade de tendas, m² de lona, metros de gradil, balcões,
+  banheiros (normal e PNE), peças de barricada, m² de LED, mesas, cadeiras, m² de comunicação visual e de forração, cenografia, mobília.
+- Fornecedores (quantos e os maiores por valor) · Cronograma (dias de montagem, operação e desmontagem, começa/termina em D-x, setores e linhas).
+- Tarefas (concluídas, abertas, atrasadas, % no prazo, tempo médio para concluir e a tabela por etapa) · Artístico (atrações, custo artístico,
+  cachês, hospedagens/hóspedes, trechos de transporte).
+- Botões **Comparar com outros eventos** (abre Relatórios com o ano do evento) e **Imprimir**.
+
+**Dados:** `v_planilha`, `v_relatorio_medidas`, `cronograma_linhas` + `cronograma_marcacoes`, `tarefas`, `atracoes` (+ hospedagens, roomlist, transportes).
+Contas em `js/relatorio-calc.js` (testadas em `tests/js/relatorio.test.mjs`).
+
+---
+## 32. Relatórios (beta) (gestão e planejamento)
+Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatórios (beta)**.
+
+**Objetivo:** Comparar eventos e somar o que foi contratado por período, para fechar **pacotes de serviço** do ano seguinte
+(ex.: "1.240 m² de piso no 1º bimestre de 2026, em 3 eventos").
+
+**Filtros:** ano · período (mês, bimestre, trimestre, semestre, ano) · **Fechado | Estimado** · quais eventos do ano entram (todos marcados).
+
+**Blocos:**
+- Indicadores: eventos, público somado, total (do modo) e custo médio por pessoa.
+- **Medidas físicas por período** (linhas = medidas das memórias, colunas = períodos do ano com o nº de eventos, e o total).
+- **Pacotes por item**: uma linha por item do catálogo (agrupada por categoria, com a unidade; itens com memória usam a unidade da memória),
+  colunas por período (quantidade, quantidade × diárias quando diferente, e valor), totais, **preço médio** (valor ÷ quantidade × diárias),
+  menor e maior preço por linha, nº de eventos, nº de fornecedores e o fornecedor principal (maior valor). Campo para filtrar.
+- **Eventos lado a lado**: os indicadores da aba Relatório, um evento por coluna (o nome abre o Relatório do evento).
+- **Copiar p/ Excel** em cada tabela e **Imprimir**.
+
+**Quem pode:** gestor e planejamento (a tela, a aba e a visão `v_relatorio_medidas` conferem `fn_sou_admin()`).
+
+---
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).

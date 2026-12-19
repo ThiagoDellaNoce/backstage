@@ -16,6 +16,7 @@ const MENU = [
   { sec: 'Eventos' },
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },                                     // dentro de um evento, recolhível (abas do evento)
   { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
+  { id: 'relatorios', nome: 'Relatórios (beta)', href: 'relatorios.html', admin: true },        // item 9: comparar eventos e pacotes
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: 'estoque.html' },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
@@ -44,12 +45,15 @@ export const ABAS_EVENTO = [
   { codigo: 'artistico', nome: 'Artístico', href: 'artistico.html' },
   { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
   { codigo: 'frete', nome: 'Lista de frete', href: 'frete.html' },
+  { codigo: 'relatorio', nome: 'Relatório (beta)', href: 'relatorio.html', fixa: true, admin: true },   // item 9: só gestão e planejamento
 ];
 
-/** Abas visíveis de um evento, conforme o checklist (evento_modulos ativos). */
+let usuarioAtual = null;   // guardado pelo montarLayout (as telas o chamam antes de montar as abas)
+
+/** Abas visíveis de um evento, conforme o checklist (evento_modulos ativos) e o papel de quem está logado. */
 export function abasDoEvento(ativos) {
   const on = new Set(ativos);
-  return ABAS_EVENTO.filter((a) => a.fixa || on.has(a.codigo));
+  return ABAS_EVENTO.filter((a) => (a.fixa || on.has(a.codigo)) && (!a.admin || usuarioAtual?.admin));
 }
 
 function itemAba(a, eventoId, ativa) {
@@ -71,6 +75,7 @@ export function htmlAbas(evento, abas, ativa) {
  * @param {object} [noEvento]  { evento: {id, nome}, abas, aba ('planilha', 'mem:<tipo>'…), memorias?: [código] } para o submenu do evento
  */
 export function montarLayout(usuario, ativo, noEvento) {
+  usuarioAtual = usuario;
   const app = document.querySelector('.app');
   let nav = app.querySelector('nav.side');
   const novo = !nav;

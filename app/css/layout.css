@@ -1192,3 +1192,40 @@ table.crono .tar-ativ.atrasada { color: var(--danger); }
 table.crono .tar-ativ.ok { color: var(--ok); }
 table.crono .nn span .btn-link { font-size: 11.5px; }
 @media print { table.crono .tar-ativ { color: #000; } }
+
+/* ---------- Relatório (beta): aba do evento e tela Relatórios (item 9) ---------- */
+.rel-barras { display: flex; flex-direction: column; gap: 8px; }
+.rel-barra { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.rel-barra .rb-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-2); }
+.rel-barra .rb-trilho { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.rel-barra .rb-trilho i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+.rel-barra .rb-valor { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rel-top { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.rel-top li > span { display: inline-block; max-width: calc(100% - 110px); vertical-align: top; }
+.rel-top li > b { float: right; font-variant-numeric: tabular-nums; }
+.rel-medidas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.rel-medidas > div { background: var(--surface-2); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.rel-medidas span { font-size: 12px; color: var(--muted); }
+.rel-medidas b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.rel-medidas small { font-size: 12px; font-weight: 400; color: var(--muted-2); }
+.txt-perigo { color: var(--danger); }
+.rel-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rel-tab th, .rel-tab td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.rel-tab th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.rel-tab th small, .rel-tab td small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.rel-tab .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rel-tab.mini { margin-top: 12px; }
+.rel-tab tr.rel-cat td { background: var(--surface-2); font-weight: 600; color: var(--muted-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.rel-tab th:first-child, .rel-tab td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.rel-tab tr.rel-cat td:first-child { background: var(--surface-2); }
+.rel-tit { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rel-tit h2 { margin: 0; flex: 1; }
+.rel-tit input[type=search] { max-width: 280px; }
+.rel-eventos summary { cursor: pointer; }
+.rel-ev-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.rel-ev-grade label { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+.rel-ev-grade label.destaque { border-color: var(--primary); }
+.rel-ev-grade small { display: block; }
+.rel-ev-acoes { margin-top: 8px; font-size: 13px; }
+@media print { .rel-tab th:first-child, .rel-tab td:first-child { position: static; } .kpis { break-inside: avoid; } }
+.rel-corpo { display: flex; flex-direction: column; gap: 16px; }
