@@ -890,6 +890,8 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
   /* Botão + acima da barra de baixo */
   .fab { right: 16px; bottom: calc(var(--barra-h) + 16px + env(safe-area-inset-bottom)); }
   body.menu-aberto .fab { display: none; }
+  /* espaço no fim da página para o botão + não cobrir o último botão (ex.: "Avançar" dos assistentes) */
+  body:has(.fab) .main { padding-bottom: calc(var(--barra-h) + 92px + env(safe-area-inset-bottom)); }
 
   /* Rodapé fixo de formulários fica acima da barra de baixo */
   .rodape-fixo { bottom: calc(var(--barra-h) + env(safe-area-inset-bottom)); margin: 0 -14px; padding: 10px 14px; border-radius: 0; }
@@ -1148,3 +1150,18 @@ tr.frete-add .frete-qtd input { width: 64px; }
 .tab-cad .cad-obs { max-width: 260px; white-space: pre-line; }
 .rotulo-campo { font-size: 13px; font-weight: 600; }
 .chip:disabled { cursor: default; opacity: .9; }
+
+/* ---------- Importar planilha (importar.html) ---------- */
+.soltar { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 140px; padding: 18px;
+  border: 2px dashed var(--border-strong); border-radius: var(--radius); text-align: center; cursor: pointer; background: var(--bg); }
+.soltar:hover, .soltar.sobre { border-color: var(--primary); background: var(--active-bg); }
+.soltar input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.soltar:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.lista-lida { margin: 6px 0 12px; padding-left: 18px; line-height: 1.7; }
+.erro-txt { color: var(--danger); }
+.tab-pend select { min-width: 220px; max-width: 100%; }
+.det-itens summary { cursor: pointer; color: var(--link); margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .tab-pend select { min-width: 0; width: 100%; }
+}
+.h2-imp { margin: 22px 0 6px; }

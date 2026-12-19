@@ -1019,6 +1019,48 @@ Arquivo: `app/bugs.html` (19/12/2026, migration 33). Menu **Controle geral** (s�
 **Quem pode:** Só planejamento (ler e mudar a situação). Qualquer usuário com acesso registra bugs sem perceber.
 
 ---
+## 30. Importar planilha (gestão e planejamento)
+Arquivo: `app/importar.html` (19/12/2026, migrations 36 e 37). Em **Eventos**, botão **Importar planilha** ao lado de "+ Novo evento".
+
+**Objetivo:** Trazer para o Backstage os eventos que estão na planilha **MOLDE - PLANILHA DE PLANEJAMENTO** (v3) — os de 2026, para
+comparar e para os relatórios. Sempre cria um **evento novo** (mesmo que já exista um com o mesmo nome e data).
+
+**Como lê:** o arquivo é lido no navegador (`js/xlsx-ler.js`, sem biblioteca), nada vai para o servidor antes do último passo.
+Cada aba é achada pelo nome e cada coluna pelo título (sem diferenciar acento, maiúscula e ordem), então aceita planilhas que mexeram
+um pouco no molde. Do Google Planilhas: Arquivo → Fazer download → Microsoft Excel (.xlsx).
+
+**Assistente (5 passos):**
+1. **Arquivo:** escolher ou arrastar o .xlsx; mostra o que achou (aba da planilha e nº de linhas, memórias com linhas, cronograma com o intervalo de dias) e avisos.
+2. **Dados do evento:** o mesmo formulário do Novo evento (com "Exigir contratos?"), já sugerindo nome (do arquivo), data (coluna EVENTO
+   do cronograma) e público (aba Banheiros). Mais duas escolhas: **Criar as tarefas automáticas dos itens** (desmarcado = itens sem tarefas;
+   elas nascem quando a situação de um item mudar) e **Pular as linhas do molde que ninguém preencheu** (marcado).
+3. **Itens:** indicadores (itens a criar, fora do catálogo, linhas puladas, valor na planilha); **Fora do catálogo** — para cada nome:
+   criar no catálogo (na categoria da planilha), ligar a um item que já existe ou ignorar as linhas; **Memórias de cálculo** (o que foi
+   juntado); contagem por **situação**; responsáveis sem usuário; avisos; e a lista dos itens que serão criados.
+4. **Telas e equipe:** checklist de telas já marcado com o que a planilha usa; equipe já com os responsáveis encontrados.
+5. **Resumo** e **Importar** — grava tudo de uma vez (`fn_importar_planilha`); se algo falhar, nada fica. Abre a Visão geral do evento novo.
+
+**Regras (combinadas com o Della, 19/12/2026):**
+- **Situação:** CONTRATADO = Contratado (Pagamento SOLICITADO = Pagamento solicitado; CONCLUIDO = Concluído) · CONTRATAR = Aprovado ·
+  ORÇADO e CONFIRMAR = Orçado · EM NEGOCIAÇÃO e PENDENTE = Estimado (Sem valor se não tem valor) · NÃO CONTRATADO = Cancelado.
+  **Produção** → status de produção (SOLICITADO = Em andamento).
+- **Observação** do item: a da planilha + "Contrato: …" (menos PENDENTE) + "Nota fiscal: SIM" + "Responsável na planilha: …" quando não há usuário.
+- **Responsável:** ligado pelo nome a um usuário ("Fernando Olliver" → Olliver, "Junior" → Junior Pereira); sem par, fica em branco.
+- **Valores:** quantidade, diárias (Frequência) e valor unitário; sem valor unitário, deduz pelo Valor total.
+- **Memórias:** as linhas de cada aba (Piso e fechamentos, Gradil e tendas, Banheiros, Barricadas, Painel de LED, Comunicação visual,
+  Forração, Cenografia, Mesas e cadeiras, Mobília) vão para o item do catálogo daquela memória. As linhas da planilha que puxam o total
+  da aba (pela fórmula, ex.: Pisos e Fechamentos) viram **esse item só**, para não somar duas vezes; os dados vêm da 1ª linha com valor ou
+  fornecedor, as outras ficam anotadas na observação ("Também na planilha: …") e a situação é a mais atrasada entre elas.
+  Linha da memória sem preço usa o valor unitário da planilha (tenda: preço do m² × largura × comprimento = preço por tenda;
+  banheiros: o mesmo preço no normal e no PNE). Linhas de total e blocos de resumo das abas são ignorados.
+- **Cronograma:** célula com número ou **pintada** = dia marcado, vale manhã, tarde e noite. Antes do dia 0 = Montagem; do dia 0 ao término =
+  Operação; depois = Desmontagem. Dia pelo título da coluna (-18 … -1, EVENTO, 1, 2…) ou pela data. Setores criados como estão
+  ("1.00 ENTRADA"); sem setor = "Geral". A linha liga ao item da planilha de mesmo nome (menos Staff, que não entra no cronograma).
+- **Telas:** ficam ligadas as memórias com item e o Cronograma (se tiver linhas); dá para mudar no passo 4.
+
+**Quem pode:** gestor e planejamento (o banco confere em `fn_importar_planilha`).
+
+---
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).

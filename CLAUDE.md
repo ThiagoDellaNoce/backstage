@@ -58,6 +58,11 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   regras do banco P0001/23505, 401 e auth) e tela **Controle geral → Bugs** (`bugs.html`, só planejamento: abertos/resolvidos/ignorados,
   Resolvido/Ignorar/Reabrir com nota; resolvido que volta = "Reapareceu"). O agente lê os logs do Supabase da hora anterior (banco, funções, login),
   registra os do servidor e avisa os bugs novos (`avisado_em`). Ambas as migrations aplicadas pelo conector.
+- **Importar planilha (19/12/2026, item 6)**: Eventos → **Importar planilha** (`importar.html`) cria um evento NOVO a partir do .xlsx
+  do MOLDE v3: itens (situação pela coluna Status), memórias, cronograma (número ou célula pintada = dia; manhã/tarde/noite; fase pelo dia)
+  e setores. Leitor de .xlsx próprio (`js/xlsx-ler.js`), leitura das abas `js/importar-ler.js`, regras `js/importar-plano.js` (testados em
+  `tests/js/importar.test.mjs` com `tests/fixtures/importar-exemplo.xlsx`). Banco: migrations 36 (`fn_importar_planilha`, uma transação;
+  `backstage.sem_tarefas` faz `fn_planilha_tarefas` pular as tarefas) e 37 (preço nos banheiros). Regras em `docs/telas.md` §30.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
