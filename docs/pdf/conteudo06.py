@@ -102,20 +102,21 @@ VIGIAS = ('<div class="k">Agentes</div><h1>7.40 Vigias no Claude <i class="novo"
             'ligadas no celular. Como desfazer no banco: <code>docs/agentes.md</code>, seção “Vigias no Claude”.</p>')
 
 CHK = [
-    ('Contrato só quando o evento exigir', 'Definir no evento se ele precisa de contratos; a planilha só cobra contrato (itens acima de R$ 2.000) de acordo com essa informação.', False),
-    ('Terminar os cadastros', 'Fornecedores, hotéis e usuários.', False),
+    ('Contrato só quando o evento exigir', 'Feito em 19/12/2026: “Exigir contratos?” no evento (padrão Não); a planilha só cobra contrato quando marcado.', True),
+    ('Terminar os cadastros', 'Fornecedores e Hotéis feitos em 19/12/2026. Falta: Usuários.', False),
     ('Conferência em campo', 'Contratado × recebido em cada fase, com fotos.', False),
-    ('Estoque', 'Feito em 11/12/2026: consultar estoque, registrar movimento e cadastrar material (UC35–UC37), mais a Lista de frete do evento.', True),
+    ('Estoque', 'Feito em 11/12/2026: consultar, movimentar e cadastrar material (UC35–UC37) e a Lista de frete.', True),
     ('Controle de mão de obra', 'Staff fora do cronograma de estruturas.', False),
     ('Configuração do dimensionamento', 'Tela para definir as quantidades por público (baias, banheiros, seguranças, bar).', False),
-    ('Versão para celular', 'Feito em 11/12/2026: o sistema inteiro no celular, com o mesmo código (docs/celular.md).', True),
-    ('Exportar e importar planilhas de trabalho', 'No formato da planilha de trabalho molde v3.', False),
-    ('UC28 Adicionar atividade avulsa', 'No cronograma.', False),
-    ('Administração da empresa', 'Cadastros, usuários, parâmetros e histórico: só gestor e planejamento. Já existem Histórico, Novos usuários e Bugs no menu Controle geral.', False),
-    ('Aba Relatório do evento', '<ul><li>Contratos anexados</li><li>Fotos tiradas na conferência em campo</li>'
-     '<li>Tarefas concluídas por data, por produtor e por fornecedor</li><li>Resumo do cronograma</li><li>Resumo financeiro</li>'
-     '<li>Resumo de mão de obra</li></ul>', False),
-    ('Publicar a versão de 19/12', 'Levar a <code>main</code> para a <code>deploy</code> e rodar o publicar-backstage no VjDella: entra a tela Bugs e a captura de erros do app.', False),
+    ('Versão para celular', 'Feito em 11/12/2026: o sistema inteiro no celular, com o mesmo código.', True),
+    ('Importar planilhas de trabalho', 'Feito em 19/12/2026: Eventos → Importar planilha (.xlsx do molde v3) cria um evento novo com itens, memórias e cronograma.', True),
+    ('Exportar a planilha de trabalho', 'No formato do molde v3.', False),
+    ('UC28 Adicionar atividade avulsa', 'Feito em 19/12/2026: com responsável da equipe e tarefa de 2 dias.', True),
+    ('Reorganizar o menu lateral', 'Feito em 19/12/2026: grupos Meu dia, Eventos, Empresa e Administração; itens com filhos recolhíveis.', True),
+    ('Administração da empresa', 'Usuários, parâmetros e configurações: só gestor e planejamento (Histórico, Novos usuários e Bugs já estão no menu Administração).', False),
+    ('Aba Relatório do evento', 'Beta feito em 19/12/2026 (valores, medidas físicas, cronograma, tarefas, artístico e a tela Relatórios com pacotes por período). '
+     'Falta: contratos anexados, fotos da conferência e mão de obra.', False),
+    ('Publicar a versão de 19/12', 'Levar a <code>main</code> para a <code>deploy</code>: entram os itens de 19/12 (Bugs, contratos, cadastros, importar, atividade, menu, relatórios).', False),
 ]
 CHECKLIST = ('<div class="k">9 · O que falta desenvolver</div><h1>O que falta desenvolver <i class="novo">v0.6</i></h1>'
              '<p class="lead">Checklist atualizado em 19/12/2026 (a lista é a do Della, de 09/12). Itens riscados já foram entregues.</p>'
