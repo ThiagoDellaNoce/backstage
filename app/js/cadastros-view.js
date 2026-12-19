@@ -1,10 +1,10 @@
-// Cadastros · Catálogo de itens: lista, busca, novo, editar, tirar/voltar ao catálogo e último valor orçado (sem acesso direto ao banco).
+// Cadastros · Catálogo de itens (Fornecedores e Hotéis: cadastros-parceiros.js): lista, busca, novo, editar, tirar/voltar ao catálogo e último valor orçado (sem acesso direto ao banco).
 import { esc, MEMORIAS } from './util.js';
 import { arrastarComToque } from './arrastar-toque.js';
 import { janelaItemCatalogo, textoUltimo, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
+import { htmlAbasCadastros } from './cadastros-parceiros.js';
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const ABAS = [['catalogo', 'Catálogo de itens'], ['fornecedores', 'Fornecedores'], ['hoteis', 'Hotéis'], ['usuarios', 'Usuários']];
 
 /** @param dados { categorias, catalogo: [{id, nome, unidade, tipo_memoria, categoria_id, ativo}], ultimos: Map } */
 export function desenharCadastros(main, usuario, dados) {
@@ -16,9 +16,7 @@ export function desenharCadastros(main, usuario, dados) {
       <div><h1>Cadastros</h1><div class="muted">Dados da empresa usados em todos os eventos.</div></div>
       ${admin ? '<button type="button" class="btn btn-primary" id="novo">+ Novo item</button>' : ''}
     </div>
-    <nav class="abas" aria-label="Cadastros">${ABAS.map(([k, n]) => (k === 'catalogo'
-      ? `<a href="cadastros.html" class="on" aria-current="page">${n}</a>`
-      : `<span class="item-off" aria-disabled="true" title="${n}: em breve">${n}</span>`)).join('')}</nav>
+    ${htmlAbasCadastros('catalogo')}
     <div id="aviso" class="msg" role="status" hidden></div>
     <div class="filtros">
       <input id="busca" type="search" placeholder="Buscar item: ambulância, tenda, gerador…" aria-label="Buscar item">

@@ -83,7 +83,7 @@ export function desenharItem(main, usuario, dados, acoes) {
                 <div class="forn">${item.fornecedor_sem_cadastro ? '<span class="sem-cad" title="Fornecedor sem cadastro: pode seguir assim e cadastrar depois">⚠</span>' : ''}
                   <input id="i-forn" name="fornecedor_nome" list="i-lista-forn" value="${esc(item.fornecedor_nome ?? '')}" placeholder="Nome do fornecedor" style="flex:1"></div>
                 <datalist id="i-lista-forn">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
-                <span class="dica">${item.fornecedor_sem_cadastro ? 'Sem cadastro: pode seguir assim. ' : ''}${admin ? '<span class="link-off" title="Cadastro de fornecedor: em breve">+ Cadastrar fornecedor</span> <span class="breve">em breve</span>' : ''}</span></div>
+                <span class="dica">${item.fornecedor_sem_cadastro ? 'Sem cadastro: pode seguir assim. ' : ''}${admin && acoes.cadastrarFornecedor ? '<button type="button" class="link-btn" data-cad-forn>+ Cadastrar fornecedor</button>' : ''}</span></div>
               <div class="campo"><label for="i-resp">Responsável</label>
                 <select id="i-resp" name="responsavel_id"><option value="">—</option>${opcoesUsu}</select></div>
               <div class="campo largo"><label for="i-obs">Observação</label>
@@ -186,6 +186,23 @@ export function desenharItem(main, usuario, dados, acoes) {
     main.querySelector('#anexos-lugar')?.replaceWith(anexosEl);
     main.querySelector('#alerta-contrato').addEventListener('click', (e) => { if (e.target.closest('[data-subir-contrato]')) blocoAnexos?.escolherArquivo('contrato'); });
 
+    main.querySelector('[data-cad-forn]')?.addEventListener('click', async () => {
+      const campoF = main.querySelector('#i-forn');
+      try {
+        const forn = await acoes.cadastrarFornecedor(campoF.value.trim(), item.categoria_id);
+        if (!forn) return;
+        if (!dados.fornecedores.some((x) => x.id === forn.id)) dados.fornecedores.push({ id: forn.id, nome: forn.nome });
+        main.querySelector('#i-lista-forn').insertAdjacentHTML('beforeend', `<option value="${esc(forn.nome)}"></option>`);
+        // nome já salvo no item: o banco ligou sozinho; com alterações não salvas, liga quando salvar
+        if (!sujo && forn.nome.trim().toLowerCase() === String(item.fornecedor_nome || '').trim().toLowerCase()) {
+          item = { ...item, ...(await acoes.recarregar()) }; desenhar();
+          mostrar(`"${forn.nome}" cadastrado e ligado a este item.`);
+        } else {
+          campoF.value = forn.nome; campoF.dispatchEvent(new Event('input'));
+          mostrar(`"${forn.nome}" cadastrado. Salve o item para ligar.`);
+        }
+      } catch (e) { console.error(e); mostrar(`Não foi possível cadastrar o fornecedor. ${e?.message || ''}`.trim(), 'erro'); }
+    });
     main.querySelector('#salvar').addEventListener('click', () => salvar());
     main.querySelector('#aprovar')?.addEventListener('click', () => salvar({ situacao: 'aprovado' }));
     main.querySelector('#tirar')?.addEventListener('click', async () => {

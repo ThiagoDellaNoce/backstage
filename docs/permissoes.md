@@ -40,9 +40,9 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Controlar documentos do evento | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `documentos` |
 | Atrações, custos, hospedagem, roomlist e transporte | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `atracoes · atracao_custos · hospedagens · roomlist · transportes` |
 | **Cadastros da empresa** | | | | | | | | |
-| Fornecedores ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `fornecedores` |
+| Fornecedores (cadastrar, editar, desativar; ninguém apaga) | Total | Total | Ler | Ler | Ler | Ler | Ler | `fornecedores · fornecedor_categorias` |
 | Catálogo de itens e categorias ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `catalogo_itens · categorias` |
-| Hotéis | Total | Total | Ler | Ler | Ler | Ler | Ler | `hoteis` |
+| Hotéis (cadastrar, editar, desativar; ninguém apaga) | Total | Total | Ler | Ler | Ler | Ler | Ler | `hoteis` |
 | Tipos de documento, modelos de evento ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `tipos_documento · modelos_evento · modelo_modulos` |
 | Parâmetros de dimensionamento e frases do dia (frases: pelo Painel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `parametros_dimensionamento · frases_do_dia` |
 | **Estoque** | | | | | | | | |
@@ -59,7 +59,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 - **Editar dados e status do evento:** Qualquer membro da equipe muda o status (inclusive para Encerrado ou Cancelado)
 - **Adicionar e remover pessoas da equipe:** Hoje um membro, até freelance, pode pôr ou tirar pessoas da equipe
 - **Apagar itens da planilha:** Apagar um item apaga também as linhas da memória; considerar só arquivar
-- **Fornecedores:** As telas oferecem “+ Cadastrar fornecedor” a todos, mas o banco só deixa gestor/planejamento
+- ~~**Fornecedores:**~~ resolvido (19/12/2026): “+ Cadastrar fornecedor” só aparece para gestor/planejamento, igual ao banco
 - ~~**Catálogo de itens e categorias:**~~ resolvido: “Cadastrar novo item no catálogo” só aparece para gestor/planejamento
 - **Tipos de documento, modelos de evento:** Telas de modelos: o banco deixa qualquer usuário apagar as telas de um modelo (falta trava no apagar)
 - **Registrar movimentos:** Qualquer usuário da empresa registra, edita ou apaga movimentos, mesmo fora da equipe do evento

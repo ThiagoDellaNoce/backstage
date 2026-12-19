@@ -5,13 +5,15 @@ import { montarLayout, abasDoEvento } from './layout.js';
 import { avisar, MEMORIAS } from './util.js';
 import { desenharItem } from './item-view.js';
 import { montarAnexos } from './anexos-view.js';
+import { janelaFornecedor } from './cadastros-parceiros.js';
+import { fornecedoresBanco } from './cadastros-dados.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
 const p = new URLSearchParams(location.search);
 const id = Number(p.get('id')), itemId = Number(p.get('item'));
 
-const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total, atracao_id';
+const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, categoria_id, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total, atracao_id';
 
 async function carregar() {
   const [ev, it] = await Promise.all([
@@ -58,6 +60,21 @@ const acoes = {
   async salvar(campos) {
     const u = await supabase.from('planilha_itens').update(campos).eq('id', itemId).eq('evento_id', id);
     if (u.error) throw u.error;
+    const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).single();
+    if (r.error) throw r.error;
+    return r.data;
+  },
+  /** + Cadastrar fornecedor (gestor/planejamento): abre a janela do cadastro com o nome digitado. Devolve o fornecedor ou null. */
+  async cadastrarFornecedor(nome, categoriaId) {
+    const cat = await supabase.from('categorias').select('id, nome, ordem').order('ordem');
+    if (cat.error) throw cat.error;
+    const r = await janelaFornecedor(null, {
+      admin: true, categorias: cat.data, nomePadrao: nome, categoriasPadrao: categoriaId ? [categoriaId] : [],
+      salvar: (campos, cats) => fornecedoresBanco.salvar(campos, cats, null, usuario.empresa_id),
+    });
+    return r?.fornecedor || null;
+  },
+  async recarregar() {
     const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).single();
     if (r.error) throw r.error;
     return r.data;

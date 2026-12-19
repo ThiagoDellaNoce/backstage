@@ -413,7 +413,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
 
   // ---------- hospedagem ----------
   async function hospedagem(a, h) {
-    const opcHoteis = [...dados.hoteis.map((x) => [x.id, x.cidade ? `${x.nome} · ${x.cidade}` : x.nome]), ...(usuario.admin ? [['__novo', '+ Cadastrar hotel…']] : [])];
+    const opcHoteis = [...dados.hoteis.filter((x) => x.ativo !== false || x.id === h?.hotel_id).map((x) => [x.id, x.cidade ? `${x.nome} · ${x.cidade}` : x.nome]), ...(usuario.admin ? [['__novo', '+ Cadastrar hotel…']] : [])];
     if (!opcHoteis.length) return mostrar('Nenhum hotel cadastrado. Peça ao gestor ou ao planejamento para cadastrar o hotel.', 'erro');
     const ev = evento.data_evento;
     const r = await formulario(h ? 'Editar hospedagem' : 'Nova hospedagem', [

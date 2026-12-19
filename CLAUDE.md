@@ -118,7 +118,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   mote "Do check ao evento."; ícone = check de fita. No app a logo vem de `--logo` (tokens.css, uma por tema, arquivos em `app/img/marca/`),
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
-- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 — e **Bugs**, migration 33) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
+- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 — e **Bugs**, migration 33) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, **Lista de frete** (módulo `frete`), Pagamentos (desabilitada, última).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
@@ -210,7 +210,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 7. Catálogo: trocar modelos antigos (piso, tenda, box, elétrica) pelos 10 tipos; Pisos + Fechamentos = 1 item.
 8. Setor nas memórias deve ser lista dos setores do evento.
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
-10. Botão "+ Cadastrar fornecedor" aparece para quem o banco bloqueia ("Cadastrar novo item" já resolvido).
+10. ~~Botão "+ Cadastrar fornecedor"~~ resolvido (19/12/2026).
 11. ~~Estoque: saída baixa a reserva?~~ decidido: sim (11/12/2026). 12. ~~Filtro de status em Eventos~~ feito.
 13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros (hotéis, usuários), Administração da empresa, Configurações, Mão de obra, Relatório do evento (celular: feito em 11/12/2026, ver docs/celular.md).
 

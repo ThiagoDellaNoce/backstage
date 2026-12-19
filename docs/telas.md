@@ -903,8 +903,25 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
   (total ÷ quantidade da memória, migration 12), ex.: “média R$ 100,00 / UND (total R$ 7.700,00 ÷ 77 UND)”. Gradil e tendas e Piso e
   fechamentos mostram só o total (somam medidas diferentes).
 
+**Fornecedores e Hotéis (19/12/2026, migration 35, `cadastros.html?aba=fornecedores` / `?aba=hoteis`, código `js/cadastros-parceiros.js` + `js/cadastros-dados.js`):**
+- Abas Catálogo de itens · Fornecedores · Hotéis · Usuários (em breve). Todos veem tudo (inclusive dados bancários e PIX); só gestor e planejamento
+  cadastram e editam (os demais abrem "Ver", só leitura).
+- **Fornecedores:** busca (nome, cidade, contato, CNPJ, e-mail, telefone), Ativos / Desativados / Todos, chips das categorias do catálogo.
+  Tabela: Fornecedor (+ cidade) · Categorias · Contato (pessoa, telefone e e-mail clicáveis) · CNPJ/CPF · PIX · Usado em (itens e eventos da planilha) · ✎ Editar.
+  Janela: Nome*, CNPJ ou CPF, Cidade, Contato, Telefone, E-mail, PIX, **Categorias que atende (várias, do catálogo)**, Dados bancários, Observações.
+- **Hotéis:** busca, Ativos / Desativados / Todos. Tabela: Hotel (+ cidade) · Endereço · Contato · Observações · Usado em (hospedagens e eventos).
+  Janela: Nome*, Cidade, Endereço, Contato, Telefone, E-mail, Observações. Hotel desativado sai da escolha de hospedagem do Artístico.
+- **Tirar da lista = Desativar** (decisão do Della): ninguém apaga; desativado some das sugestões (planilha, memórias, Artístico) e continua
+  ligado ao que já usa; "Reativar" volta.
+- Nome repetido não entra (sem diferenciar maiúsculas e espaços; hotel = nome + cidade).
+- Nome igual ao digitado na planilha liga os itens ao cadastro sozinho (gatilho da migration 4); depois de cadastrar, a tela diz quantos itens foram ligados.
+- **Detalhe do item:** "+ Cadastrar fornecedor" (só gestor/planejamento) abre a mesma janela com o nome digitado e a categoria do item;
+  se o nome já está salvo no item, ele é ligado na hora.
+- Os 33 fornecedores digitados na planilha do INTEGRABIXOS UDI 2026 viraram cadastro (com as categorias dos itens deles) e os 52 itens foram
+  ligados (`supabase/dados/20261219_fornecedores_integrabixos.sql`). Nomes parecidos ficaram separados.
+
 **Pendências:**
-- Abas Hotéis e Usuários ainda não desenhadas; Fornecedores a fazer na versão real.
+- Aba Usuários.
 - “Em aberto” depende de pagamentos.
 
 ## 26. Mapa do banco

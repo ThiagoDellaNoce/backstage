@@ -19,7 +19,7 @@ async function carregar() {
   const [mod, atr, hot, forn, itens, usu] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('atracoes').select('*').eq('evento_id', id),
-    supabase.from('hoteis').select('id, nome, cidade, endereco, contato').order('nome'),
+    supabase.from('hoteis').select('id, nome, cidade, endereco, contato, ativo').order('nome'),
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('v_planilha').select(ITEM).eq('evento_id', id).not('atracao_id', 'is', null),
     supabase.from('usuarios').select('id, nome'),
@@ -60,7 +60,7 @@ const acoes = {
     ok(await supabase.from(tabela).delete().eq('id', linhaId));
   },
   async novoHotel(campos) {
-    return ok(await supabase.from('hoteis').insert({ empresa_id: usuario.empresa_id, ...campos }).select('id, nome, cidade, endereco, contato').single());
+    return ok(await supabase.from('hoteis').insert({ empresa_id: usuario.empresa_id, ...campos }).select('id, nome, cidade, endereco, contato, ativo').single());
   },
 };
 

@@ -1137,3 +1137,14 @@ tr.frete-add .frete-qtd input { width: 64px; }
 .campo-check label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 32px; }
 .campo-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); margin: 0; }
 .campo-check input[type="checkbox"]:disabled + * , .campo-check input:disabled { cursor: not-allowed; }
+/* Cadastros · Fornecedores e Hotéis (migration 35) */
+.tab-cad { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tab-cad th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tab-cad td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tab-cad tr:last-child td { border-bottom: 0; }
+.tab-cad tr.fora td { opacity: .6; }
+.tab-cad .tag { margin: 0 2px 4px 0; }
+.tab-cad .cad-contato div + div { margin-top: 2px; }
+.tab-cad .cad-obs { max-width: 260px; white-space: pre-line; }
+.rotulo-campo { font-size: 13px; font-weight: 600; }
+.chip:disabled { cursor: default; opacity: .9; }
