@@ -5,8 +5,8 @@ Este arquivo passa para o Claude Code tudo o que foi decidido nas conversas de d
 
 ## Com quem você está trabalhando
 
-- **Della**, coordenador de produção de eventos na **EXP Produções**. Brasileira: responda sempre em **português do Brasil**.
-- Já constrói ferramentas internas (Google Apps Script, Sheets, HTML/CSS/JS próprio). Entende código, mas o foco dela é o produto.
+- **Della**, coordenador de produção de eventos na **EXP Produções**. Brasileiro: responda sempre em **português do Brasil**.
+- Já constrói ferramentas internas (Google Apps Script, Sheets, HTML/CSS/JS próprio). Entende código, mas o foco dele é o produto.
 - Jeito de trabalhar: começa simples e evolui por etapas; manda listas de alterações numeradas e exatas (ex.: "1.1 …, 2.3 …").
   Siga a numeração dele ao responder. Quando ele diz "vamos pensar juntos antes de alterar", **não mude nada**: proponha e espere.
 - Prefere ver o resultado funcionando a ler explicações longas. Respostas curtas, diretas, sem jargão desnecessário.
@@ -227,11 +227,11 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 5. Só gestor/planejamento ligam telas do evento — confirmar.
 6. Restos de pagamento nas telas do protótipo (Painel, Eventos, Visão geral, Planilha, Detalhe do item, Artístico, Cadastros).
 7. Catálogo: trocar modelos antigos (piso, tenda, box, elétrica) pelos 10 tipos; Pisos + Fechamentos = 1 item.
-8. Setor nas memórias deve ser lista dos setores do evento.
+8. ~~Setor nas memórias~~ feito: lista dos setores do evento em todas.
 9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
 10. ~~Botão "+ Cadastrar fornecedor"~~ resolvido (19/12/2026).
 11. ~~Estoque: saída baixa a reserva?~~ decidido: sim (11/12/2026). 12. ~~Filtro de status em Eventos~~ feito.
-13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros (hotéis, usuários), Administração da empresa, Configurações, Mão de obra, Relatório do evento (celular: feito em 11/12/2026, ver docs/celular.md).
+13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros · Usuários, Administração da empresa, Configurações, Mão de obra (feitos: Fornecedores e Hotéis, Relatório beta, celular).
 
 ## Histórico das versões do banco
 
