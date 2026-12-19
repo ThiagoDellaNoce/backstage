@@ -25,7 +25,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - Protótipo navegável com **26 telas** (pasta `prototipo/`, abrir `prototipo/index.html`), temas Roxo e Verde.
 - Banco **v0.3** pronto e testado em PostgreSQL 16 (`supabase/migrations/…_schema_v0_3.sql` + `supabase/seed.sql`).
-- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.5.pdf`, 131 páginas, 09/12/2026): casos de uso, classes, fluxogramas,
+- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.6.pdf`, 134 páginas, 19/12/2026: a v0.6 parte da v0.5 com capa, sumário e rodapés novos,
+  "Novidades da v0.6", 7.39 tela Bugs, 7.40 Vigias no Claude e o checklist do item 9 atualizado; script `docs/pdf/montar06.py`. a v0.5, de 09/12/2026, fica no histórico do git): casos de uso, classes, fluxogramas,
   relações do banco, permissões e todas as telas. A v0.5 parte da v0.4: tira o Asana de todo o documento (UC03/UC04 viraram “Criar e concluir tarefas”
   e “Consultar minhas tarefas”), atualiza módulos, tecnologia, arquitetura, atores e telas publicadas (Artístico publicado) e acrescenta
   “Novidades da v0.5” e “9. O que falta desenvolver”. Páginas alteradas levam o selo “v0.5” no sumário. Gerado por script (Chrome headless +

@@ -928,7 +928,7 @@ Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão r
 
 **Objetivo:** Ver quem criou, editou ou apagou o quê no sistema, e quanto cada pessoa usa.
 
-**Como chegar:** Menu lateral → Empresa → Histórico (o item só aparece para o papel planejamento).
+**Como chegar:** Menu lateral → Controle geral → Histórico (o item só aparece para o papel planejamento).
 
 **Blocos:**
 - **Filtros:** Período (Hoje, 7, 30 — padrão —, 90 dias, Tudo; fica no endereço `?dias=`), Usuário, Ação (Criou, Editou, Apagou),
@@ -968,6 +968,36 @@ Tudo passa pelas funções `fn_aceitar_acesso`, `fn_recusar_acesso`, `fn_revogar
 
 **Quem pode:** Só planejamento (o banco também só entrega o histórico a ele, e só da própria empresa).
 
+## 29. Bugs (só planejamento)
+Arquivo: `app/bugs.html` (19/12/2026, migration 33). Menu **Controle geral** (só planejamento) → Bugs, com selo de bugs abertos.
+
+**Objetivo:** Ver os erros que aconteceram no sistema (no app e no servidor), sem precisar de alguém avisar, e marcar o que já foi resolvido.
+
+**De onde vêm os bugs:**
+- **App** (`js/captura-bugs.js`, ligado em `js/supabase.js`, roda em todas as telas): erro de JavaScript, promessa rejeitada sem tratamento,
+  `console.error` das telas e resposta 4xx/5xx do Supabase. Não entram: regras do banco avisadas na tela (`P0001`, duplicado `23505`),
+  sessão vencida (401), login/token, rede caída e erros de extensões do navegador. No máximo 15 por carregamento de página.
+- **Servidor:** o agente **Vigia de bugs** (tarefa agendada no Claude, de hora em hora) lê os logs do Supabase da hora anterior e registra
+  os erros do banco (`banco`), das Edge Functions (`funcao`) e do login (`login`).
+
+**Blocos:**
+- **Indicadores:** Abertos (quantos reapareceram) · Novos hoje · Ocorrências nos últimos 7 dias · Resolvidos nos últimos 30 dias.
+- **Filtros:** Abertos · Resolvidos · Ignorados · Todos (com o número), busca na mensagem/tela/detalhes e Origem (App, Banco, Função, Login).
+- **Cartão do bug:** origem, situação, "Novo" (menos de 24 h), "Reapareceu", número de vezes; mensagem; tela; último e primeiro;
+  quem pegou o erro; "Detalhes técnicos" (resposta do Supabase ou pilha do erro, navegador, tamanho da tela, tema);
+  botões **Resolvido** / **Ignorar** (aberto) ou **Reabrir**, com nota opcional; quem decidiu, quando e a nota.
+
+**Regras:**
+- O mesmo erro (mensagem sem números e ids) na mesma tela (sem `?parâmetros`) vira **uma linha só** e soma as ocorrências.
+- Bug **resolvido** que acontece de novo abre uma linha nova com **Reapareceu** (e gera aviso). Bug **ignorado** continua contando, sem aviso.
+- Trava contra enxurrada: no máximo 30 bugs diferentes por pessoa em 10 minutos.
+- O agente avisa no app do Claude do Della cada bug novo (`avisado_em`), uma linha por bug, com o link desta tela.
+
+**Dados:** `bugs` (gravada só por `fn_registrar_bug`; situação só por `fn_bug_status`) + `usuarios` para os nomes.
+
+**Quem pode:** Só planejamento (ler e mudar a situação). Qualquer usuário com acesso registra bugs sem perceber.
+
+---
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
@@ -975,4 +1005,4 @@ Tudo passa pelas funções `fn_aceitar_acesso`, `fn_recusar_acesso`, `fn_revogar
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
 - ~~Histórico~~: feita (`app/historico.html`, só planejamento).
 - **Mão de obra:** Aba futura para Staff, fora do cronograma de estruturas.
-- **Versão celular:** Responsividade reorganizada depois do desktop.
+- ~~Versão celular~~: feita em 11/12/2026 (`docs/celular.md`).

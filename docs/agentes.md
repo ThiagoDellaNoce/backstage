@@ -71,6 +71,20 @@ Ninguém grava direto nas tabelas novas (só leitura + RLS); tudo passa pelas fu
 **Edge Function**: `supabase/functions/agente-vigia/` (`index.ts` + `vigia.js`, a parte pura, testada com `node --test`).
 Modelo padrão `claude-haiku-5-5` (rápido e barato para resumo); troque com o segredo `AGENTE_MODELO`.
 
+## Vigias no Claude (19/12/2026)
+
+Dois agentes que **não ficam no Backstage**: são tarefas agendadas no Claude do Della (conta dele, de hora em hora) e avisam por
+**notificação no app do Claude** (precisa das notificações do app ligadas no celular). Só leem e marcam o que já avisaram; não mudam nada no evento.
+Para mudar o horário, pausar ou apagar: no Claude, em Tarefas agendadas.
+
+| Agente | Quando roda | O que faz | Banco |
+|---|---|---|---|
+| **Vigia de logins** | de hora em hora (minuto 56) | Avisa "🔐 Fulano entrou no Backstage — 19/12 14:32", uma linha por login. Não avisa os logins do Della; usuário fora de @exp.rec.br ou sem cadastro vem com ⚠️. Sem login novo, fica em silêncio. | migration 32 (`20261219000000_login_eventos.sql`): gatilho em `auth.sessions` grava cada sessão nova em `login_eventos`; `avisado_em` marca o que já foi avisado. O gatilho nunca impede o login. |
+| **Vigia de bugs** | de hora em hora (minuto 28) | 1) lê os logs do Supabase da hora cheia anterior (banco, Edge Functions, login; ignora os erros que o app já registra e as regras do banco) e registra com `fn_registrar_bug`; 2) avisa os bugs novos: "🐞 App · mensagem — tela (7×)", "♻️ Reapareceu: …", com o link da tela Bugs. Sem bug novo, fica em silêncio. | migration 33 (`20261219010000_bugs.sql`): `bugs`, `fn_registrar_bug`, `fn_bug_status`. O app registra sozinho os erros do navegador (`js/captura-bugs.js`). Tela **Controle geral → Bugs** (`docs/telas.md`, item 29). |
+
+**Desfazer:** apagar as tarefas agendadas no Claude; no banco, `drop trigger trg_login_registrado on auth.sessions; drop function fn_login_registrado(); drop table login_eventos;`
+e `drop function fn_registrar_bug(text,text,text,text,jsonb), fn_bug_status(bigint,text,text); drop table bugs;` (o app continua funcionando sem a tabela: o registro só falha em silêncio).
+
 ## Como ligar (quando o Della liberar)
 
 1. **Banco**: Supabase → SQL Editor → rodar `supabase/migrations/20261211000000_agentes_base.sql`.

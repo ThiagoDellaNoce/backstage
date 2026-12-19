@@ -12,6 +12,9 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ver colegas da empresa (nome, papel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `usuarios` |
 | Cadastrar, editar e desativar usuários ⚠ | Total | Total | Não | Não | Não | Não | Não | `usuarios` |
 | Consultar histórico de alterações (tela Histórico) | Não | Ler | Não | Não | Não | Não | Não | `historico` |
+| Ver os bugs e marcar resolvido / ignorado / reabrir (tela Bugs) | Não | Total | Não | Não | Não | Não | Não | `bugs` (`fn_bug_status`) |
+| Registrar bug (automático, sem perceber, ao dar erro na tela) | Total | Total | Total | Total | Total | Total | Total | `bugs` (só por `fn_registrar_bug`) |
+| Ver os logins (usado só pelo agente Vigia de logins) | Não | Ler | Não | Não | Não | Não | Não | `login_eventos` |
 | **Eventos** | | | | | | | | |
 | Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |
