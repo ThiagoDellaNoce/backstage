@@ -19,6 +19,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
 | Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |
 | Editar dados e status do evento ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
+| Mudar o "Exigir contratos?" do evento | Total | Total | Não | Não | Não | Não | Não | `eventos.exige_contratos` (gatilho) |
 | Excluir evento (apaga tudo do evento, inclusive a lista de frete; movimentos de estoque e histórico ficam) | Total | Total | Não | Não | Não | Não | Não | `eventos` |
 | Ligar e desligar telas do evento (checklist) | Total | Total | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | `evento_modulos` |
 | Adicionar e remover pessoas da equipe ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `evento_equipe` |

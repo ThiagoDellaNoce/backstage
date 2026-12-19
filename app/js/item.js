@@ -15,7 +15,7 @@ const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, obse
 
 async function carregar() {
   const [ev, it] = await Promise.all([
-    supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle(),
+    supabase.from('eventos').select('id, nome, exige_contratos').eq('id', id).maybeSingle(),
     supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).eq('evento_id', id).maybeSingle(),
   ]);
   if (ev.error) throw ev.error;

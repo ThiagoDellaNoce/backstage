@@ -98,7 +98,7 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 - **Abas do evento:** Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação e Pagamentos (em breve). O submenu lateral repete as abas.
 - **Indicadores:** **Valor estimado** = soma de todos os itens (estimados + orçados + fechados), sem os cancelados ·
   **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · Documentos aprovados (2 / 4).
-- **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado e Produtor (cliente / contratante).
+- **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado, Produtor (cliente / contratante) e Contratos (exigidos ou não).
 - **Dimensionamento pelo público:** Baias de entrada (1 a cada 250 pessoas), Banheiros (1/80), Seguranças (1/100) e Metragem de bar (1 m/100). Exemplo com 3.000 pessoas: 12 baias, 38 banheiros, 30 seguranças, 30 m de bar.
 - **Equipe:** “+ Adicionar” e tabela Nome · Função no evento.
 - **Orçamento por categoria:** Categoria · Itens · Estimado (total sem cancelados) · Orçado · Fechado.
@@ -145,6 +145,10 @@ Arquivo: `app/editar-evento.html?id=` (não existia no protótipo).
 **Regras:**
 - Dados e status: qualquer pessoa da equipe e gestor/planejamento (RLS `editar_evento`).
 - Checklist: só gestor e planejamento; para os demais aparece travado. Desligar só esconde; religar traz tudo de volta.
+- **Exigir contratos?** (19/12/2026, migration 34): caixa nos Dados do evento, no Novo evento (padrão **Não**) e no Editar evento. Marcado, os itens
+  acima de R$ 2.000 mostram "Precisa de contrato" na Planilha e no Detalhe do item; desmarcado, esses dois avisos somem (as tarefas Aprovar/Contratar
+  e o Vigia continuam lembrando). Só gestor e planejamento mudam: para os demais a caixa aparece travada e o banco recusa (gatilho
+  `trg_evento_exige_contratos`). Os eventos criados antes de 19/12 ficaram com Sim. A Visão geral mostra "Contratos: Exigidos / Não exigidos".
 - Ligar a Documentação cria os documentos padrão que faltarem (gatilho `fn_documentacao_ligada`).
 - Validações iguais às do Novo evento (nome, data, término ≥ início, ano plausível, público numérico).
 
@@ -239,7 +243,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - **Item aprovado:** só gestor/planejamento mudam situação, quantidade, frequência, valor unitário ou tiram da planilha (regra no banco);
   descritivo, fornecedor, produção e responsável seguem livres. Ao sair de Estimado, o valor estimado fica guardado (ⓘ no V. total mostra).
 - **Quantidade:** item novo sem memória entra com Qtd 1. Item com valor unitário e Qtd 0 mostra ⚠ “Falta a quantidade: o total fica zero”.
-- **Contrato:** item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado” (o link abre os Anexos do item);
+- **Contrato:** só se o evento tiver "Exigir contratos?" marcado (migration 34): item (não cancelado) acima de R$ 2.000,00 mostra “📄 Precisa de contrato · Subir assinado” (o link abre os Anexos do item);
   com um anexo do tipo Contrato a linha mostra “📄 Contrato anexado” (09/12/2026, migration 27).
 - **Fornecedor em texto livre** com sugestões dos cadastrados. Nome sem cadastro grava normalmente e ganha o marcador **⚠**
   (não trava nada). A lista dos sem cadastro aparece na Visão geral.

@@ -1,5 +1,5 @@
 // Partes do formulário de evento usadas por Novo evento e Editar evento.
-import { esc, STATUS_EVENTO } from './util.js';
+import { esc, brl, STATUS_EVENTO, LIMITE_CONTRATO } from './util.js';
 
 const GRUPOS = [
   { id: 'modulo', nome: 'Módulos' },
@@ -39,12 +39,13 @@ export function limparDados(d) {
     data_evento: d.data_evento, data_fim: d.data_fim || null,
     hora_inicio: d.hora_inicio || null, hora_fim: d.hora_fim || null,
     publico_estimado: d.publico_estimado === '' || d.publico_estimado == null ? null : Number(String(d.publico_estimado).replace(/\./g, '')),
+    exige_contratos: !!d.exige_contratos,
   };
 }
 
 /**
  * Campos de dados + dimensionamento ao lado. Edita `evento` no lugar.
- * @param opc { parametros, erros, status: bool (mostra o campo Status), aviso: (campo) => void }
+ * @param opc { parametros, erros, status: bool (mostra o campo Status), contratos: { editavel: bool } (mostra o "Exigir contratos?"), aviso: (campo) => void }
  */
 export function montarDados(container, evento, opc) {
   const erros = opc.erros || {};
@@ -54,6 +55,14 @@ export function montarDados(container, evento, opc) {
       <label for="c-${id}">${rotulo}${extra.obrig ? ' *' : ''}</label>
       <input id="c-${id}" name="${id}" type="${tipo}" value="${esc(v)}"${extra.ph ? ` placeholder="${esc(extra.ph)}"` : ''}${extra.attrs || ''}>
       ${err ? `<span class="msg-campo">${esc(err)}</span>` : extra.dica ? `<span class="dica" id="dica-${id}">${extra.dica}</span>` : ''}
+    </div>`;
+  };
+  // "Exigir contratos?" (migration 34): marcado = itens acima do limite pedem contrato na Planilha e no Detalhe do item
+  const campoContratos = () => {
+    const ed = opc.contratos.editavel;
+    return `<div class="campo largo campo-check">
+      <label for="c-exige_contratos"><input id="c-exige_contratos" name="exige_contratos" type="checkbox"${evento.exige_contratos ? ' checked' : ''}${ed ? '' : ' disabled'}> Exigir contratos?</label>
+      <span class="dica">Marcado: na Planilha e no Detalhe do item, itens acima de ${brl.format(LIMITE_CONTRATO)} pedem o contrato assinado.${ed ? ' Dá para mudar depois em Editar evento.' : ' Só gestão e planejamento mudam.'}</span>
     </div>`;
   };
   const htmlDimens = () => {
@@ -78,14 +87,15 @@ export function montarDados(container, evento, opc) {
         ${campo('data_fim', 'Data de término', 'date', { dica: 'Só se durar mais de um dia.' })}
         ${campo('hora_inicio', 'Horário de início', 'time', { dica: 'Abertura dos portões / início da programação.' })}
         ${campo('hora_fim', 'Horário de término', 'time', { dica: 'Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).' })}
+        ${opc.contratos ? campoContratos() : ''}
       </div>
       <aside class="box" style="background:var(--bg)">
         <h2>Dimensionamento</h2>
         <div class="dimens" id="dimens">${htmlDimens()}</div>
       </aside>
     </div>`;
-  container.querySelectorAll('input, select').forEach((i) => i.addEventListener(i.tagName === 'SELECT' ? 'change' : 'input', () => {
-    evento[i.name] = i.value;
+  container.querySelectorAll('input, select').forEach((i) => i.addEventListener(i.tagName === 'SELECT' || i.type === 'checkbox' ? 'change' : 'input', () => {
+    evento[i.name] = i.type === 'checkbox' ? i.checked : i.value;
     if (i.name === 'publico_estimado') container.querySelector('#dimens').innerHTML = htmlDimens();
     opc.aviso?.(i.name);
   }));

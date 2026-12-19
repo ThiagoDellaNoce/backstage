@@ -17,8 +17,9 @@ export function editaveis(item, admin) {
 /** Soma que vale para os totais: cancelado não soma em lugar nenhum. */
 export const valorQueConta = (i) => (i.situacao === 'cancelado' ? 0 : Number(i.valor_total) || 0);
 
-/** Precisa de contrato formalizado? (acima do limite, e não cancelado nem sem valor) */
-export const precisaContrato = (i) => !['cancelado', 'sem_valor'].includes(i.situacao) && Number(i.valor_total) > LIMITE_CONTRATO;
+/** Precisa de contrato formalizado? Evento com "Exigir contratos?" marcado (migration 34), item acima do limite, não cancelado nem sem valor. */
+export const precisaContrato = (i, evento) => evento?.exige_contratos !== false
+  && !['cancelado', 'sem_valor'].includes(i.situacao) && Number(i.valor_total) > LIMITE_CONTRATO;
 
 /** Agrupa as linhas por categoria, na ordem das categorias, com subtotal. */
 export function agrupar(itens) {
@@ -301,7 +302,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
-        ${!precisaContrato(i) ? '' : dados.comContrato?.has(i.id)
+        ${!precisaContrato(i, evento) ? '' : dados.comContrato?.has(i.id)
           ? '<div class="alerta-contrato contrato-ok" title="Contrato assinado anexado no detalhe do item">📄 Contrato anexado</div>'
           : `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
           <a href="item.html?id=${evento.id}&item=${i.id}#anexos">Subir assinado</a></div>`}</td>

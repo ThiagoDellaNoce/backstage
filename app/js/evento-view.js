@@ -1,5 +1,5 @@
 // Visão geral do evento (sem acesso ao banco: recebe dados e ações).
-import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO } from './util.js';
+import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO, LIMITE_CONTRATO } from './util.js';
 import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
 
@@ -227,6 +227,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
           <dt>Data</dt><dd>${datas}${horario ? `<br><span class="muted">${horario}</span>` : ""}</dd>
           <dt>Público estimado</dt><dd>${evento.publico_estimado != null ? num.format(evento.publico_estimado) : '—'}</dd>
           <dt>Contratante</dt><dd>${esc(evento.contratante || '—')}</dd>
+          <dt>Contratos</dt><dd>${evento.exige_contratos ? `Exigidos acima de ${brl.format(LIMITE_CONTRATO)}` : 'Não exigidos'}</dd>
         </dl>
         <hr class="div">
         ${dados.dimensionamento.length ? `

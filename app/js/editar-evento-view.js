@@ -10,7 +10,7 @@ export function desenharEditarEvento(main, usuario, dados, salvar) {
   const original = dados.evento;
   const ev = {
     nome: original.nome, contratante: original.contratante ?? '', local: original.local ?? '', cidade: original.cidade ?? '',
-    data_evento: original.data_evento, data_fim: original.data_fim ?? '', hora_inicio: original.hora_inicio?.slice(0, 5) ?? '', hora_fim: original.hora_fim?.slice(0, 5) ?? '', publico_estimado: original.publico_estimado ?? '', status: original.status,
+    data_evento: original.data_evento, data_fim: original.data_fim ?? '', hora_inicio: original.hora_inicio?.slice(0, 5) ?? '', hora_fim: original.hora_fim?.slice(0, 5) ?? '', publico_estimado: original.publico_estimado ?? '', status: original.status, exige_contratos: !!original.exige_contratos,
   };
   const ligadas = new Set(dados.ativos);
   const ligadasAntes = new Set(dados.ativos);
@@ -51,7 +51,7 @@ export function desenharEditarEvento(main, usuario, dados, salvar) {
   }
   function desenharDados() {
     montarDados(boxDados, ev, {
-      parametros: dados.parametros, erros, status: true,
+      parametros: dados.parametros, erros, status: true, contratos: { editavel: !!usuario.admin },
       aviso: (campo) => { marcarSujo(); if (campo === 'data_evento') mostrarAvisoData(); },
     });
   }
@@ -80,7 +80,9 @@ export function desenharEditarEvento(main, usuario, dados, salvar) {
     }
     salvando = true; btn.disabled = true; btn.textContent = 'Salvando…'; erroGeral.hidden = true;
     try {
-      await salvar({ evento: { ...limparDados(ev), status: ev.status }, modulos: mudancasTelas });
+      const evento = { ...limparDados(ev), status: ev.status };
+      if (!usuario.admin) delete evento.exige_contratos;   // só gestão e planejamento mudam (o banco também barra)
+      await salvar({ evento, modulos: mudancasTelas });
     } catch (e) {
       console.error(e);
       salvando = false; btn.disabled = false; btn.textContent = 'Salvar alterações';

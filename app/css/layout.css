@@ -1133,3 +1133,7 @@ tr.frete-add .frete-qtd input { width: 64px; }
   .bug-acoes .btn { flex: 1; height: 44px; }
   .bug-filtros select { flex: 1 1 100%; }
 }
+/* "Exigir contratos?" no formulário do evento (migration 34) */
+.campo-check label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 32px; }
+.campo-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); margin: 0; }
+.campo-check input[type="checkbox"]:disabled + * , .campo-check input:disabled { cursor: not-allowed; }

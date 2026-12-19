@@ -29,7 +29,7 @@ export function desenharItem(main, usuario, dados, acoes) {
   // Anexos: montados uma vez e reaproveitados a cada redesenho (não perdem o estado)
   const anexosEl = document.createElement('div');
   let temContrato = false, blocoAnexos = null;
-  const htmlContrato = () => (!precisaContrato(item) ? ''
+  const htmlContrato = () => (!precisaContrato(item, evento) ? ''
     : temContrato ? '<div class="alerta-contrato contrato-ok" style="margin-top:8px">📄 Contrato anexado ✓</div>'
     : `<div class="alerta-contrato" style="margin-top:8px">📄 Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado ·
         <button type="button" class="link-btn" data-subir-contrato>Subir contrato assinado</button></div>`);
@@ -226,7 +226,7 @@ export function desenharItem(main, usuario, dados, acoes) {
   desenhar();
   if (acoes.anexos) {
     acoes.anexos(anexosEl, {
-      tipoPadrao: precisaContrato(item) ? 'contrato' : 'orcamento', usuarios: dados.usuarios,
+      tipoPadrao: precisaContrato(item, evento) ? 'contrato' : 'orcamento', usuarios: dados.usuarios,
       aoMudar: (lista) => {
         temContrato = lista.some((a) => a.tipo === 'contrato');
         const el = main.querySelector('#alerta-contrato'); if (el) el.innerHTML = htmlContrato();

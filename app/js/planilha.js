@@ -13,7 +13,7 @@ const id = Number(new URLSearchParams(location.search).get('id'));
 const COLUNAS = 'id, catalogo_item_id, tipo_memoria, descritivo, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, ordem, item_nome, categoria_id, categoria_nome, categoria_ordem, quantidade_final, valor_total, atracao_id';
 
 async function carregar() {
-  const ev = await supabase.from('eventos').select('id, nome').eq('id', id).maybeSingle();
+  const ev = await supabase.from('eventos').select('id, nome, exige_contratos').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
   const [mod, itens, cat, forn, usu, pontos, alt, ctr] = await Promise.all([
