@@ -15,7 +15,8 @@ Arquivo do protótipo: `prototipo/index.html`
 **Blocos:**
 - **Entrar com Google:** único caminho de login (decidido em 26/11/2026), com a conta Google da EXP pelo Supabase Auth.
 - **Links:** nenhum na versão real (“Esqueci minha senha” saiu junto com o login por senha; o mapa do banco é só do protótipo).
-- **Tema:** Seletor Roxo / Verde. A escolha vale para todas as telas e fica salva no navegador.
+- **Tema:** seletor com os 7 temas (Roxo Dark e Light mode, Palmeiras, Flamengo, Corinthians, Timeline e Cruzeiro), com prévia.
+  A escolha vale para todas as telas e fica salva no navegador.
 
 **Regras:**
 - Só entra quem está cadastrado em usuarios e com ativo = verdadeiro.
@@ -44,7 +45,7 @@ Arquivo do protótipo: `prototipo/Main.html`
 - **Pontos de atenção:** Selos coloridos: Atrasado, Vence em 5d, Sem NF, Hoje, cada um com o item e o evento.
 - **Pagamentos da semana:** Tabela Vencimento · Evento · Item · Fornecedor · Parcela · Valor · Status.
 - **Menu lateral** (reorganizado em 19/12/2026): logo com ↻ Atualizar ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) ·
-  **Eventos** (Eventos, Controle de tarefas) · **Empresa** (Estoque, Cadastros) · **Administração** (só planejamento: Novos usuários, Histórico, Bugs) ·
+  **Eventos** (Eventos, Controle de tarefas e Relatórios (beta), esses dois só gestão/planejamento) · **Empresa** (Estoque, Cadastros) · **Administração** (só planejamento: Novos usuários, Histórico, Bugs) ·
   seletor de tema e Sair. Itens com filhos são recolhíveis (▾/▸): as abas do evento (a escolha fica guardada) e as Memórias de cálculo
   (abertas na Planilha e nas memórias).
 
@@ -58,8 +59,13 @@ Arquivo do protótipo: `prototipo/Main.html`
 
 **Quem pode:** Todos os usuários.
 
+**Na versão real (19/12/2026, `app/painel.html`):** sem nada de pagamentos (módulo pausado). Ordem dos blocos: saudação e frase do dia ·
+indicadores · **Vigia** (cartão do agente: o que pede atenção nos eventos dos próximos 30 dias e "N sugestões para aprovar", `docs/agentes.md`) ·
+**Minhas tarefas** (lista com filtros Abertas · Atrasadas · Para hoje · Que eu criei · Concluídas, agrupada por evento, e "+ Nova tarefa";
+`docs/tarefas.md`) · Próximos eventos · Pontos de atenção. O menu "Minhas tarefas" leva a este bloco (`painel.html#tarefas`).
+
 **Pendências:**
-- “Pagamentos nos próximos 7 dias”, a coluna Pagamento, os selos Atrasado e Sem NF e a tabela “Pagamentos da semana” dependem do módulo de pagamentos, que está pausado: remover ou ligar ao sistema atual.
+- Nenhuma (os blocos de pagamento do protótipo não entram).
 
 ## 3. Eventos
 Arquivo do protótipo: `prototipo/Eventos.html`
@@ -69,8 +75,8 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 **Como chegar:** Menu lateral → Eventos.
 
 **Blocos:**
-- **Topo:** Título e botão “+ Novo evento”.
-- **Filtros:** Busca por texto, status (Todos, Planejamento, Montagem, Operação, Encerrado) e período (Próximos e recentes, Este mês, Passados). **Próximos e recentes** (padrão, 07/12/2026): os que ainda vão acontecer e os concluídos há até 2 semanas (cartão apagado com "Concluído há N dias").
+- **Topo:** Título e os botões **Importar planilha** (19/12/2026, seção 30) e “+ Novo evento” (os dois só gestor/planejamento).
+- **Filtros:** Busca por texto (nome, local, cidade, contratante), status (Todos os status ou um dos 6) e período (Próximos e recentes, Este mês, Passados). **Próximos e recentes** (padrão, 07/12/2026): os que ainda vão acontecer e os concluídos há até 2 semanas (cartão apagado com "Concluído há N dias").
 - **Cartões de evento:** Nome, selo de status, data · local, cidade · D-x e alertas de documentos (pendentes, atrasados, indeferidos, Docs em dia).
   Rodapé do cartão: “✎ Editar” (todos que veem o evento) e “🗑 Excluir” (só gestor e planejamento; mesma confirmação da Visão geral).
 
@@ -85,6 +91,19 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 **Pendências:**
 - Nenhuma (filtro com os 6 status feito; pagamentos fora do MVP).
 
+## 3b. Novo evento
+Arquivo: `app/novo-evento.html` (26/11/2026; não existia no protótipo). Eventos ou Painel → “+ Novo evento” (só gestor/planejamento).
+
+**Assistente em 4 passos:** **1 · Dados do evento** (Nome*, Contratante, Público estimado, Local, Cidade, Data do evento*, Data de término,
+Horário de início e de término, **Exigir contratos?** — padrão Não, 19/12/2026) com o **Dimensionamento** ao lado, recalculado pelo público ·
+**2 · Telas do evento** (checklist; Marcar todas / Limpar; “Começar de um modelo…” quando há modelos) · **3 · Equipe** (pessoas e função no evento;
+quem cria já entra) · **4 · Resumo** e **Criar evento** (`fn_criar_evento`, uma transação). Abre a Visão geral do evento novo.
+
+**Regras:** nome e data obrigatórios; término ≥ início; ano plausível; público numérico. Ligar a Documentação cria os documentos padrão;
+ligar a Lista de frete cria a tarefa do frete.
+
+**Quem pode:** gestor e planejamento.
+
 ## 4. Evento · Visão geral
 
 > **30/11/2026:** cartão “☠ Pontos de atenção” logo abaixo dos valores: os 5 abertos de maior prioridade (a mesma lista da aba).
@@ -98,7 +117,9 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 
 **Blocos:**
 - **Cabeçalho:** Caminho, nome, data · local, cidade · D-x, lista de Status (Planejamento, Montagem, Operação, Desmontagem, Encerrado, Cancelado) e “Editar evento”.
-- **Abas do evento:** Visão geral, Planilha de trabalho, Cronograma, Artístico, Documentação e Pagamentos (em breve). O submenu lateral repete as abas.
+- **Abas do evento** (19/12/2026): Visão geral · Pontos de atenção · Tarefas · Planilha de trabalho · Cronograma · Artístico · Documentação ·
+  Lista de frete · Relatório (beta) (só gestão/planejamento) · Pagamentos (em breve). As que dependem do checklist só aparecem ligadas.
+  O submenu lateral repete as abas e recolhe (▾/▸).
 - **Indicadores:** **Valor estimado** = soma de todos os itens (estimados + orçados + fechados), sem os cancelados ·
   **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · Documentos aprovados (2 / 4).
 - **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado, Produtor (cliente / contratante) e Contratos (exigidos ou não).
@@ -352,7 +373,7 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
 **Na versão real (29/11/2026, `app/item.html?id=<evento>&item=<item>`):**
 - Abre clicando no nome do item na planilha.
 - **Status:** Situação (mesmas regras da planilha; “✓ Aprovar valor” para gestor/planejamento) e Produção. Sem Pagamento/Parcelas.
-- **Contratação:** Descritivo, Fornecedor (texto livre, ⚠ sem cadastro; “+ Cadastrar fornecedor” em breve, só gestor/planejamento),
+- **Contratação:** Descritivo, Fornecedor (texto livre, ⚠ sem cadastro; “+ Cadastrar fornecedor” só gestor/planejamento, 19/12/2026),
   Responsável e **Observação** (só existe aqui).
 - **Quantidade e valor:** Qtd, Unidade, Frequência, Valor unitário com as travas (memória / item aprovado) e o motivo embaixo;
   conta “Qtd × Freq. × R$ = total”; estimativa guardada com a diferença; alertas de quantidade faltando e de contrato.
@@ -366,7 +387,7 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
 - “Remover item” virou **“Tirar da planilha”** (arquiva; não aparece em item aprovado para quem não é gestor/planejamento).
 
 **Pendências:**
-- Cadastro de fornecedor (em breve).
+- Nenhuma (cadastro de fornecedor feito em 19/12/2026).
 
 ## 9. Memória · Comunicação visual
 Arquivo do protótipo: `prototipo/ComVisual.html`
@@ -392,6 +413,8 @@ Arquivo do protótipo: `prototipo/ComVisual.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=com_visual`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome da peça na última linha.
+
 ## 10. Memória · Forração
 Arquivo do protótipo: `prototipo/Forracao.html`
 
@@ -416,6 +439,8 @@ Arquivo do protótipo: `prototipo/Forracao.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=forracao`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome na última linha.
+
 ## 11. Memória · Cenografia geral
 Arquivo do protótipo: `prototipo/Cenografia.html`
 
@@ -439,10 +464,6 @@ Arquivo do protótipo: `prototipo/Cenografia.html`
 **Dados:** `mem_cenografia`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
-
-**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=com_visual`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome da peça na última linha.
-
-**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=forracao`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova: digite o nome na última linha.
 
 **Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=cenografia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Selo “Acima”/“Dentro” só quando a linha tem teto. Indicadores: teto somado (R$) e “Acima do teto: N itens”.
 
@@ -565,8 +586,6 @@ Arquivo do protótipo: `prototipo/Banheiros.html`
 
 **Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=banheiro`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Referencial. Quantidades inteiras. Compara com o necessário pelo público (parâmetro de dimensionamento): “Atende · sobram N” ou “Faltam N”. Setor virou a lista do evento.
 
-**Pendências:**
-- Setor está como texto: deve virar a lista dos setores do evento.
 
 ## 15. Memória · Barricadas
 Arquivo do protótipo: `prototipo/Barricadas.html`
@@ -593,8 +612,6 @@ Arquivo do protótipo: `prototipo/Barricadas.html`
 
 **Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=barricada`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova escolhendo o tipo de peça. Indicadores com o total de cada tipo (resumo para o fornecedor).
 
-**Pendências:**
-- Setor deve ser a lista dos setores do evento.
 
 ## 16. Memória · Painel de LED
 Arquivo do protótipo: `prototipo/PainelLed.html`
@@ -619,6 +636,8 @@ Arquivo do protótipo: `prototipo/PainelLed.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=painel_led`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Local. Largura e altura em colunas separadas.
+
 ## 17. Memória · Mesas e cadeiras
 Arquivo do protótipo: `prototipo/MesasCadeiras.html`
 
@@ -641,8 +660,6 @@ Arquivo do protótipo: `prototipo/MesasCadeiras.html`
 **Dados:** `mem_mesas_cadeiras`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
-
-**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=painel_led`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Local. Largura e altura em colunas separadas.
 
 **Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mesas_cadeiras`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo Local. Resumo Madeira / Plástico no topo. Quantidade que sobe: mesas + cadeiras (pendência 4).
 
@@ -671,6 +688,8 @@ Arquivo do protótipo: `prototipo/Mobilia.html`
 **Dados:** `mem_mobilia, fornecedores`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
+
+**Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (Cadastros → Fornecedores, feito em 19/12/2026).
 
 ## 19. Conferência em campo
 Arquivo do protótipo: `prototipo/Conferencia.html`
@@ -772,8 +791,6 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
   Arrastar numa faixa vazia cria o horário (escolhe a atração ou cria uma nova); arrastar o bloco muda o horário; puxar a borda de baixo muda a duração; clicar abre a edição.
   Intervalo entre dois shows aparece como **Troca de palco** (amarelo); linha **FIM** no término; horários encavalados ficam em vermelho com ⚠. “Copiar p/ Excel” copia as duas colunas faixa a faixa; “Imprimir”.
   Cada atração tem um show e uma passagem de som (duração da passagem nova: `passagem_som_min`).
-
-**Memória Mobília — na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (cadastro de fornecedores em breve).
 
 **Pendências:**
 - Confirmar os tipos de atração (artístico, staff, fornecedor, esportivo).
@@ -896,7 +913,7 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
 
 **Quem pode:** Todos leem; só gestor/planejamento editam.
 
-**Na versão real (30/11/2026, `app/cadastros.html`):** só a aba **Catálogo de itens** funciona; Fornecedores, Hotéis e Usuários “em breve”.
+**Catálogo de itens (30/11/2026, `app/cadastros.html`):** a primeira aba. Fornecedores e Hotéis vieram em 19/12/2026 (abaixo); Usuários segue “em breve”.
 - Menu lateral → Empresa → Cadastros (todos veem; só gestor/planejamento editam).
 - Busca, chips de categoria, “No catálogo / Fora do catálogo / Todos”, “+ Novo item”.
 - Tabela por categoria: Item · Unidade · Memória de cálculo · **Último valor** · ✎ Editar (ou “Voltar ao catálogo” para itens fora).
@@ -928,8 +945,8 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
   ligados (`supabase/dados/20261219_fornecedores_integrabixos.sql`). Nomes parecidos ficaram separados.
 
 **Pendências:**
-- Aba Usuários.
-- “Em aberto” depende de pagamentos.
+- Aba Usuários (por enquanto: Administração → Novos usuários).
+- “Em aberto” do protótipo depende de pagamentos (não entra).
 
 ## 26. Mapa do banco
 Arquivo do protótipo: `prototipo/Banco.html`
@@ -949,7 +966,7 @@ Arquivo do protótipo: `prototipo/Banco.html`
 
 **Dados:** `todas`
 
-**Quem pode:** Ferramenta do projeto.
+**Quem pode:** Ferramenta do projeto. **Só existe no protótipo** (e no artefato “Mapa interativo do banco”); não faz parte do app publicado.
 
 ## 27. Histórico (só planejamento)
 Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão real em 30/11/2026)
@@ -1107,11 +1124,26 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 **Quem pode:** gestor e planejamento (a tela, a aba e a visão `v_relatorio_medidas` conferem `fn_sou_admin()`).
 
 ---
+## 33. Tarefas e agentes (telas descritas em `docs/tarefas.md` e `docs/agentes.md`)
+- **Minhas tarefas** (bloco do Painel, `painel.html#tarefas`): tarefas da pessoa agrupadas por evento, filtros e “+ Nova tarefa”.
+- **Evento · Tarefas** (`tarefas.html?id=`, aba fixa): quadro Negociar · Aprovar · Contratar · Pagamento · Frete · Geral, filtro por responsável,
+  “Ver lista” e painel lateral da tarefa (responder a etapa, prazo, comentários, ☠ levantar ponto de atenção).
+- **Controle de tarefas** (`controle-tarefas.html`, só gestão e planejamento): todas as tarefas de todos os eventos, em gavetas por evento,
+  com filtros (produtor, etapa, evento, busca) e indicadores (abertas, atrasadas, concluídas e % no prazo em 30 dias).
+- **Desempenho** (`desempenho.html`, aba ao lado do Controle): por evento, por produtor no evento e por produtor (geral): no prazo, com atraso,
+  tempo médio para concluir.
+- **Sugestões dos agentes** (`sugestoes.html`, menu Meu dia): sugestões do Vigia (negociar item atrasado, cadastrar fornecedor, item sem
+  orçamento…) com Aprovar / Recusar; abas Pendentes · Aprovadas · Recusadas. Quem acessa o evento decide; aprovar cria o ponto de atenção.
+- **Botão flutuante +** (todas as telas internas): atalho “Criar tarefa”.
+
+---
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
-- **Cadastros · Catálogo, Hotéis e Usuários:** Abas citadas na tela de Cadastros.
+- ~~Cadastros · Catálogo, Fornecedores e Hotéis~~: feitas (30/11 e 19/12/2026). **Cadastros · Usuários:** a desenhar (hoje: Administração → Novos usuários).
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
 - ~~Histórico~~: feita (`app/historico.html`, só planejamento).
 - **Mão de obra:** Aba futura para Staff, fora do cronograma de estruturas.
 - ~~Versão celular~~: feita em 11/12/2026 (`docs/celular.md`).
+- ~~Relatório do evento~~: feito em versão beta (seções 31 e 32).
+- **Administração da empresa** (dados da empresa, filiais): a desenhar.

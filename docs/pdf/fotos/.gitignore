@@ -1,0 +1,7 @@
+dados*.json
+rpc*.json
+nomes-reais.json
+shots/
+shots-demo/
+importar-demo.xlsx
+nomes-extras.json

@@ -25,7 +25,13 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 
 - Protótipo navegável com **26 telas** (pasta `prototipo/`, abrir `prototipo/index.html`), temas Roxo e Verde.
 - Banco **v0.3** pronto e testado em PostgreSQL 16 (`supabase/migrations/…_schema_v0_3.sql` + `supabase/seed.sql`).
-- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.6.pdf`, 134 páginas, 19/12/2026: a v0.6 parte da v0.5 com capa, sumário e rodapés novos,
+- **Conferência de 19/12/2026 (fim do dia)**: as 34 telas abertas com os dados do banco (só leitura) e comparadas com `docs/`, o PDF e o wireframe;
+  tudo o que estava para trás foi corrigido (telas.md ganhou 3b Novo evento e 33 Tarefas e agentes; casos de uso UC41–UC47; README até a migration 39).
+  **O repositório é público**: capturas e dados que vão para o git usam dados de exemplo (`docs/pdf/fotos/`: cliente falso do Supabase,
+  `anon.py` troca nomes e multiplica valores; os .json com dados reais ficam fora do git).
+- Documentação completa em PDF (`docs/Backstage_Documentacao_v0.7.pdf`, 151 páginas, 19/12/2026: a v0.7 parte da v0.6 com Novidades, Conferência,
+  2.10 casos de uso, 4.10 mapa de navegação do menu novo, 5.17 migrations 32–39, 6.4 permissões, 7.41–7.47 telas novas, 7.48 galeria das 34 telas
+  e 7.49 celular; script `docs/pdf/montar07.py`; a v0.6 fica no histórico do git. Antes: v0.6 (134 páginas) partiu da v0.5 com capa, sumário e rodapés novos,
   "Novidades da v0.6", 7.39 tela Bugs, 7.40 Vigias no Claude e o checklist do item 9 atualizado; script `docs/pdf/montar06.py`. a v0.5, de 09/12/2026, fica no histórico do git): casos de uso, classes, fluxogramas,
   relações do banco, permissões e todas as telas. A v0.5 parte da v0.4: tira o Asana de todo o documento (UC03/UC04 viraram “Criar e concluir tarefas”
   e “Consultar minhas tarefas”), atualiza módulos, tecnologia, arquitetura, atores e telas publicadas (Artístico publicado) e acrescenta
@@ -239,7 +245,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
-- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB
+- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (50 telas; menu novo e telas de 19/12 sincronizados com a main; é **público**: só dados de exemplo)
 - Apresentação v1 para a diretoria: https://claude.ai/artifact/53YPWkzZ7tQ5iwaoysiT7p
 - Modelo de dados v0.2 (desatualizado): https://claude.ai/artifact/8Ltf2F6jZxNrKhUprbDR9u
 - Sistema de pagamentos atual da EXP (Apps Script): https://script.google.com/a/macros/exp.rec.br/s/AKfycbyA5R6H9rPgSjq2WiKiHLlW2pMHid-fFM11Eq_SaurpP196nnfWoj7r2O4ZLe-i_O92/exec

@@ -46,9 +46,22 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   25. `supabase/migrations/20261202110000_ultimo_acesso.sql` (último acesso dos usuários)
   26. `supabase/migrations/20261207000000_planilha_alteracoes.sql` (última alteração de cada item da planilha)
   27. `supabase/migrations/20261209000000_anexos_storage.sql` (anexos: cria o bucket privado `anexos` no Storage, até 25 MB por arquivo, e as regras de acesso pelo evento)
-  28. *(branch `agentes`, experimental)* `supabase/migrations/20261211000000_agentes_base.sql` (agentes: base + Vigia; só acrescenta. Ligar, publicar a função e desfazer: `docs/agentes.md`)
-  14. `supabase/seed.sql`
-  15. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  28. `supabase/migrations/20261211000000_agentes_base.sql` (agentes: base + Vigia; só acrescenta. Publicar a função e desfazer: `docs/agentes.md`)
+  29. `supabase/migrations/20261211010000_estoque.sql` (estoque, depósitos, movimentos e lista de frete)
+  30. `supabase/migrations/20261211020000_tipo_tarefa_frete.sql` (rode sozinha e só depois a 31)
+  31. `supabase/migrations/20261211030000_tarefa_frete.sql` (tarefa automática do frete)
+  32. `supabase/migrations/20261219000000_login_eventos.sql` (registro de logins, usado pelo Vigia de logins)
+  33. `supabase/migrations/20261219010000_bugs.sql` (bugs: Administração → Bugs)
+  34. `supabase/migrations/20261219020000_exige_contratos.sql` ("Exigir contratos?" no evento)
+  35. `supabase/migrations/20261219030000_cadastros_fornecedores_hoteis.sql` (Cadastros → Fornecedores e Hotéis)
+  36. `supabase/migrations/20261219040000_importar_planilha.sql` (Eventos → Importar planilha)
+  37. `supabase/migrations/20261219050000_importar_planilha_banheiro.sql`
+  38. `supabase/migrations/20261219060000_atividade_tarefa.sql` (atividade avulsa do cronograma vira tarefa)
+  39. `supabase/migrations/20261219070000_relatorio_medidas.sql` (Relatório (beta))
+  40. `supabase/seed.sql`
+  41. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  42. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
+      estoque da planilha (`20261211_estoque_planilha.sql`): ainda não rodado
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
   A `service_role` key **nunca** vai para o código nem para o GitHub.
 - Alternativa pelo terminal: instalar a Supabase CLI, `supabase link` e `supabase db push`.
@@ -102,6 +115,7 @@ aceita (escolhendo o papel), recusa ou revoga em **Administração → Novos usu
 ## Testes do banco
 `supabase/tests/`: `stub.sql` simula o `auth` do Supabase num PostgreSQL local; `test.sql` cria um evento de exemplo e confere
 cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar; `anexos.sql` confere o Storage (o `stub.sql` também simula o schema `storage`).
-Teste do front: `node --test "tests/js/*.test.mjs"` (nomes de arquivo dos anexos; resumo do agente Vigia).
-Agentes (branch `agentes`): `agentes.sql` confere o Vigia, as sugestões e as permissões.
-Ordem: stub → migrations (em ordem) → seed → test → fail.
+Teste do front: `node --test "tests/js/*.test.mjs"` (49 testes: anexos, Vigia, esqueleto, estoque, frete, importar, relatório…).
+Outros testes do banco: `acesso.sql`, `agentes.sql`, `alteracoes.sql`, `artistico.sql`, `atividade-tarefa.sql`, `duplicar.sql`, `estoque.sql`,
+`frete-tarefas.sql`, `importar.sql` (importação e relatório) e `tarefas.sql`.
+Ordem: stub → migrations (em ordem) → seed → test → fail → demais (rode cada um sozinho).

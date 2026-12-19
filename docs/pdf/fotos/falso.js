@@ -1,0 +1,151 @@
+// Cliente falso do supabase-js para fotografar as telas com os dados do banco (lidos antes, só leitura).
+// Aplica os filtros mais usados e resolve as tabelas ligadas no select (ex.: "usuarios(nome)").
+const DADOS = await (await fetch('/__dados.json')).json();
+const RPC = await (await fetch('/__rpc.json')).json();
+const P = new URLSearchParams(location.search);
+const U = localStorage.getItem('__usuario') || '10ac05ac-7334-4798-9199-c2c192841b56';
+const usuario = (DADOS.usuarios || []).find((x) => x.id === U) || {};
+window.__falso = { consultas: [] };
+
+const SING = { eventos: 'evento', usuarios: 'usuario', atracoes: 'atracao', tipos_documento: 'tipo_documento', hoteis: 'hotel',
+  categorias: 'categoria', fornecedores: 'fornecedor', setores: 'setor', planilha_itens: 'planilha_item', catalogo_itens: 'catalogo_item',
+  cronograma_linhas: 'cronograma_linha', cronograma_marcacoes: 'cronograma_marcacao', hospedagens: 'hospedagem', transportes: 'transporte',
+  roomlist: 'roomlist', modelos_evento: 'modelo', modelo_modulos: 'modelo_modulo', fornecedor_categorias: 'fornecedor_categoria',
+  estoque_itens: 'item', estoque_depositos: 'deposito', frete_listas: 'lista', frete_grupos: 'grupo', frete_itens: 'frete_item',
+  tarefas: 'tarefa', documentos: 'documento', pontos_atencao: 'ponto', atracao_custos: 'atracao_custo' };
+const sing = (t) => SING[t] || t.replace(/oes$/, 'ao').replace(/s$/, '');
+
+// "a, b, rel(x, y), alias:rel2(z)" → lista de campos de 1º nível
+function partes(sel) {
+  const out = []; let d = 0, cur = '';
+  for (const ch of sel || '*') {
+    if (ch === '(') d++; if (ch === ')') d--;
+    if (ch === ',' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function ligar(tab, linha, campo) {
+  const m = campo.match(/^(?:([a-z_]+):)?([a-z_]+)(?:![a-z_]+)?\((.*)\)$/s);
+  if (!m) return;
+  const [, alias, alvo, sub] = m;
+  const lista = DADOS[alvo] || [];
+  const nome = alias || alvo;
+  // para um: coluna <alvo_singular>_id na linha
+  const s = sing(alvo);
+  const col = Object.keys(linha).find((c) => c === s + '_id') || Object.keys(linha).find((c) => c.endsWith('_id') && (s.startsWith(c.slice(0, -3)) || c.slice(0, -3).startsWith(s)));
+  if (col) {
+    const r = lista.find((x) => x.id === linha[col]) || null;
+    linha[nome] = r ? montar(alvo, { ...r }, sub) : null;
+    return;
+  }
+  // para muitos: coluna <tab_singular>_id no alvo
+  const st = sing(tab);
+  const amostra = lista[0] || {};
+  const colm = Object.keys(amostra).find((c) => c === st + '_id') || Object.keys(amostra).find((c) => c.endsWith('_id') && (st.startsWith(c.slice(0, -3)) || c.slice(0, -3).startsWith(st) || st.endsWith('_' + c.slice(0, -3))));
+  linha[nome] = colm ? lista.filter((x) => x[colm] === linha.id).map((x) => montar(alvo, { ...x }, sub)) : [];
+}
+function montar(tab, linha, sel) {
+  for (const c of partes(sel)) {
+    if (c.includes('(')) ligar(tab, linha, c);
+    else if (c.includes(':')) { const [a, o] = c.split(':').map((s) => s.trim()); linha[a] = linha[o.replace(/::.*$/, '')]; }
+  }
+  return linha;
+}
+
+const num = (v) => (v !== null && v !== '' && !isNaN(v) && typeof v !== 'boolean' ? Number(v) : v);
+const cmp = (a, b) => { a = num(a); b = num(b); return a < b ? -1 : a > b ? 1 : 0; };
+const val = (r, col) => col.split('->').reduce((o, k) => (o == null ? o : o[k.replace(/>/g, '')]), r);
+function teste(op, a, v) {
+  switch (op) {
+    case 'eq': return v === null ? a == null : String(a) === String(v);
+    case 'neq': return String(a) !== String(v);
+    case 'gt': return a != null && cmp(a, v) > 0;
+    case 'gte': return a != null && cmp(a, v) >= 0;
+    case 'lt': return a != null && cmp(a, v) < 0;
+    case 'lte': return a != null && cmp(a, v) <= 0;
+    case 'in': { const l = Array.isArray(v) ? v : String(v).replace(/^\(|\)$/g, '').split(','); return l.map(String).includes(String(a)); }
+    case 'is': return v === null || v === 'null' ? a == null : v === true || v === 'true' ? a === true : v === false || v === 'false' ? a === false : a == v;
+    case 'like': case 'ilike': { const re = new RegExp('^' + String(v).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/[%*]/g, '.*') + '$', op === 'ilike' ? 'i' : ''); return re.test(String(a ?? '')); }
+    case 'cs': case 'contains': return Array.isArray(a) ? [].concat(v).every((x) => a.includes(x)) : true;
+    default: return true;
+  }
+}
+function orStr(s) { // "a.eq.1,b.is.null"
+  return partes(s).map((p) => { const [c, op, ...r] = p.split('.'); return (row) => teste(op, val(row, c), r.join('.')); });
+}
+
+function consulta(tab) {
+  let filtros = [], ordem = [], lim = null, ini = 0, um = null, sel = '*', opc = {}, escrita = null, payload = null;
+  const q = {
+    select(s, o) { sel = s || '*'; opc = o || {}; return q; },
+    eq(c, v) { filtros.push((r) => teste('eq', val(r, c), v)); return q; },
+    neq(c, v) { filtros.push((r) => teste('neq', val(r, c), v)); return q; },
+    gt(c, v) { filtros.push((r) => teste('gt', val(r, c), v)); return q; },
+    gte(c, v) { filtros.push((r) => teste('gte', val(r, c), v)); return q; },
+    lt(c, v) { filtros.push((r) => teste('lt', val(r, c), v)); return q; },
+    lte(c, v) { filtros.push((r) => teste('lte', val(r, c), v)); return q; },
+    in(c, v) { filtros.push((r) => teste('in', val(r, c), v)); return q; },
+    is(c, v) { filtros.push((r) => teste('is', val(r, c), v)); return q; },
+    like(c, v) { filtros.push((r) => teste('like', val(r, c), v)); return q; },
+    ilike(c, v) { filtros.push((r) => teste('ilike', val(r, c), v)); return q; },
+    contains(c, v) { filtros.push((r) => teste('cs', val(r, c), v)); return q; },
+    match(o) { for (const [c, v] of Object.entries(o)) q.eq(c, v); return q; },
+    not(c, op, v) { filtros.push((r) => !teste(op, val(r, c), v)); return q; },
+    filter(c, op, v) { filtros.push((r) => teste(op, val(r, c), v)); return q; },
+    or(s) { const fs = orStr(s); filtros.push((r) => fs.some((f) => f(r))); return q; },
+    order(c, o = {}) { if (!o.foreignTable && !o.referencedTable) ordem.push([c, o.ascending !== false, o.nullsFirst]); return q; },
+    limit(n) { lim = n; return q; },
+    range(a, b) { ini = a; lim = b - a + 1; return q; },
+    single() { um = 'single'; return q; },
+    maybeSingle() { um = 'maybe'; return q; },
+    abortSignal() { return q; }, throwOnError() { return q; }, returns() { return q; },
+    insert(p) { escrita = 'insert'; payload = p; return q; },
+    upsert(p) { escrita = 'insert'; payload = p; return q; },
+    update(p) { escrita = 'update'; payload = p; return q; },
+    delete() { escrita = 'delete'; return q; },
+    then(res, rej) { return Promise.resolve(executar()).then(res, rej); },
+  };
+  function executar() {
+    window.__falso.consultas.push({ tab, escrita });
+    if (escrita) {
+      const linhas = [].concat(payload || []).map((x, i) => ({ id: 900000 + i, ...x }));
+      const data = um ? linhas[0] ?? null : linhas;
+      return { data, error: null, count: linhas.length };
+    }
+    let l = (DADOS[tab] || []).filter((r) => filtros.every((f) => f(r)));
+    for (const [c, asc, nf] of [...ordem].reverse()) {
+      l = [...l].sort((a, b) => {
+        const x = val(a, c), y = val(b, c);
+        if (x == null && y == null) return 0;
+        if (x == null) return nf ? -1 : 1; if (y == null) return nf ? 1 : -1;
+        return asc ? cmp(x, y) : -cmp(x, y);
+      });
+    }
+    const total = l.length;
+    if (lim != null) l = l.slice(ini, ini + lim); else if (ini) l = l.slice(ini);
+    if (opc.head) return { data: null, count: total, error: null };
+    const linhas = l.map((r) => montar(tab, { ...r }, sel));
+    if (um === 'single') return linhas.length ? { data: linhas[0], error: null, count: total } : { data: null, error: { message: 'no rows', code: 'PGRST116' } };
+    if (um === 'maybe') return { data: linhas[0] ?? null, error: null, count: total };
+    return { data: linhas, error: null, count: opc.count ? total : null };
+  }
+  return q;
+}
+
+export function createClient() {
+  const sessao = { user: { id: U, email: usuario.email || 'thiago@exp.rec.br' }, access_token: 'x' };
+  return {
+    auth: {
+      getSession: async () => ({ data: { session: localStorage.getItem('__semsessao') ? null : sessao }, error: null }),
+      getUser: async () => ({ data: { user: sessao.user }, error: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      signOut: async () => ({}), signInWithOAuth: async () => ({}),
+    },
+    from: consulta,
+    rpc: async (n, a) => (n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
+    functions: { invoke: async () => ({ data: null, error: { message: 'sem função no teste' } }) },
+    storage: { from: () => ({ upload: async () => ({ error: null }), remove: async () => ({ error: null }), createSignedUrl: async () => ({ data: { signedUrl: '' }, error: null }) }) },
+    channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {},
+  };
+}
