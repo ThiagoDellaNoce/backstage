@@ -134,7 +134,7 @@ function consulta(tab) {
 }
 
 export function createClient() {
-  const sessao = { user: { id: U, email: usuario.email || 'thiago@exp.rec.br' }, access_token: 'x' };
+  const sessao = { user: { id: U, email: usuario.email || 'della@exp.rec.br' }, access_token: 'x' };
   return {
     auth: {
       getSession: async () => ({ data: { session: localStorage.getItem('__semsessao') ? null : sessao }, error: null }),

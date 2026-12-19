@@ -41,7 +41,7 @@ mapa = {k.lower(): v for k, v in troca.items()}
 emails = {}
 def email(m):
     e = m.group(0).lower()
-    if e.startswith('thiago'): return e
+    if e.startswith('thiago') or e.startswith('della'): return 'della@exp.rec.br'
     emails.setdefault(e, f'pessoa{len(emails) + 1}@exp.rec.br'); return emails[e]
 
 def moeda(m):
