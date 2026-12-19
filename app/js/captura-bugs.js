@@ -1,5 +1,5 @@
 // Captura de bugs: erros de JavaScript e falhas do Supabase vão para a tabela `bugs`
-// (Controle geral → Bugs; o agente "Vigia de bugs" avisa o Della no app do Claude).
+// (Administração → Bugs; o agente "Vigia de bugs" avisa o Della no app do Claude).
 // Ligado em supabase.js: fetchComCaptura vai no cliente e ligarCaptura(cliente) liga o resto.
 // Sem login, o banco recusa o registro em silêncio. Nada aqui pode travar ou quebrar a tela.
 

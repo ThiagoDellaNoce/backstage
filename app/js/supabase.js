@@ -16,6 +16,6 @@ export const configurado = !SUPABASE_URL.includes('SEU-PROJETO') && !SUPABASE_AN
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
-  global: { fetch: fetchComCaptura },   // falhas do Supabase viram bugs (Controle geral → Bugs)
+  global: { fetch: fetchComCaptura },   // falhas do Supabase viram bugs (Administração → Bugs)
 });
 ligarCaptura(supabase);   // erros de JavaScript e console.error das telas também

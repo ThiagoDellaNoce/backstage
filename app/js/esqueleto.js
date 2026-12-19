@@ -83,9 +83,10 @@
     const sub = nav.dataset.esqueletoMenu === 'evento'
       ? `<div class="sub" aria-hidden="true">${linha(70, 10, 'margin:8px 12px 6px')}${vezes(9, (i) => linha(w(i + 2, 0.85), 11, 'margin:10px 12px'))}</div>`
       : '';
-    return sk('width:92px;height:24px;border-radius:99px;margin:-4px 0 10px 10px')
-      + item(0) + item(1) + sub + item(2) + item(3) + item(4)
-      + sec() + item(5) + item(6) + sec() + item(7) + item(8)
+    // mesmos grupos do menu real (Meu dia · Eventos · Empresa)
+    return sec() + item(0) + item(1) + item(2)
+      + sec() + item(3) + sub + item(4)
+      + sec() + item(5) + item(6)
       + '<div class="espaco"></div>' + sk('height:56px;margin:4px 0;border-radius:10px') + item(9);
   }
 

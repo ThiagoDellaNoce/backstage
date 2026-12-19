@@ -7,20 +7,32 @@ import { montarFlutuante } from './flutuante.js';
 import { montarMovel, marcarConta } from './movel.js';
 
 // href nulo = tela ainda não construída (aparece como "em breve")
+// Grupos pelo uso (item 8, 19/12/2026): o que pede ação minha · os eventos · a empresa · a administração (só planejamento)
 const MENU = [
+  { sec: 'Meu dia' },
   { id: 'painel', nome: 'Painel', href: 'painel.html' },
-  { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },
   { id: 'tarefas', nome: 'Minhas tarefas', href: 'painel.html#tarefas' },
+  { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html' },                   // agentes
+  { sec: 'Eventos' },
+  { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },                                     // dentro de um evento, recolhível (abas do evento)
   { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
-  { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html' },                   // agentes (branch agentes)
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: 'estoque.html' },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
-  { sec: 'Controle geral', papel: 'planejamento' },   // seção só do planejamento
-  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
+  { sec: 'Administração', papel: 'planejamento' },   // seção só do planejamento (era "Controle geral")
   { id: 'novos-usuarios', nome: 'Novos usuários', href: 'novos-usuarios.html', papel: 'planejamento' },
+  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
   { id: 'bugs', nome: 'Bugs', href: 'bugs.html', papel: 'planejamento' },
 ];
+
+// Itens com filhos são recolhíveis (▾/▸). A escolha fica guardada no navegador.
+const CHAVE_RECOLHIDO = 'backstage-menu-recolhido';
+const lerRecolhidos = () => { try { return JSON.parse(localStorage.getItem(CHAVE_RECOLHIDO) || '{}'); } catch { return {}; } };
+function guardarRecolhido(chave, recolhido) {
+  try { const r = lerRecolhidos(); r[chave] = recolhido; localStorage.setItem(CHAVE_RECOLHIDO, JSON.stringify(r)); } catch { /* sem armazenamento */ }
+}
+const seta = (aberto, chave, rotulo, alvo) =>
+  `<button type="button" class="recolher" data-recolher="${chave}" aria-expanded="${aberto}" aria-controls="${alvo}" title="${aberto ? 'Recolher' : 'Abrir'} ${esc(rotulo)}">${aberto ? '▾' : '▸'}</button>`;
 
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
 export const ABAS_EVENTO = [
@@ -72,21 +84,31 @@ export function montarLayout(usuario, ativo, noEvento) {
   const principal = app.querySelector('main');
   if (principal && !principal.querySelector(':scope > [data-sk]')) principal.removeAttribute('aria-busy');
 
+  // Submenu do evento (recolhível) e, dentro dele, as memórias de cálculo (recolhíveis; abertas na Planilha e nas memórias)
+  const recolhidos = lerRecolhidos();
+  const subAberto = noEvento ? recolhidos.evento !== true : false;
+  const naPlanilha = noEvento && (noEvento.aba === 'planilha' || String(noEvento.aba || '').startsWith('mem:'));
+  const memAberto = naPlanilha;
+  const memorias = noEvento?.memorias || [];
+  const htmlMemorias = () => `<div class="mem-grupo">${seta(memAberto, 'memorias', 'as memórias de cálculo', 'menu-mem')}
+      <button type="button" class="mem-titulo" data-recolher="memorias">Memórias de cálculo <span class="muted">(${memorias.length})</span></button></div>
+    <div class="sub2" id="menu-mem"${memAberto ? '' : ' hidden'}>${memorias.map((m) => (MEMORIAS_PRONTAS.has(m)
+      ? `<a href="memoria.html?id=${noEvento.evento.id}&tipo=${m}"${noEvento.aba === `mem:${m}` ? ' class="on" aria-current="page"' : ''}>${esc(MEMORIAS[m])}</a>`
+      : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>`;
   const sub = noEvento
-    ? `<div class="sub"><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
-      + (a.codigo === 'planilha' && noEvento.memorias?.length
-        ? `<div class="sub2">${noEvento.memorias.map((m) => (MEMORIAS_PRONTAS.has(m)
-          ? `<a href="memoria.html?id=${noEvento.evento.id}&tipo=${m}"${noEvento.aba === `mem:${m}` ? ' class="on" aria-current="page"' : ''}>${esc(MEMORIAS[m])}</a>`
-          : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>` : '')).join('')}${PAGAMENTOS}</div>`
+    ? `<div class="sub" id="menu-evento"${subAberto ? '' : ' hidden'}><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
+      + (a.codigo === 'planilha' && memorias.length ? htmlMemorias() : '')).join('')}${PAGAMENTOS}</div>`
     : '';
 
-  nav.innerHTML = '<div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Recarregar os dados desta tela">↻ Atualizar</button>' + MENU.filter((m) => (!m.papel || m.papel === usuario.papel) && (!m.admin || usuario.admin)).map((m) => {
-    if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
-    if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
-    const on = m.id === ativo && !noEvento;
-    const link = `<a href="${m.href}"${on ? ' class="on" aria-current="page"' : m.id === ativo ? ' class="par"' : ''}>${esc(m.nome)}</a>`;
-    return m.id === ativo ? link + sub : link;
-  }).join('') +
+  nav.innerHTML = '<div class="topo-marca"><div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Atualizar: recarregar os dados desta tela" aria-label="Atualizar">↻</button></div>'
+    + MENU.filter((m) => (!m.papel || m.papel === usuario.papel) && (!m.admin || usuario.admin)).map((m) => {
+      if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
+      if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
+      const on = m.id === ativo && !noEvento;
+      const link = `<a href="${m.href}"${on ? ' class="on" aria-current="page"' : m.id === ativo ? ' class="par"' : ''}>${esc(m.nome)}</a>`;
+      if (m.id === ativo && noEvento) return `<div class="com-filhos">${link}${seta(subAberto, 'evento', 'as abas do evento', 'menu-evento')}</div>${sub}`;
+      return link;
+    }).join('') +
     '<div class="espaco"></div>';
 
   if (window.BackstageTema) nav.appendChild(window.BackstageTema.box());
@@ -98,7 +120,21 @@ export function montarLayout(usuario, ativo, noEvento) {
   s.addEventListener('click', (e) => { e.preventDefault(); sair(); });
   nav.appendChild(s);
 
-  nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = '↻ Atualizando…'; location.reload(); });
+  nav.querySelector('[data-atualizar]').addEventListener('click', (e) => { e.currentTarget.disabled = true; e.currentTarget.classList.add('girando'); location.reload(); });
+  // ▾/▸ dos itens com filhos (evento: guarda a escolha; memórias: só nesta tela)
+  nav.querySelectorAll('[data-recolher]').forEach((b) => b.addEventListener('click', () => {
+    const chave = b.dataset.recolher;
+    const alvo = nav.querySelector(chave === 'evento' ? '#menu-evento' : '#menu-mem');
+    if (!alvo) return;
+    const abrir = alvo.hidden;
+    alvo.hidden = !abrir;
+    nav.querySelectorAll(`button.recolher[data-recolher="${chave}"]`).forEach((s) => {
+      s.textContent = abrir ? '▾' : '▸';
+      s.setAttribute('aria-expanded', String(abrir));
+      s.title = `${abrir ? 'Recolher' : 'Abrir'} ${chave === 'evento' ? 'as abas do evento' : 'as memórias de cálculo'}`;
+    });
+    if (chave === 'evento') guardarRecolhido('evento', !abrir);
+  }));
   if (novo) app.prepend(nav);
   montarMovel(app, nav, usuario, ativo, noEvento);   // celular: barra do topo, gaveta e barra de baixo
   contarTarefas(nav, usuario);

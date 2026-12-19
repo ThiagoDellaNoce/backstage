@@ -42,7 +42,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   21. `supabase/migrations/20261202070000_horarios_evento_lineup.sql` (horário de início/término do evento, duração da passagem de som)
   22. `supabase/migrations/20261202080000_papel_produtor_logistica.sql` (rode sozinha e só depois a 23)
   23. `supabase/migrations/20261202090000_artistico_na_planilha.sql` (custos do artista viram itens da planilha, categoria Artístico)
-  24. `supabase/migrations/20261202100000_pedidos_acesso.sql` (pedidos de acesso: Controle geral → Novos usuários)
+  24. `supabase/migrations/20261202100000_pedidos_acesso.sql` (pedidos de acesso: Administração → Novos usuários)
   25. `supabase/migrations/20261202110000_ultimo_acesso.sql` (último acesso dos usuários)
   26. `supabase/migrations/20261207000000_planilha_alteracoes.sql` (última alteração de cada item da planilha)
   27. `supabase/migrations/20261209000000_anexos_storage.sql` (anexos: cria o bucket privado `anexos` no Storage, até 25 MB por arquivo, e as regras de acesso pelo evento)
@@ -75,7 +75,7 @@ WHERE u.email = 'seu-email@exp.rec.br' AND e.nome = 'EXP Produções';
 ```
 
 Só o primeiro precisa disso. Os próximos (migration 24): a pessoa entra com o Google da EXP, vira um pedido de acesso e o planejamento
-aceita (escolhendo o papel), recusa ou revoga em **Controle geral → Novos usuários**. Sem SQL.
+aceita (escolhendo o papel), recusa ou revoga em **Administração → Novos usuários**. Sem SQL.
 
 ### 5. Cloudflare (Workers)
 - O projeto é um Worker com arquivos estáticos; a configuração está em `wrangler.jsonc` (publica só a pasta `app`).

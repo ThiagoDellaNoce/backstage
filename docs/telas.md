@@ -43,7 +43,10 @@ Arquivo do protótipo: `prototipo/Main.html`
 - **Próximos eventos:** Tabela Evento · Data · Faltam (D-x) · Status · “✎ Editar” · “Entrar no evento →”.
 - **Pontos de atenção:** Selos coloridos: Atrasado, Vence em 5d, Sem NF, Hoje, cada um com o item e o evento.
 - **Pagamentos da semana:** Tabela Vencimento · Evento · Item · Fornecedor · Parcela · Valor · Status.
-- **Menu lateral:** Painel, Eventos, Empresa (Estoque, Cadastros), Projeto (Mapa do banco), Minhas tarefas, seletor de tema e Sair.
+- **Menu lateral** (reorganizado em 19/12/2026): logo com ↻ Atualizar ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) ·
+  **Eventos** (Eventos, Controle de tarefas) · **Empresa** (Estoque, Cadastros) · **Administração** (só planejamento: Novos usuários, Histórico, Bugs) ·
+  seletor de tema e Sair. Itens com filhos são recolhíveis (▾/▸): as abas do evento (a escolha fica guardada) e as Memórias de cálculo
+  (abertas na Planilha e nas memórias).
 
 **Regras:**
 - A lista mostra só os eventos que a pessoa pode ver (equipe) ou todos, para gestor/planejamento.
@@ -196,7 +199,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
 - **Filtros:** Categorias (Todas, Estrutura geral, Estrutura eventual, Estrutura bar, Técnica, Cenografia, Maquinário/Serviços, Staff, Extras) e status de contrato.
 - **Tabela:** Agrupada por categoria com subtotal: Item · Descritivo · Fornecedor · Qtd · Freq. · Und · V. unit. · V. total · Contrato · Produção · Pagamento · Resp. Itens com memória têm ▸ para abrir o detalhe. Termina com o TOTAL DO EVENTO.
 - **Detalhe aberto:** Ao abrir um item com memória (ex.: Tendas), mostra as linhas da memória e o total, com “Editar memória”.
-- **Submenu lateral:** Lista as 10 memórias de cálculo ligadas ao evento.
+- **Submenu lateral:** “Memórias de cálculo (N)”, recolhível, com as memórias ligadas ao evento (aberto na Planilha e nas memórias).
 
 **Regras:**
 - Item com memória: quantidade e valor vêm da memória e não se editam na planilha.
@@ -953,7 +956,7 @@ Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão r
 
 **Objetivo:** Ver quem criou, editou ou apagou o quê no sistema, e quanto cada pessoa usa.
 
-**Como chegar:** Menu lateral → Controle geral → Histórico (o item só aparece para o papel planejamento).
+**Como chegar:** Menu lateral → Administração → Histórico (o item só aparece para o papel planejamento).
 
 **Blocos:**
 - **Filtros:** Período (Hoje, 7, 30 — padrão —, 90 dias, Tudo; fica no endereço `?dias=`), Usuário, Ação (Criou, Editou, Apagou),
@@ -975,7 +978,7 @@ Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão r
 
 ---
 ## 28. Novos usuários (só planejamento)
-Arquivo: `app/novos-usuarios.html` (02/12/2026, migration 24). Menu **Controle geral** (só planejamento) → Novos usuários, com selo de pedidos pendentes.
+Arquivo: `app/novos-usuarios.html` (02/12/2026, migration 24). Menu **Administração** (só planejamento) → Novos usuários, com selo de pedidos pendentes.
 
 **Como funciona:** quem entra com o Google da EXP e não está em `usuarios` vira um pedido (`acesso_pedidos`, pela função `fn_pedir_acesso`) e vê
 "Pedido de acesso enviado". Novo login só atualiza o pedido (último login, nº de tentativas).
@@ -994,7 +997,7 @@ Tudo passa pelas funções `fn_aceitar_acesso`, `fn_recusar_acesso`, `fn_revogar
 **Quem pode:** Só planejamento (o banco também só entrega o histórico a ele, e só da própria empresa).
 
 ## 29. Bugs (só planejamento)
-Arquivo: `app/bugs.html` (19/12/2026, migration 33). Menu **Controle geral** (só planejamento) → Bugs, com selo de bugs abertos.
+Arquivo: `app/bugs.html` (19/12/2026, migration 33). Menu **Administração** (só planejamento) → Bugs, com selo de bugs abertos.
 
 **Objetivo:** Ver os erros que aconteceram no sistema (no app e no servidor), sem precisar de alguém avisar, e marcar o que já foi resolvido.
 

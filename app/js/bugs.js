@@ -1,4 +1,4 @@
-// Controle geral → Bugs: erros que aconteceram no sistema, agrupados (migration 33).
+// Administração → Bugs: erros que aconteceram no sistema, agrupados (migration 33).
 // Vêm do app (js/captura-bugs.js) e do servidor (agente "Vigia de bugs", que lê os logs do Supabase e avisa o Della no Claude).
 // Só o planejamento vê. Resolver / Ignorar / Reabrir passam por fn_bug_status().
 import { supabase } from './supabase.js';

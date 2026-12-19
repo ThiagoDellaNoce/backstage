@@ -1,4 +1,4 @@
-// Controle geral → Novos usuários: pedidos de acesso (login do Google da EXP sem cadastro) e usuários com acesso.
+// Administração → Novos usuários: pedidos de acesso (login do Google da EXP sem cadastro) e usuários com acesso.
 // Só o planejamento vê; aceitar, recusar e revogar passam pelas funções do banco (migration 24).
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';

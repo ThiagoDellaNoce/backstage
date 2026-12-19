@@ -56,7 +56,7 @@ export async function exigirLogin() {
   return r.usuario;
 }
 
-/** Último acesso (Controle geral → Novos usuários): no máximo a cada 30 min por navegador, sem travar a tela. */
+/** Último acesso (Administração → Novos usuários): no máximo a cada 30 min por navegador, sem travar a tela. */
 function registrarAcesso(id) {
   const k = 'backstage-acesso-' + id;
   try { if (Date.now() - Number(localStorage.getItem(k) || 0) < 30 * 60 * 1000) return; localStorage.setItem(k, String(Date.now())); } catch { /* sem localStorage */ }
