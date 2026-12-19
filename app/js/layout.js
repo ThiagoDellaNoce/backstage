@@ -19,6 +19,7 @@ const MENU = [
   { sec: 'Controle geral', papel: 'planejamento' },   // seção só do planejamento
   { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
   { id: 'novos-usuarios', nome: 'Novos usuários', href: 'novos-usuarios.html', papel: 'planejamento' },
+  { id: 'bugs', nome: 'Bugs', href: 'bugs.html', papel: 'planejamento' },
 ];
 
 // Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
@@ -102,7 +103,7 @@ export function montarLayout(usuario, ativo, noEvento) {
   montarMovel(app, nav, usuario, ativo, noEvento);   // celular: barra do topo, gaveta e barra de baixo
   contarTarefas(nav, usuario);
   contarSugestoes(nav);
-  if (usuario.papel === 'planejamento') contarPedidos(nav);
+  if (usuario.papel === 'planejamento') { contarPedidos(nav); contarBugs(nav); }
   montarFlutuante(usuario, noEvento?.evento);   // botão + flutuante (Criar tarefa)
   return app.querySelector('main');
 }
@@ -113,6 +114,14 @@ async function contarPedidos(nav) {
     const { count, error } = await supabase.from('acesso_pedidos').select('id', { count: 'exact', head: true }).eq('status', 'pendente');
     if (!error) marcarConta('novos-usuarios.html', count, `${count} pedido(s) de acesso`);
   } catch { /* sem pedidos ainda */ }
+}
+
+/** Bugs abertos, no item "Bugs" (sem a migration 33, não mostra nada). */
+async function contarBugs(nav) {
+  try {
+    const { count, error } = await supabase.from('bugs').select('id', { count: 'exact', head: true }).eq('status', 'aberto');
+    if (!error) marcarConta('bugs.html', count, `${count} bug(s) aberto(s)`);
+  } catch { /* sem bugs ainda */ }
 }
 
 /** Sugestões dos agentes esperando aprovação (sem a migration 28, não mostra nada). */

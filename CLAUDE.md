@@ -50,6 +50,13 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   `20261211030000_tarefa_frete.sql` = o resto). Tipo `frete` em `tipo_tarefa`: uma tarefa por evento, "Crie a lista de frete" (D-15) que vira
   "Faça o frete · 3 de 9 itens saíram" (D-1) e conclui sozinha quando todos os itens do estoque da lista saem. Responsável: produtor geral da
   equipe; sem ele, Planejamento. Detalhes em `docs/tarefas.md`; design em `docs/superpowers/specs/2026-12-11-tarefa-frete-design.md`.
+- **Vigias no Claude (19/12/2026)**: duas tarefas agendadas no Claude (de hora em hora, aviso por notificação no app do Claude do Della).
+  **Vigia de logins**: migration 32 (`20261219000000_login_eventos.sql`, gatilho em `auth.sessions` → `login_eventos`; nunca impede o login).
+  **Vigia de bugs**: migration 33 (`20261219010000_bugs.sql`, tabela `bugs` agrupada por assinatura, `fn_registrar_bug`, `fn_bug_status`);
+  `js/captura-bugs.js` (ligado em `supabase.js`: erros de JS, promessas rejeitadas, `console.error` e respostas 4xx/5xx do Supabase, menos
+  regras do banco P0001/23505, 401 e auth) e tela **Controle geral → Bugs** (`bugs.html`, só planejamento: abertos/resolvidos/ignorados,
+  Resolvido/Ignorar/Reabrir com nota; resolvido que volta = "Reapareceu"). O agente lê os logs do Supabase da hora anterior (banco, funções, login),
+  registra os do servidor e avisa os bugs novos (`avisado_em`). Ambas as migrations aplicadas pelo conector.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -110,7 +117,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   mote "Do check ao evento."; ícone = check de fita. No app a logo vem de `--logo` (tokens.css, uma por tema, arquivos em `app/img/marca/`),
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
-- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
+- Menu lateral: Painel, Eventos · seção Empresa (Estoque, Cadastros — aba Catálogo de itens com último valor orçado —) · seção **Controle geral** (só planejamento: Histórico e **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 — e **Bugs**, migration 33) · Minhas tarefas · Controle de tarefas (gestão/planejamento: todas as tarefas + Desempenho) · Tema · Sair. Dentro do evento, submenu com as abas; a Planilha tem submenu com as 10 memórias.
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, **Lista de frete** (módulo `frete`), Pagamentos (desabilitada, última).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
