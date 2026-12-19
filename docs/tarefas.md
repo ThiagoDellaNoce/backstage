@@ -49,6 +49,17 @@ Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fase
   Teste: `supabase/tests/frete-tarefas.sql` (28 casos).
 - Telas: coluna **Frete** no quadro da aba Tarefas (depois de Pagamento) e nos filtros do Controle de tarefas.
 
+## Tarefa da atividade avulsa do cronograma (19/12/2026, migration 38)
+
+- No cronograma, “+ Atividade” pede o **responsável** (só gente da equipe do evento) e cria uma **tarefa manual** com prazo **hoje + 2 dias**,
+  título = nome da atividade, descrição “Atividade avulsa do cronograma · setor X”. Coluna `tarefas.cronograma_linha_id`.
+- Atividades que já existem (e as que vierem da importação de planilha) ganham o botão **+ Criar tarefa** — nada nasce sozinho.
+- Ligação: concluir a tarefa mostra ✓ na atividade; renomear a atividade muda o título da tarefa aberta; apagar a atividade cancela a tarefa
+  aberta (“A atividade saiu do cronograma.”); o responsável pode ser trocado pelo cronograma (Editar atividade) por quem edita o cronograma.
+- Nunca duas tarefas abertas para a mesma atividade; depois de concluída, dá para criar outra.
+- Banco: `fn_atividade_tarefa(linha, responsável)`, `fn_atividade_responsavel(linha, responsável)` e gatilho `trg_atividade_sync`
+  em `cronograma_linhas`. Teste: `supabase/tests/atividade-tarefa.sql`.
+
 ## Decisões (02/12/2026)
 
 1. Aprovação aberta a qualquer um com papel **gestor ou planejamento** (não só o criador do evento).

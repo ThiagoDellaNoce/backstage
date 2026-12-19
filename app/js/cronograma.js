@@ -14,15 +14,19 @@ async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome, data_evento, data_fim').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
-  const [mod, set, lin, pla, cat, mar] = await Promise.all([
+  const [mod, set, lin, pla, cat, mar, tar, eqp, usu] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('setores').select('id, nome, ordem').eq('evento_id', id),
     supabase.from('cronograma_linhas').select('id, setor_id, planilha_item_id, memoria_tipo, memoria_id, linha_pai_id, titulo, ordem, cronograma_marcacoes(dia_relativo, periodo, fase)').eq('evento_id', id),
     supabase.from('v_planilha').select('id, item_nome, tipo_memoria, categoria_id, categoria_nome, categoria_ordem, quantidade_final, unidade, fornecedor_nome').eq('evento_id', id),
     supabase.from('categorias').select('id, entra_no_cronograma'),
     supabase.from('v_cronograma_marcos').select('tipo, titulo, dia_relativo, horario').eq('evento_id', id),
+    acoes.tarefasAtividades(true),
+    supabase.from('evento_equipe').select('usuario_id').eq('evento_id', id),
+    supabase.from('usuarios').select('id, nome').eq('ativo', true),
   ]);
-  for (const r of [mod, set, lin, pla, cat, mar]) if (r.error) throw r.error;
+  for (const r of [mod, set, lin, pla, cat, mar, eqp, usu]) if (r.error) throw r.error;
+  const nomes = Object.fromEntries(usu.data.map((u) => [u.id, u.nome]));
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   const estrutura = new Set(cat.data.filter((c) => c.entra_no_cronograma).map((c) => c.id));
   return {
@@ -33,6 +37,10 @@ async function carregar() {
     planilha: pla.data.sort((a, b) => a.categoria_ordem - b.categoria_ordem || a.item_nome.localeCompare(b.item_nome)),
     podeEstrutura: (i) => estrutura.has(i.categoria_id),
     marcos: ativos.includes('documentacao') ? mar.data : mar.data.filter((m) => m.tipo !== 'documento'),
+    // atividade avulsa → tarefa (migration 38): responsável só da equipe
+    tarefas: tar,
+    equipe: eqp.data.map((e) => ({ id: e.usuario_id, nome: nomes[e.usuario_id] || '—' })).sort((a, b) => a.nome.localeCompare(b.nome)),
+    usuarios: usu.data,
   };
 }
 
@@ -74,6 +82,26 @@ const acoes = {
   },
   async apagarLinha(linhaId) {
     const r = await supabase.from('cronograma_linhas').delete().eq('id', linhaId).eq('evento_id', id);
+    if (r.error) throw r.error;
+  },
+  // ---- atividade avulsa → tarefa (migration 38) ----
+  async tarefasAtividades() {
+    const r = await supabase.from('tarefas').select('id, cronograma_linha_id, status, responsavel_id, prazo, concluida_em')
+      .eq('evento_id', id).not('cronograma_linha_id', 'is', null).neq('status', 'cancelada').order('id');
+    if (r.error) throw r.error;
+    return r.data || [];
+  },
+  async criarTarefa(linhaId, responsavel) {
+    const r = await supabase.rpc('fn_atividade_tarefa', { p_linha: linhaId, p_responsavel: responsavel });
+    if (r.error) throw r.error;
+    return r.data;
+  },
+  async trocarResponsavel(linhaId, responsavel) {
+    const r = await supabase.rpc('fn_atividade_responsavel', { p_linha: linhaId, p_responsavel: responsavel });
+    if (r.error) throw r.error;
+  },
+  async renomearLinha(linhaId, titulo) {
+    const r = await supabase.from('cronograma_linhas').update({ titulo }).eq('id', linhaId).eq('evento_id', id);
     if (r.error) throw r.error;
   },
   async linhasMemoria(tipo, itemId) {

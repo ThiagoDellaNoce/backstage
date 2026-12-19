@@ -718,7 +718,11 @@ Arquivo do protótipo: `prototipo/Cronograma.html`
 - Setores: “+ Setor”, ↑ ↓ para ordenar, ✎ renomear, “+” estrutura no setor, × apagar (linhas do setor saem do cronograma; nas memórias ficam sem setor).
   No lugar da alça de arrastar do protótipo, setas.
 - “+ Estrutura”: escolhe item da planilha (só categorias de estrutura; Staff nem aparece e o banco recusa) e o setor.
-- “+ Atividade”: linha avulsa (itálico) com título e setor.
+- “+ Atividade”: linha avulsa (itálico) com título, setor e **responsável** (19/12/2026, migration 38). Vira uma **tarefa manual** com prazo
+  de 2 dias para o responsável (só quem está na equipe do evento). Embaixo do nome: “☐ Fulano · até 21/12” (vermelho se atrasada) ou
+  “✓ feita · Fulano”; clicar abre o painel da tarefa. Clicar no nome da atividade abre **Editar atividade** (renomear e trocar o responsável
+  da tarefa aberta). Atividades sem tarefa (as antigas e as da importação) mostram “+ Criar tarefa”.
+  Concluir a tarefa marca a atividade com ✓; renomear a atividade muda o título da tarefa aberta; apagar a atividade cancela a tarefa aberta.
 - ▸ abre as linhas da memória de cálculo daquele item (as do setor ou sem setor); marcar uma delas cria a linha filha com os próprios dias.
 - Filtro por setor, Expandir/Recolher tudo, Imprimir (versão sem menu e botões).
 - × na linha tira do cronograma (o item continua na planilha).

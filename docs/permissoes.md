@@ -38,6 +38,7 @@ Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = 
 | Anexar arquivos e fotos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `anexos` |
 | **Cronograma, documentação e artístico** | | | | | | | | |
 | Montar o cronograma (linhas e marcações) | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `cronograma_linhas · cronograma_marcacoes` |
+| Atividade avulsa → tarefa: criar, trocar o responsável (só gente da equipe) | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `fn_atividade_tarefa · fn_atividade_responsavel` |
 | Controlar documentos do evento | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `documentos` |
 | Atrações, custos, hospedagem, roomlist e transporte | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `atracoes · atracao_custos · hospedagens · roomlist · transportes` |
 | **Cadastros da empresa** | | | | | | | | |

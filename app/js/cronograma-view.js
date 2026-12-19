@@ -1,5 +1,5 @@
 // Cronograma: setores × dias (D-x) × períodos (manhã, tarde, noite) com as fases M/O/D. Sem acesso ao banco.
-import { esc, hoje, diasEntre, somarDias, dx, numBr } from './util.js';
+import { esc, hoje, diasEntre, somarDias, dx, numBr, dataCurta } from './util.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
 import { MEMORIAS_CONFIG } from './memoria-config.js';
@@ -35,7 +35,9 @@ const periodoDe = (iso) => { const h = new Date(iso).getHours(); return h < 12 ?
 /**
  * @param dados { evento, abas, setores, linhas (com marcacoes), planilha (itens), marcos, podeEstrutura(item) }
  * @param acoes { marcar(lista), novoSetor(nome), renomearSetor(id, nome), apagarSetor(id), ordenarSetores(ids),
- *                novaLinha(campos), apagarLinha(id), linhasMemoria(tipo, itemId) }
+ *                novaLinha(campos), apagarLinha(id), linhasMemoria(tipo, itemId),
+ *                tarefasAtividades(), criarTarefa(linhaId, resp), trocarResponsavel(linhaId, resp), renomearLinha(linhaId, titulo) }
+ * Atividade avulsa → tarefa (migration 38): dados.tarefas [{id, cronograma_linha_id, status, responsavel_id, prazo}], dados.equipe [{id, nome}]
  */
 export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
   const { evento } = dados;
@@ -47,6 +49,13 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
   const abertos = new Set();
   const memCache = new Map(); // itemId → linhas da memória
   const filtro = { setor: '' };
+  let tarefas = dados.tarefas || [];
+  const nomeDe = (uid) => dados.usuarios?.find((u) => u.id === uid)?.nome || dados.equipe?.find((u) => u.id === uid)?.nome || '—';
+  // a tarefa que aparece na atividade: a aberta; senão a última concluída
+  const tarefaDa = (linhaId) => {
+    const ts = tarefas.filter((t) => t.cronograma_linha_id === linhaId);
+    return ts.find((t) => t.status === 'aberta') || ts.filter((t) => t.status === 'concluida').pop() || null;
+  };
 
   // Dias mostrados: padrão D-7 … fim do evento + 2, estendendo para caber marcações e marcos
   const duracao = evento.data_fim ? Math.max(0, diasEntre(evento.data_evento, evento.data_fim)) : 0;
@@ -128,14 +137,27 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
     return p.join(' · ');
   }
 
+  /** Situação da tarefa da atividade avulsa (embaixo do nome). */
+  function htmlTarefa(l, t) {
+    if (!t) return `atividade avulsa · <button type="button" class="btn-link sem-print" data-criar-tarefa="${l.id}">+ Criar tarefa</button>`;
+    if (t.status === 'concluida') return `<button type="button" class="btn-link tar-ativ ok" data-tarefa="${t.id}" title="Abrir a tarefa">✓ feita · ${esc(nomeDe(t.responsavel_id))}</button>`;
+    const atrasada = t.prazo < h;
+    return `<button type="button" class="btn-link tar-ativ${atrasada ? ' atrasada' : ''}" data-tarefa="${t.id}" title="Abrir a tarefa">☐ ${esc(nomeDe(t.responsavel_id))} · até ${dataCurta(t.prazo)}${atrasada ? ' (atrasada)' : ''}</button>`;
+  }
+
   function linhaHtml(l, setor) {
     const it = l.planilha_item_id ? itemPorId[l.planilha_item_id] : null;
     const temMem = it && it.tipo_memoria !== 'nenhuma' && MEMORIAS_CONFIG[it.tipo_memoria];
     const aberto = abertos.has(l.id);
     const nome = it ? `<a href="memoria.html?id=${evento.id}&tipo=${it.tipo_memoria}&item=${it.id}"${temMem ? '' : ' data-sem-mem'}>${esc(it.item_nome)}</a>` : esc(l.titulo || '');
-    let html = `<tr class="it${it ? '' : ' act'}" data-linha="${l.id}">
+    const t = it ? null : tarefaDa(l.id);
+    const feita = t?.status === 'concluida';
+    const titulo = it ? `<b>${it && !temMem ? esc(it.item_nome) : nome}</b>`
+      : `<b><button type="button" class="btn-link ativ-nome" data-editar-ativ="${l.id}" title="Editar a atividade">${feita ? '✓ ' : ''}${nome}</button></b>`;
+    const sub = it ? `<span>${esc(resumoItem(it))}</span>` : `<span>${htmlTarefa(l, t)}</span>`;
+    let html = `<tr class="it${it ? '' : ' act'}${feita ? ' feita' : ''}" data-linha="${l.id}">
       <td class="n"><div class="nn">${temMem ? `<button type="button" class="ar" data-abrir="${l.id}" aria-expanded="${aberto}" title="Linhas da memória">${aberto ? '▾' : '▸'}</button>` : '<span class="ar"></span>'}
-        <div><b>${it && !temMem ? esc(it.item_nome) : nome}</b><span>${it ? esc(resumoItem(it)) : 'atividade avulsa'}</span></div>
+        <div>${titulo}${sub}</div>
         <button type="button" class="x-linha sem-print" data-apagar="${l.id}" title="Tirar do cronograma" aria-label="Tirar do cronograma">×</button></div></td>
       ${celulas(l.id)}</tr>`;
     if (aberto && temMem) {
@@ -236,8 +258,8 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
   });
 
   // ---------- Botões ----------
-  async function escolherSetor(titulo, montarExtra) {
-    return abrirJanela({ titulo, rodape: '<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>Adicionar</button>' },
+  async function escolherSetor(titulo, montarExtra, rotulo = 'Adicionar') {
+    return abrirJanela({ titulo, rodape: `<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${rotulo}</button>` },
       (corpo, fechar, d) => {
         corpo.innerHTML = montarExtra();
         d.querySelector('[data-nao]').addEventListener('click', () => fechar(null));
@@ -249,6 +271,9 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
         setTimeout(() => corpo.querySelector('[name]')?.focus());
       });
   }
+  const selResp = (sel, dica = 'Só quem está na equipe do evento. Vira uma tarefa com prazo de 2 dias.') => `<div class="campo"><label for="j-resp">Responsável</label><select id="j-resp" name="responsavel">
+      <option value="">Escolha…</option>${(dados.equipe || []).map((u) => `<option value="${u.id}"${u.id === sel ? ' selected' : ''}>${esc(u.nome)}</option>`).join('')}</select>
+      <span class="dica">${dica}</span></div>`;
   const selSetor = (sel) => `<div class="campo"><label for="j-setor">Setor</label><select id="j-setor" name="setor">${setores.map((s) =>
     `<option value="${s.id}"${String(s.id) === String(sel ?? '') ? ' selected' : ''}>${esc(s.nome)}</option>`).join('')}</select></div>`;
 
@@ -276,14 +301,21 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
   main.querySelector('#add-ativ').addEventListener('click', async () => {
     if (!setores.length) { mostrar('Crie um setor primeiro (“+ Setor”).', 'erro'); return; }
     const v = await escolherSetor('Nova atividade avulsa', () => `
-      <div class="campo"><label for="j-tit">Atividade</label><input id="j-tit" name="titulo" placeholder="Ex.: Vistoria AVCB, Entrega de rádios"></div>
-      ${selSetor(filtro.setor || setores[0]?.id)}<div class="msg msg-erro" hidden>Preencha os dois campos.</div>`);
+      <div class="campo"><label for="j-tit">Atividade</label><input id="j-tit" name="titulo" placeholder="Ex.: Limpeza pré do espaço, Criação de material gráfico"></div>
+      ${selSetor(filtro.setor || setores[0]?.id)}${selResp()}
+      <div class="msg msg-erro" hidden>Preencha os três campos.</div>`);
     if (!v) return;
+    let nova;
     try {
-      const nova = await acoes.novaLinha({ setor_id: Number(v.setor), titulo: v.titulo, ordem: 999 });
+      nova = await acoes.novaLinha({ setor_id: Number(v.setor), titulo: v.titulo, ordem: 999 });
       linhas.push({ ...nova, cronograma_marcacoes: [] });
-      desenhar(); aviso.hidden = true;
-    } catch (e) { erro(e, 'Não foi possível criar a atividade.'); }
+    } catch (e) { erro(e, 'Não foi possível criar a atividade.'); return; }
+    try {
+      await acoes.criarTarefa(nova.id, v.responsavel);
+      tarefas = await acoes.tarefasAtividades();
+      mostrar(`Atividade criada. Tarefa para ${nomeDe(v.responsavel)}, prazo em 2 dias.`, 'ok');
+    } catch (e) { erro(e, 'A atividade foi criada, mas a tarefa não. Use “+ Criar tarefa” na linha.'); }
+    desenhar();
   });
   main.querySelector('#add-setor').addEventListener('click', async () => {
     const nome = prompt('Nome do novo setor (ex.: Portaria, Palco, VIP):')?.trim();
@@ -301,6 +333,37 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
     desenhar();
     if (!fechar) await Promise.all(comMem.map((l) => carregarMem(l)));
   });
+
+  // ---------- Atividade avulsa → tarefa ----------
+  async function recarregarTarefas() {
+    try { tarefas = await acoes.tarefasAtividades(); desenhar(); } catch (e) { erro(e, 'Não foi possível atualizar as tarefas.'); }
+  }
+  async function criarTarefaDaLinha(linhaId) {
+    const l = linhas.find((x) => x.id === linhaId);
+    const v = await escolherSetor(`Criar tarefa · ${l?.titulo || 'atividade'}`, () => `${selResp()}<div class="msg msg-erro" hidden>Escolha o responsável.</div>`, 'Criar tarefa');
+    if (!v) return;
+    try {
+      await acoes.criarTarefa(linhaId, v.responsavel);
+      mostrar(`Tarefa criada para ${nomeDe(v.responsavel)}, prazo em 2 dias.`, 'ok');
+      await recarregarTarefas();
+    } catch (e) { erro(e, 'Não foi possível criar a tarefa.'); }
+  }
+  async function editarAtividade(linhaId) {
+    const l = linhas.find((x) => x.id === linhaId);
+    const t = tarefaDa(linhaId);
+    const aberta = t?.status === 'aberta';
+    const v = await escolherSetor('Editar atividade', () => `
+      <div class="campo"><label for="j-tit">Atividade</label><input id="j-tit" name="titulo" value="${esc(l.titulo || '')}"></div>
+      ${aberta ? selResp(t.responsavel_id, `Responsável da tarefa aberta (prazo ${dataCurta(t.prazo)}). Mudar o nome também muda o título da tarefa.`) : `<div class="muted">${t ? 'A tarefa desta atividade já foi concluída.' : 'Esta atividade ainda não tem tarefa (use “+ Criar tarefa”).'}</div>`}
+      <div class="msg msg-erro" hidden>Preencha os campos.</div>`, 'Salvar');
+    if (!v) return;
+    try {
+      if (v.titulo !== (l.titulo || '')) { await acoes.renomearLinha(linhaId, v.titulo); l.titulo = v.titulo; }
+      if (aberta && v.responsavel !== t.responsavel_id) await acoes.trocarResponsavel(linhaId, v.responsavel);
+      aviso.hidden = true;
+      await recarregarTarefas();
+    } catch (e) { erro(e, 'Não foi possível salvar a atividade.'); }
+  }
 
   async function carregarMem(l) {
     const it = itemPorId[l.planilha_item_id];
@@ -323,12 +386,23 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
       return;
     }
     if (ds.addEstr) { adicionarEstrutura(Number(ds.addEstr)); return; }
+    if (ds.tarefa) {
+      const { abrirTarefa } = await import('./tarefas-comum.js');
+      abrirTarefa(Number(ds.tarefa), usuario, { usuarios: dados.usuarios, aoMudar: recarregarTarefas });
+      return;
+    }
+    if (ds.criarTarefa) { criarTarefaDaLinha(Number(ds.criarTarefa)); return; }
+    if (ds.editarAtiv) { editarAtividade(Number(ds.editarAtiv)); return; }
     try {
       if (ds.apagar) {
         const id = Number(ds.apagar);
-        if (!confirm('Tirar esta linha do cronograma? As marcações dela são apagadas (o item continua na planilha).')) return;
+        const ativ = linhas.find((l) => l.id === id && !l.planilha_item_id);
+        const comTarefa = ativ && tarefaDa(id)?.status === 'aberta';
+        if (!confirm(ativ ? `Apagar a atividade “${ativ.titulo || ''}” do cronograma? As marcações dela são apagadas${comTarefa ? ' e a tarefa aberta é cancelada' : ''}.`
+          : 'Tirar esta linha do cronograma? As marcações dela são apagadas (o item continua na planilha).')) return;
         await acoes.apagarLinha(id);
         linhas = linhas.filter((l) => l.id !== id && l.linha_pai_id !== id);
+        tarefas = tarefas.filter((t) => t.cronograma_linha_id !== id);
       } else if (ds.subir || ds.descer) {
         const i = setores.findIndex((s) => s.id === Number(ds.subir || ds.descer));
         const j = ds.subir ? i - 1 : i + 1;

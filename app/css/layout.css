@@ -1165,3 +1165,13 @@ tr.frete-add .frete-qtd input { width: 64px; }
   .tab-pend select { min-width: 0; width: 100%; }
 }
 .h2-imp { margin: 22px 0 6px; }
+
+/* ---------- Cronograma: atividade avulsa com tarefa (migration 38) ---------- */
+table.crono .ativ-nome { color: var(--text); font: inherit; font-style: italic; text-align: left; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.crono .ativ-nome:hover { color: var(--link); }
+table.crono tr.feita .ativ-nome { color: var(--ok); }
+table.crono .tar-ativ { font-size: 11.5px; color: var(--muted-2); text-align: left; }
+table.crono .tar-ativ.atrasada { color: var(--danger); }
+table.crono .tar-ativ.ok { color: var(--ok); }
+table.crono .nn span .btn-link { font-size: 11.5px; }
+@media print { table.crono .tar-ativ { color: #000; } }

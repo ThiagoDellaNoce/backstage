@@ -63,6 +63,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   e setores. Leitor de .xlsx próprio (`js/xlsx-ler.js`), leitura das abas `js/importar-ler.js`, regras `js/importar-plano.js` (testados em
   `tests/js/importar.test.mjs` com `tests/fixtures/importar-exemplo.xlsx`). Banco: migrations 36 (`fn_importar_planilha`, uma transação;
   `backstage.sem_tarefas` faz `fn_planilha_tarefas` pular as tarefas) e 37 (preço nos banheiros). Regras em `docs/telas.md` §30.
+- **Atividade avulsa vira tarefa (19/12/2026, item 7)**: no Cronograma, “+ Atividade” pede o responsável (só equipe) e cria tarefa manual
+  com prazo de 2 dias (migration 38: `tarefas.cronograma_linha_id`, `fn_atividade_tarefa`, `fn_atividade_responsavel`, gatilho
+  `trg_atividade_sync`). ✓ na atividade quando a tarefa é concluída; renomear muda o título; apagar cancela; atividades antigas têm “+ Criar tarefa”.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -134,7 +137,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
 - Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; Anexar abre os arquivos do documento, “📎 N” no cartão).
 - Artístico: `artistico.html?id=&at=` (02/12/2026: atrações, custos do artista = itens da planilha com Necessário/Não necessário, hospedagem com hotel do cadastro — hotel novo só gestor/planejamento —, roomlist estilo Excel com importar/exportar CSV, transporte por trecho; sem status de pagamento). Botões **Atrações | Lineup**: a Lineup (`js/lineup.js`) é a grade de horários do print do Della — Shows (início → término do evento) e Passagens de som (até 10 h antes), faixas de 5/10/15/30 min, clica e arrasta para criar, arrasta o bloco para mover, puxa a borda para mudar a duração, clique edita; intervalo entre shows = Troca de palco; linha FIM; horário encavalado fica vermelho; Copiar p/ Excel e Imprimir.
-- Cronograma: `cronograma.html?id=` (clique/arraste M→O→D, marcos, setores ↑↓, + Estrutura/+ Atividade, ▸ linhas da memória, imprimir).
+- Cronograma: `cronograma.html?id=` (clique/arraste M→O→D, marcos, setores ↑↓, + Estrutura/+ Atividade com responsável e tarefa de 2 dias, ▸ linhas da memória, imprimir).
 - Planilha: coluna **Alterado** (última alteração do item, inclusive na memória) e **Última atualização** geral sob o nome do evento (migration 26, `planilha_alteracoes`); o Detalhe do item também mostra a última alteração. Campo de filtro por nome (nome, descritivo, fornecedor). Caixinhas para selecionar linhas, com a soma no fim da barra de abas. Linha da categoria recolhe/expande os itens (abre tudo expandido). **⧉ Duplicar** cria outra linha do mesmo item (parcelas); o banco não limita repetição.
 - Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` — **as 10 prontas**. Cada configuração diz as colunas
   (item/lista/texto/num/int/din/setor/fornecedor/calc…), a coluna que cria a linha (`chave`), regras automáticas e indicadores. Setor = lista do evento.
