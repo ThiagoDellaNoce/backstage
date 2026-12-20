@@ -216,7 +216,7 @@ BEGIN
   END IF;
 
   IF p_acao = 'concluir' THEN
-    v_sit := CASE t.tipo WHEN 'negociar' THEN 'orcado' WHEN 'aprovar' THEN 'aprovado' WHEN 'contratar' THEN 'contratado' END;
+    v_sit := CASE t.tipo WHEN 'negociar' THEN 'orcado' WHEN 'aprovar' THEN 'aprovado' WHEN 'contratar' THEN 'contratado' WHEN 'pagamento' THEN 'pagamento_solicitado' END;
   ELSIF p_acao = 'devolver' AND t.tipo = 'aprovar' THEN
     IF length(btrim(coalesce(p_motivo, ''))) = 0 THEN
       RAISE EXCEPTION 'Diga o motivo para devolver.' USING ERRCODE = '22023';
