@@ -121,7 +121,10 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
   Lista de frete · Relatório (beta) (só gestão/planejamento) · Pagamentos (em breve). As que dependem do checklist só aparecem ligadas.
   O submenu lateral repete as abas e recolhe (▾/▸).
 - **Indicadores:** **Valor estimado** = soma de todos os itens (estimados + orçados + fechados), sem os cancelados ·
-  **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · Documentos aprovados (2 / 4).
+  **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · **Contratação dos itens** (20/12/2026): rosca com o miolo “N de M”,
+  Contratados (Contratado, Pagamento solicitado e Concluído) × A contratar (o resto), sem os cancelados; clica e vai para a Planilha ·
+  Documentos aprovados (2 / 4) num cartão estreito, que abre a Documentação.
+- **Status:** mudar para **Encerrado** conclui todas as tarefas em aberto do evento (migration 40) e o aviso diz quantas.
 - **Dados do evento:** Local, Cidade, Data (início a fim), Público estimado, Produtor (cliente / contratante) e Contratos (exigidos ou não).
 - **Dimensionamento pelo público:** Baias de entrada (1 a cada 250 pessoas), Banheiros (1/80), Seguranças (1/100) e Metragem de bar (1 m/100). Exemplo com 3.000 pessoas: 12 baias, 38 banheiros, 30 seguranças, 30 m de bar.
 - **Equipe:** “+ Adicionar” e tabela Nome · Função no evento.

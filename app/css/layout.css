@@ -295,6 +295,20 @@ td[data-total] .est { margin-left: 4px; color: var(--muted-2); cursor: help; fon
 .kpi-sit:hover { color: var(--text); border-color: var(--border-strong); }
 .kpi-sit.sit-estimado { border-top-color: var(--warn); } .kpi-sit.sit-orcado { border-top-color: var(--link); } .kpi-sit.sit-aprovado { border-top-color: var(--ok); }
 .kpi-sit span.muted:last-child { display: block; margin-top: 4px; font-size: 12px; }
+/* Visão geral: 3 valores, rosca de contratação e documentos (card estreito) */
+.kpis-evento { grid-template-columns: repeat(3, minmax(170px, 1fr)) minmax(250px, 1.25fr) minmax(110px, .55fr); }
+@media (max-width: 1280px) { .kpis-evento { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.kpi-rosca { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); padding-top: 10px; padding-bottom: 10px; }
+.kpi-rosca:hover { color: var(--text); }
+.kpi-rosca .rosca { flex: none; }
+.rosca .rosca-n { fill: var(--text); font-size: 22px; font-weight: 700; }
+.rosca .rosca-de { fill: var(--muted); font-size: 11px; }
+.rosca-leg { display: flex; flex-direction: column; gap: 4px; font-size: 13px; min-width: 0; }
+.kpi .rosca-leg b { display: inline; font-size: inherit; margin: 0; }
+.rosca-leg .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.kpi-mini { text-decoration: none; color: var(--text); font-size: 12px; }
+.kpi-mini:hover { color: var(--text); }
+.kpi-mini b { font-size: 18px; }
 .falta-qtd { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 13px; cursor: help; }
 .falta-qtd .cel { border-color: rgba(245, 194, 107, .6); }
 
@@ -921,6 +935,8 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
 @media (max-width: 760px) {
   .cabecalho { align-items: stretch !important; }
   .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .kpis-evento > .kpi-rosca { grid-column: 1 / -1; order: 5; }
+  .kpis.kpis-evento > .kpi-mini:last-child { grid-column: auto; }
   .dados-lado { grid-template-columns: minmax(0, 1fr); }
 
   /* Tabelas marcadas para virar cartões (js/movel.js copia o título da coluna para cada célula) */

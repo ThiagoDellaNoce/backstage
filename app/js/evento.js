@@ -51,9 +51,16 @@ async function carregar() {
 }
 
 const acoes = {
+  // Encerrar conclui todas as tarefas abertas do evento (gatilho no banco, migration 40): devolve quantas eram.
   async status(novo) {
+    let abertas = 0;
+    if (novo === 'encerrado') {
+      const r = await supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('evento_id', id).eq('status', 'aberta');
+      abertas = r.count || 0;
+    }
     const { error } = await supabase.from('eventos').update({ status: novo }).eq('id', id);
     if (error) throw error;
+    return { abertas };
   },
   async adicionar(usuario_id, papel) {
     const { error } = await supabase.from('evento_equipe').insert({ evento_id: id, usuario_id, papel });

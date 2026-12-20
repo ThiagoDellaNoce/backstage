@@ -60,6 +60,17 @@ Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fase
 - Banco: `fn_atividade_tarefa(linha, responsável)`, `fn_atividade_responsavel(linha, responsável)` e gatilho `trg_atividade_sync`
   em `cronograma_linhas`. Teste: `supabase/tests/atividade-tarefa.sql`.
 
+## Evento encerrado fecha as tarefas (20/12/2026, migration 40)
+
+- Pedido do Della: **sempre que o evento vira Encerrado, todas as tarefas em aberto dele são concluídas**, sem exceção
+  (manuais, automáticas da planilha e do artístico, atividade do cronograma e frete). Gatilho `trg_evento_encerrado`
+  (`fn_evento_encerrado_tarefas`), vale para a Visão geral e para Editar evento. Na atividade fica "Tarefa concluída. O evento foi encerrado.";
+  `concluida_por` = quem encerrou. Canceladas continuam canceladas.
+- Voltar o evento para outro status não reabre nada (só a do frete, que segue a lista e reabre se ainda houver o que fazer).
+- Ao aplicar, conclui o que ficou aberto nos eventos que já estavam encerrados.
+- A Visão geral avisa quantas foram concluídas ("Status alterado para Encerrado. 12 tarefas em aberto foram concluídas.").
+- Teste: `supabase/tests/evento-encerrado.sql` (8 casos).
+
 ## Decisões (02/12/2026)
 
 1. Aprovação aberta a qualquer um com papel **gestor ou planejamento** (não só o criador do evento).
