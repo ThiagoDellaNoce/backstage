@@ -77,6 +77,10 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **Eventos → Relatórios (beta)** (`relatorios.html`: ano, período mês/bimestre/trimestre/semestre/ano, Fechado | Estimado, eventos;
   medidas por período, **pacotes por item** com qtd, qtd × diárias, valor, preço médio/mín/máx e fornecedores; eventos lado a lado; Copiar p/ Excel).
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
+- **Correções de 20/12/2026**: erro `invalid input value for enum tipo_tarefa: "frete"` = migrations 30 e 31 nunca aplicadas no Supabase
+  (a 29 sim). **Evento encerrado fecha as tarefas** (migration 40, `20261220000000_evento_encerrado_tarefas.sql`): virar Encerrado conclui
+  todas as tarefas abertas do evento, sem exceção; teste `supabase/tests/evento-encerrado.sql`. Visão geral: rosca contratados × a contratar
+  (`js/contratacao.js`, teste `tests/js/contratacao.test.mjs`) e cartão de documentos estreito.
 - Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -96,7 +100,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a futura aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
 | Checklist de telas | Ao criar evento escolhe-se quais telas ele terá (`evento_modulos`). Desligar só esconde, não apaga. Visão geral e Planilha são fixas. |
 | Memórias | Cada uma tem tabela própria; o banco calcula; **só o resultado sobe** para o item da planilha. |
-| Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” (só se o evento tiver **Exigir contratos?** marcado: `eventos.exige_contratos`, migration 34, padrão Não, só gestor/planejamento mudam; tarefas e Vigia avisam sempre) com “Subir assinado” (anexo do tipo Contrato → “Contrato anexado”). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados. |
+| Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” (só se o evento tiver **Exigir contratos?** marcado: `eventos.exige_contratos`, migration 34, padrão Não, só gestor/planejamento mudam; tarefas e Vigia avisam sempre) com “Subir assinado” (anexo do tipo Contrato → “Contrato anexado”). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados · rosca **Contratação dos itens** (contratado/pagamento solicitado/concluído × o resto, sem cancelados) · Documentos aprovados em cartão estreito (20/12/2026). |
 | Dimensionamento | Pelo público, sempre arredondando para cima: baias 1/250, banheiros 1/80, seguranças 1/100, bar 1 m/100. Parâmetros editáveis (`parametros_dimensionamento`). |
 | Painel | Frase do dia aleatória e divertida, editável ali mesmo por gestor/planejamento ("✎ Frases do dia"); cards Eventos ativos · Eventos esta semana · Pontos de atenção; "Pontos de atenção" (não "Atenção"); Minhas tarefas; Próximos eventos com "Entrar no evento". |
 

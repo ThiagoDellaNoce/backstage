@@ -58,8 +58,9 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   37. `supabase/migrations/20261219050000_importar_planilha_banheiro.sql`
   38. `supabase/migrations/20261219060000_atividade_tarefa.sql` (atividade avulsa do cronograma vira tarefa)
   39. `supabase/migrations/20261219070000_relatorio_medidas.sql` (Relatório (beta))
-  40. `supabase/seed.sql`
-  41. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  40. `supabase/migrations/20261220000000_evento_encerrado_tarefas.sql` (encerrar o evento conclui as tarefas abertas)
+  41. `supabase/seed.sql`
+  42. (opcional) `supabase/exemplos.sql`: eventos de exemplo
   42. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
       estoque da planilha (`20261211_estoque_planilha.sql`): ainda não rodado
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.

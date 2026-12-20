@@ -2,6 +2,7 @@
 import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO, LIMITE_CONTRATO } from './util.js';
 import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
+import { contagemContratacao, svgRosca } from './contratacao.js';
 
 const num = new Intl.NumberFormat('pt-BR');
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -175,6 +176,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     ? `estimado era ${brl.format(sv.estimadoDosAprovados)} · <b style="display:inline;font-size:inherit;color:${dif <= 0 ? 'var(--ok)' : 'var(--danger)'}">${dif <= 0 ? '−' : '+'}${brl.format(Math.abs(dif))}</b>`
     : `${sv.nAprovado} ${sv.nAprovado === 1 ? 'item aprovado' : 'itens aprovados'}`;
   const aprovados = dados.documentos.filter((d) => d.status === 'aprovado').length;
+  const ct = contagemContratacao(dados.planilha);
   const categorias = orcamentoPorCategoria(dados.planilha);
   const agenda = proximosDias(evento, dados.cronograma, dados.marcos, h);
   const semCadastro = fornecedoresSemCadastro(dados.planilha);
@@ -198,14 +200,19 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     <div id="aviso" class="msg" role="status" hidden></div>
     ${htmlAbas(evento, dados.abas, 'visao_geral')}
 
-    <div class="kpis">
+    <div class="kpis kpis-evento">
       <a class="box kpi kpi-sit sit-estimado" href="planilha.html?id=${evento.id}"><span class="muted">Valor estimado</span><b>${brl.format(sv.estimado)}</b>
         <span class="muted">${sv.itens} ${sv.itens === 1 ? 'item' : 'itens'} (sem cancelados) · ${sv.nEstimado} para negociar</span></a>
       <a class="box kpi kpi-sit sit-orcado" href="planilha.html?id=${evento.id}"><span class="muted">Valor orçado</span><b>${brl.format(sv.orcado)}</b>
         <span class="muted">${sv.nOrcado} ${sv.nOrcado === 1 ? 'item esperando' : 'itens esperando'} aprovação</span></a>
       <a class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}"><span class="muted">Valor fechado</span><b>${brl.format(sv.aprovado)}</b>
         <span class="muted">${comparativo}</span></a>
-      ${dados.docsLigada ? `<div class="box kpi"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></div>` : ''}
+      <a class="box kpi kpi-rosca" href="planilha.html?id=${evento.id}" title="Itens da planilha sem os cancelados">
+        ${svgRosca(ct)}
+        <span class="rosca-leg"><span class="muted">Contratação dos itens</span>
+          <span><i class="pt" style="background:var(--ok)"></i>Contratados <b>${ct.contratados}</b> <span class="muted">(${ct.pct}%)</span></span>
+          <span><i class="pt" style="background:var(--border-strong)"></i>A contratar <b>${ct.aContratar}</b></span></span></a>
+      ${dados.docsLigada ? `<a class="box kpi kpi-mini" href="documentacao.html?id=${evento.id}"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></a>` : ''}
     </div>
 
     ${htmlPontos(evento, dados)}
@@ -286,9 +293,10 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     const antes = evento.status, novo = sel.value;
     sel.disabled = true;
     try {
-      await acoes.status(novo);
+      const r = await acoes.status(novo);
       evento.status = novo;
-      mostrar(`Status alterado para ${STATUS_EVENTO[novo].nome}.`, 'info');
+      const n = r?.abertas || 0;
+      mostrar(`Status alterado para ${STATUS_EVENTO[novo].nome}.${n ? ` ${n} ${n === 1 ? 'tarefa em aberto foi concluída' : 'tarefas em aberto foram concluídas'}.` : ''}`, 'info');
     } catch (e) {
       console.error(e);
       sel.value = antes;
