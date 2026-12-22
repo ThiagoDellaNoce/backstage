@@ -249,7 +249,8 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
-- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (50 telas; menu novo e telas de 19/12 sincronizados com a main; é **público**: só dados de exemplo)
+- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (79 pranchas; conferido com a main em 20/12/2026; é **público**: só dados de exemplo)
+- Tutorial em texto (Claude Doc): https://claude.ai/artifact/C9wwhbGd7UNku8SSgzK1QJ · Guia rápido (prints com balões): https://claude.ai/artifact/GdGiVJLRixYBbYDME4ULgV
 - Apresentação v1 para a diretoria: https://claude.ai/artifact/53YPWkzZ7tQ5iwaoysiT7p
 - Apresentação v2 (19/12/2026: o que está em uso, telas com os dados reais do INTEGRABIXOS; privada): https://claude.ai/artifact/D379ZWnV6VyFUn2JGCEKEv
 - Modelo de dados v0.2 (desatualizado): https://claude.ai/artifact/8Ltf2F6jZxNrKhUprbDR9u
