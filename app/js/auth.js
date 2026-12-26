@@ -1,6 +1,7 @@
 // Login, sessão e usuário logado.
 import { supabase } from './supabase.js';
 import { DOMINIO_PERMITIDO } from './config.js';
+import { aplicarPermissoes, comVisualizacao, lerVerComo } from './permissoes.js';
 
 const pasta = () => location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
 
@@ -53,7 +54,10 @@ export async function exigirLogin() {
     return new Promise(() => {}); // para a tela aqui
   }
   registrarAcesso(r.usuario.id);
-  return r.usuario;
+  const usuario = comVisualizacao(r.usuario, lerVerComo());   // planejamento pode "visualizar como"
+  usuario.podeVerComo ??= usuario.papel === 'planejamento';
+  aplicarPermissoes(usuario, supabase);   // antes de qualquer leitura da tela
+  return usuario;
 }
 
 /** Último acesso (Administração → Novos usuários): no máximo a cada 30 min por navegador, sem travar a tela. */

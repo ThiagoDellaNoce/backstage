@@ -84,15 +84,16 @@ SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 SELECT 'A5 Della registra (sugestões novas)' AS teste, fn_vigia_registrar('{"resumo":"teste"}', 'claude-haiku-5-5', 1000, 200)->>'sugestoes_novas' AS r;
 SELECT 'A5b de novo: nada novo' AS teste, fn_vigia_registrar('{"resumo":"teste"}')->>'sugestoes_novas' AS r;
 SELECT 'A5c resposta inválida' AS teste, t_bloqueia($$SELECT fn_vigia_registrar('[1,2]')$$) AS r;
+-- Desde a migration 42 o Vigia e as sugestões são só de gestor e planejamento
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
-SELECT 'A6 Diego registra: nada novo (já sugerido)' AS teste, fn_vigia_registrar('{"resumo":"d"}', NULL, NULL, NULL, 'sem chave')->>'sugestoes_novas' AS r;
+SELECT 'A6 Diego (produtor) não registra' AS teste, t_bloqueia($$SELECT fn_vigia_registrar('{"resumo":"d"}')$$) AS r;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000003';
+SELECT 'A6b Bruno (gestor) registra: nada novo' AS teste, fn_vigia_registrar('{"resumo":"d"}', NULL, NULL, NULL, 'sem chave')->>'sugestoes_novas' AS r;
 
 -- Quem vê o quê
-SELECT 'A7 Diego vê só sugestões do Festival' AS teste,
-       string_agg(DISTINCT e.nome, ',') || ' · ' || count(*) AS r FROM agente_sugestoes s JOIN eventos e ON e.id = s.evento_id;
-SELECT 'A7b Diego vê só as próprias execuções' AS teste, count(*) || ' · erro=' || max(coalesce(erro, '-')) AS r FROM agente_execucoes;
-SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000003';
-SELECT 'A7c Bruno (gestor) não vê execução dos outros' AS teste, count(*) AS r FROM agente_execucoes;
+SELECT 'A7b Bruno vê só as próprias execuções' AS teste, count(*) || ' · erro=' || max(coalesce(erro, '-')) AS r FROM agente_execucoes;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT 'A7 Diego não vê sugestões' AS teste, count(*) AS r FROM agente_sugestoes;
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 SELECT 'A7d Della (planejamento) vê todas' AS teste, count(*) AS r FROM agente_execucoes;
 
@@ -109,16 +110,17 @@ SELECT 'A8c inserir execução direto' AS teste,
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
 SELECT 'A9 Fora não decide' AS teste,
        t_bloqueia($$SELECT fn_sugestao_decidir((SELECT min(id) FROM agente_sugestoes WHERE evento_id = 1), true)$$) AS r;
-SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
-SELECT 'A10 Diego aprova o documento atrasado' AS teste,
+SELECT 'A9b Diego (produtor) não decide' AS teste, t_bloqueia($$SELECT fn_sugestao_decidir((SELECT min(id) FROM agente_sugestoes), true)$$) AS r;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000003';
+SELECT 'A10 Bruno aprova o documento atrasado' AS teste,
        fn_sugestao_decidir((SELECT id FROM agente_sugestoes WHERE chave LIKE 'documento_atrasado:%'), true)->>'status' AS r;
-SELECT 'A10b virou ponto de atenção do Diego, com comentário' AS teste,
-       p.prioridade || ' · ' || (p.criado_por = '00000000-0000-0000-0000-000000000002') || ' · ' || c.texto AS r
+SELECT 'A10b virou ponto de atenção do Bruno, com comentário' AS teste,
+       p.prioridade || ' · ' || (p.criado_por = '00000000-0000-0000-0000-000000000003') || ' · ' || c.texto AS r
   FROM pontos_atencao p JOIN pontos_atencao_comentarios c ON c.ponto_id = p.id
  WHERE p.id = (SELECT resultado_id FROM agente_sugestoes WHERE chave LIKE 'documento_atrasado:%');
 SELECT 'A11 aprovar de novo' AS teste,
        t_bloqueia($$SELECT fn_sugestao_decidir((SELECT id FROM agente_sugestoes WHERE chave LIKE 'documento_atrasado:%'), true)$$) AS r;
-SELECT 'A12 Diego recusa a do contrato' AS teste,
+SELECT 'A12 Bruno recusa a do contrato' AS teste,
        fn_sugestao_decidir((SELECT id FROM agente_sugestoes WHERE chave LIKE 'sem_contrato:%'), false)->>'status' || ' · pontos: ' ||
        (SELECT count(*) FROM pontos_atencao) AS r;
 

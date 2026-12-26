@@ -2,6 +2,7 @@
 import { esc, hoje, diasEntre, somarDias, dx, faltamHtml, horarioEvento, STATUS_EVENTO, FASE, PERIODO, PAPEL, FECHADO, LIMITE_CONTRATO } from './util.js';
 import { ICONE, ABERTOS, faixa, seloPrioridade, seloStatus } from './pontos-comum.js';
 import { htmlAbas } from './layout.js';
+import { pode } from './permissoes.js';
 import { contagemContratacao, svgRosca } from './contratacao.js';
 
 const num = new Intl.NumberFormat('pt-BR');
@@ -103,17 +104,16 @@ export function porResponsavel(planilha, usuarios) {
 const COR_SIT = { aprovado: '#2fa86a', orcado: '#9a66e0', estimado: '#c4862a' };
 const SEGMENTOS = [['aprovado', 'Fechado'], ['orcado', 'Orçado'], ['estimado', 'Estimado']];
 
-function htmlResponsaveis(planilha, usuarios) {
+function htmlResponsaveis(planilha, usuarios, titulo = 'Por responsável') {
   const rs = porResponsavel(planilha, usuarios);
   if (!rs.length) return '';
   const max = Math.max(...rs.map((r) => r.total), 1);
-  const PAPEL_TXT = { gestor: 'Gestor', planejamento: 'Planejamento', arquiteto: 'Arquiteto', produtor_bar: 'Produtor de bar', produtor_palco: 'Produtor de palco', produtor_geral: 'Produtor geral', freelance: 'Freelance' };
   return `<section class="box resp-graf">
-    <div class="cab-box"><h2>Por responsável</h2>
+    <div class="cab-box"><h2>${titulo}</h2>
       <div class="legenda-graf">${SEGMENTOS.map(([k, n]) => `<span><i style="background:${COR_SIT[k]}"></i>${n}</span>`).join('')}</div></div>
     <div class="resp-linhas">${rs.map((r) => `
       <div class="resp-linha${r.id ? '' : ' sem-resp'}">
-        <div class="resp-nome"><b>${esc(r.nome)}</b>${r.papel ? `<span class="muted">${PAPEL_TXT[r.papel] || ''}</span>` : ''}</div>
+        <div class="resp-nome"><b>${esc(r.nome)}</b>${r.papel ? `<span class="muted">${PAPEL[r.papel] || ''}</span>` : ''}</div>
         <div class="resp-barra" role="img" aria-label="${esc(r.nome)}: ${SEGMENTOS.map(([k, n]) => `${n} ${brl.format(r[k])}`).join(', ')}">
           ${r.total > 0 ? SEGMENTOS.filter(([k]) => r[k] > 0).map(([k, n]) => `<span class="seg" style="width:${(r[k] / max) * 100}%;background:${COR_SIT[k]}"
             data-tip="${esc(r.nome)} · ${n}: ${brl.format(r[k])} (${k === 'aprovado' ? r.nAprovado : k === 'orcado' ? r.nOrcado : r.itens - r.nAprovado - r.nOrcado} ${k === 'aprovado' ? 'aprovado(s)' : 'item(ns)'})"></span>`).join('')
@@ -176,6 +176,9 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     ? `estimado era ${brl.format(sv.estimadoDosAprovados)} · <b style="display:inline;font-size:inherit;color:${dif <= 0 ? 'var(--ok)' : 'var(--danger)'}">${dif <= 0 ? '−' : '+'}${brl.format(Math.abs(dif))}</b>`
     : `${sv.nAprovado} ${sv.nAprovado === 1 ? 'item aprovado' : 'itens aprovados'}`;
   const aprovados = dados.documentos.filter((d) => d.status === 'aprovado').length;
+  // Produtor vê só os próprios valores: os itens em que ele é o responsável
+  const meusItens = dados.planilha.filter((i) => i.responsavel_id === usuario.id);
+  const meus = !pode('evento.valores') && pode('evento.meus-valores') ? somasPorSituacao(meusItens) : null;
   const ct = contagemContratacao(dados.planilha);
   const categorias = orcamentoPorCategoria(dados.planilha);
   const agenda = proximosDias(evento, dados.cronograma, dados.marcos, h);
@@ -190,10 +193,10 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       </div>
       <div class="lado">
         <label for="status" class="muted">Status</label>
-        <select id="status" class="status">
+        <select id="status" class="status"${pode('evento.editar') ? '' : ' disabled title="Só gestor e planejamento mudam o status"'}>
           ${Object.entries(STATUS_EVENTO).map(([k, v]) => `<option value="${k}"${k === evento.status ? ' selected' : ''}>${v.nome}</option>`).join('')}
         </select>
-        <a class="btn btn-ghost" href="editar-evento.html?id=${evento.id}">✎ Editar evento</a>
+        <a data-pode="evento.editar" class="btn btn-ghost" href="editar-evento.html?id=${evento.id}">✎ Editar evento</a>
         ${usuario.admin && acoes.excluir ? '<button type="button" class="btn btn-ghost" id="excluir" title="Excluir evento e tudo dele" style="color:var(--danger)">Excluir</button>' : ''}
       </div>
     </div>
@@ -201,12 +204,14 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     ${htmlAbas(evento, dados.abas, 'visao_geral')}
 
     <div class="kpis kpis-evento">
-      <a class="box kpi kpi-sit sit-estimado" href="planilha.html?id=${evento.id}"><span class="muted">Valor estimado</span><b>${brl.format(sv.estimado)}</b>
+      <a data-pode="evento.valores" class="box kpi kpi-sit sit-estimado" href="planilha.html?id=${evento.id}"><span class="muted">Valor estimado</span><b>${brl.format(sv.estimado)}</b>
         <span class="muted">${sv.itens} ${sv.itens === 1 ? 'item' : 'itens'} (sem cancelados) · ${sv.nEstimado} para negociar</span></a>
-      <a class="box kpi kpi-sit sit-orcado" href="planilha.html?id=${evento.id}"><span class="muted">Valor orçado</span><b>${brl.format(sv.orcado)}</b>
+      <a data-pode="evento.valores" class="box kpi kpi-sit sit-orcado" href="planilha.html?id=${evento.id}"><span class="muted">Valor orçado</span><b>${brl.format(sv.orcado)}</b>
         <span class="muted">${sv.nOrcado} ${sv.nOrcado === 1 ? 'item esperando' : 'itens esperando'} aprovação</span></a>
-      <a class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}"><span class="muted">Valor fechado</span><b>${brl.format(sv.aprovado)}</b>
+      <a data-pode="evento.valores" class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}"><span class="muted">Valor fechado</span><b>${brl.format(sv.aprovado)}</b>
         <span class="muted">${comparativo}</span></a>
+      ${meus ? `<a class="box kpi kpi-sit sit-aprovado" href="planilha.html?id=${evento.id}" title="Itens seus aprovados, contratados, com pagamento solicitado ou concluídos"><span class="muted">Fechado por você</span><b>${brl.format(meus.aprovado)}</b>
+        <span class="muted">${meus.nAprovado} ${meus.nAprovado === 1 ? 'item seu fechado' : 'itens seus fechados'}</span></a>` : ''}
       <a class="box kpi kpi-rosca" href="planilha.html?id=${evento.id}" title="Itens da planilha sem os cancelados">
         ${svgRosca(ct)}
         <span class="rosca-leg"><span class="muted">Contratação dos itens</span>
@@ -215,9 +220,9 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
       ${dados.docsLigada ? `<a class="box kpi kpi-mini" href="documentacao.html?id=${evento.id}"><span class="muted">Documentos aprovados</span><b>${aprovados} / ${dados.documentos.length}</b></a>` : ''}
     </div>
 
-    ${htmlPontos(evento, dados)}
+    ${pode('evento.pontos') ? htmlPontos(evento, dados) : ''}
 
-    ${htmlResponsaveis(dados.planilha, dados.usuarios)}
+    ${pode('evento.valores') ? htmlResponsaveis(dados.planilha, dados.usuarios) : meus ? htmlResponsaveis(meusItens, dados.usuarios, 'Os seus itens') : ''}
 
     ${semCadastro.length ? `<section class="box" style="border-color:rgba(245,194,107,.45)">
       <h2 style="color:var(--warn)">⚠ Fornecedores sem cadastro (${semCadastro.length})</h2>
@@ -234,7 +239,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
           <dt>Data</dt><dd>${datas}${horario ? `<br><span class="muted">${horario}</span>` : ""}</dd>
           <dt>Público estimado</dt><dd>${evento.publico_estimado != null ? num.format(evento.publico_estimado) : '—'}</dd>
           <dt>Contratante</dt><dd>${esc(evento.contratante || '—')}</dd>
-          <dt>Contratos</dt><dd>${evento.exige_contratos ? `Exigidos acima de ${brl.format(LIMITE_CONTRATO)}` : 'Não exigidos'}</dd>
+          <dt>Contratos</dt><dd>${evento.exige_contratos ? `Exigidos${pode('valores') ? ` acima de ${brl.format(LIMITE_CONTRATO)}` : ''}` : 'Não exigidos'}</dd>
         </dl>
         <hr class="div">
         ${dados.dimensionamento.length ? `
@@ -250,7 +255,7 @@ export function desenharEvento(main, usuario, dados, acoes, h = hoje()) {
     </div>
 
     <div class="linha2">
-      <section class="box" style="flex-grow:2">
+      <section class="box" style="flex-grow:2" data-pode="evento.valores">
         <h2>Orçamento por categoria</h2>
         ${categorias.length ? `<div class="tw"><table>
           <thead><tr><th>Categoria</th><th>Itens</th><th style="text-align:right">Estimado</th><th style="text-align:right">Orçado</th><th style="text-align:right">Fechado</th></tr></thead>

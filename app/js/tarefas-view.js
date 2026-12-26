@@ -1,6 +1,7 @@
 // Aba Tarefas do evento: quadro com uma coluna por etapa (Negociar → Pagamento + Geral) e lista completa.
 import { esc, brl } from './util.js';
 import { htmlAbas } from './layout.js';
+import { pode } from './permissoes.js';
 import { TIPO, ehDoPlanejamento, resumoFrete, linhaTarefa, abrirTarefa, janelaTarefa, prazoInfo, nomeResponsavel, tarefasBanco, podeResponder, textoErro, tituloCurto } from './tarefas-comum.js';
 
 const COLUNAS = ['negociar', 'aprovar', 'contratar', 'pagamento', 'frete', 'manual'];
@@ -19,7 +20,7 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
         <div class="muted"><a href="eventos.html">Eventos</a> / <a href="evento.html?id=${evento.id}">${esc(evento.nome)}</a></div>
         <h1>Tarefas</h1>
       </div>
-      <button type="button" class="btn btn-primary" data-nova>+ Nova tarefa</button>
+      <button type="button" class="btn btn-primary" data-nova data-pode="tarefa.criar">+ Nova tarefa</button>
     </div>
     ${htmlAbas(evento, dados.abas, 'tarefas')}
     <div class="chips" id="filtros"></div>
@@ -57,7 +58,7 @@ export function desenharTarefasEvento(main, u, dados, acoes) {
       ? `${esc(nomeResponsavel(t).split(' ')[0])} · ${esc(resumoFrete(t))}`
       : t.tipo === 'manual'
       ? `${esc(nomeResponsavel(t))}${t.criado_por !== t.responsavel_id && t.criado_por_nome ? ` · por ${esc(t.criado_por_nome.split(' ')[0])}` : ''}`
-      : `${esc(nomeResponsavel(t).split(' ')[0])}${semResp ? ' (criou o item)' : ''} · ${v ? brl.format(v) : 'sem valor'}${['contratar', 'aprovar'].includes(t.tipo) && v > 2000 ? ' · <span class="txt-warn">contrato</span>' : ''}`;
+      : `${esc(nomeResponsavel(t).split(' ')[0])}${semResp ? ' (criou o item)' : ''} ${pode('valores') ? ` · ${v ? brl.format(v) : 'sem valor'}` : ''}${['contratar', 'aprovar'].includes(t.tipo) && v > 2000 ? ' · <span class="txt-warn">contrato</span>' : ''}`;
     return `<button type="button" class="cartao-t${p.atrasada ? ' atrasada' : ''}${semResp ? ' sem-resp' : ''}" data-tarefa="${t.id}">
       <b>${esc(t.tipo === 'manual' || t.tipo === 'frete' ? tituloCurto(t) : t.item_nome)}${t.atracao_nome ? ` <span class="muted">· ${esc(t.atracao_nome)}</span>` : ''}</b>
       <span class="muted">${detalhe}</span>

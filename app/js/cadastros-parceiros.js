@@ -1,7 +1,8 @@
 // Cadastros · Fornecedores e Hotéis (migration 35): lista, busca, filtros, novo, editar, desativar/reativar (sem acesso direto ao banco).
-// Todos da empresa veem tudo (inclusive dados bancários e PIX); só gestor e planejamento cadastram e editam. Ninguém apaga: desativa.
+// Todos veem nome e contato. CNPJ/CPF, PIX e banco: só gestor e planejamento. Produtores cadastram e editam; freelancer só consulta. Ninguém apaga: gestor e planejamento desativam.
 import { esc } from './util.js';
 import { abrirJanela } from './janela.js';
+import { pode } from './permissoes.js';
 
 export const ABAS_CADASTROS = [['catalogo', 'Catálogo de itens'], ['fornecedores', 'Fornecedores'], ['hoteis', 'Hotéis'], ['usuarios', 'Usuários']];
 
@@ -20,12 +21,12 @@ const link = (tipo, v) => (v ? `<a href="${tipo}:${esc(tipo === 'tel' ? v.replac
 /** Mensagem amigável para os erros mais comuns do banco. */
 function textoErro(e, oque) {
   if (e?.code === '23505') return `Já existe ${oque} com esse nome${oque === 'um hotel' ? ' nessa cidade' : ''}.`;
-  if (e?.code === '42501' || /row-level security/i.test(e?.message || '')) return 'Só gestor e planejamento cadastram e editam.';
+  if (e?.code === '42501' || /row-level security/i.test(e?.message || '')) return 'Você não tem permissão para isso.';
   return e?.message || 'Não foi possível salvar.';
 }
 
 // ------------------------------------------------------------------ janelas
-const campo = (id, rot, v, extra = {}) => `<div class="campo${extra.largo ? ' largo' : ''}"><label for="${id}">${rot}${extra.obrig ? ' *' : ''}</label>
+const campo = (id, rot, v, extra = {}) => `<div class="campo${extra.largo ? ' largo' : ''}"${extra.pode ? ` data-pode="${extra.pode}"` : ''}><label for="${id}">${rot}${extra.obrig ? ' *' : ''}</label>
   ${extra.area ? `<textarea id="${id}" name="${extra.n}" rows="3"${extra.ro ? ' readonly' : ''} placeholder="${esc(extra.ph || '')}">${esc(v ?? '')}</textarea>`
     : `<input id="${id}" name="${extra.n}" value="${esc(v ?? '')}"${extra.tipo ? ` type="${extra.tipo}"` : ''}${extra.ro ? ' readonly' : ''} placeholder="${esc(extra.ph || '')}" autocomplete="off">`}
   ${extra.dica ? `<span class="dica">${extra.dica}</span>` : ''}</div>`;
@@ -33,7 +34,7 @@ const campo = (id, rot, v, extra = {}) => `<div class="campo${extra.largo ? ' la
 /**
  * Janela de fornecedor. Devolve { fornecedor } (salvo), { desativado: true } ou null.
  * @param f   fornecedor ({..., categorias: [id]}) ou null para novo
- * @param ctx { admin, categorias: [{id, nome}], nomePadrao, categoriasPadrao: [id], salvar: async (campos, categorias, id?) => fornecedor, desativar: async (id) => void }
+ * @param ctx { admin (pode editar), categorias: [{id, nome}], nomePadrao, categoriasPadrao: [id], salvar: async (campos, categorias, id?) => fornecedor, desativar: async (id) => void }
  */
 export function janelaFornecedor(f, ctx) {
   const editar = !!f, ro = !ctx.admin;
@@ -41,7 +42,7 @@ export function janelaFornecedor(f, ctx) {
   return abrirJanela({
     titulo,
     rodape: ro ? '<button type="button" class="btn btn-ghost" data-nao>Fechar</button>'
-      : `${editar && f.ativo ? '<button type="button" class="btn btn-ghost" data-desativar style="margin-right:auto;color:var(--danger)">Desativar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${editar ? 'Salvar' : 'Cadastrar'}</button>`,
+      : `${editar && f.ativo ? '<button type="button" class="btn btn-ghost" data-pode="parceiro.dados" data-desativar style="margin-right:auto;color:var(--danger)">Desativar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${editar ? 'Salvar' : 'Cadastrar'}</button>`,
   }, (corpo, fechar, dlg) => {
     const cats = new Set(editar ? f.categorias : (ctx.categoriasPadrao || []));
     const o = (k) => (editar ? f[k] : '');
@@ -50,16 +51,16 @@ export function janelaFornecedor(f, ctx) {
       <div class="form-grid">
         ${campo('f-nome', 'Nome', editar ? f.nome : ctx.nomePadrao, { n: 'nome', largo: true, obrig: true, ro, ph: 'Como aparece na planilha. Ex.: BL Estruturas',
           dica: editar && !ro ? 'Trocar o nome liga também os itens da planilha digitados com o nome novo.' : '' })}
-        ${campo('f-doc', 'CNPJ ou CPF', o('cnpj'), { n: 'cnpj', ro, ph: '00.000.000/0000-00' })}
+        ${campo('f-doc', 'CNPJ ou CPF', o('cnpj'), { n: 'cnpj', ro, pode: 'parceiro.dados', ph: '00.000.000/0000-00' })}
         ${campo('f-cidade', 'Cidade', o('cidade'), { n: 'cidade', ro, ph: 'Ex.: Uberaba' })}
         ${campo('f-contato', 'Contato', o('contato'), { n: 'contato', ro, ph: 'Pessoa de contato' })}
         ${campo('f-tel', 'Telefone', o('telefone'), { n: 'telefone', ro, tipo: 'tel', ph: '(34) 9 0000-0000' })}
         ${campo('f-email', 'E-mail', o('email'), { n: 'email', ro, tipo: 'email', ph: 'nome@empresa.com.br' })}
-        ${campo('f-pix', 'PIX', o('pix'), { n: 'pix', ro, ph: 'Chave PIX' })}
+        ${campo('f-pix', 'PIX', o('pix'), { n: 'pix', ro, pode: 'parceiro.dados', ph: 'Chave PIX' })}
         <div class="campo largo"><span class="rotulo-campo">Categorias que atende</span>
           <div class="chips" id="f-cats">${ctx.categorias.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${cats.has(c.id)}"${ro ? ' disabled' : ''}>${esc(c.nome)}</button>`).join('')}</div>
           <span class="dica">Categorias do catálogo. Pode marcar várias.</span></div>
-        ${campo('f-banco', 'Dados bancários', o('dados_bancarios'), { n: 'dados_bancarios', largo: true, area: true, ro, ph: 'Banco, agência, conta, titular' })}
+        ${campo('f-banco', 'Dados bancários', o('dados_bancarios'), { n: 'dados_bancarios', pode: 'parceiro.dados', largo: true, area: true, ro, ph: 'Banco, agência, conta, titular' })}
         ${campo('f-obs', 'Observações', o('observacao'), { n: 'observacao', largo: true, area: true, ro })}
       </div><div class="msg msg-erro" id="f-erro" role="alert" hidden></div>`;
     const err = corpo.querySelector('#f-erro');
@@ -81,6 +82,7 @@ export function janelaFornecedor(f, ctx) {
       if (!v('nome')) return falha('Dê um nome ao fornecedor.');
       const campos = { nome: v('nome'), cnpj: v('cnpj'), cidade: v('cidade'), contato: v('contato'), telefone: v('telefone'), email: v('email'),
         pix: v('pix'), dados_bancarios: v('dados_bancarios'), observacao: v('observacao') };
+      if (!pode('parceiro.dados')) for (const k of ['cnpj', 'pix', 'dados_bancarios']) delete campos[k];   // quem não vê não grava
       const b = ev.currentTarget; b.disabled = true; err.hidden = true;
       try { fechar({ fornecedor: await ctx.salvar(campos, [...cats], editar ? f.id : null) }); }
       catch (e) { console.error(e); b.disabled = false; falha(textoErro(e, 'um fornecedor')); }
@@ -90,14 +92,14 @@ export function janelaFornecedor(f, ctx) {
 
 /**
  * Janela de hotel. Devolve { hotel }, { desativado: true } ou null.
- * @param ctx { admin, salvar: async (campos, id?) => hotel, desativar: async (id) => void }
+ * @param ctx { admin (pode editar), salvar: async (campos, id?) => hotel, desativar: async (id) => void }
  */
 export function janelaHotel(h, ctx) {
   const editar = !!h, ro = !ctx.admin;
   return abrirJanela({
     titulo: ro ? 'Hotel' : editar ? 'Editar hotel' : 'Novo hotel',
     rodape: ro ? '<button type="button" class="btn btn-ghost" data-nao>Fechar</button>'
-      : `${editar && h.ativo ? '<button type="button" class="btn btn-ghost" data-desativar style="margin-right:auto;color:var(--danger)">Desativar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${editar ? 'Salvar' : 'Cadastrar'}</button>`,
+      : `${editar && h.ativo ? '<button type="button" class="btn btn-ghost" data-pode="parceiro.dados" data-desativar style="margin-right:auto;color:var(--danger)">Desativar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${editar ? 'Salvar' : 'Cadastrar'}</button>`,
   }, (corpo, fechar, dlg) => {
     const o = (k) => (editar ? h[k] : '');
     corpo.innerHTML = `${editar && !h.ativo ? '<div class="msg msg-info" style="margin:0 0 12px">Desativado: não aparece na escolha de hotel do Artístico. As hospedagens que já usam continuam.</div>' : ''}
@@ -143,21 +145,21 @@ function cabecalho(admin, botao) {
  * @param banco { salvarFornecedor, ativoFornecedor, ligados: async (id) => n }
  */
 export function desenharFornecedores(main, usuario, dados, banco) {
-  const admin = !!usuario.admin;
+  const editar = pode('parceiro.editar'), admin = !!usuario.admin;   // editar: produtores também · admin: ver dados, desativar
   const filtro = { q: '', cat: '', ver: 'ativos' };
   const nomeCat = new Map(dados.categorias.map((c) => [c.id, c.nome]));
-  main.innerHTML = `${cabecalho(admin, '+ Novo fornecedor')}
+  main.innerHTML = `${cabecalho(editar, '+ Novo fornecedor')}
     ${htmlAbasCadastros('fornecedores')}
     <div id="aviso" class="msg" role="status" hidden></div>
     <div class="filtros">
-      <input id="busca" type="search" placeholder="Buscar: nome, cidade, contato, CNPJ…" aria-label="Buscar fornecedor">
+      <input id="busca" type="search" placeholder="Buscar: nome, cidade, contato…" aria-label="Buscar fornecedor">
       <select id="ver" aria-label="Mostrar"><option value="ativos">Ativos</option><option value="inativos">Desativados</option><option value="todos">Todos</option></select>
     </div>
     <div class="chips" id="cats"></div>
     <section class="box" style="padding:8px"><div class="tw" id="lista"></div></section>
     <div class="muted" style="font-size:12px;line-height:1.6">
       Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠.
-      Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.${admin ? '' : '<br>Só gestor e planejamento cadastram e editam.'}
+      Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.${editar ? '' : '<br>Só produtores e gestão cadastram e editam.'}
     </div>`;
   const $ = (s) => main.querySelector(s);
   const aviso = $('#aviso');
@@ -174,17 +176,17 @@ export function desenharFornecedores(main, usuario, dados, banco) {
       && (!t || semAcento([f.nome, f.cidade, f.contato, f.cnpj, f.email, f.telefone].join(' ')).includes(t)))
       .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     $('#lista').innerHTML = lista.length ? `<table class="cartoes-movel tab-cad">
-      <thead><tr><th>Fornecedor</th><th>Categorias</th><th>Contato</th><th>CNPJ / CPF</th><th>PIX</th><th>Usado em</th><th></th></tr></thead>
+      <thead><tr><th>Fornecedor</th><th>Categorias</th><th>Contato</th><th data-pode="parceiro.dados">CNPJ / CPF</th><th data-pode="parceiro.dados">PIX</th><th>Usado em</th><th></th></tr></thead>
       <tbody>${lista.map((f) => {
         const u = dados.uso.get(f.id);
         return `<tr data-id="${f.id}"${f.ativo ? '' : ' class="fora"'}>
           <td><b>${esc(f.nome)}</b>${f.ativo ? '' : ' <span class="tag">Desativado</span>'}${f.cidade ? `<div class="muted">${esc(f.cidade)}</div>` : ''}</td>
           <td>${f.categorias.length ? f.categorias.map((c) => `<span class="tag">${esc(nomeCat.get(c) || '?')}</span>`).join(' ') : '<span class="muted">—</span>'}</td>
           <td class="cad-contato">${linhas(esc(f.contato || ''), link('tel', f.telefone), link('mailto', f.email))}</td>
-          <td>${esc(f.cnpj || '—')}</td>
-          <td>${esc(f.pix || '—')}</td>
+          <td data-pode="parceiro.dados">${esc(f.cnpj || '—')}</td>
+          <td data-pode="parceiro.dados">${esc(f.pix || '—')}</td>
           <td>${u ? `${plural(u.itens, 'item', 'itens')} · ${plural(u.eventos, 'evento', 'eventos')}` : '<span class="muted">nenhum</span>'}</td>
-          <td style="text-align:right;white-space:nowrap">${admin ? (f.ativo ? `<button type="button" class="btn-link" data-editar="${f.id}">✎ Editar</button>`
+          <td style="text-align:right;white-space:nowrap">${editar && (admin || f.ativo) ? (f.ativo ? `<button type="button" class="btn-link" data-editar="${f.id}">✎ Editar</button>`
             : `<button type="button" class="btn-link" data-editar="${f.id}">Ver</button> · <button type="button" class="btn-link" data-reativar="${f.id}">Reativar</button>`)
             : `<button type="button" class="btn-link" data-editar="${f.id}">Ver</button>`}</td>
         </tr>`;
@@ -193,9 +195,9 @@ export function desenharFornecedores(main, usuario, dados, banco) {
       : `<div class="vazio" style="padding:12px">${dados.fornecedores.length ? 'Nenhum fornecedor com esses filtros.' : 'Nenhum fornecedor cadastrado ainda.'}</div>`;
   }
 
-  const ctx = () => ({ admin, categorias: dados.categorias, salvar: banco.salvarFornecedor, desativar: (id) => banco.ativoFornecedor(id, false) });
+  const ctx = (f) => ({ admin: editar && (admin || !f || f.ativo), categorias: dados.categorias, salvar: banco.salvarFornecedor, desativar: (id) => banco.ativoFornecedor(id, false) });
   async function abrir(f) {
-    const r = await janelaFornecedor(f, { ...ctx(), nomePadrao: filtro.q.trim() });
+    const r = await janelaFornecedor(f, { ...ctx(f), nomePadrao: filtro.q.trim() });
     if (!r) return;
     if (r.desativado) { f.ativo = false; mostrar(`"${f.nome}" desativado.`); }
     else {
@@ -230,9 +232,9 @@ export function desenharFornecedores(main, usuario, dados, banco) {
  * @param banco { salvarHotel, ativoHotel }
  */
 export function desenharHoteis(main, usuario, dados, banco) {
-  const admin = !!usuario.admin;
+  const editar = pode('parceiro.editar'), admin = !!usuario.admin;   // editar: produtores também · admin: ver dados, desativar
   const filtro = { q: '', ver: 'ativos' };
-  main.innerHTML = `${cabecalho(admin, '+ Novo hotel')}
+  main.innerHTML = `${cabecalho(editar, '+ Novo hotel')}
     ${htmlAbasCadastros('hoteis')}
     <div id="aviso" class="msg" role="status" hidden></div>
     <div class="filtros">
@@ -241,7 +243,7 @@ export function desenharHoteis(main, usuario, dados, banco) {
     </div>
     <section class="box" style="padding:8px"><div class="tw" id="lista"></div></section>
     <div class="muted" style="font-size:12px;line-height:1.6">
-      Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.${admin ? '' : '<br>Só gestor e planejamento cadastram e editam.'}
+      Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.${editar ? '' : '<br>Só produtores e gestão cadastram e editam.'}
     </div>`;
   const $ = (s) => main.querySelector(s);
   const aviso = $('#aviso');
@@ -262,7 +264,7 @@ export function desenharHoteis(main, usuario, dados, banco) {
           <td class="cad-contato">${linhas(esc(h.contato || ''), link('tel', h.telefone), link('mailto', h.email))}</td>
           <td class="cad-obs">${esc(h.observacao || '—')}</td>
           <td>${u ? `${plural(u.hospedagens, 'hospedagem', 'hospedagens')} · ${plural(u.eventos, 'evento', 'eventos')}` : '<span class="muted">nenhum</span>'}</td>
-          <td style="text-align:right;white-space:nowrap">${admin ? (h.ativo ? `<button type="button" class="btn-link" data-editar="${h.id}">✎ Editar</button>`
+          <td style="text-align:right;white-space:nowrap">${editar && (admin || h.ativo) ? (h.ativo ? `<button type="button" class="btn-link" data-editar="${h.id}">✎ Editar</button>`
             : `<button type="button" class="btn-link" data-editar="${h.id}">Ver</button> · <button type="button" class="btn-link" data-reativar="${h.id}">Reativar</button>`)
             : `<button type="button" class="btn-link" data-editar="${h.id}">Ver</button>`}</td>
         </tr>`;
@@ -272,7 +274,7 @@ export function desenharHoteis(main, usuario, dados, banco) {
   }
 
   async function abrir(h) {
-    const r = await janelaHotel(h, { admin, salvar: banco.salvarHotel, desativar: (id) => banco.ativoHotel(id, false) });
+    const r = await janelaHotel(h, { admin: editar && (admin || !h || h.ativo), salvar: banco.salvarHotel, desativar: (id) => banco.ativoHotel(id, false) });
     if (!r) return;
     if (r.desativado) { h.ativo = false; mostrar(`"${h.nome}" desativado.`); }
     else {

@@ -48,8 +48,8 @@ export function desenharItem(main, usuario, inicial, acoes) {
           <div class="campo"><label for="i-tprod">Tipo de produto</label><input id="i-tprod" value="${v('tipo_produto')}"${dis}></div>
           <div class="campo"><label for="i-grupo">Grupo</label><input id="i-grupo" value="${v('grupo')}"${dis}></div>
           <div class="campo"><label for="i-sub">Subgrupo</label><input id="i-sub" value="${v('subgrupo')}"${dis}></div>
-          <div class="campo"><label for="i-valor">Valor (R$)</label><input id="i-valor" inputmode="decimal" value="${i.valor != null ? dinBr(i.valor) : ''}"${dis}></div>
-          <div class="campo"><label for="i-custo">Custo und. (R$)</label><input id="i-custo" inputmode="decimal" value="${i.custo_unitario != null ? dinBr(i.custo_unitario) : ''}"${dis}>
+          <div class="campo" data-pode="valores"><label for="i-valor">Valor (R$)</label><input id="i-valor" inputmode="decimal" value="${i.valor != null ? dinBr(i.valor) : ''}"${dis}></div>
+          <div class="campo" data-pode="valores"><label for="i-custo">Custo und. (R$)</label><input id="i-custo" inputmode="decimal" value="${i.custo_unitario != null ? dinBr(i.custo_unitario) : ''}"${dis}>
             <span class="dica">Custo total: <b id="i-total">${i.custo_unitario != null && !novo ? brl.format(N(i.custo_unitario) * N(s.total)) : '—'}</b></span></div>
           <div class="campo"><label for="i-sit">Status</label><select id="i-sit"${dis}><option value="ativo">Ativo</option><option value="baixado"${i.situacao === 'baixado' ? ' selected' : ''}>Baixado (não usa mais)</option></select>
             <span class="dica">Em manutenção aparece sozinho quando há peças em manutenção.</span></div>

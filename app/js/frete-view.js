@@ -133,7 +133,7 @@ export function desenharFrete(main, usuario, inicial, acoes) {
       <td class="frete-saiu">${saiu}</td>
       <td class="frete-voltou">${volt || '<span class="muted">—</span>'}</td>
       <td class="frete-obs"><input data-l="${l.id}" data-campo="observacao" data-foco="o${l.id}" value="${esc(l.observacao || '')}" placeholder="Obs." aria-label="Observação"></td>
-      <td class="frete-x">${N(l.saiu) ? '' : `<button type="button" class="btn-x" data-apagar="${l.id}" aria-label="Tirar da lista" title="Tirar da lista">×</button>`}</td></tr>`;
+      <td class="frete-x">${N(l.saiu) ? '' : `<button type="button" class="btn-x" data-pode="apagar" data-apagar="${l.id}" aria-label="Tirar da lista" title="Tirar da lista">×</button>`}</td></tr>`;
   }
 
   function addHtml(grupoId) {
@@ -159,7 +159,7 @@ export function desenharFrete(main, usuario, inicial, acoes) {
             <button type="button" class="btn-x" data-subir="${b.grupo.id}" aria-label="Subir grupo" title="Subir"${i === 0 ? ' disabled' : ''}>↑</button>
             <button type="button" class="btn-x" data-descer="${b.grupo.id}" aria-label="Descer grupo" title="Descer"${i === gs.length - 1 ? ' disabled' : ''}>↓</button>
             <button type="button" class="btn-x" data-renomear="${b.grupo.id}" aria-label="Renomear grupo" title="Renomear">✎</button>
-            <button type="button" class="btn-x" data-apagar-grupo="${b.grupo.id}" aria-label="Apagar grupo" title="Apagar grupo">×</button></span></div></td></tr>`);
+            <button type="button" class="btn-x" data-pode="apagar" data-apagar-grupo="${b.grupo.id}" aria-label="Apagar grupo" title="Apagar grupo">×</button></span></div></td></tr>`);
       } else if (temGrupos) {
         corpo.push('<tr class="frete-grupo" data-grupo=""><td colspan="10"><div class="frete-grupo-cab"><b>Sem grupo</b></div></td></tr>');
       }

@@ -5,6 +5,7 @@ import { montarLayout, abasDoEvento } from './layout.js';
 import { lerAviso, MEMORIAS } from './util.js';
 import { desenharPlanilha } from './planilha-view.js';
 import { pontosBanco } from './pontos-comum.js';
+import { pode } from './permissoes.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -23,7 +24,7 @@ async function carregar() {
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('usuarios').select('id, nome, ativo').order('nome'),
     pontosBanco.doEvento(id).catch((e) => { console.warn('Pontos de atenção indisponíveis (migration 13?)', e); return []; }),
-    supabase.from('planilha_alteracoes').select('planilha_item_id, alterado_em, alterado_por').eq('evento_id', id),
+    !pode('alteracoes') ? { data: [] } : supabase.from('planilha_alteracoes').select('planilha_item_id, alterado_em, alterado_por').eq('evento_id', id),
     supabase.from('anexos').select('entidade_id').eq('evento_id', id).eq('entidade', 'planilha_item').eq('tipo', 'contrato'),
   ]);
   if (alt.error) console.warn('Última alteração indisponível (migration 26?)', alt.error);

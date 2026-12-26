@@ -158,7 +158,7 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
     let html = `<tr class="it${it ? '' : ' act'}${feita ? ' feita' : ''}" data-linha="${l.id}">
       <td class="n"><div class="nn">${temMem ? `<button type="button" class="ar" data-abrir="${l.id}" aria-expanded="${aberto}" title="Linhas da memória">${aberto ? '▾' : '▸'}</button>` : '<span class="ar"></span>'}
         <div>${titulo}${sub}</div>
-        <button type="button" class="x-linha sem-print" data-apagar="${l.id}" title="Tirar do cronograma" aria-label="Tirar do cronograma">×</button></div></td>
+        <button type="button" class="x-linha sem-print" data-pode="apagar" data-apagar="${l.id}" title="Tirar do cronograma" aria-label="Tirar do cronograma">×</button></div></td>
       ${celulas(l.id)}</tr>`;
     if (aberto && temMem) {
       const filhos = linhas.filter((f) => f.linha_pai_id === l.id);
@@ -195,7 +195,7 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
             <button type="button" data-descer="${s.id}" aria-label="Mover setor para baixo"${iS === setores.length - 1 ? ' disabled' : ''}>↓</button>
             <button type="button" data-renomear="${s.id}" title="Renomear setor">✎</button>
             <button type="button" data-add-estr="${s.id}" title="Adicionar estrutura neste setor">+</button>
-            <button type="button" data-apagar-setor="${s.id}" title="Apagar setor">×</button></span></div></td>
+            <button type="button" data-pode="apagar" data-apagar-setor="${s.id}" title="Apagar setor">×</button></span></div></td>
         <td colspan="${dias().length * 3}"></td></tr>${ls.map((l) => linhaHtml(l, s)).join('')}`;
     }).join('');
     grade.innerHTML = `<div class="crono-dias sem-print"><button type="button" class="btn-link" id="mais-antes">◀ mostrar dia antes</button>

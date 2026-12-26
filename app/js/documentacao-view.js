@@ -127,7 +127,7 @@ export function desenharDocumentacao(main, usuario, dados, acoes, h = hoje()) {
     const vistLocal = vist ? new Date(vist.getTime() - vist.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
     const r = await abrirJanela({
       titulo: `Editar ${nomeDoc(d)}`,
-      rodape: '<button type="button" class="btn btn-ghost" data-apagar style="margin-right:auto;color:var(--danger)">Apagar</button><button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>Salvar</button>',
+      rodape: '<button type="button" class="btn btn-ghost" data-pode="apagar" data-apagar style="margin-right:auto;color:var(--danger)">Apagar</button><button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>Salvar</button>',
     }, (corpo, fechar, dlg) => {
       corpo.innerHTML = `<div class="form-grid">
         <div class="campo"><label for="e-st">Status</label><select id="e-st" name="status">${opcStatus}</select></div>

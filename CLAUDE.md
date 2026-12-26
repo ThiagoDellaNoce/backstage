@@ -88,7 +88,12 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   (a 29 sim). **Evento encerrado fecha as tarefas** (migration 40, `20261220000000_evento_encerrado_tarefas.sql`): virar Encerrado conclui
   todas as tarefas abertas do evento, sem exceção; teste `supabase/tests/evento-encerrado.sql`. Visão geral: rosca contratados × a contratar
   (`js/contratacao.js`, teste `tests/js/contratacao.test.mjs`) e cartão de documentos estreito.
-- Há 14 decisões em aberto (`docs/pendencias.md`). Só as de **permissão** devem ser resolvidas antes de mexer nas regras RLS.
+- **Permissões por tipo de usuário (26/12/2026)**: 4 tipos — gestor, planejamento, produtor (arquiteto e todos os `produtor_*`) e freelancer — com o mapa que o Della
+  marcou em `docs/permissoes.md` (fonte da verdade). Migrations 41 (papéis `produtor_mao_obra` e `produtor_estrutural`) e 42 (`20261227010000_permissoes_por_tipo.sql`: regras,
+  visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
+  Produtor: o mais enxuto possível, tudo o que não pode usar **some**. Freelancer: nenhum valor em R$. **Visualizar como** (só planejamento) acima do tema.
+  **Toda tela nova**: marcar botões e valores com `data-pode`; coluna nova com R$ entra vazia na visão `r_*`. Banco e site se publicam **juntos**.
+- As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
 
@@ -148,7 +153,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   mote "Do check ao evento."; ícone = check de fita. No app a logo vem de `--logo` (tokens.css, uma por tema, arquivos em `app/img/marca/`),
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
-- Menu lateral (item 8, 19/12/2026, `js/layout.js`): logo com **↻ Atualizar** redondo ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) · **Eventos** (Eventos — dentro de um evento, recolhível ▾/▸ com as abas; Controle de tarefas e Relatórios (beta) para gestão/planejamento) · **Empresa** (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve) · **Administração** (só planejamento; era "Controle geral": **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 —, Histórico e **Bugs**, migration 33) · Tema · Sair. Itens com filhos são recolhíveis: o submenu do evento (a escolha fica no navegador, `backstage-menu-recolhido`) e "Memórias de cálculo (N)" dentro da Planilha (abertas na Planilha e nas memórias, recolhidas nas outras telas).
+- Menu lateral (item 8, 19/12/2026, `js/layout.js`): logo com **↻ Atualizar** redondo ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) · **Eventos** (Eventos — dentro de um evento, recolhível ▾/▸ com as abas; Controle de tarefas e Relatórios (beta) para gestão/planejamento) · **Empresa** (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve) · **Administração** (planejamento; gestor vê só Histórico; era "Controle geral": **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 —, Histórico e **Bugs**, migration 33) · Tema · Sair. Itens com filhos são recolhíveis: o submenu do evento (a escolha fica no navegador, `backstage-menu-recolhido`) e "Memórias de cálculo (N)" dentro da Planilha (abertas na Planilha e nas memórias, recolhidas nas outras telas).
 - Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento), Pagamentos (desabilitada, última).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
@@ -195,8 +200,9 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - Pontos de atenção (migration 13): `pontos_atencao` (mensagem, prioridade 0–100, status aberto/em_andamento/resolvido/descartado,
   `edicoes` com os textos anteriores) e `pontos_atencao_comentarios`. Equipe levanta e comenta; status e apagar só gestor/planejamento.
 - `historico` registra criação/edição/remoção de quase todas as tabelas (migration 7), com `evento_id` e `empresa_id`;
-  só o papel **planejamento** lê (`fn_sou_planejamento()`). Tela `historico.html` com filtros e gráficos de uso por usuário.
+  gestor e planejamento leem (migration 42). Tela `historico.html` com filtros e gráficos de uso por usuário.
 - **RLS**: `fn_minha_empresa()`, `fn_sou_admin()` (papel gestor ou planejamento), `fn_acesso_evento(evento)` (admin ou na equipe).
+  Desde a migration 42 isso é a base; o que cada tipo pode dentro do evento está em `docs/permissoes.md`.
   Admin vê/edita tudo; demais só eventos em que estão na equipe; checklist, criar/excluir evento e cadastros só admin.
 - Testes: `supabase/tests/` (rodar num Postgres local com o stub de `auth`). Todos passaram na v0.3.
 - **Anexos** (migration 27, 09/12/2026): bucket privado `anexos` (25 MB), arquivo em `{evento_id}/{entidade}/{entidade_id}/{código}-{nome-seguro}`;
@@ -239,7 +245,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 6. Restos de pagamento nas telas do protótipo (Painel, Eventos, Visão geral, Planilha, Detalhe do item, Artístico, Cadastros).
 7. Catálogo: trocar modelos antigos (piso, tenda, box, elétrica) pelos 10 tipos; Pisos + Fechamentos = 1 item.
 8. ~~Setor nas memórias~~ feito: lista dos setores do evento em todas.
-9. **Permissões**: hoje membros gerenciam a equipe e apagam itens; `modelo_modulos` pode ser apagado por qualquer usuário (falta trava no DELETE); estoque aberto a todos; usuário não edita o próprio perfil; perfis iguais para todos os papéis não-admin.
+9. ~~**Permissões**~~ decidido em 26/12/2026 (4 tipos, `docs/permissoes.md`); falta só o usuário editar o próprio perfil.
 10. ~~Botão "+ Cadastrar fornecedor"~~ resolvido (19/12/2026).
 11. ~~Estoque: saída baixa a reserva?~~ decidido: sim (11/12/2026). 12. ~~Filtro de status em Eventos~~ feito.
 13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros · Usuários, Administração da empresa, Configurações, Mão de obra (feitos: Fornecedores e Hotéis, Relatório beta, celular).

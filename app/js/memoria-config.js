@@ -354,3 +354,21 @@ export const MEMORIAS_CONFIG = {
 
 /** Memórias que já têm tela. As outras aparecem "em breve". */
 export const MEMORIAS_PRONTAS = new Set(Object.keys(MEMORIAS_CONFIG));
+
+const EM_REAIS = /valor|preco|teto/;
+const semReais = (campos) => Object.fromEntries(Object.entries(campos).filter(([k]) => !EM_REAIS.test(k)));
+
+/** A mesma memória sem nenhum valor em R$ (freelancer): só medidas e quantidades. O banco também não entrega os valores. */
+export function semValores(cfg) {
+  const fica = (c) => !['din', 'calc_din'].includes(c.tipo) && !EM_REAIS.test(c.campo) && !(c.tipo === 'calc_flag' && c.campo === 'acima_do_teto');
+  const colunas = cfg.colunas.filter(fica);
+  return {
+    ...cfg, colunas,
+    totais: semReais(Object.fromEntries(Object.entries(cfg.totais).filter(([k, t]) => (t.u || t) !== 'R$' && colunas.some((c) => c.campo === k)))),
+    novaLinha: () => semReais(cfg.novaLinha()),
+    aoMudar: (l, campo, valor) => semReais(cfg.aoMudar?.(l, campo, valor) || {}),
+    resultado: (linhas) => ({ ...cfg.resultado(linhas), valor: 0, comValor: false }),
+    indicadores: (linhas, extra) => cfg.indicadores(linhas, extra).filter((i) => !i.din && !/teto|valor|R\$/i.test(i.t)),
+    regras: cfg.regras.filter((r) => !/valor|preço|total<\/b> =|teto|R\$/i.test(r)),
+  };
+}

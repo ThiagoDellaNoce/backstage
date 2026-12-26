@@ -1,6 +1,7 @@
 // Adicionar itens do catálogo ao evento ?id=.
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
+import { barrarTela } from './permissoes.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { avisar, MEMORIAS } from './util.js';
 import { desenharAdicionarItens } from './adicionar-itens-view.js';
@@ -64,7 +65,7 @@ const acoes = {
   },
 };
 
-try {
+if (!barrarTela(main, 'item.adicionar', 'Adicionar itens', 'produtores e gestão')) try {
   const dados = id ? await carregar() : null;
   if (!dados) {
     main.innerHTML = '<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>';

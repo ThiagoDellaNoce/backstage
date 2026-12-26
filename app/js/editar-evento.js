@@ -4,6 +4,7 @@ import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { avisar, MEMORIAS } from './util.js';
 import { desenharEditarEvento } from './editar-evento-view.js';
+import { barrarTela } from './permissoes.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -36,7 +37,7 @@ async function salvar({ evento, modulos }) {
   location.href = `evento.html?id=${id}`;
 }
 
-try {
+if (!barrarTela(main, 'evento.editar', 'Editar evento')) try {
   const dados = id ? await carregar() : null;
   if (!dados) {
     main.innerHTML = '<div class="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>';

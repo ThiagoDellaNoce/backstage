@@ -5,6 +5,7 @@ import { esc, MEMORIAS } from './util.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { montarFlutuante } from './flutuante.js';
 import { montarMovel, marcarConta } from './movel.js';
+import { pode, trocarVerComo, VER_COMO } from './permissoes.js';
 
 // href nulo = tela ainda não construída (aparece como "em breve")
 // Grupos pelo uso (item 8, 19/12/2026): o que pede ação minha · os eventos · a empresa · a administração (só planejamento)
@@ -12,7 +13,7 @@ const MENU = [
   { sec: 'Meu dia' },
   { id: 'painel', nome: 'Painel', href: 'painel.html' },
   { id: 'tarefas', nome: 'Minhas tarefas', href: 'painel.html#tarefas' },
-  { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html' },                   // agentes
+  { id: 'sugestoes', nome: 'Sugestões dos agentes', href: 'sugestoes.html', pode: 'sugestoes' },
   { sec: 'Eventos' },
   { id: 'eventos', nome: 'Eventos', href: 'eventos.html' },                                     // dentro de um evento, recolhível (abas do evento)
   { id: 'controle', nome: 'Controle de tarefas', href: 'controle-tarefas.html', admin: true },   // gestão e planejamento
@@ -20,9 +21,9 @@ const MENU = [
   { sec: 'Empresa' },
   { id: 'estoque', nome: 'Estoque', href: 'estoque.html' },
   { id: 'cadastros', nome: 'Cadastros', href: 'cadastros.html' },
-  { sec: 'Administração', papel: 'planejamento' },   // seção só do planejamento (era "Controle geral")
+  { sec: 'Administração', admin: true },   // era "Controle geral"; o gestor vê só o Histórico
   { id: 'novos-usuarios', nome: 'Novos usuários', href: 'novos-usuarios.html', papel: 'planejamento' },
-  { id: 'historico', nome: 'Histórico', href: 'historico.html', papel: 'planejamento' },
+  { id: 'historico', nome: 'Histórico', href: 'historico.html', pode: 'historico' },
   { id: 'bugs', nome: 'Bugs', href: 'bugs.html', papel: 'planejamento' },
 ];
 
@@ -106,7 +107,7 @@ export function montarLayout(usuario, ativo, noEvento) {
     : '';
 
   nav.innerHTML = '<div class="topo-marca"><div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Atualizar: recarregar os dados desta tela" aria-label="Atualizar">↻</button></div>'
-    + MENU.filter((m) => (!m.papel || m.papel === usuario.papel) && (!m.admin || usuario.admin)).map((m) => {
+    + MENU.filter((m) => (!m.papel || m.papel === usuario.papel) && (!m.admin || usuario.admin) && (!m.pode || pode(m.pode))).map((m) => {
       if (m.sec) return `<div class="sec">${esc(m.sec)}</div>`;
       if (!m.href) return `<span class="item-off" aria-disabled="true">${esc(m.nome)}<span class="breve">em breve</span></span>`;
       const on = m.id === ativo && !noEvento;
@@ -116,6 +117,7 @@ export function montarLayout(usuario, ativo, noEvento) {
     }).join('') +
     '<div class="espaco"></div>';
 
+  if (usuario.podeVerComo) nav.appendChild(caixaVerComo(usuario));
   if (window.BackstageTema) nav.appendChild(window.BackstageTema.box());
 
   const s = document.createElement('a');
@@ -143,10 +145,40 @@ export function montarLayout(usuario, ativo, noEvento) {
   if (novo) app.prepend(nav);
   montarMovel(app, nav, usuario, ativo, noEvento);   // celular: barra do topo, gaveta e barra de baixo
   contarTarefas(nav, usuario);
-  contarSugestoes(nav);
+  if (pode('sugestoes')) contarSugestoes(nav);
   if (usuario.papel === 'planejamento') { contarPedidos(nav); contarBugs(nav); }
-  montarFlutuante(usuario, noEvento?.evento);   // botão + flutuante (Criar tarefa)
+  if (pode('tarefa.criar')) montarFlutuante(usuario, noEvento?.evento);   // botão + flutuante (Criar tarefa)
+  avisarVerComo(app, usuario);
   return app.querySelector('main');
+}
+
+// ---------- Visualizar como (acima do tema, só para o planejamento) ----------
+const VER_OPCOES = [['', 'Voltar ao normal'], ...Object.entries(VER_COMO).map(([v, o]) => [v, `Visualizar como ${o.nome}`])];
+
+function caixaVerComo(usuario) {
+  const atual = usuario.verComo || '';
+  const w = document.createElement('div');
+  w.className = 'ver-como';
+  w.setAttribute('role', 'group');
+  w.setAttribute('aria-label', 'Visualizar como');
+  w.innerHTML = [...VER_OPCOES.slice(1), VER_OPCOES[0]].map(([v, nome]) =>
+    `<button type="button" data-ver="${v}"${v === atual ? ' class="on"' : ''} aria-pressed="${v === atual}"${!v && !atual ? ' disabled' : ''}>${nome}</button>`).join('');
+  w.addEventListener('click', (e) => { const b = e.target.closest('[data-ver]'); if (b && b.dataset.ver !== atual) trocarVerComo(b.dataset.ver || null); });
+  return w;
+}
+
+/** Faixa no topo da tela enquanto se visualiza como outro tipo: ninguém esquece que está nesse modo. */
+function avisarVerComo(app, usuario) {
+  app.querySelector('.faixa-ver-como')?.remove();
+  if (!usuario.verComo) return;
+  const f = document.createElement('div');
+  f.className = 'faixa-ver-como';
+  f.setAttribute('role', 'status');
+  f.innerHTML = `<span>Visualizando como <b>${VER_COMO[usuario.verComo].nome}</b>. O que você salvar vale de verdade.</span>
+    <button type="button">Voltar ao normal</button>`;
+  f.querySelector('button').addEventListener('click', () => trocarVerComo(null));
+  const topo = app.querySelector(':scope > .topo-movel');
+  if (topo) topo.after(f); else app.append(f);   // no celular fica grudada embaixo da barra do topo
 }
 
 /** Pedidos de acesso esperando o planejamento, no item "Novos usuários" (sem a migration 24, não mostra nada). */
