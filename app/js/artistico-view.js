@@ -1,4 +1,5 @@
 // Artístico do evento: lista de atrações e, da selecionada, cachê, hospedagem, roomlist e transporte. Sem acesso ao banco.
+import { pode } from './permissoes.js';
 import { esc, diasEntre, somarDias, dx, brl, numBr, SITUACAO, FECHADO } from './util.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
@@ -102,7 +103,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   function formulario(titulo, campos, { apagar = false, botao = 'Salvar', extra } = {}) {
     return abrirJanela({
       titulo,
-      rodape: `${apagar ? '<button type="button" class="btn btn-ghost" data-apagar style="margin-right:auto;color:var(--danger)">Apagar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${botao}</button>`,
+      rodape: `${apagar && pode('apagar') ? '<button type="button" class="btn btn-ghost" data-apagar style="margin-right:auto;color:var(--danger)">Apagar</button>' : ''}<button type="button" class="btn btn-ghost" data-nao>Cancelar</button><button type="button" class="btn btn-primary" data-sim>${botao}</button>`,
     }, (corpo, fechar, dlg) => {
       const input = (c) => {
         const id = `f-${c.n}`, v = c.v ?? '';
@@ -137,7 +138,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
     const cache = dados.custos.filter((c) => c.artistico === 'cache').reduce((s, c) => s + total(c), 0);
     $('#kpis').innerHTML = `
       <div class="box kpi"><span class="muted">Atrações</span><b>${dados.atracoes.length}</b></div>
-      <div class="box kpi"><span class="muted">Custo do artístico</span><b>${brl.format(custo)}</b>${cache ? `<span class="muted" style="font-size:12px">cachês ${brl.format(cache)}</span>` : ''}</div>
+      <div class="box kpi" data-pode="valores"><span class="muted">Custo do artístico</span><b>${brl.format(custo)}</b>${cache ? `<span class="muted" style="font-size:12px">cachês ${brl.format(cache)}</span>` : ''}</div>
       <div class="box kpi"><span class="muted">Hóspedes na roomlist</span><b>${dados.roomlist.length}</b></div>
       <div class="box kpi"><span class="muted">Trechos de transporte</span><b>${dados.transportes.length}</b></div>`;
   }
@@ -161,20 +162,20 @@ export function desenharArtistico(main, usuario, dados, acoes) {
         : '<span class="selo-sit sit-orcado" title="Esperando aprovação do gestor/planejamento">Aguardando aprovação</span>')
       : `<span class="selo-sit sit-${c.situacao}">${esc(SITUACAO[c.situacao]?.nome || c.situacao)}</span>`);
     return `<section class="box">
-      <div class="cab-box"><h3>Custos do artista</h3><a class="muted" style="font-size:12px" href="planilha.html?id=${evento.id}">Na Planilha de trabalho (categoria Artístico) ↗</a></div>
+      <div class="cab-box"><h3>${pode('valores') ? 'Custos' : 'Itens'} do artista</h3><a class="muted" style="font-size:12px" href="planilha.html?id=${evento.id}">Na Planilha de trabalho (categoria Artístico) ↗</a></div>
       ${cs.length ? `<div class="tw"><table class="art-tab art-custos">
-        <thead><tr><th>Item</th><th>Necessário?</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Diárias</th><th class="num">Unitário</th><th class="num">Total</th><th>Situação</th></tr></thead>
-        <tbody>${cs.map((c) => { const nao = c.situacao === 'cancelado'; return `<tr class="${nao ? 'nao-nec' : 'clicavel'}" data-custo="${c.id}"${nao ? '' : ' tabindex="0" title="Editar valores"'}>
+        <thead><tr><th>Item</th><th>Necessário?</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Diárias</th><th class="num" data-pode="valores">Unitário</th><th class="num" data-pode="valores">Total</th><th>Situação</th></tr></thead>
+        <tbody>${cs.map((c) => { const nao = c.situacao === 'cancelado'; return `<tr class="${nao ? 'nao-nec' : pode('valores') ? 'clicavel' : ''}" data-custo="${c.id}"${nao || !pode('valores') ? '' : ' tabindex="0" title="Editar valores"'}>
           <td><b>${esc(c.item_nome)}</b></td>
           <td><button type="button" class="nec${nao ? '' : ' on'}" data-nec="${c.id}" aria-pressed="${!nao}" title="${nao ? 'Marcar como necessário' : 'Marcar como não necessário (fica Cancelado na planilha)'}">${nao ? 'Não necessário' : '✓ Necessário'}</button></td>
           <td>${esc(c.fornecedor_nome || '—')}</td>
           <td class="num">${nao ? '' : `${numBr(c.quantidade_final)} <span class="muted">${esc(c.unidade || '')}</span>`}</td>
           <td class="num">${nao ? '' : numBr(c.frequencia)}</td>
-          <td class="num">${nao || !Number(c.valor_unitario) ? '' : brl.format(c.valor_unitario)}</td>
-          <td class="num"><b>${nao ? '' : brl.format(total(c))}</b></td>
+          <td class="num" data-pode="valores">${nao || !Number(c.valor_unitario) ? '' : brl.format(c.valor_unitario)}</td>
+          <td class="num" data-pode="valores"><b>${nao ? '' : brl.format(total(c))}</b></td>
           <td>${sit(c)}</td></tr>`; }).join('')}</tbody>
-        <tfoot><tr><td colspan="6">Total (sem os não necessários)</td><td class="num"><b>${brl.format(soma)}</b></td><td></td></tr></tfoot></table></div>
-        <div class="muted" style="font-size:12px;margin-top:6px">Tarefas destes itens: ${quem}. Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).</div>`
+        <tfoot data-pode="valores"><tr><td colspan="6">Total (sem os não necessários)</td><td class="num"><b>${brl.format(soma)}</b></td><td></td></tr></tfoot></table></div>
+        <div class="muted" style="font-size:12px;margin-top:6px">Tarefas destes itens: ${quem}.${pode('valores') ? ' Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).' : ''}</div>`
         : '<div class="vazio">Os itens de custo ainda não foram criados para esta atração.</div>'}
     </section>`;
   }
@@ -206,7 +207,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
       <td class="w-desc"><input class="cel" data-c="funcao" value="${esc(r?.funcao ?? '')}" aria-label="Função"></td>
       <td class="w-st"><select class="cel" data-c="tipo_quarto" aria-label="Tipo de quarto">${opc(r?.tipo_quarto)}</select></td>
       <td class="w-num"><input class="cel" data-c="numero_quarto" value="${esc(r?.numero_quarto ?? '')}" aria-label="Nº quarto"></td>
-      <td class="dir">${r ? `<button type="button" class="btn-x" data-apagar-room="${r.id}" title="Tirar da roomlist" aria-label="Tirar ${esc(r.hospede)} da roomlist">×</button>` : ''}</td></tr>`;
+      <td class="dir">${r ? `<button type="button" class="btn-x" data-pode="apagar" data-apagar-room="${r.id}" title="Tirar da roomlist" aria-label="Tirar ${esc(r.hospede)} da roomlist">×</button>` : ''}</td></tr>`;
     return `<section class="box" id="roomlist">
       <div class="cab-box"><h3>Roomlist · ${esc(hotel(h.hotel_id)?.nome || 'Hotel')}${h.quem ? ` <span class="muted">(${esc(h.quem)})</span>` : ''}</h3>
         <div class="lado"><button type="button" class="btn btn-ghost btn-sm" data-importar>Importar lista</button>
@@ -376,6 +377,7 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   }
 
   async function custo(c) {
+    if (!pode('valores')) return;
     const fechado = FECHADO.has(c.situacao) && !usuario.admin;
     if (fechado) return mostrar(`${c.item_nome} já foi aprovado: só gestor e planejamento alteram o valor.`, 'erro');
     const sits = Object.entries(SITUACAO).filter(([k]) => k !== 'cancelado' && (usuario.admin || !FECHADO.has(k) || k === c.situacao));
@@ -406,7 +408,8 @@ export function desenharArtistico(main, usuario, dados, acoes) {
   async function necessario(c) {
     const nao = c.situacao !== 'cancelado';
     if (nao && FECHADO.has(c.situacao) && !usuario.admin) return mostrar(`${c.item_nome} já foi aprovado: só gestor e planejamento podem marcar como não necessário.`, 'erro');
-    const volta = Number(c.quantidade) * Number(c.frequencia) * Number(c.valor_unitario) > 0 ? 'estimado' : 'sem_valor';
+    // sem ver o valor (freelancer), vale a quantidade: item com quantidade volta para negociar
+    const volta = Number(c.quantidade) * Number(c.frequencia) * (pode('valores') ? Number(c.valor_unitario) : 1) > 0 ? 'estimado' : 'sem_valor';
     await salvarCusto(c, { situacao: nao ? 'cancelado' : volta },
       nao ? `${c.item_nome}: não necessário (Cancelado na planilha).` : `${c.item_nome}: necessário de novo.`);
   }

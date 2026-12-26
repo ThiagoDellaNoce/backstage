@@ -1,6 +1,7 @@
 // Documentação do evento ?id=.
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
+import { pode } from './permissoes.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { MEMORIAS } from './util.js';
 import { desenharDocumentacao } from './documentacao-view.js';
@@ -36,7 +37,7 @@ async function carregar() {
 
 const acoes = {
   /** Bloco de anexos de um documento (Storage, migration 27). */
-  anexos: (el, ctx) => montarAnexos(el, { eventoId: id, entidade: 'documento', ...ctx }),
+  anexos: (el, ctx) => montarAnexos(el, { eventoId: id, entidade: 'documento', podeApagar: () => pode('apagar'), ...ctx }),
   async salvar(docId, campos) {
     const r = await supabase.from('documentos').update(campos).eq('id', docId).eq('evento_id', id).select(COLUNAS).single();
     if (r.error) throw r.error;

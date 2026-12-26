@@ -10,7 +10,7 @@
 | 6 | Pagamentos nas telas | Remover ou ligar ao sistema atual: Painel (indicador, coluna, selos, tabela), Eventos (Pago, alertas), Visão geral (Pago, Saldo), Planilha (coluna, parcelas), Detalhe do item (parcelas), Artístico (status), Cadastros (Em aberto). | Várias telas |
 | 7 | Catálogo | Trocar os modelos de memória antigos (piso, tenda, box, elétrica) pelos 10 tipos da v0.3; Pisos e Fechamentos viraram um item. | Adicionar itens · Novo item · Piso |
 | 8 | Setor nas memórias | ✅ Feito (29/11/2026): nas 10 memórias o setor é a lista dos setores do evento + “Novo setor”. Banheiros e Barricadas também (conferido em 19/12/2026). | Memórias |
-| 9 | Permissões | (Planilha: o “×” já só arquiva o item, não apaga.) Decidir: equipe gerenciada só por administradores; apagar só por administradores; trava no apagar dos modelos; estoque só para a equipe; usuário editar o próprio perfil; perfis por função. | Banco (RLS) |
+| 9 | Permissões | **Decidido em 26/12/2026** (4 tipos, mapa em `docs/permissoes.md`, migration 42). Falta decidir só: usuário editar o próprio nome e telefone. | Banco (RLS) |
 | 10 | ~~Botões de cadastro~~ | Resolvido (19/12/2026): “+ Cadastrar fornecedor” funciona e só aparece para gestor/planejamento; “Cadastrar novo item” idem. | Detalhe do item · Mobília · Catálogo |
 | 11 | Estoque | ✅ Decidido (11/12/2026): **saída baixa a reserva**. A reserva vem da lista de frete (qtd − o que já saiu por ela). | Estoque · Lista de frete |
 | 12 | Eventos | ✅ Feito (26/11/2026): filtro de status com todos os 6 status. | Eventos |

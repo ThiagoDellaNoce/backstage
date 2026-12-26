@@ -7,6 +7,7 @@ import { desenharItem } from './item-view.js';
 import { montarAnexos } from './anexos-view.js';
 import { janelaFornecedor } from './cadastros-parceiros.js';
 import { fornecedoresBanco } from './cadastros-dados.js';
+import { pode } from './permissoes.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
@@ -31,7 +32,7 @@ async function carregar() {
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('v_cronograma').select('dia_relativo, fase').eq('evento_id', id).eq('planilha_item_id', itemId),
     tabelaMem ? supabase.from(tabelaMem).select('*', { count: 'exact', head: true }).eq('planilha_item_id', itemId) : Promise.resolve({ count: 0 }),
-    supabase.from('planilha_alteracoes').select('alterado_em, alterado_por').eq('planilha_item_id', itemId).maybeSingle(),
+    !pode('alteracoes') ? { data: null } : supabase.from('planilha_alteracoes').select('alterado_em, alterado_por').eq('planilha_item_id', itemId).maybeSingle(),
   ]);
   // última alteração (migration 26); quem alterou pode já estar sem acesso, por isso busca o nome à parte
   let alteracao = null;

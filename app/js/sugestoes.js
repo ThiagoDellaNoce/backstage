@@ -4,11 +4,12 @@ import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
 import { montarLayout } from './layout.js';
 import { desenharSugestoes } from './sugestoes-view.js';
+import { barrarTela } from './permissoes.js';
 
 const usuario = await exigirLogin();
 const main = montarLayout(usuario, 'sugestoes');
 
-try {
+if (!barrarTela(main, 'sugestoes', 'A tela de sugestões')) try {
   const [sug, usu] = await Promise.all([
     supabase.from('agente_sugestoes')
       .select('id, evento_id, agente, chave, acao, titulo, motivo, dados, status, criado_em, decidido_por, decidido_em, resultado_id, eventos(nome, data_evento)')

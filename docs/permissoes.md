@@ -1,73 +1,574 @@
-# Permissões (regras RLS do schema v0.3)
+# Permissões por tipo de usuário
 
-Dois níveis: **administrador** (gestor, planejamento) e **membro** (demais papéis). A função no evento (`evento_equipe.papel`) é informativa.
+Definido pelo Della em 26/12/2026 (mapa marcado tela por tela) e feito na migration 42 + `app/js/permissoes.js`.
+**Esta página vale mais que as linhas "Quem pode" de `docs/telas.md`.**
 
-Legenda: **Total** = em todos os eventos e cadastros da empresa · **Equipe** = ler e editar, só nos eventos em que está na equipe · **Ver na equipe** = só ler, nos eventos em que está na equipe · **Ler** = só leitura · **Próprio** = só os próprios dados · **Não** = sem acesso
+## Os 4 tipos
 
-| Ação | Gestor | Planejamento | Arquiteto | Produtor de bar | Produtor de palco | Produtor geral | Freelance | Tabelas |
-|---|---|---|---|---|---|---|---|---|
-| **Acesso e painel** | | | | | | | | |
-| Entrar, ver o painel, escolher tema | Total | Total | Total | Total | Total | Total | Total | `todas` |
-| Ver e concluir as próprias tarefas | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | Próprio | `tarefas` |
-| Ver colegas da empresa (nome, papel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `usuarios` |
-| Cadastrar, editar e desativar usuários ⚠ | Total | Total | Não | Não | Não | Não | Não | `usuarios` |
-| Consultar histórico de alterações (tela Histórico) | Não | Ler | Não | Não | Não | Não | Não | `historico` |
-| Ver os bugs e marcar resolvido / ignorado / reabrir (tela Bugs) | Não | Total | Não | Não | Não | Não | Não | `bugs` (`fn_bug_status`) |
-| Registrar bug (automático, sem perceber, ao dar erro na tela) | Total | Total | Total | Total | Total | Total | Total | `bugs` (só por `fn_registrar_bug`) |
-| Ver os logins (usado só pelo agente Vigia de logins) | Não | Ler | Não | Não | Não | Não | Não | `login_eventos` |
-| **Eventos** | | | | | | | | |
-| Ver a lista de eventos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
-| Criar evento | Total | Total | Não | Não | Não | Não | Não | `eventos` |
-| Importar planilha (cria evento novo, itens, memórias e cronograma) | Total | Total | Não | Não | Não | Não | Não | `fn_importar_planilha` |
-| Relatório do evento e tela Relatórios (beta) | Total | Total | Não | Não | Não | Não | Não | `v_relatorio_medidas` (+ leituras normais) |
-| Editar dados e status do evento ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `eventos` |
-| Mudar o "Exigir contratos?" do evento | Total | Total | Não | Não | Não | Não | Não | `eventos.exige_contratos` (gatilho) |
-| Excluir evento (apaga tudo do evento, inclusive a lista de frete; movimentos de estoque e histórico ficam) | Total | Total | Não | Não | Não | Não | Não | `eventos` |
-| Ligar e desligar telas do evento (checklist) | Total | Total | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | Ver na equipe | `evento_modulos` |
-| Adicionar e remover pessoas da equipe ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `evento_equipe` |
-| Criar e ordenar setores | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `setores` |
-| Levantar ponto de atenção, comentar, editar o próprio ponto | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `pontos_atencao`, `pontos_atencao_comentarios` |
-| Mudar status e apagar ponto de atenção | Total | Total | Não | Não | Não | Não | Não | `pontos_atencao` |
-| **Planilha de trabalho** | | | | | | | | |
-| Ver e editar itens da planilha | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_itens` |
-| Aprovar valor do item (situação Aprovado) | Total | Total | Não | Não | Não | Não | Não | `planilha_itens` |
-| Alterar valor/situação ou tirar item aprovado | Total | Total | Não | Não | Não | Não | Não | `planilha_itens` |
-| Ver a última alteração dos itens | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_alteracoes` (só leitura; grava por gatilho) |
-| Apagar itens da planilha ⚠ | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `planilha_itens` |
-| Preencher as 10 memórias de cálculo | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `mem_*` |
-| Conferência em campo | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `conferencias` |
-| Anexar arquivos e fotos | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `anexos` |
-| **Cronograma, documentação e artístico** | | | | | | | | |
-| Montar o cronograma (linhas e marcações) | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `cronograma_linhas · cronograma_marcacoes` |
-| Atividade avulsa → tarefa: criar, trocar o responsável (só gente da equipe) | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `fn_atividade_tarefa · fn_atividade_responsavel` |
-| Controlar documentos do evento | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `documentos` |
-| Atrações, custos, hospedagem, roomlist e transporte | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `atracoes · atracao_custos · hospedagens · roomlist · transportes` |
-| **Cadastros da empresa** | | | | | | | | |
-| Fornecedores (cadastrar, editar, desativar; ninguém apaga) | Total | Total | Ler | Ler | Ler | Ler | Ler | `fornecedores · fornecedor_categorias` |
-| Catálogo de itens e categorias ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `catalogo_itens · categorias` |
-| Hotéis (cadastrar, editar, desativar; ninguém apaga) | Total | Total | Ler | Ler | Ler | Ler | Ler | `hoteis` |
-| Tipos de documento, modelos de evento ⚠ | Total | Total | Ler | Ler | Ler | Ler | Ler | `tipos_documento · modelos_evento · modelo_modulos` |
-| Parâmetros de dimensionamento e frases do dia (frases: pelo Painel) | Total | Total | Ler | Ler | Ler | Ler | Ler | `parametros_dimensionamento · frases_do_dia` |
-| **Estoque** | | | | | | | | |
-| Consultar estoque, depósitos, movimentos e reservas | Total | Total | Ler | Ler | Ler | Ler | Ler | `estoque_* · v_estoque_*` |
-| Cadastrar e editar itens, lugares, depósitos e foto | Total | Total | Não | Não | Não | Não | Não | `estoque_itens · estoque_posicoes · estoque_depositos` |
-| Registrar movimentos ⚠ | Total | Total | Total | Total | Total | Total | Total | `estoque_movimentos` |
-| Desfazer (apagar) movimento | Total | Total | Não | Não | Não | Não | Não | `estoque_movimentos` |
-| Necessidades (lista de compras) | Total | Total | Total | Total | Total | Total | Total | `estoque_necessidades` |
-| Lista de frete do evento | Total | Total | Equipe | Equipe | Equipe | Equipe | Equipe | `frete_listas · frete_grupos · frete_itens` |
+| Tipo | Papéis no banco (`usuarios.papel`) | Em uma linha |
+|---|---|---|
+| **Gestor** | `gestor` | Tudo dos eventos e cadastros, e lê o Histórico. Não mexe em usuários nem em Bugs. |
+| **Planejamento** | `planejamento` | Tudo, mais usuários, Bugs e o "Visualizar como". |
+| **Produtor** | `arquiteto`, `produtor_geral`, `produtor_bar`, `produtor_palco`, `produtor_logistica`, `produtor_mao_obra`, `produtor_estrutural` | Trabalha nos eventos da sua equipe. Não edita o evento nem a equipe, quase não apaga nada e só vê o total fechado por ele. |
+| **Freelancer** | `freelance` | Como o produtor, mas não vê nem altera nenhum valor em R$, não adiciona item e não cria tarefa. |
 
-## Pontos de atenção
+Regra de desenho (Della): **o mais enxuto possível para o produtor**. O que a pessoa não pode usar **some** da tela, não fica desligado.
+Produtor e freelancer só enxergam os eventos em que estão na equipe.
 
-- **Cadastrar, editar e desativar usuários:** Ninguém além de gestor/planejamento edita o próprio nome ou telefone
-- **Editar dados e status do evento:** Qualquer membro da equipe muda o status (inclusive para Encerrado ou Cancelado)
-- **Adicionar e remover pessoas da equipe:** Hoje um membro, até freelance, pode pôr ou tirar pessoas da equipe
-- **Apagar itens da planilha:** Apagar um item apaga também as linhas da memória; considerar só arquivar
-- ~~**Fornecedores:**~~ resolvido (19/12/2026): “+ Cadastrar fornecedor” só aparece para gestor/planejamento, igual ao banco
-- ~~**Catálogo de itens e categorias:**~~ resolvido: “Cadastrar novo item no catálogo” só aparece para gestor/planejamento
-- **Tipos de documento, modelos de evento:** Telas de modelos: o banco deixa qualquer usuário apagar as telas de um modelo (falta trava no apagar)
-- **Registrar movimentos:** Qualquer usuário da empresa registra, edita ou apaga movimentos, mesmo fora da equipe do evento
-- **Permissões por função:** arquiteto, produtores e freelance têm as mesmas permissões.
-- **Apagar dentro do evento:** membros apagam documentos, atrações, linhas do cronograma e anexos.
+## Como funciona
+
+- **Banco (quem garante):** migration 42. As tabelas com R$ não respondem para o freelancer, e `fornecedores` (CNPJ, PIX, banco) só responde
+  para gestor e planejamento. No lugar delas há visões `r_*` com as mesmas linhas e as colunas proibidas vazias; gravar por elas passa pelo gatilho
+  `fn_r_gravar`, que ignora coluna escondida. Regras por coluna ficam nos gatilhos `fn_permissao_*`.
+- **Tela (quem esconde):** `app/js/permissoes.js`. `data-pode="chave"` no HTML ou `pode('chave')` no código; a troca da tabela pela visão `r_*` é automática no login.
+- **Mudou uma permissão?** Mexa nos três: banco (migration nova), `permissoes.js` e a tabela abaixo. Coluna nova com R$ precisa entrar vazia na visão `r_*`.
+- **Testes:** `supabase/tests/permissoes.sql` (cada tipo tentando ler e gravar) e `tests/js/permissoes.test.mjs`.
+- **Desfazer:** `supabase/desfazer/20261227010000_permissoes_por_tipo.sql` + voltar o site para a versão anterior.
+- **Publicar:** migrations 41 e 42 e o site **juntos**. Com o banco novo e o site antigo, produtores veem a lista de fornecedores vazia e freelancers não veem a planilha.
+
+## Visualizar como (só planejamento)
+
+Acima do seletor de tema: **Visualizar como produtor · gestor · freelancer · Voltar ao normal**. Uma faixa avisa enquanto está ligado.
+Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco continua vendo o planejamento, então aparecem todos os eventos
+(não só os de uma equipe) e **o que for salvo vale de verdade**.
+
+## Limites conhecidos
+
+- Custos do artista: a trava "editar só na aba Artístico" é da tela; o banco não diferencia.
+- Valor escrito em texto livre (descritivo, observação, comentário, título de tarefa manual) aparece para o freelancer: o sistema só esconde os campos de valor.
+- Ninguém além do planejamento edita o próprio nome ou telefone.
+- "Pedir acesso" aparece para qualquer conta da EXP sem cadastro, porque nessa hora a pessoa ainda não tem tipo.
+- O menu segue a tela: no mapa, as linhas do menu de Histórico (gestor) e Sugestões dos agentes (produtor e freelancer) não batiam com as próprias telas;
+  valeu o que foi marcado na tela.
+
+## Tabela completa
+
+"—" = não vê nem usa. **R$** = a funcionalidade mostra valor.
+
+### Geral
+
+**Login**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Entrar no sistema | ver | ver | ver | ver |
+| Pedir acesso | criar | criar | — | — |
+
+**Menu, tema e botão +**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Menu: Painel | ver | ver | ver | ver |
+| Menu: Minhas tarefas | ver | ver | ver | ver |
+| Menu: Sugestões dos agentes | ver | ver | — | — |
+| Menu: Eventos | ver | ver | ver | ver |
+| Menu: Controle de tarefas | ver | ver | — | — |
+| Menu: Relatórios (beta) | ver | ver | — | — |
+| Menu: Estoque | ver | ver | ver | ver |
+| Menu: Cadastros | ver | ver | ver | ver |
+| Menu: Novos usuários | — | ver | — | — |
+| Menu: Histórico | ver | ver | — | — |
+| Menu: Bugs | — | ver | — | — |
+| Atalho “Criar tarefa” | criar | criar | criar | — |
+| Escolher o tema | ver · editar | ver · editar | ver · editar | ver · editar |
+| Aba Pagamentos (em breve) **R$** | — | — | — | — |
+
+### Meu dia
+
+**Painel**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Indicadores do topo | ver | ver | ver | — |
+| Próximos eventos | ver | ver | ver | ver |
+| Atalho “+ Novo evento” | criar | criar | — | — |
+| Atalho “✎ Editar” do evento | editar | editar | — | — |
+| Pontos de atenção de prioridade alta | ver | ver | — | — |
+| Cartão do Vigia | ver · criar | ver · criar | — | — |
+| Frases do dia | ver · criar · editar · apagar | ver · criar · editar · apagar | ver | ver |
+
+**Minhas tarefas**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as próprias tarefas | ver | ver | ver | ver |
+| Criar tarefa | criar | criar | criar | — |
+| Concluir tarefa pela lista | editar | editar | editar | editar |
+
+**Painel da tarefa (janela)**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a tarefa | ver | ver | ver | ver |
+| Editar tarefa manual | editar | editar | editar | — |
+| Mudar o prazo | editar | editar | editar | — |
+| Apagar tarefa manual | apagar | apagar | — | — |
+| Responder “Negociar” **R$** | editar | editar | editar | — |
+| Responder “Aprovar” **R$** | editar | editar | — | — |
+| Responder “Contratar” **R$** | editar | editar | editar | — |
+| Responder “Pagamento” **R$** | editar | editar | editar | — |
+| Concluir tarefa manual | editar | editar | editar | editar |
+| Comentários da tarefa | ver · criar | ver · criar | ver · criar | ver · criar |
+| Levantar ponto de atenção pela tarefa | criar | criar | — | — |
+
+**Sugestões dos agentes**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver sugestões | ver | ver | — | — |
+| Aprovar ou recusar sugestão | editar | editar | — | — |
+
+### Eventos
+
+**Eventos**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a lista de eventos | ver | ver | ver | ver |
+| Atalho “✎ Editar” | editar | editar | — | — |
+| Excluir evento | apagar | apagar | — | — |
+| Atalhos “+ Novo evento” e “Importar planilha” | criar | criar | — | — |
+
+**Novo evento**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Criar o evento | criar | criar | — | — |
+| Escolher as telas do evento | criar | criar | — | — |
+| Montar a equipe inicial | criar · apagar | criar · apagar | — | — |
+| Marcar “Exigir contratos?” | criar | criar | — | — |
+
+**Editar evento**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Dados do evento | ver · editar | ver · editar | — | — |
+| Datas e horários do evento | ver · editar | ver · editar | — | — |
+| Status do evento (na edição) | ver · editar | ver · editar | — | — |
+| Ligar e desligar telas do evento | ver · editar | ver · editar | — | — |
+| “Exigir contratos?” | ver · editar | ver · editar | — | — |
+
+**Importar planilha**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ler o arquivo e conferir **R$** | ver | ver | — | — |
+| Criar evento com itens, memórias e cronograma | criar | criar | — | — |
+| Cadastrar no catálogo o que faltar | criar | criar | — | — |
+
+**Controle de tarefas**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as tarefas de todos os eventos | ver | ver | — | — |
+| Criar tarefa para qualquer pessoa | criar | criar | — | — |
+
+**Desempenho das tarefas**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o desempenho dos produtores | ver | ver | — | — |
+
+**Relatórios (beta)**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Comparar eventos e períodos **R$** | ver | ver | — | — |
+| Preços e fornecedores por item **R$** | ver | ver | — | — |
+| Copiar p/ Excel e imprimir **R$** | ver | ver | — | — |
+
+### Dentro do evento
+
+**Visão geral do evento**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Dados do evento e dimensionamento | ver | ver | ver | ver |
+| Cartões de valor **R$** | ver | ver | — | — |
+| Orçamento por categoria **R$** | ver | ver | — | — |
+| Gráfico por responsável **R$** | ver | ver | — | — |
+| Contratação dos itens | ver | ver | ver | ver |
+| Documentos aprovados | ver | ver | ver | ver |
+| Pontos de atenção (cartão) | ver | ver | — | — |
+| Próximos 3 dias | ver | ver | ver | ver |
+| Fornecedores sem cadastro | ver | ver | ver | ver |
+| Mudar o status do evento | editar | editar | — | — |
+| Atalho “✎ Editar evento” | editar | editar | — | — |
+| Equipe do evento | ver · criar · apagar | ver · criar · apagar | ver | ver |
+| Excluir evento | apagar | apagar | — | — |
+
+**Pontos de atenção**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver pontos e gráficos | ver | ver | ver | ver |
+| Levantar ponto | criar | criar | criar | criar |
+| Editar mensagem e prioridade | editar | editar | editar | editar |
+| Mudar o status do ponto | editar | editar | — | — |
+| Apagar ponto | apagar | apagar | — | — |
+| Comentários | ver · criar · apagar | ver · criar · apagar | ver · criar · apagar | ver · criar · apagar |
+
+**Tarefas do evento**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as tarefas do evento | ver | ver | ver | ver |
+| Criar tarefa no evento | criar | criar | criar | — |
+| Abrir e responder | editar | editar | editar | editar |
+
+**Planilha de trabalho**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver itens, quantidades e descritivo | ver | ver | ver | ver |
+| Ver valores dos itens **R$** | ver | ver | ver | — |
+| Adicionar item | criar | criar | criar | — |
+| Descritivo, fornecedor e responsável | editar | editar | editar | editar |
+| Quantidade, diárias e valor unitário **R$** | editar | editar | editar | — |
+| Situação até Orçado | editar | editar | editar | editar |
+| Aprovar item **R$** | editar | editar | — | — |
+| Situação depois de aprovado | editar | editar | — | — |
+| Mexer em item já aprovado **R$** | editar · apagar | editar · apagar | — | — |
+| Status de produção | editar | editar | editar | editar |
+| Duplicar item | criar | criar | criar | — |
+| Mudar a ordem dos itens | editar | editar | editar | — |
+| Tirar item da planilha | apagar | apagar | apagar | — |
+| Levantar ponto no item | criar | criar | — | — |
+| Ver quem alterou | ver | ver | — | — |
+| Conferência em campo (em breve) | — | ver · editar | — | — |
+| Exportar p/ Sheets (em breve) **R$** | — | ver | — | — |
+
+**Adicionar itens do catálogo**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o catálogo e o último valor orçado **R$** | ver | ver | ver | — |
+| Adicionar os itens marcados | criar | criar | criar | — |
+| Usar itens de outro evento | ver · criar | ver · criar | ver · criar | — |
+| Cadastrar novo item no catálogo | criar | criar | — | — |
+
+**Detalhe do item**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o item | ver | ver | ver | ver |
+| Ver valores do item **R$** | ver | ver | ver | — |
+| Contratação | editar | editar | editar | — |
+| Quantidade, unidade, diárias e valor **R$** | editar | editar | editar | — |
+| Situação e status de produção | editar | editar | editar | — |
+| Aprovar valor **R$** | editar | editar | — | — |
+| Cadastrar fornecedor a partir do item | criar | criar | — | — |
+| Fotos do item | ver · criar · apagar | ver · criar · apagar | ver · criar · apagar | ver · criar · apagar |
+| Contratos e orçamentos do item **R$** | ver · criar · apagar | ver · criar · apagar | ver · criar | — |
+| Tirar da planilha | apagar | apagar | — | — |
+
+### Memórias de cálculo
+
+**Piso e fechamentos**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Gradil e tendas**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Banheiros químicos**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Barricadas**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Mexer na memória de item aprovado | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Painel de LED**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Mexer na memória de item aprovado | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Comunicação visual**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Forração**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Cenografia geral**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Ver valores **R$** | ver | ver | ver | — |
+| Alterar valores **R$** | editar | editar | editar | — |
+| Mexer na memória de item aprovado **R$** | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Mesas e cadeiras**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Mexer na memória de item aprovado | criar · editar · apagar | criar · editar · apagar | — | — |
+
+**Mobília**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as medidas | ver | ver | ver | ver |
+| Adicionar linha | criar | criar | criar | criar |
+| Alterar medidas e quantidades | editar | editar | editar | editar |
+| Apagar linha | apagar | apagar | — | — |
+| Mexer na memória de item aprovado | criar · editar · apagar | criar · editar · apagar | — | — |
+
+### Dentro do evento
+
+**Cronograma**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o cronograma | ver | ver | ver | ver |
+| Imprimir | ver | ver | ver | ver |
+| Marcar fases na grade | editar | editar | editar | editar |
+| Setores | criar · editar · apagar | criar · editar · apagar | criar · editar | criar · editar |
+| Estruturas | criar · apagar | criar · apagar | criar | criar |
+| Atividades avulsas | criar · editar · apagar | criar · editar · apagar | criar · editar | criar · editar |
+| Trocar o responsável da atividade | editar | editar | editar | editar |
+
+**Artístico · Atrações**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver atrações e horários | ver | ver | ver | ver |
+| Contato da produção do artista | ver | ver | ver | ver |
+| Atrações | criar · editar · apagar | criar · editar · apagar | criar · editar | criar · editar |
+| Ver cachê e custos do artista **R$** | ver | ver | ver | — |
+| Editar custos do artista **R$** | editar | editar | editar | — |
+| Necessário ou Não necessário | editar | editar | editar | editar |
+| Aprovar custo do artista **R$** | editar | editar | — | — |
+| Hospedagem | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |
+| Cadastrar hotel a partir da hospedagem | criar | criar | — | — |
+| Roomlist | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |
+| Importar e exportar roomlist | ver · criar | ver · criar | ver · criar | ver · criar |
+| Transporte | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |
+
+**Artístico · Lineup**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a grade | ver | ver | ver | ver |
+| Colocar atração na grade | criar · editar | criar · editar | criar · editar | criar · editar |
+| Mudar horário e duração | editar | editar | editar | editar |
+| Copiar p/ Excel e imprimir | ver | ver | ver | ver |
+
+**Documentação**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver documentos e prazos | ver | ver | ver | ver |
+| Adicionar documento | criar | criar | criar | criar |
+| Criar novo tipo de documento | criar | criar | — | — |
+| Protocolar e avançar etapa | editar | editar | editar | editar |
+| Editar documento | editar | editar | editar | editar |
+| Apagar documento | apagar | apagar | — | — |
+| Arquivos do documento | ver · criar · apagar | ver · criar · apagar | ver · criar | ver · criar |
+
+**Lista de frete**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a lista de frete | ver | ver | ver | ver |
+| Imagem p/ celular e folha A4 | ver | ver | ver | ver |
+| Incluir itens | criar | criar | criar | criar |
+| Editar itens | editar | editar | editar | editar |
+| Marcar “Separado” | editar | editar | editar | editar |
+| Tirar item da lista | apagar | apagar | — | — |
+| Grupos | criar · editar · apagar | criar · editar · apagar | criar · editar | criar · editar |
+| Registrar saída | criar | criar | criar | criar |
+| Registrar retorno | criar | criar | criar | criar |
+
+**Relatório do evento (beta)**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver valores e custo por pessoa **R$** | ver | ver | — | — |
+| Ver medidas, cronograma e tarefas | ver | ver | — | — |
+| Ver fornecedores e cachês **R$** | ver | ver | — | — |
+| Imprimir **R$** | ver | ver | — | — |
+
+### Empresa
+
+**Estoque · Itens**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver itens e saldos | ver | ver | ver | ver |
+| Cadastrar item | criar | criar | — | — |
+| Registrar movimento | criar | criar | criar | criar |
+| Registrar entrada, perda e ajuste | criar | criar | criar | criar |
+| Imprimir folha | ver | ver | ver | ver |
+
+**Estoque · Saídas e retornos**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver movimentos | ver | ver | ver | ver |
+| Registrar retorno | criar | criar | criar | criar |
+| Desfazer movimento | apagar | apagar | — | — |
+
+**Estoque · Listas de frete**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver as listas dos eventos | ver | ver | ver | ver |
+
+**Estoque · Depósitos**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver depósitos | ver | ver | ver | ver |
+| Ver como chegar e chave | ver | ver | ver | ver |
+| Depósitos | criar · editar | criar · editar | — | — |
+
+**Estoque · Necessidades**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a lista de compras | ver | ver | ver | ver |
+| Pedir algo | criar | criar | criar | criar |
+| Mudar a situação do pedido | editar | editar | editar | editar |
+| Apagar pedido | apagar | apagar | — | — |
+
+**Item do estoque**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver a ficha | ver | ver | ver | ver |
+| Ver valor e custo **R$** | ver | ver | ver | — |
+| Editar dados do item | editar | editar | — | — |
+| Foto do item | criar · editar | criar · editar | — | — |
+| Lugares nos depósitos | criar · editar · apagar | criar · editar · apagar | — | — |
+| Movimentar pela ficha | criar | criar | criar | criar |
+| Excluir item | apagar | apagar | — | — |
+
+**Folha de frete (A4)**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Abrir e imprimir a folha | ver | ver | ver | ver |
+
+**Cadastros · Catálogo de itens**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o catálogo | ver | ver | ver | ver |
+| Ver o último valor orçado **R$** | ver | ver | ver | — |
+| Cadastrar item | criar | criar | — | — |
+| Editar item e ordem | editar | editar | — | — |
+| Tirar do catálogo e voltar | editar · apagar | editar · apagar | — | — |
+
+**Cadastros · Fornecedores**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver fornecedor e contato | ver | ver | ver | ver |
+| Ver CNPJ/CPF, PIX e dados bancários **R$** | ver | ver | — | — |
+| Cadastrar fornecedor | criar | criar | criar | — |
+| Editar fornecedor | editar | editar | editar | — |
+| Desativar e reativar | editar · apagar | editar · apagar | — | — |
+
+**Cadastros · Hotéis**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver hotéis | ver | ver | ver | ver |
+| Cadastrar hotel | criar | criar | criar | — |
+| Editar hotel | editar | editar | editar | — |
+| Desativar e reativar | editar · apagar | editar · apagar | — | — |
+
+### Administração
+
+**Novos usuários**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver pedidos e usuários | — | ver | — | — |
+| Aceitar pedido de acesso | — | criar | — | — |
+| Recusar pedido | — | editar | — | — |
+| Trocar o papel de um usuário | — | editar | — | — |
+| Revogar e devolver acesso | — | editar · apagar | — | — |
+
+**Histórico**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver o histórico de alterações **R$** | ver | ver | — | — |
+| Ver uso por usuário | ver | ver | — | — |
+
+**Bugs**
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver os bugs | — | ver | — | — |
+| Resolver, ignorar e reabrir | — | editar | — | — |
+
+## Outras regras
+
 - **Arquivos dos anexos** (Storage, migration 27): bucket privado `anexos`; o arquivo fica na pasta do evento (`{evento}/{entidade}/{id}/…`)
   e só quem acessa o evento lê, envia e apaga. O anexo precisa ser de um item/documento do mesmo evento. Links de arquivo valem 5 min.
   Excluir o evento apaga os arquivos dele antes.

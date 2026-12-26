@@ -19,7 +19,7 @@ EXCEPTION WHEN OTHERS THEN
   RETURN 'ok (bloqueado: ' || SQLERRM || ')';
 END $$;
 GRANT EXECUTE ON FUNCTION t_bloqueia(TEXT) TO authenticated;
-CREATE FUNCTION t_quem(p BIGINT) RETURNS TEXT LANGUAGE sql AS $$
+CREATE FUNCTION t_quem(p BIGINT) RETURNS TEXT LANGUAGE sql SECURITY DEFINER AS $$
   SELECT coalesce((SELECT u.nome FROM planilha_alteracoes a LEFT JOIN usuarios u ON u.id = a.alterado_por WHERE a.planilha_item_id = p), 'sem registro') $$;
 GRANT EXECUTE ON FUNCTION t_quem(BIGINT) TO authenticated;
 
@@ -41,9 +41,12 @@ SELECT 'A4 linha da memória conta para o item' AS teste, t_quem(2) AS r;
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
 DELETE FROM mem_piso_fechamento WHERE planilha_item_id = 2;
 SELECT 'A5 apagar linha da memória' AS teste, t_quem(2) AS r;
-SELECT 'A6 equipe lê' AS teste, count(*)::text AS r FROM planilha_alteracoes;
+SELECT 'A6 planejamento lê' AS teste, count(*)::text AS r FROM planilha_alteracoes;
 SELECT 'A7 não grava direto' AS teste, t_bloqueia($$UPDATE planilha_alteracoes SET alterado_por = NULL$$) AS r;
 SELECT 'A8 não chama a função' AS teste, t_bloqueia($$SELECT fn_marcar_alteracao(1)$$) AS r;
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT 'A8b produtor não lê (migration 42)' AS teste, count(*)::text AS r FROM planilha_alteracoes;
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
 SELECT 'A9 fora da equipe não lê' AS teste, count(*)::text AS r FROM planilha_alteracoes;
 SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';

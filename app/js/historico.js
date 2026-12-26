@@ -1,8 +1,9 @@
-// Histórico: log de tudo que os usuários criam, editam e apagam. Só o planejamento acessa (o banco também só entrega a ele).
+// Histórico: log de tudo que os usuários criam, editam e apagam. Só gestor e planejamento acessam (o banco também só entrega a eles).
 import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
 import { montarLayout } from './layout.js';
 import { desenharHistorico } from './historico-view.js';
+import { barrarTela } from './permissoes.js';
 
 const LIMITE = 5000;
 const usuario = await exigirLogin();
@@ -35,9 +36,7 @@ const acoes = {
   },
 };
 
-if (usuario.papel !== 'planejamento') {
-  main.innerHTML = '<div class="msg msg-info">O Histórico é só para o planejamento. <a href="painel.html">Voltar para o Painel</a></div>';
-} else {
+if (!barrarTela(main, 'historico', 'O Histórico')) {
   try {
     desenharHistorico(main, usuario, await carregar(), acoes);
   } catch (e) {

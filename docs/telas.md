@@ -2,6 +2,10 @@
 
 Referência visual: `prototipo/<arquivo>.html`. Textos entre colchetes ([Evento A], [R$]) são exemplos.
 
+**Quem pode (desde 27/12/2026, migration 42):** o que cada tipo (gestor, planejamento, produtor, freelancer) vê e usa em cada tela está em
+`docs/permissoes.md`, que vale mais que as linhas “Quem pode” daqui. O que a pessoa não pode usar some da tela.
+Planejamento tem **Visualizar como** (produtor, gestor, freelancer, voltar ao normal) acima do seletor de tema.
+
 **Carregando (todas as telas internas):** enquanto os dados chegam, a tela mostra um *skeleton screen* — blocos cinza
 pulsando no formato da tela (menu, cabeçalho, indicadores, tabelas/cartões), em vez de “Carregando…”.
 
@@ -137,12 +141,13 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 
 **Dados:** `eventos, evento_modulos, parametros_dimensionamento (v_evento_dimensionamento), evento_equipe, v_planilha, documentos`
 
-**Quem pode:** Equipe do evento e gestor/planejamento. Membros podem mudar status e dados.
+**Quem pode:** Equipe do evento vê; só gestor/planejamento mudam status, dados e equipe. Cartões de valor e orçamento por categoria só para gestor/planejamento;
+  produtor vê “Fechado por você” e, no gráfico, só os itens dele; freelancer não vê valores.
 
 **Na versão real (26/11/2026):**
 - Sem Pago e Saldo (pagamentos fora do MVP). “Documentos aprovados” só aparece com a Documentação ligada.
 - “Próximos 3 dias” = hoje até hoje+2: cronograma por fase + marcos (prazos de documento, passagem de som, show).
-- “+ Adicionar” e “×” da equipe só para gestor/planejamento, até a pendência 9 (permissões) ser decidida; o banco ainda deixa membros.
+- “+ Adicionar” e “×” da equipe só para gestor/planejamento (na tela e no banco, migration 42).
 - “✎ Editar evento” abre a tela Editar evento.
 - **Por responsável:** gráfico de barras, uma por responsável do item (campo Resp. da planilha), comprimento = valor total sem cancelados,
   dividido em Fechado (verde) · Orçado (roxo) · Estimado (âmbar); ao lado o total e “N itens · X p/ negociar · Y p/ aprovar”;
@@ -170,7 +175,7 @@ Arquivo: `app/editar-evento.html?id=` (não existia no protótipo).
 - **Salvar alterações** (volta para a Visão geral com “Alterações salvas.”) e **Cancelar**. Sair com mudanças não salvas pede confirmação do navegador.
 
 **Regras:**
-- Dados e status: qualquer pessoa da equipe e gestor/planejamento (RLS `editar_evento`).
+- Dados e status: só gestor/planejamento (RLS `editar_evento`, migration 42).
 - Checklist: só gestor e planejamento; para os demais aparece travado. Desligar só esconde; religar traz tudo de volta.
 - **Exigir contratos?** (19/12/2026, migration 34): caixa nos Dados do evento, no Novo evento (padrão **Não**) e no Editar evento. Marcado, os itens
   acima de R$ 2.000 mostram "Precisa de contrato" na Planilha e no Detalhe do item; desmarcado, esses dois avisos somem (as tarefas Aprovar/Contratar
@@ -181,7 +186,7 @@ Arquivo: `app/editar-evento.html?id=` (não existia no protótipo).
 
 **Dados:** `eventos, evento_modulos, modulos, parametros_dimensionamento`
 
-**Quem pode:** Equipe do evento e gestor/planejamento (checklist só gestor/planejamento).
+**Quem pode:** Só gestor/planejamento.
 
 ## 4c. Evento · Pontos de atenção
 Arquivo: `app/pontos.html?id=` (sem tela no protótipo; feita direto na versão real em 30/11/2026)
@@ -914,10 +919,10 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
 
 **Dados:** `fornecedores, catalogo_itens, categorias, hoteis, usuarios`
 
-**Quem pode:** Todos leem; só gestor/planejamento editam.
+**Quem pode:** Todos leem; catálogo só gestor/planejamento editam; fornecedores e hotéis, produtores também cadastram e editam (sem CNPJ, PIX e banco).
 
 **Catálogo de itens (30/11/2026, `app/cadastros.html`):** a primeira aba. Fornecedores e Hotéis vieram em 19/12/2026 (abaixo); Usuários segue “em breve”.
-- Menu lateral → Empresa → Cadastros (todos veem; só gestor/planejamento editam).
+- Menu lateral → Empresa → Cadastros (todos veem; quem edita: ver “Quem pode”).
 - Busca, chips de categoria, “No catálogo / Fora do catálogo / Todos”, “+ Novo item”.
 - Tabela por categoria: Item · Unidade · Memória de cálculo · **Último valor** · ✎ Editar (ou “Voltar ao catálogo” para itens fora).
 - **Editar:** nome, categoria e unidade (vale para todos os eventos, inclusive planilhas que já têm o item). A memória não muda depois
@@ -971,7 +976,7 @@ Arquivo do protótipo: `prototipo/Banco.html`
 
 **Quem pode:** Ferramenta do projeto. **Só existe no protótipo** (e no artefato “Mapa interativo do banco”); não faz parte do app publicado.
 
-## 27. Histórico (só planejamento)
+## 27. Histórico (gestor e planejamento)
 Arquivo: `app/historico.html` (sem tela no protótipo; feita direto na versão real em 30/11/2026)
 
 **Objetivo:** Ver quem criou, editou ou apagou o quê no sistema, e quanto cada pessoa usa.
@@ -1145,7 +1150,7 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
 - ~~Cadastros · Catálogo, Fornecedores e Hotéis~~: feitas (30/11 e 19/12/2026). **Cadastros · Usuários:** a desenhar (hoje: Administração → Novos usuários).
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
-- ~~Histórico~~: feita (`app/historico.html`, só planejamento).
+- ~~Histórico~~: feita (`app/historico.html`, gestor e planejamento).
 - **Mão de obra:** Aba futura para Staff, fora do cronograma de estruturas.
 - ~~Versão celular~~: feita em 11/12/2026 (`docs/celular.md`).
 - ~~Relatório do evento~~: feito em versão beta (seções 31 e 32).

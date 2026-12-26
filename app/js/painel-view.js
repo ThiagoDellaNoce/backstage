@@ -102,7 +102,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
       <td>${dataCurta(e.data_evento)}${e.data_fim && e.data_fim !== e.data_evento ? ` a ${dataCurta(e.data_fim)}` : ''}${horarioEvento(e) ? `<div class="muted">${horarioEvento(e)}</div>` : ''}</td>
       <td>${faltamHtml(e, h)}</td>
       <td><span class="tag ${s.tag}">${s.nome}</span></td>
-      <td class="dir"><a class="btn btn-ghost btn-sm" href="editar-evento.html?id=${e.id}" title="Editar evento">✎ Editar</a>
+      <td class="dir"><a data-pode="evento.editar" class="btn btn-ghost btn-sm" href="editar-evento.html?id=${e.id}" title="Editar evento">✎ Editar</a>
         <a class="btn btn-primary btn-sm" href="evento.html?id=${e.id}">Entrar no evento →</a></td>
     </tr>`;
   }).join('');
@@ -121,7 +121,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
       ${novoEvento}
     </div>
 
-    <div class="kpis">
+    <div class="kpis" data-pode="painel.indicadores">
       <div class="box kpi"><span class="muted">Eventos ativos</span><b>${ativos.length}</b></div>
       <div class="box kpi"><span class="muted">Eventos esta semana</span><b>${daSemana.length}</b>
         <span class="muted">${dataCurta(sem.inicio)} a ${dataCurta(sem.fim)}${daSemana.length ? ` · ${esc(daSemana.slice(0, 2).map((e) => e.nome).join(', '))}${daSemana.length > 2 ? '…' : ''}` : ''}</span></div>
@@ -130,7 +130,7 @@ export function desenharPainel(main, usuario, dados, h = hoje(), acoes = {}) {
         <span class="muted">${[levantados ? `${levantados} ☠ prioridade alta` : '', urgentes ? `${urgentes} atrasado(s) ou indeferido(s)` : ''].filter(Boolean).join(' · ') || (pontos.length ? 'nenhum atrasado' : 'tudo em dia')}</span></a>
     </div>
 
-    <section class="box vigia" id="vigia" aria-busy="true"><h2>Vigia</h2>
+    <section class="box vigia" id="vigia" data-pode="sugestoes" aria-busy="true"><h2>Vigia</h2>
       <span class="sk sk-linha" style="width:70%"></span><span class="sk sk-linha" style="width:55%"></span><span class="sk sk-linha" style="width:62%"></span></section>
 
     <section class="box" id="tarefas"></section>

@@ -59,9 +59,11 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   38. `supabase/migrations/20261219060000_atividade_tarefa.sql` (atividade avulsa do cronograma vira tarefa)
   39. `supabase/migrations/20261219070000_relatorio_medidas.sql` (Relatório (beta))
   40. `supabase/migrations/20261220000000_evento_encerrado_tarefas.sql` (encerrar o evento conclui as tarefas abertas)
-  41. `supabase/seed.sql`
-  42. (opcional) `supabase/exemplos.sql`: eventos de exemplo
-  42. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
+  41. `supabase/migrations/20261227000000_papeis_produtores.sql` (papéis produtor de mão de obra e produtor estrutural)
+  42. `supabase/migrations/20261227010000_permissoes_por_tipo.sql` (o que cada tipo de usuário vê e altera; publicar junto com o site)
+  43. `supabase/seed.sql`
+  44. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  45. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
       estoque da planilha (`20261211_estoque_planilha.sql`): ainda não rodado
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
   A `service_role` key **nunca** vai para o código nem para o GitHub.
@@ -115,7 +117,7 @@ aceita (escolhendo o papel), recusa ou revoga em **Administração → Novos usu
 
 ## Testes do banco
 `supabase/tests/`: `stub.sql` simula o `auth` do Supabase num PostgreSQL local; `test.sql` cria um evento de exemplo e confere
-cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar; `anexos.sql` confere o Storage (o `stub.sql` também simula o schema `storage`).
+cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar; `permissoes.sql` confere o que cada tipo de usuário lê e grava; `anexos.sql` confere o Storage (o `stub.sql` também simula o schema `storage`).
 Teste do front: `node --test "tests/js/*.test.mjs"` (49 testes: anexos, Vigia, esqueleto, estoque, frete, importar, relatório…).
 Outros testes do banco: `acesso.sql`, `agentes.sql`, `alteracoes.sql`, `artistico.sql`, `atividade-tarefa.sql`, `duplicar.sql`, `estoque.sql`,
 `frete-tarefas.sql`, `importar.sql` (importação e relatório) e `tarefas.sql`.

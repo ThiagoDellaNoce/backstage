@@ -77,7 +77,7 @@ export function desenharMemoria(main, usuario, dados, acoes) {
   }
 
   const linhaHtml = (l) => `<tr data-id="${l.id}">${cfg.colunas.map((c) => celula(l, c)).join('')}
-    <td>${leitura ? '' : `<button type="button" class="btn-x" data-apagar title="Apagar linha" aria-label="Apagar linha">×</button>`}</td></tr>`;
+    <td>${leitura ? '' : `<button type="button" class="btn-x" data-pode="apagar" data-apagar title="Apagar linha" aria-label="Apagar linha">×</button>`}</td></tr>`;
 
   function campoNovo(c) {
     if (c.tipo === 'item') return `<select class="cel" id="nova-item" aria-label="Nova linha: escolha o item">${opc(cfg.itens, '', '+ Escolha o item…')}</select>`;

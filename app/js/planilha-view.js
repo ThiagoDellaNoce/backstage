@@ -2,6 +2,7 @@
 import { esc, brl, numBr, dinBr, lerNumero, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FECHADO, quandoFoi, quandoCompleto } from './util.js';
 import { arrastarComToque } from './arrastar-toque.js';
 import { htmlAbas } from './layout.js';
+import { pode } from './permissoes.js';
 import { abrirJanela } from './janela.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
 import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
@@ -11,7 +12,8 @@ export function editaveis(item, admin) {
   const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
   const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
   const travado = FECHADO.has(item.situacao) && !admin; // aprovado/contratado/pagamento solicitado: só gestor/planejamento mexem no valor
-  return { quantidade: !mem && !travado, frequencia: !memValor && !travado, valor_unitario: !memValor && !travado, situacao: !travado, remover: !travado };
+  const qtd = pode('item.quantidade');
+  return { quantidade: !mem && !travado && qtd, frequencia: !memValor && !travado && qtd, valor_unitario: !memValor && !travado && qtd, situacao: !travado, remover: !travado };
 }
 
 /** Soma que vale para os totais: cancelado não soma em lugar nenhum. */
@@ -69,12 +71,12 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <div>
         <div class="muted"><a href="eventos.html">Eventos</a> / <a href="evento.html?id=${evento.id}">${esc(evento.nome)}</a></div>
         <h1>${esc(evento.nome)}</h1>
-        <div class="muted ultima-geral" id="ultima-geral"></div>
+        <div class="muted ultima-geral" id="ultima-geral" data-pode="alteracoes"></div>
       </div>
       <div class="lado">
-        <a class="btn btn-ghost" aria-disabled="true" title="Conferência em campo: em breve">Conferência</a>
-        <a class="btn btn-ghost" aria-disabled="true" title="Exportar para Google Sheets: em breve">Exportar p/ Sheets</a>
-        <a class="btn btn-primary" href="adicionar-itens.html?id=${evento.id}">+ Item do catálogo</a>
+        <a data-pode="conferencia" class="btn btn-ghost" aria-disabled="true" title="Conferência em campo: em breve">Conferência</a>
+        <a data-pode="exportar" class="btn btn-ghost" aria-disabled="true" title="Exportar para Google Sheets: em breve">Exportar p/ Sheets</a>
+        <a data-pode="item.adicionar" class="btn btn-primary" href="adicionar-itens.html?id=${evento.id}">+ Item do catálogo</a>
       </div>
     </div>
     <div id="aviso" class="msg" role="status" hidden></div>
@@ -89,7 +91,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     </section>
     <datalist id="lista-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
     <div class="muted" style="font-size:12px;line-height:1.6">
-      Clique numa célula para editar; Enter desce para a linha de baixo. Itens com memória de cálculo recebem a quantidade (e, nas memórias com R$, o valor) da própria memória.<br>
+      Clique numa célula para editar; Enter desce para a linha de baixo. Itens com memória de cálculo recebem a quantidade${pode('valores') ? ' (e, nas memórias com R$, o valor)' : ''} da própria memória.<br>
       Situação: <span class="leg sit-estimado">Estimado · liberado para negociar</span> <span class="leg sit-orcado">Orçado · esperando aprovação</span>
       <span class="leg sit-aprovado">Aprovado · fechado (só gestor/planejamento aprovam e alteram)</span> <span class="leg sit-cancelado">Cancelado · não soma</span>
     </div>`;
@@ -146,9 +148,9 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   const nomeUsu = (id) => (id ? dados.nomes?.get(id) || dados.usuarios.find((u) => u.id === id)?.nome || '' : '');
   function celAlterado(i) {
     const a = alteracoes.get(i.id);
-    if (!a) return '<td class="w-alt muted">—</td>';
+    if (!a) return '<td class="w-alt muted" data-pode="alteracoes">—</td>';
     const quem = nomeUsu(a.por);
-    return `<td class="w-alt" title="Última alteração: ${esc(quandoCompleto(a.em))}${quem ? ` por ${esc(quem)}` : ''}">${esc(quandoFoi(a.em))}${quem ? `<small>${esc(quem.split(' ')[0])}</small>` : ''}</td>`;
+    return `<td class="w-alt" data-pode="alteracoes" title="Última alteração: ${esc(quandoCompleto(a.em))}${quem ? ` por ${esc(quem)}` : ''}">${esc(quandoFoi(a.em))}${quem ? `<small>${esc(quem.split(' ')[0])}</small>` : ''}</td>`;
   }
   function desenharUltimaGeral() {
     const el = main.querySelector('#ultima-geral');
@@ -181,7 +183,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       box.hidden = !itens.length;
       const total = itens.reduce((t, x) => t + valorQueConta(x), 0);
       const canc = itens.filter((x) => x.situacao === 'cancelado').length;
-      box.innerHTML = itens.length ? `<span>${itens.length} ${itens.length === 1 ? 'selecionado' : 'selecionados'}</span><b>${brl.format(total)}</b>${canc ? `<span class="muted" title="Cancelados não somam">· ${canc} cancelado${canc > 1 ? 's' : ''}</span>` : ''}<button type="button" class="btn-link" data-limpar-sel>Limpar</button>` : '';
+      box.innerHTML = itens.length ? `<span>${itens.length} ${itens.length === 1 ? 'selecionado' : 'selecionados'}</span><b><span data-pode="valores">${brl.format(total)}</span></b>${canc ? `<span class="muted" title="Cancelados não somam">· ${canc} cancelado${canc > 1 ? 's' : ''}</span>` : ''}<button type="button" class="btn-link" data-limpar-sel>Limpar</button>` : '';
     }
     for (const tr of boxTabela.querySelectorAll('tr[data-id]')) {
       const on = sel.has(Number(tr.dataset.id));
@@ -235,7 +237,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const mostra = campo === 'valor_unitario' ? (Number(v) ? dinBr(v) : '') : numBr(v);
     if (!ed[campo]) {
       const mem = MEMORIA_COM_VALOR.has(i.tipo_memoria) || (campo === 'quantidade' && i.tipo_memoria !== 'nenhuma');
-      const porque = mem ? `Vem da memória ${MEMORIAS[i.tipo_memoria]}` : 'Item aprovado: só gestor e planejamento alteram';
+      const porque = mem ? `Vem da memória ${MEMORIAS[i.tipo_memoria]}` : !pode('item.quantidade') ? 'Só produtores e gestão alteram' : 'Item aprovado: só gestor e planejamento alteram';
       const txt = campo === 'valor_unitario' && MEMORIA_COM_VALOR.has(i.tipo_memoria) ? '—' : mostra;
       return `<span class="cel-fixa" title="${esc(porque)}">${txt}</span>`;
     }
@@ -262,7 +264,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
   function botaoPonto(i) {
     const ps = pontosDoItem(i.id);
     const max = ps.reduce((m, p) => Math.max(m, p.prioridade), -1);
-    return `<button type="button" class="btn-ponto${ps.length ? ` tem prio-${faixa(max).id}` : ''}" data-ponto
+    return `<button type="button" data-pode="ponto.pelo-item" class="btn-ponto${ps.length ? ` tem prio-${faixa(max).id}` : ''}" data-ponto
       title="${ps.length ? `${ps.length} ${ps.length === 1 ? 'ponto de atenção aberto' : 'pontos de atenção abertos'} (maior prioridade ${max}) · clique para levantar outro` : 'Levantar ponto de atenção'}"
       aria-label="Ponto de atenção em ${esc(i.item_nome)}">${ICONE}${ps.length ? `<small>${ps.length}</small>` : ''}</button>`;
   }
@@ -273,7 +275,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const resp = dados.usuarios.find((u) => u.id === i.responsavel_id)?.nome || 'Planejamento';
     const sit = i.situacao === 'cancelado' ? 'Não necessário' : SITUACAO[i.situacao]?.nome || '';
     return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao} art-item${sel.has(i.id) ? ' selecionada' : ''}"${oculta(i)}>
-      <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
+      <td>${caixaSel(i)}<span class="alca" data-pode="item.adicionar" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><b>${esc(i.item_nome)}</b>
         <a class="selo-mem" href="artistico.html?id=${evento.id}&at=${i.atracao_id}" title="Custo do artista: edite na aba Artístico">♪ Artístico ↗</a>
         ${seloSituacao(i).replace(/<button[^>]*>✓ Aprovar<\/button>/, '<span class="selo-sit sit-orcado">Aguardando aprovação</span>')}</td>
       <td class="w-desc">${fixa(esc(i.descritivo || '—')).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
@@ -281,8 +283,8 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-num num">${fixa(numBr(i.quantidade_final))}</td>
       <td class="w-num num">${fixa(numBr(i.frequencia))}</td>
       <td>${esc(i.unidade || '')}</td>
-      <td class="w-num num">${fixa(Number(i.valor_unitario) ? dinBr(i.valor_unitario) : '')}</td>
-      <td class="num" data-total><b>${brl.format(Number(i.valor_total) || 0)}</b></td>
+      <td class="w-num num" data-pode="valores">${fixa(Number(i.valor_unitario) ? dinBr(i.valor_unitario) : '')}</td>
+      <td class="num" data-total data-pode="valores"><b>${brl.format(Number(i.valor_total) || 0)}</b></td>
       <td class="w-st">${fixa(esc(sit)).replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
       <td class="w-st">${fixa(STATUS_ETAPA[i.status_producao]?.nome || '').replace('cel-fixa"', 'cel-fixa" style="text-align:left"')}</td>
       <td class="w-resp">${fixa(esc(resp)).replace('cel-fixa"', 'cel-fixa" style="text-align:left" title="Produtor de logística do evento (sem ele: Planejamento)"').replace(' title="Edite na aba Artístico"', '')}</td>
@@ -298,11 +300,11 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const estimativa = i.situacao !== 'estimado' && i.valor_estimado != null && Number(i.valor_estimado) !== Number(i.valor_total)
       ? ` title="Estimado: ${brl.format(Number(i.valor_estimado))}"` : '';
     return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}" class="sit-${i.situacao}${sel.has(i.id) ? ' selecionada' : ''}"${oculta(i)}>
-      <td>${caixaSel(i)}<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
+      <td>${caixaSel(i)}<span class="alca" data-pode="item.adicionar" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
         ${seloSituacao(i)}
-        ${!precisaContrato(i, evento) ? '' : dados.comContrato?.has(i.id)
+        ${!precisaContrato(i, evento) || !pode('contratos') ? '' : dados.comContrato?.has(i.id)
           ? '<div class="alerta-contrato contrato-ok" title="Contrato assinado anexado no detalhe do item">📄 Contrato anexado</div>'
           : `<div class="alerta-contrato" title="Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado">📄 Precisa de contrato ·
           <a href="item.html?id=${evento.id}&item=${i.id}#anexos">Subir assinado</a></div>`}</td>
@@ -311,13 +313,13 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td class="w-num num">${celNum(i, 'quantidade', ed)}</td>
       <td class="w-num num">${celNum(i, 'frequencia', ed)}</td>
       <td>${esc(i.unidade || '')}</td>
-      <td class="w-num num">${celNum(i, 'valor_unitario', ed)}</td>
-      <td class="num" data-total${estimativa}><b>${brl.format(Number(i.valor_total) || 0)}</b>${estimativa ? '<span class="est">ⓘ</span>' : ''}</td>
+      <td class="w-num num" data-pode="valores">${celNum(i, 'valor_unitario', ed)}</td>
+      <td class="num" data-total data-pode="valores"${estimativa}><b>${brl.format(Number(i.valor_total) || 0)}</b>${estimativa ? '<span class="est">ⓘ</span>' : ''}</td>
       <td class="w-st"><select class="cel sel-sit sit-${i.situacao}" data-campo="situacao" aria-label="Situação"${ed.situacao ? '' : ' disabled title="Item aprovado: só gestor e planejamento alteram"'}>${opcoesSituacao(i.situacao)}</select></td>
       <td class="w-st"><select class="cel st-${i.status_producao}" data-campo="status_producao" aria-label="Produção">${opcoesStatus(i.status_producao)}</select></td>
       <td class="w-resp"><select class="cel" data-campo="responsavel_id" aria-label="Responsável">${opcoes(dados.usuarios, i.responsavel_id)}</select></td>
       ${celAlterado(i)}
-      <td class="w-acoes">${botaoPonto(i)}<button type="button" class="btn-x btn-dup" data-duplicar title="Duplicar: outra linha do mesmo item (ex.: 2ª parcela)" aria-label="Duplicar ${esc(i.item_nome)}">⧉</button>${ed.remover ? `<button type="button" class="btn-x" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
+      <td class="w-acoes">${botaoPonto(i)}<button type="button" class="btn-x btn-dup" data-pode="item.adicionar" data-duplicar title="Duplicar: outra linha do mesmo item (ex.: 2ª parcela)" aria-label="Duplicar ${esc(i.item_nome)}">⧉</button>${ed.remover ? `<button type="button" class="btn-x" data-pode="item.tirar" data-remover title="Tirar da planilha" aria-label="Tirar ${esc(i.item_nome)} da planilha">×</button>` : ''}</td>
     </tr>`;
   }
 
@@ -329,18 +331,19 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
 
   function desenharTabela() {
     if (!dados.itens.length) {
-      boxTabela.innerHTML = `<div class="vazio" style="padding:16px">A planilha ainda não tem itens. <a href="adicionar-itens.html?id=${evento.id}">+ Adicionar itens do catálogo</a></div>`;
+      boxTabela.innerHTML = `<div class="vazio" style="padding:16px">A planilha ainda não tem itens. <a data-pode="item.adicionar" href="adicionar-itens.html?id=${evento.id}">+ Adicionar itens do catálogo</a></div>`;
       return;
     }
     const grupos = agrupar(visiveis());
+    const nAntes = pode('valores') ? 7 : 6, nDepois = pode('alteracoes') ? 5 : 4;   // colspans: colunas de valor e "Alterado" somem para quem não vê
     boxTabela.innerHTML = `<table class="planilha">
       <thead><tr><th>Item</th><th>Descritivo</th><th>Fornecedor</th><th class="num">Qtd</th><th class="num">Freq.</th><th>Und</th>
-        <th class="num">V. unit.</th><th class="num">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th title="Última alteração do item (inclui a memória de cálculo)">Alterado</th><th></th></tr></thead>
+        <th class="num" data-pode="valores">V. unit.</th><th class="num" data-pode="valores">V. total</th><th>Situação</th><th>Produção</th><th>Resp.</th><th data-pode="alteracoes" title="Última alteração do item (inclui a memória de cálculo)">Alterado</th><th></th></tr></thead>
       <tbody>${grupos.length ? grupos.map((g) => `
-        <tr class="cat${recolhidas.has(g.id) ? ' recolhida' : ''}" data-cat="${g.id}"><td colspan="7"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}"><button type="button" class="cat-toggle" data-toggle-cat="${g.id}" aria-expanded="${!recolhidas.has(g.id)}" title="Recolher ou expandir a categoria"><span class="seta" aria-hidden="true">▾</span>${esc(g.nome.toUpperCase())} <span class="cat-n">· ${g.itens.length} ${g.itens.length === 1 ? 'item' : 'itens'}</span></button></td><td class="num"><span class="sub"></span></td><td colspan="5"></td></tr>
+        <tr class="cat${recolhidas.has(g.id) ? ' recolhida' : ''}" data-cat="${g.id}"><td colspan="${nAntes}"><input type="checkbox" class="sel" data-sel-cat="${g.id}" title="Selecionar os itens desta categoria" aria-label="Selecionar os itens de ${esc(g.nome)}"><button type="button" class="cat-toggle" data-toggle-cat="${g.id}" aria-expanded="${!recolhidas.has(g.id)}" title="Recolher ou expandir a categoria"><span class="seta" aria-hidden="true">▾</span>${esc(g.nome.toUpperCase())} <span class="cat-n">· ${g.itens.length} ${g.itens.length === 1 ? 'item' : 'itens'}</span></button></td><td class="num" data-pode="valores"><span class="sub"></span></td><td colspan="${nDepois}"></td></tr>
         ${g.itens.map(linha).join('')}`).join('') : '<tr><td colspan="13" class="vazio">Nenhum item com esses filtros.</td></tr>'}
-        <tr class="total"><td colspan="7">TOTAL ${filtro.cat || filtro.sit.size || filtro.q.trim() ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
-          <td class="num" id="total"></td><td colspan="5"></td></tr>
+        <tr class="total" data-pode="valores"><td colspan="${nAntes}">TOTAL ${filtro.cat || filtro.sit.size || filtro.q.trim() ? '(filtrado)' : 'DO EVENTO'} <span class="muted" style="font-weight:400">· cancelados não somam</span></td>
+          <td class="num" id="total"></td><td colspan="${nDepois}"></td></tr>
       </tbody></table>`;
     atualizarTotais();
   }

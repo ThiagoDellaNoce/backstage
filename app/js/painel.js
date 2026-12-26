@@ -7,6 +7,7 @@ import { desenharPainel } from './painel-view.js';
 import { editarFrases } from './frases.js';
 import { montarMinhasTarefas } from './painel-tarefas.js';
 import { montarVigia } from './vigia-painel.js';
+import { pode } from './permissoes.js';
 
 const usuario = await exigirLogin();
 const main = montarLayout(usuario, 'painel');
@@ -40,7 +41,7 @@ async function carregar() {
         .eq('data', h),
       supabase.from('evento_modulos').select('evento_id').in('evento_id', ids).eq('modulo', 'documentacao').eq('ativo', true),
       // pontos de atenção levantados pela equipe: só os abertos de prioridade alta (70+)
-      supabase.from('pontos_atencao').select('id, evento_id, planilha_item_id, mensagem, prioridade, status')
+      !pode('painel.prioridade') ? { data: [] } : supabase.from('pontos_atencao').select('id, evento_id, planilha_item_id, mensagem, prioridade, status')
         .in('evento_id', ids).in('status', ['aberto', 'em_andamento']).gte('prioridade', 70),
     ]);
     if (doc.error) throw doc.error;
@@ -59,7 +60,7 @@ async function carregar() {
 try {
   const dados = await carregar();
   desenharPainel(main, usuario, dados, hoje(), { editarFrases: () => editarFrases(usuario) });
-  montarVigia(main.querySelector('#vigia'), usuario).catch((e) => console.warn('Vigia indisponível', e));   // agentes (não trava o Painel)
+  if (pode('sugestoes')) montarVigia(main.querySelector('#vigia'), usuario).catch((e) => console.warn('Vigia indisponível', e));   // agentes (não trava o Painel)
   const usu = await supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome');
   const sec = main.querySelector('#tarefas');
   const tarefasPronto = montarMinhasTarefas(sec, usuario, { eventos: dados.eventos, usuarios: usu.data || [] });

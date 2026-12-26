@@ -3,6 +3,7 @@ import { esc, MEMORIAS } from './util.js';
 import { arrastarComToque } from './arrastar-toque.js';
 import { janelaItemCatalogo, textoUltimo, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
 import { htmlAbasCadastros } from './cadastros-parceiros.js';
+import { pode } from './permissoes.js';
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -27,8 +28,8 @@ export function desenharCadastros(main, usuario, dados) {
     <div class="chips" id="cats"></div>
     <section class="box" style="padding:8px"><div class="tw" id="lista"></div></section>
     <div class="muted" style="font-size:12px;line-height:1.6">
-      <b>Último valor</b>: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência.
-      Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+      ${!pode('valores') ? '' : `<b>Último valor</b>: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência.
+      Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).`}
       ${admin ? '<br><b>Ordem</b>: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.' : ''}
       ${admin ? '' : '<br>Só gestor e planejamento cadastram e editam itens.'}
     </div>`;
@@ -51,15 +52,15 @@ export function desenharCadastros(main, usuario, dados) {
       .filter((g) => g.itens.length);
     const n = grupos.reduce((s, g) => s + g.itens.length, 0);
     $('#lista').innerHTML = grupos.length ? `<table class="planilha cat-tabela">
-      <thead><tr><th>Item</th><th>Unidade</th><th>Memória de cálculo</th><th>Último valor</th><th></th></tr></thead>
-      <tbody>${grupos.map(({ c, itens }) => `<tr class="cat"><td colspan="5">${esc(c.nome.toUpperCase())} <span class="muted" style="font-weight:400">· ${itens.length}</span></td></tr>
+      <thead><tr><th>Item</th><th>Unidade</th><th>Memória de cálculo</th><th data-pode="valores">Último valor</th><th></th></tr></thead>
+      <tbody>${grupos.map(({ c, itens }) => `<tr class="cat"><td colspan="${pode('valores') ? 5 : 4}">${esc(c.nome.toUpperCase())} <span class="muted" style="font-weight:400">· ${itens.length}</span></td></tr>
         ${itens.map((i) => {
           const u = dados.ultimos.get(i.id);
           return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}"${i.ativo ? '' : ' class="fora"'}>
             <td>${admin && i.ativo ? '<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span>' : ''}<b>${esc(i.nome)}</b>${i.ativo ? '' : ' <span class="tag">Fora do catálogo</span>'}</td>
             <td>${esc(i.unidade)}</td>
             <td>${i.tipo_memoria === 'nenhuma' ? '<span class="muted">—</span>' : esc(MEMORIAS[i.tipo_memoria])}</td>
-            <td class="w-ult">${u ? `<span title="${esc(textoUltimo(u, i))}">${esc(textoUltimo(u, i))}</span>` : '<span class="muted">sem orçamento ainda</span>'}</td>
+            <td class="w-ult" data-pode="valores">${u ? `<span title="${esc(textoUltimo(u, i))}">${esc(textoUltimo(u, i))}</span>` : '<span class="muted">sem orçamento ainda</span>'}</td>
             <td style="text-align:right">${admin ? (i.ativo
               ? `<button type="button" class="btn-link" data-editar="${i.id}">✎ Editar</button>`
               : `<button type="button" class="btn-link" data-voltar="${i.id}">Voltar ao catálogo</button>`) : ''}</td>

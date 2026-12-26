@@ -2,6 +2,7 @@
 import { esc, brl, numBr, dinBr, lerNumero, dx, MEMORIAS, MEMORIA_COM_VALOR, STATUS_ETAPA, SITUACAO, LIMITE_CONTRATO, FASE, FECHADO, quandoFoi, quandoCompleto } from './util.js';
 import { editaveis, precisaContrato } from './planilha-view.js';
 import { MEMORIAS_PRONTAS } from './memoria-config.js';
+import { pode } from './permissoes.js';
 
 const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'PACOTE', 'Diária'];
 
@@ -29,7 +30,7 @@ export function desenharItem(main, usuario, dados, acoes) {
   // Anexos: montados uma vez e reaproveitados a cada redesenho (não perdem o estado)
   const anexosEl = document.createElement('div');
   let temContrato = false, blocoAnexos = null;
-  const htmlContrato = () => (!precisaContrato(item, evento) ? ''
+  const htmlContrato = () => (!precisaContrato(item, evento) || !pode('contratos') ? ''
     : temContrato ? '<div class="alerta-contrato contrato-ok" style="margin-top:8px">📄 Contrato anexado ✓</div>'
     : `<div class="alerta-contrato" style="margin-top:8px">📄 Acima de ${brl.format(LIMITE_CONTRATO)}: precisa de contrato formalizado ·
         <button type="button" class="link-btn" data-subir-contrato>Subir contrato assinado</button></div>`);
@@ -51,16 +52,17 @@ export function desenharItem(main, usuario, dados, acoes) {
       `<option value="${k}"${k === item.situacao ? ' selected' : ''}${FECHADO.has(k) && !admin && !FECHADO.has(item.situacao) ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
     const unidades = [...new Set([...UNIDADES, item.unidade].filter(Boolean))];
     const motivoTrava = (campo) => (!ed[campo]
-      ? (memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}` : 'item aprovado: só gestor e planejamento alteram') : '');
+      ? (memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}`
+      : FECHADO.has(item.situacao) ? 'item aprovado: só gestor e planejamento alteram' : 'só produtores e gestão alteram') : '');
 
     main.innerHTML = `
       <div class="cabecalho">
         <div>
           <div class="muted"><a href="planilha.html?id=${evento.id}">← Planilha</a> · ${esc(evento.nome)} · ${esc(item.categoria_nome)}</div>
           <h1>${esc(item.item_nome)} ${seloSituacao(item)}</h1>
-          ${dados.alteracao ? `<div class="muted ultima-geral">Última alteração: <b title="${esc(quandoCompleto(dados.alteracao.em))}">${esc(quandoFoi(dados.alteracao.em))}</b>${dados.alteracao.por ? ` por ${esc(dados.alteracao.por)}` : ''}</div>` : ''}
+          ${dados.alteracao && pode('alteracoes') ? `<div class="muted ultima-geral">Última alteração: <b title="${esc(quandoCompleto(dados.alteracao.em))}">${esc(quandoFoi(dados.alteracao.em))}</b>${dados.alteracao.por ? ` por ${esc(dados.alteracao.por)}` : ''}</div>` : ''}
         </div>
-        <div class="lado">${ed.remover ? '<button type="button" class="btn btn-ghost" id="tirar">Tirar da planilha</button>' : ''}</div>
+        <div class="lado">${ed.remover ? '<button type="button" class="btn btn-ghost" data-pode="item.tirar-detalhe" id="tirar">Tirar da planilha</button>' : ''}</div>
       </div>
       <div id="aviso" class="msg" role="status" hidden></div>
 
@@ -92,7 +94,7 @@ export function desenharItem(main, usuario, dados, acoes) {
           </section>
 
           <section class="box">
-            <h2>Quantidade e valor</h2>
+            <h2>Quantidade${pode('valores') ? ' e valor' : ''}</h2>
             <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
               <div class="campo"><label for="i-qtd">Quantidade</label>
                 <input id="i-qtd" name="quantidade" inputmode="decimal" value="${esc(numBr(item.quantidade_final))}"${ed.quantidade ? '' : ' readonly class="travado"'}>
@@ -102,15 +104,15 @@ export function desenharItem(main, usuario, dados, acoes) {
               <div class="campo"><label for="i-freq">Frequência (diárias)</label>
                 <input id="i-freq" name="frequencia" inputmode="decimal" value="${esc(numBr(item.frequencia))}"${ed.frequencia ? '' : ' readonly class="travado"'}>
                 ${motivoTrava('frequencia') ? `<span class="dica">${esc(motivoTrava('frequencia'))}</span>` : ''}</div>
-              <div class="campo largo"><label for="i-unit">Valor unitário (R$)</label>
+              <div class="campo largo" data-pode="valores"><label for="i-unit">Valor unitário (R$)</label>
                 <input id="i-unit" name="valor_unitario" inputmode="decimal" value="${memValor ? '' : esc(dinBr(item.valor_unitario))}"${ed.valor_unitario ? '' : ' readonly class="travado"'}${memValor ? ' placeholder="vem da memória"' : ''}>
                 ${motivoTrava('valor_unitario') ? `<span class="dica">${esc(motivoTrava('valor_unitario'))}</span>` : ''}</div>
             </div>
-            <div class="conta">
+            <div class="conta" data-pode="valores">
               <span class="muted">${memValor ? `Valor calculado pela memória ${esc(memNome)}` : `${numBr(item.quantidade_final)} × ${numBr(item.frequencia)} × ${brl.format(Number(item.valor_unitario) || 0)}`}</span>
               <b>${brl.format(Number(item.valor_total) || 0)}</b>
             </div>
-            ${item.situacao !== 'estimado' && item.valor_estimado != null ? `<div class="muted" style="margin-top:6px">Estimado: ${brl.format(Number(item.valor_estimado))}
+            ${pode('valores') && item.situacao !== 'estimado' && item.valor_estimado != null ? `<div class="muted" style="margin-top:6px">Estimado: ${brl.format(Number(item.valor_estimado))}
               ${Number(item.valor_estimado) !== Number(item.valor_total) ? ` · diferença ${Number(item.valor_total) - Number(item.valor_estimado) <= 0 ? '−' : '+'}${brl.format(Math.abs(Number(item.valor_total) - Number(item.valor_estimado)))}` : ''}</div>` : ''}
             ${!Number(item.quantidade_final) && Number(item.valor_unitario) > 0 && !memValor ? '<div class="falta-qtd" style="margin-top:8px">⚠ Falta a quantidade: o total fica zero.</div>' : ''}
             <div id="alerta-contrato">${htmlContrato()}</div>
@@ -123,7 +125,7 @@ export function desenharItem(main, usuario, dados, acoes) {
               ? `<a class="btn btn-ghost btn-sm" href="memoria.html?id=${evento.id}&tipo=${item.tipo_memoria}&item=${item.id}">Abrir memória →</a>`
               : '<span class="breve" title="Tela da memória: em breve">em breve</span>') : ''}</div>
             ${memNome ? `<div class="linha-info"><span>${esc(memNome)}</span><b>${dados.memoria?.linhas ?? 0} ${dados.memoria?.linhas === 1 ? 'linha' : 'linhas'}</b></div>
-              <div class="linha-info"><span class="muted">Resultado que sobe para a planilha</span><b>${numBr(item.quantidade_final)} ${esc(item.unidade || '')}${memValor ? ` · ${brl.format(Number(item.valor_total) || 0)}` : ''}</b></div>`
+              <div class="linha-info"><span class="muted">Resultado que sobe para a planilha</span><b>${numBr(item.quantidade_final)} ${esc(item.unidade || '')}${memValor && pode('valores') ? ` · ${brl.format(Number(item.valor_total) || 0)}` : ''}</b></div>`
               : '<div class="vazio">Este item não usa memória de cálculo: quantidade e valor são digitados.</div>'}
           </section>
           <section class="box">
@@ -138,7 +140,7 @@ export function desenharItem(main, usuario, dados, acoes) {
         </div>
       </div>
 
-      <div class="rodape-fixo">
+      <div class="rodape-fixo" data-pode="item.editar">
         <span class="muted" id="estado">${sujo ? 'Alterações não salvas' : ''}</span>
         <div style="display:flex;gap:8px">
           <a class="btn btn-ghost" href="planilha.html?id=${evento.id}">Voltar</a>
@@ -146,6 +148,11 @@ export function desenharItem(main, usuario, dados, acoes) {
         </div>
       </div>`;
 
+    if (!pode('item.editar')) {   // freelancer só consulta (e põe fotos)
+      main.querySelectorAll('.st-linha select, .form-grid input, .form-grid select, .form-grid textarea').forEach((el) => {
+        if (el.tagName === 'SELECT') el.disabled = true; else { el.readOnly = true; el.classList.add('travado'); }
+      });
+    }
     ligar();
   }
 
@@ -243,7 +250,8 @@ export function desenharItem(main, usuario, dados, acoes) {
   desenhar();
   if (acoes.anexos) {
     acoes.anexos(anexosEl, {
-      tipoPadrao: precisaContrato(item, evento) ? 'contrato' : 'orcamento', usuarios: dados.usuarios,
+      tipos: pode('contratos') ? null : ['foto'], podeApagar: (a) => a.tipo === 'foto' || pode('contratos.apagar'),
+      tipoPadrao: !pode('contratos') ? 'foto' : precisaContrato(item, evento) ? 'contrato' : 'orcamento', usuarios: dados.usuarios,
       aoMudar: (lista) => {
         temContrato = lista.some((a) => a.tipo === 'contrato');
         const el = main.querySelector('#alerta-contrato'); if (el) el.innerHTML = htmlContrato();

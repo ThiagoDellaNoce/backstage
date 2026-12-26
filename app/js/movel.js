@@ -1,6 +1,7 @@
 // Celular (até 760 px): barra do topo com ☰, menu lateral virando gaveta e barra fixa embaixo.
 // No computador essas peças ficam escondidas pelo CSS (layout.css, bloco "Celular").
 import { esc } from './util.js';
+import { pode } from './permissoes.js';
 
 const IC = {
   painel: '<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
@@ -50,7 +51,7 @@ export function montarMovel(app, nav, usuario, ativo, noEvento) {
       ? { id: 'eventos', nome: 'Evento', href: `evento.html?id=${noEvento.evento.id}`, ic: 'eventos' }
       : { id: 'eventos', nome: 'Eventos', href: 'eventos.html', ic: 'eventos' },
     { id: 'tarefas', nome: 'Tarefas', href: 'painel.html#tarefas', ic: 'tarefas' },
-    { id: 'sugestoes', nome: 'Sugestões', href: 'sugestoes.html', ic: 'sugestoes' },
+    ...(pode('sugestoes') ? [{ id: 'sugestoes', nome: 'Sugestões', href: 'sugestoes.html', ic: 'sugestoes' }] : []),
   ];
   const barra = document.createElement('nav');
   barra.className = 'barra-movel';

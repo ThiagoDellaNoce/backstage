@@ -5,6 +5,7 @@ import { esc, brl, numBr, dinBr, lerNumero, hoje, somarDias, diasEntre, dataCurt
 import { PAGAMENTOS_URL } from './config.js';
 import { abrirJanela } from './janela.js';
 import { janelaPonto, pontosBanco, ICONE } from './pontos-comum.js';
+import { pode as permitido } from './permissoes.js';
 
 /** Tipos de tarefa: nome do selo, cor e etapa do ciclo automático. */
 export const TIPO = {
@@ -42,6 +43,7 @@ export function podeResponder(t, u) {
   if (t.status !== 'aberta') return false;
   if (t.tipo === 'frete') return false;   // anda sozinha com a lista de frete
   if (t.tipo === 'aprovar') return u.admin;
+  if (['negociar', 'contratar', 'pagamento'].includes(t.tipo) && !permitido('valores')) return false;   // mexem com valores
   return u.admin || t.responsavel_id === u.id || t.criado_por === u.id;
 }
 
@@ -51,6 +53,7 @@ export function resumoItem(t) {
   if (t.tipo === 'frete') return resumoFrete(t);
   const qtd = Number(t.item_quantidade) ? `${numBr(t.item_quantidade)} ${t.item_unidade || ''}${Number(t.item_frequencia) > 1 ? ` × ${numBr(t.item_frequencia)} diárias` : ''}` : 'sem quantidade';
   const v = Number(t.item_valor) || 0;
+  if (!permitido('valores')) return `${t.categoria_nome} · ${qtd}`;
   const forn = t.item_fornecedor ? `${t.item_fornecedor} · ` : '';
   // descritivo curto na frente: separa linhas do mesmo item (ex.: Seguranças 1ª e 2ª parcela)
   const desc = t.item_descritivo && !t.atracao_id ? `${t.item_descritivo.length > 40 ? `${t.item_descritivo.slice(0, 39)}…` : t.item_descritivo} · ` : '';
@@ -129,7 +132,7 @@ export const tarefasBanco = {
   async apagar(id) {
     const r = await supabase.from('tarefas').delete().eq('id', id).select('id');
     if (r.error) throw r.error;
-    if (!r.data?.length) throw new Error('Só quem criou a tarefa (ou gestor/planejamento) apaga.');
+    if (!r.data?.length) throw new Error('Só gestor e planejamento apagam tarefas.');
   },
   async responder(id, acao, motivo = null) {
     const r = await supabase.rpc('fn_tarefa_responder', { p_tarefa: id, p_acao: acao, p_motivo: motivo });
@@ -237,7 +240,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
     const p = prazoInfo(t);
     const auto = t.tipo !== 'manual';
     const pode = podeResponder(t, u);
-    const editaPrazo = t.status === 'aberta' && (auto ? (u.admin || t.responsavel_id === u.id || t.tipo === 'aprovar') : pode);
+    const editaPrazo = t.status === 'aberta' && permitido('tarefa.criar') && (auto ? (u.admin || t.responsavel_id === u.id) : pode);
     const v = Number(t.item_valor) || 0;
     const linkItem = t.planilha_item_id ? `item.html?id=${t.evento_id}&item=${t.planilha_item_id}` : null;
 
@@ -260,8 +263,8 @@ export async function abrirTarefa(id, u, ctx = {}) {
       </dl>
       ${auto ? descricaoAuto(t, v) : t.descricao ? `<div class="g-desc">${esc(t.descricao).replace(/\n/g, '<br>')}</div>` : ''}
       ${t.status === 'aberta' ? formResposta(t, u, pode, v) : ''}
-      ${!auto && pode ? '<div class="g-acoes-manual"><button type="button" class="btn-link" data-editar>✎ Editar tarefa</button>' + (u.admin || t.criado_por === u.id ? ' · <button type="button" class="btn-link txt-bad" data-apagar>Apagar</button>' : '') + '</div>' : ''}
-      ${t.evento_id ? `<div class="g-acoes-manual"><button type="button" class="btn btn-ghost btn-sm" data-ponto>${ICONE} Levantar ponto de atenção</button></div>` : ''}
+      ${!auto && pode && permitido('tarefa.criar') ? '<div class="g-acoes-manual"><button type="button" class="btn-link" data-editar>✎ Editar tarefa</button>' + (permitido('tarefa.apagar') ? ' · <button type="button" class="btn-link txt-bad" data-apagar>Apagar</button>' : '') + '</div>' : ''}
+      ${t.evento_id ? `<div class="g-acoes-manual" data-pode="ponto.pelo-item"><button type="button" class="btn btn-ghost btn-sm" data-ponto>${ICONE} Levantar ponto de atenção</button></div>` : ''}
       <div class="g-ativ">
         <h3>Atividade</h3>
         ${ativ.map((a) => a.sistema
@@ -356,17 +359,18 @@ function descricaoAuto(t, v) {
   const linhas = [
     t.item_descritivo ? `<b>Descritivo:</b> ${esc(t.item_descritivo)}` : '<span class="muted">Sem descritivo na planilha.</span>',
     `<b>Quantidade:</b> ${qtd}${MEMORIAS[t.tipo_memoria] ? ` <span class="muted">(memória ${esc(MEMORIAS[t.tipo_memoria])})</span>` : ''}`,
-    t.tipo === 'negociar'
+    !permitido('valores') ? (t.item_fornecedor ? `<b>Fornecedor:</b> ${esc(t.item_fornecedor)}` : '')
+      : t.tipo === 'negociar'
       ? `<b>Estimado:</b> ${v ? brl.format(v) : 'sem valor ainda'}`
       : `<b>Fornecedor:</b> ${esc(t.item_fornecedor || '—')} · <b>${t.tipo === 'aprovar' ? 'Orçado' : 'Valor'}:</b> ${brl.format(v)}`,
   ];
-  const cartoes = t.tipo === 'aprovar' && est ? `<div class="g-cartoes">
+  const cartoes = t.tipo === 'aprovar' && est && permitido('valores') ? `<div class="g-cartoes">
       <div><span class="muted">Estimado</span><b>${brl.format(est)}</b></div>
       <div class="dest"><span class="muted">Orçado</span><b>${brl.format(v)}</b></div>
       <div><span class="muted">Diferença</span><b class="${v > est ? 'txt-bad' : 'txt-ok'}">${v >= est ? '+' : '−'}${brl.format(Math.abs(v - est))}${diferenca(t)}</b></div></div>` : '';
   const contrato = ['aprovar', 'contratar'].includes(t.tipo) && v > LIMITE_CONTRATO
     ? `<div class="msg msg-aviso">⚠ Acima de ${brl.format(LIMITE_CONTRATO)}: o contrato é importante. Anexe o contrato assinado quando tiver${t.planilha_item_id ? ` (<a href="item.html?id=${t.evento_id}&item=${t.planilha_item_id}#anexos">anexar no item</a>)` : ''}. Isso não impede concluir.</div>` : '';
-  return `${cartoes}<div class="g-desc"><div class="muted g-rot">DESCRIÇÃO (vem da planilha e se atualiza sozinha)</div>${linhas.join('<br>')}
+  return `${cartoes}<div class="g-desc"><div class="muted g-rot">DESCRIÇÃO (vem da planilha e se atualiza sozinha)</div>${linhas.filter(Boolean).join('<br>')}
     ${t.descricao ? `<div class="g-obs">${esc(t.descricao)}</div>` : ''}</div>${contrato}`;
 }
 
@@ -388,7 +392,7 @@ function formResposta(t, u, pode, v) {
       <div class="muted">Esta tarefa fecha sozinha quando todos os itens do estoque da lista saírem. Dá para mudar o prazo e comentar aqui.</div>`;
   }
   if (!pode) {
-    return `<div class="msg msg-info">${t.tipo === 'aprovar' ? 'Só gestor e planejamento respondem aprovações.' : 'Só o responsável (ou gestor/planejamento) responde esta tarefa. Você pode comentar.'}</div>`;
+    return `<div class="msg msg-info">${t.tipo === 'aprovar' ? 'Só gestor e planejamento respondem aprovações.' : !permitido('valores') ? 'Esta tarefa mexe com valores: quem responde é um produtor ou a gestão. Você pode comentar.' : 'Só o responsável (ou gestor/planejamento) responde esta tarefa. Você pode comentar.'}</div>`;
   }
   const motivo = (rot, ph) => `<div class="campo"><label for="g-motivo">${rot}</label><textarea id="g-motivo" rows="2" placeholder="${ph}"></textarea></div>`;
   if (t.tipo === 'negociar') {

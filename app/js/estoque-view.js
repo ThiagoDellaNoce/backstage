@@ -1,4 +1,5 @@
 // Tela Estoque: desenho das 5 abas (sem acesso ao banco; tudo passa por `acoes`).
+import { pode } from './permissoes.js';
 import { esc, numBr, brl, hoje, diasEntre, dataCurta, quandoFoi, quandoCompleto, lerAviso } from './util.js';
 import { abrirJanela } from './janela.js';
 import { TIPOS_ITEM, TIPO_MOV, SITUACAO_NEC, ETAPAS_FRETE, statusItem, etapaFrete } from './estoque-regras.js';
@@ -97,7 +98,7 @@ export function desenharEstoque(main, usuario, inicial, acoes) {
         ${kpi('Fora em eventos agora', numBr(soma('fora')), plural(fora.length, 'evento', 'eventos'))}
         ${kpi('Reservadas', numBr(soma('reservado')), 'para listas de frete')}
         ${kpi('Em manutenção', numBr(soma('manutencao')), 'peças')}
-        ${kpi('Custo do estoque', custo ? brl.format(custo) : '—', 'custo und. × total')}
+        ${pode('valores') ? kpi('Custo do estoque', custo ? brl.format(custo) : '—', 'custo und. × total') : ''}
       </div>
       <div class="chips" role="group" aria-label="Depósito">
         <button type="button" class="chip" data-dep="" aria-pressed="${!st.dep}">Todos os depósitos · ${dados.itens.length}</button>
@@ -332,7 +333,7 @@ export function desenharEstoque(main, usuario, inicial, acoes) {
         ${curta ? '' : `<td>${esc(dados.usuarios.get(n.criado_por) || '—')}</td><td>${esc(quandoFoi(n.criado_em))}</td>`}
         <td>${curta ? tag(SITUACAO_NEC[n.situacao]) : `<select data-nec="${n.id}" aria-label="Situação">${Object.entries(SITUACAO_NEC).map(([k, s]) =>
           `<option value="${k}"${k === n.situacao ? ' selected' : ''}>${s.nome}</option>`).join('')}</select>`}</td>
-        ${curta ? '' : `<td class="dir"><button type="button" class="btn-x" data-apagar-nec="${n.id}" aria-label="Apagar" title="Apagar">×</button></td>`}</tr>`).join('')}</tbody></table></div>`;
+        ${curta ? '' : `<td class="dir"><button type="button" class="btn-x" data-pode="apagar" data-apagar-nec="${n.id}" aria-label="Apagar" title="Apagar">×</button></td>`}</tr>`).join('')}</tbody></table></div>`;
   }
 
   function abaNecessidades() {

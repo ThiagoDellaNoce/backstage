@@ -8,17 +8,19 @@ const textoErro = (e) => e?.message || String(e || 'erro desconhecido');
 /**
  * Monta o bloco dentro de `el`.
  * ctx: { eventoId, entidade, entidadeId, tipoPadrao?, usuarios?: [{id, nome}], aoMudar?(lista) }
+ *      + tipos?: [tipo] (só estes para enviar) · podeApagar?(anexo) (padrão: todos)
  * Devolve { escolherArquivo(tipo?) } para abrir a escolha de arquivo de fora (ex.: "Subir contrato assinado").
  */
 export async function montarAnexos(el, ctx) {
   let lista = [];
+  const podeApagar = ctx.podeApagar || (() => true);
   let msg = null;            // [texto, 'erro' | 'ok']
   let enviando = '';
   const nomeDe = (id) => ctx.usuarios?.find((u) => u.id === id)?.nome || '';
 
   el.innerHTML = `<div class="anexos">
     <div class="anexos-envio">
-      <select data-tipo aria-label="Tipo do arquivo">${Object.entries(TIPO_ANEXO).map(([v, n]) => `<option value="${v}"${v === (ctx.tipoPadrao || 'outro') ? ' selected' : ''}>${n}</option>`).join('')}</select>
+      <select data-tipo aria-label="Tipo do arquivo">${Object.entries(TIPO_ANEXO).filter(([v]) => !ctx.tipos || ctx.tipos.includes(v)).map(([v, n]) => `<option value="${v}"${v === (ctx.tipoPadrao || 'outro') ? ' selected' : ''}>${n}</option>`).join('')}</select>
       <button type="button" class="btn btn-ghost btn-sm" data-escolher>+ Arquivo</button>
       <input type="file" multiple hidden data-arquivo>
       <span class="anexos-dica">ou solte os arquivos aqui · até 25 MB</span>
@@ -37,9 +39,9 @@ export async function montarAnexos(el, ctx) {
         <button type="button" class="anexo-nome" data-abrir title="Abrir ${esc(a.nome_arquivo)}">${esc(a.nome_arquivo)}</button>
         <span class="tag${a.tipo === 'contrato' ? ' ok' : ''}">${TIPO_ANEXO[a.tipo] || 'Outro'}</span>
         <span class="anexo-info" title="${esc(quandoCompleto(a.enviado_em))}">${a.tamanho_bytes ? `${tamanhoBr(a.tamanho_bytes)} · ` : ''}${esc(quandoFoi(a.enviado_em))}${nomeDe(a.enviado_por) ? ` · ${esc(nomeDe(a.enviado_por))}` : ''}</span>
-        <button type="button" class="btn-x" data-apagar title="Apagar arquivo" aria-label="Apagar ${esc(a.nome_arquivo)}">×</button>
+        ${podeApagar(a) ? `<button type="button" class="btn-x" data-apagar title="Apagar arquivo" aria-label="Apagar ${esc(a.nome_arquivo)}">×</button>` : ''}
       </li>`).join('')}</ul>`
-      : '<div class="vazio">Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.</div>';
+      : `<div class="vazio">Nenhum arquivo ainda. ${ctx.tipos?.join() === 'foto' ? 'As fotos ficam aqui.' : 'Contratos, orçamentos e fotos ficam aqui.'}</div>`;
   }
 
   async function recarregar() {

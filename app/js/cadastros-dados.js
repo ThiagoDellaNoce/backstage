@@ -2,12 +2,19 @@
 import { supabase } from './supabase.js';
 
 const ok = (r) => { if (r.error) throw r.error; return r.data; };
-const COLS_F = 'id, nome, cnpj, cidade, contato, telefone, email, pix, dados_bancarios, observacao, ativo, fornecedor_categorias(categoria_id)';
+const COLS_F = 'id, nome, cnpj, cidade, contato, telefone, email, pix, dados_bancarios, observacao, ativo';   // CNPJ, PIX e banco vêm vazios para quem não vê (r_fornecedores)
 const COLS_H = 'id, nome, cidade, endereco, contato, telefone, email, observacao, ativo';
-const comCategorias = (f) => { const { fornecedor_categorias: fc, ...resto } = f; return { ...resto, categorias: (fc || []).map((c) => c.categoria_id) }; };
 
 export const fornecedoresBanco = {
-  async listar() { return ok(await supabase.from('fornecedores').select(COLS_F).order('nome')).map(comCategorias); },
+  async listar() {
+    const [f, c] = await Promise.all([
+      supabase.from('fornecedores').select(COLS_F).order('nome'),
+      supabase.from('fornecedor_categorias').select('fornecedor_id, categoria_id'),
+    ]);
+    const cats = new Map();
+    for (const x of ok(c)) cats.set(x.fornecedor_id, [...(cats.get(x.fornecedor_id) || []), x.categoria_id]);
+    return ok(f).map((x) => ({ ...x, categorias: cats.get(x.id) || [] }));
+  },
 
   /** Itens da planilha (e eventos) ligados a cada fornecedor, dentro do que a pessoa enxerga. */
   async uso() {
@@ -29,7 +36,7 @@ export const fornecedoresBanco = {
     const tirar = antes.filter((c) => !categorias.includes(c)), por = categorias.filter((c) => !antes.includes(c));
     if (tirar.length) ok(await supabase.from('fornecedor_categorias').delete().eq('fornecedor_id', f.id).in('categoria_id', tirar));
     if (por.length) ok(await supabase.from('fornecedor_categorias').insert(por.map((c) => ({ fornecedor_id: f.id, categoria_id: c }))));
-    return comCategorias(ok(await supabase.from('fornecedores').select(COLS_F).eq('id', f.id).single()));
+    return { ...ok(await supabase.from('fornecedores').select(COLS_F).eq('id', f.id).single()), categorias: [...categorias] };
   },
 
   async ativo(id, ativo) { ok(await supabase.from('fornecedores').update({ ativo }).eq('id', id)); },

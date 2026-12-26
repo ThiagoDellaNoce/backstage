@@ -3,14 +3,15 @@ import { supabase } from './supabase.js';
 import { exigirLogin } from './auth.js';
 import { montarLayout, abasDoEvento } from './layout.js';
 import { esc, MEMORIAS } from './util.js';
-import { MEMORIAS_CONFIG } from './memoria-config.js';
+import { MEMORIAS_CONFIG, semValores } from './memoria-config.js';
+import { pode } from './permissoes.js';
 import { desenharMemoria } from './memoria-view.js';
 
 const usuario = await exigirLogin();
 let main = montarLayout(usuario, 'eventos');
 const p = new URLSearchParams(location.search);
 const id = Number(p.get('id')), tipo = p.get('tipo');
-const cfg = MEMORIAS_CONFIG[tipo];
+const cfg = MEMORIAS_CONFIG[tipo] && !pode('valores') ? semValores(MEMORIAS_CONFIG[tipo]) : MEMORIAS_CONFIG[tipo];
 
 async function carregar() {
   const [ev, mod, itens, set] = await Promise.all([
@@ -84,10 +85,10 @@ function acoes(itemId) {
 
 /** O evento ainda não tem o item desta memória na planilha. */
 async function semItem(dados) {
-  const cat = await supabase.from('catalogo_itens').select('id, nome').eq('tipo_memoria', tipo).eq('ativo', true);
+  const cat = !pode('item.adicionar') ? { data: [] } : await supabase.from('catalogo_itens').select('id, nome').eq('tipo_memoria', tipo).eq('ativo', true);
   main.innerHTML = `<div class="muted"><a href="planilha.html?id=${id}">← Planilha de trabalho</a></div>
     <h1>${esc(cfg.nome)}</h1>
-    <section class="box"><p style="margin-top:0">A planilha deste evento ainda não tem um item que use a memória <b>${esc(cfg.nome)}</b>.</p>
+    <section class="box"><p style="margin-top:0">A planilha deste evento ainda não tem um item que use a memória <b>${esc(cfg.nome)}</b>.${pode('item.adicionar') ? '' : ' Peça a um produtor ou à gestão para adicionar.'}</p>
       ${(cat.data || []).map((c) => `<button type="button" class="btn btn-primary" data-cat="${c.id}">+ Adicionar “${esc(c.nome)}” à planilha</button>`).join(' ')}
       <div id="erro" class="msg msg-erro" hidden style="margin-top:12px"></div></section>`;
   main.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', async () => {

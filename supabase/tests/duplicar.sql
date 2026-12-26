@@ -12,4 +12,5 @@ INSERT INTO planilha_itens (evento_id, catalogo_item_id, descritivo, quantidade,
 UPDATE planilha_itens SET situacao = 'estimado';
 SELECT 'D1 duas linhas' AS teste, string_agg(item_nome || ' ' || descritivo || ' ' || valor_total, ' | ' ORDER BY id) AS r FROM v_planilha;
 SELECT 'D2 tarefas por linha' AS teste, string_agg(planilha_item_id || ':' || tipo, ', ' ORDER BY id) AS r FROM v_tarefas;
+RESET ROLE;   -- só gestor e planejamento leem planilha_alteracoes (migration 42)
 SELECT 'D3 alteração por linha' AS teste, count(*)::text AS r FROM planilha_alteracoes;

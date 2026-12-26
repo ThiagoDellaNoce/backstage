@@ -57,7 +57,7 @@ export async function montarMinhasTarefas(sec, u, ctx) {
         <div class="lado">
           <div class="chips">${FILTROS.map((f) => `<button type="button" class="chip" data-f="${f.id}" aria-pressed="${f.id === filtro}">${f.nome} (${n(f.id)})</button>`).join('')}</div>
           ${evs.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-todos>${evs.every((g) => recolhidos.has(g.id)) ? '▾ Abrir todos' : '▸ Recolher todos'}</button>` : ''}
-          <button type="button" class="btn btn-primary btn-sm" data-nova>+ Nova tarefa</button>
+          <button type="button" class="btn btn-primary btn-sm" data-nova data-pode="tarefa.criar">+ Nova tarefa</button>
         </div>
       </div>
       ${evs.length ? `<div class="tarefas-lista">${evs.map((g) => {
