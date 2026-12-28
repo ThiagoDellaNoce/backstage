@@ -9,11 +9,11 @@ import { ICONE, ABERTOS, faixa, janelaPonto } from './pontos-comum.js';
 
 /** O que pode ser editado na linha, conforme a memória do item e a situação. */
 export function editaveis(item, admin) {
-  const mem = item.tipo_memoria && item.tipo_memoria !== 'nenhuma';
+  const mem = (item.tipo_memoria && item.tipo_memoria !== 'nenhuma') || item.tem_dias;   // tem_dias: quantidade vem da aba Mão de obra
   const memValor = MEMORIA_COM_VALOR.has(item.tipo_memoria);
   const travado = FECHADO.has(item.situacao) && !admin; // aprovado/contratado/pagamento solicitado: só gestor/planejamento mexem no valor
   const qtd = pode('item.quantidade');
-  return { quantidade: !mem && !travado && qtd, frequencia: !memValor && !travado && qtd, valor_unitario: !memValor && !travado && qtd, situacao: !travado, remover: !travado };
+  return { quantidade: !mem && !travado && qtd, frequencia: !memValor && !item.tem_dias && !travado && qtd, valor_unitario: !memValor && !travado && qtd, situacao: !travado, remover: !travado };
 }
 
 /** Soma que vale para os totais: cancelado não soma em lugar nenhum. */
@@ -237,7 +237,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
     const mostra = campo === 'valor_unitario' ? (Number(v) ? dinBr(v) : '') : numBr(v);
     if (!ed[campo]) {
       const mem = MEMORIA_COM_VALOR.has(i.tipo_memoria) || (campo === 'quantidade' && i.tipo_memoria !== 'nenhuma');
-      const porque = mem ? `Vem da memória ${MEMORIAS[i.tipo_memoria]}` : !pode('item.quantidade') ? 'Só produtores e gestão alteram' : 'Item aprovado: só gestor e planejamento alteram';
+      const porque = i.tem_dias && campo !== 'valor_unitario' ? 'Vem da aba Mão de obra (soma dos dias)' : mem ? `Vem da memória ${MEMORIAS[i.tipo_memoria]}` : !pode('item.quantidade') ? 'Só produtores e gestão alteram' : 'Item aprovado: só gestor e planejamento alteram';
       const txt = campo === 'valor_unitario' && MEMORIA_COM_VALOR.has(i.tipo_memoria) ? '—' : mostra;
       return `<span class="cel-fixa" title="${esc(porque)}">${txt}</span>`;
     }
@@ -303,6 +303,7 @@ export function desenharPlanilha(main, usuario, dados, acoes) {
       <td>${caixaSel(i)}<span class="alca" data-pode="item.adicionar" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span><a class="nome-item" href="item.html?id=${evento.id}&item=${i.id}" title="Abrir o detalhe do item"><b>${esc(i.item_nome)}</b></a>${mem ? (MEMORIAS_PRONTAS.has(i.tipo_memoria)
           ? `<a class="selo-mem" href="memoria.html?id=${evento.id}&tipo=${i.tipo_memoria}&item=${i.id}" title="Abrir a memória de cálculo">▸ ${esc(MEMORIAS[i.tipo_memoria])}</a>`
           : `<span class="selo-mem" title="Quantidade${MEMORIA_COM_VALOR.has(i.tipo_memoria) ? ' e valor vêm' : ' vem'} da memória de cálculo (tela em breve)">▸ ${esc(MEMORIAS[i.tipo_memoria])}</span>`) : ''}
+        ${i.mao_obra && dados.ativos?.includes('mao_de_obra') ? `<a class="selo-mem" href="mao-de-obra.html?id=${evento.id}" title="Pessoas por dia, por fornecedor">▸ Mão de obra</a>` : ''}
         ${seloSituacao(i)}
         ${!precisaContrato(i, evento) || !pode('contratos') ? '' : dados.comContrato?.has(i.id)
           ? '<div class="alerta-contrato contrato-ok" title="Contrato assinado anexado no detalhe do item">📄 Contrato anexado</div>'

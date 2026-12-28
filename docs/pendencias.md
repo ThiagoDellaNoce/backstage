@@ -15,4 +15,4 @@
 | 11 | Estoque | ✅ Decidido (11/12/2026): **saída baixa a reserva**. A reserva vem da lista de frete (qtd − o que já saiu por ela). | Estoque · Lista de frete |
 | 12 | Eventos | ✅ Feito (26/11/2026): filtro de status com todos os 6 status. | Eventos |
 | 13 | Login | ✅ Decidido (26/11/2026): só Google (conta exp.rec.br). E-mail e senha removidos. | Login |
-| 14 | Telas a desenhar | Cadastros · Usuários, Administração da empresa, Configurações e Mão de obra. ✅ Feitos: Catálogo (30/11), Fornecedores e Hotéis (19/12), Relatório do evento (beta, 19/12), versão celular (11/12/2026, docs/celular.md). Lista completa em `docs/superpowers/plans/2026-12-09-roteiro.md` (checklist). | Protótipo |
+| 14 | Telas a desenhar | Cadastros · Usuários, Administração da empresa, Configurações. ✅ Feitos: Mão de obra (28/12), Catálogo (30/11), Fornecedores e Hotéis (19/12), Relatório do evento (beta, 19/12), versão celular (11/12/2026, docs/celular.md). Lista completa em `docs/superpowers/plans/2026-12-09-roteiro.md` (checklist). | Protótipo |

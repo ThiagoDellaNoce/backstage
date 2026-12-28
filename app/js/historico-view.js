@@ -11,6 +11,7 @@ const ACOES = ['INSERT', 'UPDATE', 'DELETE'];
 const TABELA = {
   eventos: 'Evento', evento_modulos: 'Telas do evento', evento_equipe: 'Equipe', setores: 'Setor',
   planilha_itens: 'Item da planilha', cronograma_linhas: 'Linha do cronograma', cronograma_marcacoes: 'Marcação do cronograma',
+  mao_obra_dias: 'Mão de obra do dia',
   documentos: 'Documento', tipos_documento: 'Tipo de documento', conferencias: 'Conferência', anexos: 'Anexo',
   atracoes: 'Atração', atracao_custos: 'Custo de atração', hospedagens: 'Hospedagem', roomlist: 'Roomlist', transportes: 'Transporte',
   usuarios: 'Usuário', frases_do_dia: 'Frase do dia', parametros_dimensionamento: 'Parâmetro de dimensionamento',
@@ -28,6 +29,7 @@ export const AREAS = {
   Planilha: ['planilha_itens'],
   'Memórias': Object.keys(MEMORIAS).map((k) => `mem_${k}`),
   Cronograma: ['cronograma_linhas', 'cronograma_marcacoes'],
+  'Mão de obra': ['mao_obra_dias'],
   'Documentação': ['documentos', 'tipos_documento'],
   'Artístico': ['atracoes', 'atracao_custos', 'hospedagens', 'roomlist', 'transportes'],
   'Conferência e anexos': ['conferencias', 'anexos'],
@@ -76,6 +78,7 @@ export function desenharHistorico(main, usuario, dados, acoes) {
       case 'planilha_itens': return catalogo.get(l.catalogo_item_id) || `Item ${r.registro_id}`;
       case 'documentos': return tipos.get(l.tipo_id) || l.descricao || 'Documento';
       case 'cronograma_marcacoes': return `${l.dia_relativo === 0 ? 'D0' : l.dia_relativo < 0 ? `D${l.dia_relativo}` : `D+${l.dia_relativo}`} · ${l.periodo} · ${l.fase}`;
+      case 'mao_obra_dias': return `${l.dia_relativo === 0 ? 'D0' : l.dia_relativo < 0 ? `D${l.dia_relativo}` : `D+${l.dia_relativo}`} · ${l.quantidade} ${l.quantidade === 1 ? 'pessoa' : 'pessoas'}`;
       case 'evento_modulos': return `${NOME_TELA[l.modulo] || MEMORIAS[l.modulo] || l.modulo} ${l.ativo ? '(ligada)' : '(desligada)'}`;
       case 'evento_equipe': return `${usuarioNome(l.usuario_id)} · ${PAPEL[l.papel] || l.papel}`;
       case 'modelo_modulos': return l.modulo;

@@ -32,8 +32,8 @@ export function prazoInfo(t, h = hoje()) {
 /** Quem responde: o responsável; a Aprovar é de todos os gestores e planejamento. */
 export const nomeResponsavel = (t) => (t.tipo === 'aprovar' ? 'Gestão' : t.responsavel_nome || (ehDoPlanejamento(t) ? 'Planejamento' : 'sem responsável'));
 
-/** Sem o produtor do evento (logística no custo do artista, geral no frete): fica com o Planejamento (todos do papel). */
-export const ehDoPlanejamento = (t) => t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && (!!t.atracao_id || t.tipo === 'frete');
+/** Fica com o Planejamento (todos do papel): sem o produtor do evento (logística no custo do artista, geral no frete) e a tarefa diária da Mão de obra. */
+export const ehDoPlanejamento = (t) => (!!t.mao_obra_data && !t.responsavel_id) || (t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && (!!t.atracao_id || t.tipo === 'frete'));
 
 /** A tarefa está na fila desta pessoa? */
 export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprovar' && u.admin) || (ehDoPlanejamento(t) && u.papel === 'planejamento');
@@ -94,6 +94,7 @@ export const tarefasBanco = {
     if (u.papel === 'planejamento') {
       qs.push(base().eq('status', 'aberta').is('responsavel_id', null).not('atracao_id', 'is', null).neq('tipo', 'aprovar'));
       qs.push(base().eq('status', 'aberta').is('responsavel_id', null).eq('tipo', 'frete'));
+      qs.push(base().eq('status', 'aberta').is('responsavel_id', null).not('mao_obra_data', 'is', null));
     }
     const rs = await Promise.all(qs);
     const m = new Map();
@@ -190,7 +191,7 @@ export function janelaTarefa(ctx) {
         <textarea id="t-desc" rows="3">${esc(t?.descricao || '')}</textarea></div>
       <div class="grade-2">
         <div class="campo"><label for="t-resp">Responsável</label>
-          <select id="t-resp">${ctx.usuarios.map((x) => `<option value="${x.id}"${x.id === resp ? ' selected' : ''}>${esc(x.nome)}${x.id === ctx.eu.id ? ' (eu)' : ''}</option>`).join('')}</select></div>
+          <select id="t-resp">${t && ehDoPlanejamento(t) ? '<option value="" selected>Planejamento (todos)</option>' : ''}${ctx.usuarios.map((x) => `<option value="${x.id}"${x.id === resp ? ' selected' : ''}>${esc(x.nome)}${x.id === ctx.eu.id ? ' (eu)' : ''}</option>`).join('')}</select></div>
         <div class="campo"><label for="t-prazo">Prazo</label><input id="t-prazo" type="date" value="${pr}"></div>
       </div>
       ${ctx.evento ? `<div class="muted">Evento: <b style="color:var(--text)">${esc(ctx.evento.nome)}</b></div>`
@@ -202,7 +203,7 @@ export function janelaTarefa(ctx) {
       const prazo = corpo.querySelector('#t-prazo').value;
       const erro = corpo.querySelector('#t-erro');
       if (!titulo || !prazo) { erro.textContent = titulo ? 'Escolha o prazo.' : 'Escreva o que precisa ser feito.'; erro.hidden = false; return; }
-      const r = { titulo, descricao: corpo.querySelector('#t-desc').value.trim() || null, responsavel_id: corpo.querySelector('#t-resp').value, prazo };
+      const r = { titulo, descricao: corpo.querySelector('#t-desc').value.trim() || null, responsavel_id: corpo.querySelector('#t-resp').value || null, prazo };
       if (!t) r.evento_id = ctx.evento?.id ?? (Number(corpo.querySelector('#t-ev')?.value) || null);
       fechar(r);
     });
@@ -246,7 +247,7 @@ export async function abrirTarefa(id, u, ctx = {}) {
 
     d.innerHTML = `<div class="g-corpo">
       <div class="g-cab">
-        <div>${seloTipo(t.tipo)} <span class="muted">${t.tipo === 'frete' ? 'tarefa automática · anda com a lista de frete' : auto ? `tarefa automática · etapa ${TIPO[t.tipo].etapa} de 4` : 'tarefa'}${t.status !== 'aberta' ? ` · <b>${t.status === 'concluida' ? 'concluída' : 'cancelada'}</b>` : ''}</span></div>
+        <div>${seloTipo(t.tipo)} <span class="muted">${t.tipo === 'frete' ? 'tarefa automática · anda com a lista de frete' : auto ? `tarefa automática · etapa ${TIPO[t.tipo].etapa} de 4` : t.mao_obra_data ? 'tarefa automática · todo dia, mão de obra do dia seguinte' : 'tarefa'}${t.status !== 'aberta' ? ` · <b>${t.status === 'concluida' ? 'concluída' : 'cancelada'}</b>` : ''}</span></div>
         <button type="button" class="btn-x" data-fechar aria-label="Fechar">×</button>
       </div>
       <h2 class="g-titulo">${esc(t.titulo_final)}</h2>
@@ -255,11 +256,12 @@ export async function abrirTarefa(id, u, ctx = {}) {
         <dt>Responsável</dt><dd>${t.tipo === 'aprovar' ? 'Gestores e planejamento <span class="muted">(qualquer um aprova)</span>'
           : t.tipo === 'frete' ? `${esc(t.responsavel_nome || 'Planejamento')} <span class="muted">(${t.responsavel_id ? 'produtor geral do evento' : 'evento sem produtor geral'})</span>`
           : t.atracao_id ? `${esc(t.responsavel_nome || 'Planejamento')} <span class="muted">(${t.responsavel_id ? 'produtor de logística do evento' : 'evento sem produtor de logística'} · custo do artista ${esc(t.atracao_nome || '')})</span>`
+          : ehDoPlanejamento(t) ? 'Planejamento <span class="muted">(qualquer um conclui)</span>'
           : `${esc(t.responsavel_nome || '—')}${auto ? (t.item_responsavel_id ? ' <span class="muted">(Resp. do item)</span>' : ' <span class="txt-warn">(item sem Resp.: veio para quem criou o item)</span>') : ''}`}</dd>
         <dt>Prazo</dt><dd>${editaPrazo ? `<input type="date" id="g-prazo" value="${t.prazo}" aria-label="Prazo"> ` : ''}<span class="${p.cls}">${esc(p.texto)}</span></dd>
         ${t.evento_id ? `<dt>Evento</dt><dd><a href="evento.html?id=${t.evento_id}">${esc(t.evento_nome)}</a> <span class="muted">· ${dataCurta(t.data_evento)}</span></dd>` : ''}
         ${linkItem ? `<dt>Item</dt><dd><a href="${linkItem}">${esc(t.item_nome)}</a> <span class="muted">· ${esc(t.categoria_nome)} · ${esc(SITUACAO[t.item_situacao]?.nome || '')}</span></dd>` : ''}
-        ${!auto ? `<dt>Criada por</dt><dd>${esc(t.criado_por_nome || '—')} <span class="muted">· ${dataHora(t.criado_em)}</span></dd>` : ''}
+        ${!auto && !t.mao_obra_data ? `<dt>Criada por</dt><dd>${esc(t.criado_por_nome || '—')} <span class="muted">· ${dataHora(t.criado_em)}</span></dd>` : ''}
       </dl>
       ${auto ? descricaoAuto(t, v) : t.descricao ? `<div class="g-desc">${esc(t.descricao).replace(/\n/g, '<br>')}</div>` : ''}
       ${t.status === 'aberta' ? formResposta(t, u, pode, v) : ''}
@@ -432,7 +434,7 @@ function formResposta(t, u, pode, v) {
       <div>Gere a solicitação no <a href="${PAGAMENTOS_URL}" target="_blank" rel="noopener">sistema de pagamentos da EXP ↗</a> e marque aqui.</div>
       <div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Solicitação feita → item Pagamento solicitado</button></div></form>`;
   }
-  return `<div class="g-botoes"><button type="button" class="btn btn-primary" data-concluir>✓ Concluir tarefa</button></div>`;
+  return `<div class="g-botoes">${t.mao_obra_data ? `<a class="btn btn-ghost" href="mao-de-obra.html?id=${t.evento_id}">Abrir a Mão de obra</a>` : ''}<button type="button" class="btn btn-primary" data-concluir>✓ Concluir tarefa</button></div>`;
 }
 
 // ---------- Controle e desempenho (gestão e planejamento) ----------

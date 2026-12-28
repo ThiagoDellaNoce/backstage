@@ -43,6 +43,7 @@ export const ABAS_EVENTO = [
   { codigo: 'tarefas', nome: 'Tarefas', href: 'tarefas.html', fixa: true },
   { codigo: 'planilha', nome: 'Planilha de trabalho', href: 'planilha.html' },
   { codigo: 'cronograma', nome: 'Cronograma', href: 'cronograma.html' },
+  { codigo: 'mao_de_obra', nome: 'Mão de obra', href: 'mao-de-obra.html' },
   { codigo: 'artistico', nome: 'Artístico', href: 'artistico.html' },
   { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
   { codigo: 'frete', nome: 'Lista de frete', href: 'frete.html' },
@@ -210,6 +211,7 @@ async function contarTarefas(nav, usuario) {
   try {
     const qs = [supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('status', 'aberta').eq('responsavel_id', usuario.id)];
     if (usuario.admin) qs.push(supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('status', 'aberta').eq('tipo', 'aprovar'));
+    if (usuario.papel === 'planejamento') qs.push(supabase.from('tarefas').select('id', { count: 'exact', head: true }).eq('status', 'aberta').is('responsavel_id', null).not('mao_obra_data', 'is', null));
     const rs = await Promise.all(qs);
     if (rs.some((r) => r.error)) return;
     const n = rs.reduce((s, r) => s + (r.count || 0), 0);
