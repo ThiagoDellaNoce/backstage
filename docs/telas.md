@@ -1145,7 +1145,7 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 - **Botão flutuante +** (todas as telas internas): atalho “Criar tarefa”.
 
 ---
-## 34. Evento · Mão de obra (`mao-de-obra.html?id=`, 28/12/2026, migration 43)
+## 34. Evento · Mão de obra (`mao-de-obra.html?id=`, 28/12/2026, migrations 43 a 46)
 **Objetivo:** dizer quantas pessoas de cada função vão em cada dia do evento, por fornecedor, e quanto isso custa.
 
 **Quadros (5):** Carregadores · Seguranças · Brigadistas · Limpeza · Barman, **um por linha, na largura toda** (pedido do Della em 28/12/2026).
@@ -1161,6 +1161,8 @@ Vai de D-7 a **3 dias depois do evento** (D+3); “mostrar dia antes/depois” a
 - Ganhou valor → item vira **Estimado** e segue as tarefas de sempre (Negociar → Aprovar → Contratar → Pagamento).
 - Item aprovado: só gestor e planejamento mudam os dias e o valor. Cancelado fica apagado e não soma.
 - Digite o número; vazio ou 0 apaga o dia. **Arrastar** com o mouse repete o número nos outros dias. Enter e setas andam pela grade.
+- **Responsável** de cada quadro (pedido do Della, 28/12/2026): alguém da **equipe do evento**, qualquer papel. Recebe às 16h a tarefa do dia seguinte dos quadros dele;
+  quadro sem responsável fica com o Planejamento. Saiu da equipe ou foi desativado → volta para o Planejamento.
 - **Tarefa diária**: ver `docs/tarefas.md`.
 
 **Quem pode:** a equipe do evento marca os dias (também o freelancer, que não vê R$ nem adiciona fornecedor). Tabela em `docs/permissoes.md`.

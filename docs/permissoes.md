@@ -401,6 +401,7 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 | Tirar fornecedor | apagar | apagar | apagar | — |
 | Valor unitário e valor final **R$** | ver · editar | ver · editar | ver · editar | — |
 | Mudar dias de item aprovado **R$** | editar | editar | — | — |
+| Escolher o responsável do quadro (tarefa das 16h) | editar | editar | editar | ver |
 
 **Artístico · Atrações**
 

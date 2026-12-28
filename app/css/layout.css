@@ -1270,6 +1270,8 @@ table.crono .nn span .btn-link { font-size: 11.5px; }
 .mo-quadro { padding: 14px 14px 12px; min-width: 0; }
 .mo-quadro .cab-box { margin: 0 4px 10px; gap: 8px; flex-wrap: wrap; }
 .mo-quadro .cab-box h2 { margin: 0; }
+.mo-resp { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 0 12px; font-size: 13px; color: var(--muted-2); }
+.mo-resp select { width: auto; max-width: 220px; min-height: 0; height: 32px; padding: 0 8px; font-size: 13px; }
 table.mo { border-collapse: separate; border-spacing: 0; font-size: 13px; width: 100%; }
 table.mo th, table.mo td { padding: 0; border-bottom: 1px solid var(--border); }
 table.mo th { min-width: 48px; padding: 6px 0; text-align: center; font-size: 12px; font-weight: 600; white-space: nowrap; border-left: 1px solid var(--border); }
@@ -1312,6 +1314,8 @@ table.mo tfoot .n { padding-left: 13px; background: var(--surface-2); font-weigh
 @media (max-width: 760px) {   /* cada fornecedor vira um cartão, com todos os dias à vista em fileiras de 6 */
   .mo-quadros { gap: 16px; }
   .mo-quadro { padding: 12px; }
+  .mo-resp { order: 3; flex: 1 0 100%; margin: 0; }
+  .mo-resp select { flex: 1; max-width: none; height: 40px; font-size: 16px; }
   .mo-quadro .tw { overflow: visible; }
   .mo-barra ~ .regras .so-mouse { display: none; }
   table.mo, table.mo tbody, table.mo tfoot { display: block; }

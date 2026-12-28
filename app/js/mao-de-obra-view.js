@@ -5,8 +5,9 @@ import { pode } from './permissoes.js';
 import { QUADROS, lerPessoas, diarias, valorFinal, totais, periodo } from './mao-de-obra-calc.js';
 
 /**
- * @param dados { evento, abas, ligada, catalogo: { quadro: id do item }, linhas: [{ id, quadro, fornecedor_nome, valor_unitario, situacao, dias: Map }], fornecedores }
- * @param acoes { marcar(id, [{dia, pessoas}]), criar(catalogoItemId, fornecedor), salvar(id, campos), tirar(id) }
+ * @param dados { evento, abas, ligada, catalogo: { quadro: id do item }, linhas: [{ id, quadro, fornecedor_nome, valor_unitario, situacao, dias: Map }], fornecedores,
+ *   equipe: [{ id, nome }], responsaveis: { quadro: id do usuário } }
+ * @param acoes { marcar(id, [{dia, pessoas}]), responsavel(quadro, usuarioId), criar(catalogoItemId, fornecedor), salvar(id, campos), tirar(id) }
  */
 export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
   const { evento } = dados;
@@ -39,6 +40,7 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
     <div class="regras sem-print">
       <div><b>Digite</b> quantas pessoas vão em cada dia. <span class="so-mouse"><b>Arraste</b> a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.</span></div>
       <div>Cada linha é um item da <a href="planilha.html?id=${evento.id}">Planilha de trabalho</a>: a soma dos dias vira a quantidade${pode('valores') ? ' e o valor final sobe sozinho' : ''}.</div>
+      <div><b>Responsável</b> do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.</div>
     </div>`;
 
   const aviso = main.querySelector('#aviso');
@@ -59,6 +61,15 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
     return `<b title="${esc(dica)}">${digitado ? 'ⓘ ' : ''}${brl.format(valorFinal(l))}</b>`;
   }
 
+  /** Quem recebe a tarefa das 16h deste quadro. Só gente da equipe do evento; ninguém escolhido = Planejamento. */
+  function htmlResponsavel(q) {
+    const id = dados.responsaveis[q.id], nome = dados.equipe.find((u) => u.id === id)?.nome || 'Planejamento';
+    const dica = 'Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte';
+    if (!pode('tarefa.criar')) return `<span class="mo-resp muted">Responsável: ${esc(nome)}</span>`;
+    return `<label class="mo-resp" title="${dica}">Responsável <select data-resp aria-label="Responsável por ${q.nome}. ${dica}">
+      <option value="">Planejamento</option>${dados.equipe.map((u) => `<option value="${u.id}"${u.id === id ? ' selected' : ''}>${esc(u.nome)}</option>`).join('')}</select></label>`;
+  }
+
   function htmlLinha(l) {
     const t = travada(l), nome = l.fornecedor_nome || 'fornecedor';
     const dis = t ? ' disabled title="Item aprovado: só gestor e planejamento alteram"' : '';
@@ -74,7 +85,7 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
   function desenharQuadro(q) {
     const el = caixa(q.id), rol = el.querySelector('.tw')?.scrollLeft;
     const ls = doQuadro(q.id), t = totais(ls);
-    el.innerHTML = `<div class="cab-box"><h2>${q.nome}</h2><span class="muted" data-resumo>${resumoQuadro(t)}</span></div>
+    el.innerHTML = `<div class="cab-box"><h2>${q.nome}</h2>${htmlResponsavel(q)}<span class="muted" data-resumo>${resumoQuadro(t)}</span></div>
       <div class="tw"><table class="mo">
         <thead><tr><th class="n"><div class="mo-lin"><span>Fornecedor</span><div class="mo-valor" data-pode="valores"><span>Diárias × unitário</span><span>Valor final</span></div></div></th>${dias().map((d) => `<th class="${classeDia(d)}">${rotuloDia(d)}<small>${ddmm(d)}</small></th>`).join('')}</tr></thead>
         <tbody>${ls.map(htmlLinha).join('')}
@@ -141,6 +152,12 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
   }
 
   async function mudou(el) {
+    if (el.matches('[data-resp]')) {
+      const q = el.closest('.mo-quadro').dataset.quadro, antes = dados.responsaveis[q] || '';
+      try { await acoes.responsavel(q, el.value || null); dados.responsaveis[q] = el.value || null; aviso.hidden = true; }
+      catch (e) { el.value = antes; erro(e, 'Não foi possível mudar o responsável.'); }
+      return;
+    }
     if (el.matches('[data-novo]')) {
       const nome = el.value.trim(), q = QUADROS.find((x) => x.id === el.closest('.mo-quadro').dataset.quadro);
       if (!nome) return;

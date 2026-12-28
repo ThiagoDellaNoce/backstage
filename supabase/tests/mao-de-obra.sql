@@ -1,4 +1,4 @@
--- Mão de obra (migrations 43 e 44). Rodar depois de stub + migrations + seed.
+-- Mão de obra (migrations 43 a 46). Rodar depois de stub + migrations + seed.
 -- 1 Della (planejamento) · 2 Diego (produtor de mão de obra) · 3 Paulo (produtor geral) · 4 Fora (produtor fora da equipe) · 5 Fred (freelancer)
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
 INSERT INTO auth.users SELECT ('00000000-0000-0000-0000-00000000000' || n)::uuid, n || '@exp' FROM generate_series(1, 5) n;
@@ -95,5 +95,38 @@ UPDATE tarefas SET mao_obra_data = fn_hoje() - 1 WHERE mao_obra_data IS NOT NULL
 SELECT ok('dia seguinte: nasce outra', fn_mao_obra_tarefas() = 3);
 SELECT ok('as que ficaram sem resposta saem da lista; a concluída fica', count(*) FILTER (WHERE status = 'cancelada') = 2 AND count(*) FILTER (WHERE status = 'concluida') = 1)
   FROM tarefas WHERE mao_obra_data < fn_hoje();
+
+-- Responsável por quadro: a tarefa vai para ele; os quadros sem ninguém ficam com o Planejamento
+SET ROLE authenticated; SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000005';
+SELECT barra('freelancer não escolhe responsável', $$INSERT INTO mao_obra_responsaveis VALUES (900, 'limpeza', '00000000-0000-0000-0000-000000000002')$$);
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000004';
+SELECT barra('fora da equipe não escolhe responsável', $$INSERT INTO mao_obra_responsaveis VALUES (900, 'limpeza', '00000000-0000-0000-0000-000000000002')$$);
+SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT barra('só gente da equipe do evento', $$INSERT INTO mao_obra_responsaveis VALUES (900, 'limpeza', '00000000-0000-0000-0000-000000000004')$$);
+INSERT INTO mao_obra_responsaveis VALUES (900, 'carregador', '00000000-0000-0000-0000-000000000002'), (900, 'seguranca', '00000000-0000-0000-0000-000000000003'),
+  (900, 'limpeza', '00000000-0000-0000-0000-000000000002');
+RESET ROLE; RESET request.jwt.claim.sub;
+DELETE FROM tarefas WHERE mao_obra_data = fn_hoje() + 1;
+SELECT ok('Festa: 3 tarefas (Diego, Paulo e Planejamento); os outros eventos, 1 cada', fn_mao_obra_tarefas() = 5);
+SELECT ok('com responsáveis, rodar de novo não repete', fn_mao_obra_tarefas() = 0);
+SELECT ok('Diego: carregadores e limpeza', titulo LIKE 'Defina carregadores e limpeza de amanhã (D-3 ·%') FROM tarefas
+ WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id = '00000000-0000-0000-0000-000000000002';
+SELECT ok('Paulo: seguranças', titulo LIKE 'Defina seguranças de amanhã (%') FROM tarefas
+ WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id = '00000000-0000-0000-0000-000000000003';
+SELECT ok('Planejamento: o que sobrou', titulo LIKE 'Defina brigadistas e barman de amanhã (%') FROM tarefas
+ WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id IS NULL;
+SELECT ok('evento sem responsável: uma só, a mão de obra inteira', titulo LIKE 'Defina a mão de obra de amanhã (%') FROM tarefas
+ WHERE evento_id = 904 AND mao_obra_data > fn_hoje();
+SET ROLE authenticated; SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';
+SELECT fn_tarefa_responder((SELECT id FROM tarefas WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id = auth.uid()), 'concluir');
+SELECT ok('o responsável conclui a dele', status = 'concluida') FROM tarefas WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id = auth.uid();
+SELECT barra('e não conclui a de outro', $$SELECT fn_tarefa_responder((SELECT id FROM tarefas WHERE evento_id = 900 AND mao_obra_data > fn_hoje() AND responsavel_id IS NULL), 'concluir')$$);
+RESET ROLE; RESET request.jwt.claim.sub;
+DELETE FROM evento_equipe WHERE evento_id = 900 AND usuario_id = '00000000-0000-0000-0000-000000000003';
+SELECT ok('saiu da equipe: o quadro volta para o Planejamento', count(*) = 0) FROM mao_obra_responsaveis WHERE evento_id = 900 AND quadro = 'seguranca';
+UPDATE usuarios SET ativo = false WHERE id = '00000000-0000-0000-0000-000000000002';
+DELETE FROM tarefas WHERE mao_obra_data = fn_hoje() + 1;
+SELECT fn_mao_obra_tarefas();
+SELECT ok('responsável desativado: vai tudo para o Planejamento', count(*) = 1 AND bool_and(responsavel_id IS NULL)) FROM tarefas WHERE evento_id = 900 AND mao_obra_data > fn_hoje();
 DELETE FROM eventos WHERE id = 900;
 SELECT ok('excluir o evento leva os dias', count(*) = 0) FROM mao_obra_dias;

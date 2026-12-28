@@ -79,7 +79,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
 - **Contagem de telas (20/12/2026)**: o sistema tem **79 telas** (78 + Mão de obra, 28/12) = 46 vistas (30 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
   as 3 abas ativas de Cadastros e Atrações | Lineup) + **33 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
-  O wireframe tem 81 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
+  O wireframe tem 83 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
   e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer).
   Login e as abas do evento (Visão geral, Pontos de atenção, Tarefas, Planilha, Cronograma, Artístico, Lineup, Documentação, Lista de frete, Relatório)
   são cópias do app rodando com dados de exemplo **inventados** (`docs/pdf/fotos/falso.js` + `dados-demo.json` gerado por script, nada do banco).
@@ -94,11 +94,12 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
   Produtor: o mais enxuto possível, tudo o que não pode usar **some**. Freelancer: nenhum valor em R$. **Visualizar como** (só planejamento) acima do tema.
   **Toda tela nova**: marcar botões e valores com `data-pode`; coluna nova com R$ entra vazia na visão `r_*`. Banco e site se publicam **juntos**.
-- **Mão de obra (28/12/2026, falta aplicar as migrations 43 e 44 e publicar)**: aba do evento `mao-de-obra.html` (módulo `mao_de_obra`): 5 quadros um embaixo do outro, na largura toda (Carregadores, Seguranças,
+- **Mão de obra (28/12/2026, no ar desde 28/12: migrations 43, 44 e 45 aplicadas, site e `deploy` publicados)**: aba do evento `mao-de-obra.html` (módulo `mao_de_obra`): 5 quadros um embaixo do outro, na largura toda (Carregadores, Seguranças,
   Brigadistas, Limpeza, Barman), fornecedor × dia (D-7 a D+3), célula = pessoas; no celular, cartões com os dias em fileiras de 6. Cada linha **é um item da planilha** (Staff); os dias ficam em `mao_obra_dias` e o banco
   sobe quantidade e valor (soma dos dias × unitário) por `v_memoria_resultado`. `catalogo_itens.mao_obra` diz qual item vai em qual quadro.
-  Tarefa diária às 6h para o Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
-  **Faltam wireframe, tutorial, guia rápido e Obsidian** (depois que o Della aprovar a tela).
+  Tarefa diária às **16h** para o **responsável de cada quadro** (escolhido na aba, gente da equipe: `mao_obra_responsaveis`, migration 46); quadro sem responsável → Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
+  **Ordem das colunas**: em produção a `v_tarefas` tem `cronograma_linha_id` antes de `frete_fase` (a 31 entrou depois da 38); num banco criado do zero essa coluna não existe na visão.
+  A 43 foi aplicada com essa coluna a mais. Migration que recriar a `v_tarefas`: compare antes com `pg_get_viewdef` em produção.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -317,7 +318,7 @@ Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: clie
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
-- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (81 pranchas; menu e abas do evento conferidos com a main em 26/12/2026; é **público**: só dados de exemplo)
+- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (83 pranchas; menu e abas do evento conferidos com a main em 28/12/2026; é **público**: só dados de exemplo)
 - Tutorial em texto (Claude Doc): https://claude.ai/artifact/C9wwhbGd7UNku8SSgzK1QJ · Guia rápido (prints com balões): https://claude.ai/artifact/GdGiVJLRixYBbYDME4ULgV
 - Apresentação v1 para a diretoria: https://claude.ai/artifact/53YPWkzZ7tQ5iwaoysiT7p
 - Apresentação v2 (19/12/2026: o que está em uso, telas com os dados reais do INTEGRABIXOS; privada): https://claude.ai/artifact/D379ZWnV6VyFUn2JGCEKEv
