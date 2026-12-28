@@ -257,6 +257,35 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 - v0.3 (atual): login Supabase + RLS, checklist de telas, setores, 10 memórias tipadas, cronograma por período, dimensionamento,
   conferência, anexos, histórico, pagamentos como referência externa, Asana via Vault.
 
+## Ferramentas do Claude Code
+
+Instalação é **por computador** (não vem com o repositório). Antes de usar, confira com os comandos da coluna "Conferir"; se faltar, avise o Della.
+Testadas em 28/12/2026 num ambiente de nuvem, com o código deste repositório; **no computador do Della ainda falta conferir**.
+
+| Ferramenta | Quando usar | Instalar | Conferir |
+|---|---|---|---|
+| **Superpowers** | Toda tarefa de código, principalmente tela nova e bug: ideia → plano → teste → revisão → entrega | `/plugin install superpowers@claude-plugins-official` | `claude plugin list` |
+| **Chrome DevTools MCP** | Abrir a tela alterada no Chrome: clicar, preencher, console, rede e captura, em 1440 px e em **390 px** | `claude mcp add chrome-devtools --scope user -- npx -y chrome-devtools-mcp@latest --isolated --no-usage-statistics --no-performance-crux` | `claude mcp list` |
+| **MarkItDown** | Ler planilha, PDF, Word ou PowerPoint como texto antes de abrir o arquivo inteiro | `pip install 'markitdown[all]'` | `markitdown --version` |
+
+- **Chrome DevTools MCP**: as duas opções `--no-…` desligam o envio de estatísticas e de endereços ao Google; não tire. No celular, use `emulate` com
+  `390x844x2,mobile,touch` e confira se `window.innerWidth` continua **390** (se crescer, algo está vazando da tela).
+- **MarkItDown**: `markitdown arquivo.xlsx -o saida.md`. Em planilha, `NaN` = célula vazia e `Unnamed: N` = coluna sem título; cores e células pintadas
+  **não** saem (para o cronograma do MOLDE use `js/importar-ler.js`). Em PDF, junte `2>/dev/null` e confira tabelas de várias colunas, que podem embaralhar.
+  Não use com arquivo de cliente as opções que mandam conteúdo para fora (Azure, descrição de imagem por IA, transcrição de áudio).
+- **Graphify: testado e não adotado.** Em 5 perguntas sobre este código devolveu 12.246 caracteres, contra 9.196 da busca com `git grep`. Reavaliar se o projeto crescer
+  muito. Se voltar: instalar `graphifyy[sql]` (sem o `[sql]` ele ignora todo o banco) e pôr `graphify-out/` no `.gitignore`.
+- **OmniRoute: não instalar** sem aprovação do Della (manda o código para outros provedores).
+
+### Testes
+
+```
+node --test tests/js/*.mjs                 # regras puras (58 testes em 28/12/2026)
+npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
+```
+
+Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: cliente falso em `docs/pdf/fotos/` (só dados inventados vão para o git).
+
 ## Links (claude.ai)
 
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
