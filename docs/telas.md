@@ -736,7 +736,7 @@ Arquivo do protótipo: `prototipo/Cronograma.html`
 - **Linhas:** Estrutura com resumo (ex.: “Entrada principal · 3 × 10×10 · [Fornecedor A]”); ▸ abre as linhas da memória (ex.: Escada do palco, Fechamento frente do palco). Atividades avulsas em itálico (Vistoria AVCB, Passagem de som).
 
 **Regras:**
-- Só estruturas: itens de Staff são recusados (vão para Mão de obra).
+- Só estruturas: itens de Staff são recusados (vão para a aba Mão de obra, seção 34).
 - As marcações guardam o dia relativo; mudou a data do evento, a grade acompanha.
 
 **Na versão real (29/11/2026, `app/cronograma.html?id=`):**
@@ -1145,13 +1145,37 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 - **Botão flutuante +** (todas as telas internas): atalho “Criar tarefa”.
 
 ---
+## 34. Evento · Mão de obra (`mao-de-obra.html?id=`, 28/12/2026, migration 43)
+**Objetivo:** dizer quantas pessoas de cada função vão em cada dia do evento, por fornecedor, e quanto isso custa.
+
+**Quadros (5):** Carregadores · Seguranças · Brigadistas · Limpeza · Barman, **um por linha, na largura toda** (pedido do Della em 28/12/2026).
+Cada quadro é uma grade: linha = **fornecedor**, coluna = **dia** (D-x, dia do evento, D+x, com a data), célula = **pessoas no dia**.
+Vai de D-7 a **3 dias depois do evento** (D+3); “mostrar dia antes/depois” abre mais dias. Se não couberem, os 5 quadros rolam juntos.
+**No celular** cada fornecedor vira um cartão: nome e valores em cima e todos os dias embaixo, em fileiras de 6, sem rolar para o lado.
+
+**Regras:**
+- Cada linha **é um item da Planilha de trabalho** (categoria Staff). “+ Fornecedor” cria o item; “×” tira (arquiva) dos dois lugares.
+- **Valor unitário** = por pessoa, por dia. **Valor final** = soma das pessoas de todos os dias × unitário. O banco sobe os dois para a planilha
+  (`v_memoria_resultado`); lá a quantidade e a frequência ficam travadas (“Vem da aba Mão de obra”) e o unitário continua editável.
+- Item sem nenhum dia marcado continua valendo o que foi digitado na planilha (ⓘ na linha). Ao marcar o 1º dia, passa a valer a soma dos dias.
+- Ganhou valor → item vira **Estimado** e segue as tarefas de sempre (Negociar → Aprovar → Contratar → Pagamento).
+- Item aprovado: só gestor e planejamento mudam os dias e o valor. Cancelado fica apagado e não soma.
+- Digite o número; vazio ou 0 apaga o dia. **Arrastar** com o mouse repete o número nos outros dias. Enter e setas andam pela grade.
+- **Tarefa diária**: ver `docs/tarefas.md`.
+
+**Quem pode:** a equipe do evento marca os dias (também o freelancer, que não vê R$ nem adiciona fornecedor). Tabela em `docs/permissoes.md`.
+
+**Arquivos:** `js/mao-de-obra.js` (dados), `js/mao-de-obra-view.js` (tela), `js/mao-de-obra-calc.js` (contas; teste `tests/js/mao-de-obra.test.mjs`);
+banco `supabase/tests/mao-de-obra.sql`.
+
+---
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
 - ~~Cadastros · Catálogo, Fornecedores e Hotéis~~: feitas (30/11 e 19/12/2026). **Cadastros · Usuários:** a desenhar (hoje: Administração → Novos usuários).
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
 - ~~Histórico~~: feita (`app/historico.html`, gestor e planejamento).
-- **Mão de obra:** Aba futura para Staff, fora do cronograma de estruturas.
+- ~~Mão de obra~~: feita em 28/12/2026 (seção 34).
 - ~~Versão celular~~: feita em 11/12/2026 (`docs/celular.md`).
 - ~~Relatório do evento~~: feito em versão beta (seções 31 e 32).
 - **Administração da empresa** (dados da empresa, filiais): a desenhar.

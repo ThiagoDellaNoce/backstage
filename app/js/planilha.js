@@ -13,11 +13,15 @@ const id = Number(new URLSearchParams(location.search).get('id'));
 
 const COLUNAS = 'id, catalogo_item_id, tipo_memoria, descritivo, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, ordem, item_nome, categoria_id, categoria_nome, categoria_ordem, quantidade_final, valor_total, atracao_id';
 
+// Mão de obra (migration 43): marca os itens dos quadros e os que já têm pessoas por dia (a quantidade vem de lá)
+let quadros = new Map(), comDias = new Set();
+const comMaoDeObra = (i) => ({ ...i, mao_obra: quadros.get(i.catalogo_item_id) || null, tem_dias: comDias.has(i.id) });
+
 async function carregar() {
   const ev = await supabase.from('eventos').select('id, nome, exige_contratos').eq('id', id).maybeSingle();
   if (ev.error) throw ev.error;
   if (!ev.data) return null;
-  const [mod, itens, cat, forn, usu, pontos, alt, ctr] = await Promise.all([
+  const [mod, itens, cat, forn, usu, pontos, alt, ctr, moCat, moDias] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('v_planilha').select(COLUNAS).eq('evento_id', id),
     supabase.from('categorias').select('id, nome, ordem').order('ordem'),
@@ -26,15 +30,20 @@ async function carregar() {
     pontosBanco.doEvento(id).catch((e) => { console.warn('Pontos de atenção indisponíveis (migration 13?)', e); return []; }),
     !pode('alteracoes') ? { data: [] } : supabase.from('planilha_alteracoes').select('planilha_item_id, alterado_em, alterado_por').eq('evento_id', id),
     supabase.from('anexos').select('entidade_id').eq('evento_id', id).eq('entidade', 'planilha_item').eq('tipo', 'contrato'),
+    supabase.from('catalogo_itens').select('id, mao_obra').not('mao_obra', 'is', null),
+    supabase.from('mao_obra_dias').select('planilha_item_id').eq('evento_id', id),
   ]);
   if (alt.error) console.warn('Última alteração indisponível (migration 26?)', alt.error);
   if (ctr.error) console.warn('Contratos anexados indisponíveis (migration 27?)', ctr.error);
+  if (moCat.error || moDias.error) console.warn('Mão de obra indisponível (migration 43?)', moCat.error || moDias.error);
+  quadros = new Map((moCat.data || []).map((c) => [c.id, c.mao_obra]));
+  comDias = new Set((moDias.data || []).map((d) => d.planilha_item_id));
   for (const r of [mod, itens, cat, forn, usu]) if (r.error) throw r.error;
   const ativos = mod.data.filter((m) => m.ativo).map((m) => m.modulo);
   return {
     evento: ev.data, ativos, abas: abasDoEvento(ativos),
     memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)),
-    itens: itens.data, categorias: cat.data, fornecedores: forn.data, pontos,
+    itens: itens.data.map(comMaoDeObra), categorias: cat.data, fornecedores: forn.data, pontos,
     usuarios: usu.data.filter((u) => u.ativo), nomes: new Map(usu.data.map((u) => [u.id, u.nome])),
     // última alteração de cada item (inclui itens já tirados da planilha, para a atualização geral)
     // itens com contrato anexado (migration 27)
@@ -49,7 +58,7 @@ const acoes = {
     if (u.error) throw u.error;
     const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', itemId).single();
     if (r.error) throw r.error;
-    return r.data;
+    return comMaoDeObra(r.data);
   },
   /** Grava a nova ordem: [{ id, ordem }] */
   async ordenar(lista) {
@@ -63,7 +72,7 @@ const acoes = {
     if (n.error) throw n.error;
     const r = await supabase.from('v_planilha').select(COLUNAS).eq('id', n.data.id).single();
     if (r.error) throw r.error;
-    return r.data;
+    return comMaoDeObra(r.data);
   },
   criarPonto: (campos) => pontosBanco.criar(campos),
   async remover(itemId) {

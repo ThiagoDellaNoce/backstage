@@ -26,14 +26,19 @@ async function carregar() {
   if (!ev.data || !it.data) return null;
   const item = it.data;
   const tabelaMem = item.tipo_memoria !== 'nenhuma' ? `mem_${item.tipo_memoria}` : null;
-  const [mod, usu, forn, cro, mem, alt] = await Promise.all([
+  const [mod, usu, forn, cro, mem, alt, moCat, moDias] = await Promise.all([
     supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id),
     supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('fornecedores').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('v_cronograma').select('dia_relativo, fase').eq('evento_id', id).eq('planilha_item_id', itemId),
     tabelaMem ? supabase.from(tabelaMem).select('*', { count: 'exact', head: true }).eq('planilha_item_id', itemId) : Promise.resolve({ count: 0 }),
     !pode('alteracoes') ? { data: null } : supabase.from('planilha_alteracoes').select('alterado_em, alterado_por').eq('planilha_item_id', itemId).maybeSingle(),
+    supabase.from('catalogo_itens').select('mao_obra').eq('id', item.catalogo_item_id).maybeSingle(),
+    supabase.from('mao_obra_dias').select('dia_relativo').eq('planilha_item_id', itemId),
   ]);
+  if (moCat.error || moDias.error) console.warn('Mão de obra indisponível (migration 43?)', moCat.error || moDias.error);
+  item.mao_obra = moCat.data?.mao_obra || null;   // quadro da aba Mão de obra (migration 43)
+  item.tem_dias = (moDias.data || []).length;
   // última alteração (migration 26); quem alterou pode já estar sem acesso, por isso busca o nome à parte
   let alteracao = null;
   if (alt.error) console.warn('Última alteração indisponível (migration 26?)', alt.error);

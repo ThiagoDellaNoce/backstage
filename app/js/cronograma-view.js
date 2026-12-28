@@ -91,7 +91,7 @@ export function desenharCronograma(main, usuario, dados, acoes, h = hoje()) {
     <div class="regras sem-print">
       <div><b>Clique</b> numa célula para marcar: vazio → M → O → D → vazio. <b>Arraste</b> na linha para marcar vários períodos de uma vez.</div>
       <div><b>▸</b> abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.</div>
-      <div><b>Só estruturas:</b> itens de Staff ficam fora (vão para a futura aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.</div>
+      <div><b>Só estruturas:</b> itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.</div>
       <div>As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.</div>
     </div>`;
 

@@ -52,7 +52,8 @@ export function desenharItem(main, usuario, dados, acoes) {
       `<option value="${k}"${k === item.situacao ? ' selected' : ''}${FECHADO.has(k) && !admin && !FECHADO.has(item.situacao) ? ' disabled' : ''}>${v.nome}${k === 'aprovado' && !admin ? ' (gestor)' : ''}</option>`).join('');
     const unidades = [...new Set([...UNIDADES, item.unidade].filter(Boolean))];
     const motivoTrava = (campo) => (!ed[campo]
-      ? (memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}`
+      ? (item.tem_dias && campo !== 'valor_unitario' ? 'vem da aba Mão de obra (soma dos dias)'
+      : memNome && (campo === 'quantidade' || memValor) ? `vem da memória ${memNome}`
       : FECHADO.has(item.situacao) ? 'item aprovado: só gestor e planejamento alteram' : 'só produtores e gestão alteram') : '');
 
     main.innerHTML = `
@@ -126,6 +127,8 @@ export function desenharItem(main, usuario, dados, acoes) {
               : '<span class="breve" title="Tela da memória: em breve">em breve</span>') : ''}</div>
             ${memNome ? `<div class="linha-info"><span>${esc(memNome)}</span><b>${dados.memoria?.linhas ?? 0} ${dados.memoria?.linhas === 1 ? 'linha' : 'linhas'}</b></div>
               <div class="linha-info"><span class="muted">Resultado que sobe para a planilha</span><b>${numBr(item.quantidade_final)} ${esc(item.unidade || '')}${memValor && pode('valores') ? ` · ${brl.format(Number(item.valor_total) || 0)}` : ''}</b></div>`
+              : item.mao_obra ? `<div class="linha-info"><span>Mão de obra</span><b>${item.tem_dias ? `${item.tem_dias} ${item.tem_dias === 1 ? 'dia marcado' : 'dias marcados'}` : 'nenhum dia marcado'}</b></div>
+                <a href="mao-de-obra.html?id=${evento.id}">Abrir a aba Mão de obra →</a>`
               : '<div class="vazio">Este item não usa memória de cálculo: quantidade e valor são digitados.</div>'}
           </section>
           <section class="box">

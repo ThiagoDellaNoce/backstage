@@ -1264,3 +1264,83 @@ table.crono .nn span .btn-link { font-size: 11.5px; }
   .faixa-ver-como { position: sticky; z-index: 119; top: var(--topo-h); left: 0; bottom: auto; transform: none; max-width: none; border-radius: 0; padding: 6px 6px 6px 14px; justify-content: space-between; }
   .faixa-ver-como button { min-height: 40px; }
 }
+
+/* Mão de obra (28/12/2026): um quadro por linha, na largura toda; fornecedor × dia */
+.mo-quadros { display: grid; gap: 24px; }
+.mo-quadro { padding: 14px 14px 12px; min-width: 0; }
+.mo-quadro .cab-box { margin: 0 4px 10px; gap: 8px; flex-wrap: wrap; }
+.mo-quadro .cab-box h2 { margin: 0; }
+table.mo { border-collapse: separate; border-spacing: 0; font-size: 13px; width: 100%; }
+table.mo th, table.mo td { padding: 0; border-bottom: 1px solid var(--border); }
+table.mo th { min-width: 48px; padding: 6px 0; text-align: center; font-size: 12px; font-weight: 600; white-space: nowrap; border-left: 1px solid var(--border); }
+table.mo th small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+table.mo .n { position: sticky; left: 0; z-index: 1; width: 440px; min-width: 440px; max-width: 440px; box-sizing: border-box; padding: 3px 10px 3px 4px; text-align: left; background: var(--surface); border-left: 0; border-right: 1px solid var(--border-strong); }
+table.mo .ev { background: rgba(154, 102, 224, .08); }
+table.mo th.ev { color: var(--link); }
+table.mo .hoje { box-shadow: inset 0 2px 0 var(--secondary); }
+table.mo td.c { height: 42px; border-left: 1px solid var(--border); text-align: center; }
+table.mo td.c input { display: block; width: 100%; height: 42px; min-height: 0; box-sizing: border-box; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); font: 600 14px var(--font); text-align: center; }
+table.mo td.c input:hover:not(:disabled) { outline: 1px solid var(--border-strong); outline-offset: -1px; }
+table.mo td.c input:focus { outline: 2px solid var(--link); outline-offset: -2px; }
+table.mo td.c.tem input { background: var(--primary); color: var(--on-primary); opacity: 1; }
+table.mo tr.cancelada { opacity: .45; }
+table.mo .cel { min-height: 0; height: 30px; }
+table.mo .mo-lin { display: flex; align-items: center; gap: 8px; }
+table.mo th .mo-lin > span { padding-left: 9px; }
+table.mo .mo-forn, table.mo th .mo-lin > span { flex: 1; min-width: 0; }
+table.mo .mo-forn { display: flex; align-items: center; gap: 2px; }
+table.mo .mo-forn .cel { flex: 1; min-width: 0; font-weight: 600; text-overflow: ellipsis; }
+table.mo .mo-forn a { color: var(--muted-2); text-decoration: none; padding: 0 3px; }
+table.mo .mo-forn a:hover { color: var(--link); }
+table.mo tr:hover .x-linha, table.mo .x-linha:focus-visible { visibility: visible; }
+table.mo .mo-valor { display: grid; grid-template-columns: 122px 92px; align-items: center; text-align: right; color: var(--muted-2); white-space: nowrap; }
+table.mo .mo-valor label { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+table.mo .mo-valor .cel { width: 72px; padding: 0 6px; border-color: var(--border); }
+table.mo .mo-valor b { color: var(--text); }
+table.mo tr.nova td { border-bottom: 0; }
+table.mo tfoot td { height: 30px !important; border-bottom: 0; font-weight: 700; color: var(--muted-2); background: var(--surface-2); }
+table.mo tfoot .n { padding-left: 13px; background: var(--surface-2); font-weight: 400; }
+@media (max-width: 1000px) {   /* valores embaixo do nome: sobra espaço para os dias */
+  .mo-quadro { padding: 10px 8px 8px; }
+  table.mo .n { width: 186px; min-width: 186px; max-width: 186px; padding: 3px 6px 3px 4px; }
+  table.mo .mo-lin { display: block; }
+  table.mo th .mo-valor { display: none; }
+  table.mo .mo-valor { display: flex; justify-content: space-between; gap: 4px; padding-left: 4px; font-size: 11px; }
+  table.mo .mo-valor .cel { width: 58px; padding: 0 3px; }
+  table.mo td.c input { height: 66px; }
+}
+@media (max-width: 760px) {   /* cada fornecedor vira um cartão, com todos os dias à vista em fileiras de 6 */
+  .mo-quadros { gap: 16px; }
+  .mo-quadro { padding: 12px; }
+  .mo-quadro .tw { overflow: visible; }
+  .mo-barra ~ .regras .so-mouse { display: none; }
+  table.mo, table.mo tbody, table.mo tfoot { display: block; }
+  table.mo thead, table.mo tr.nova td + td { display: none; }
+  table.mo tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 10px 0 12px; border-top: 1px solid var(--border); }
+  table.mo td, table.mo tfoot td { border: 0; }
+  table.mo .n, table.mo tfoot .n { position: static; grid-column: 1 / -1; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; background: none; }
+  table.mo .mo-forn .cel { height: 40px; padding: 0 4px; font-size: 16px; }
+  table.mo .mo-forn a, table.mo .x-linha { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; font-size: 16px; visibility: visible; }
+  table.mo .mo-valor { padding: 0 4px 6px; font-size: 14px; }
+  table.mo .mo-valor .cel { width: 92px; height: 38px; padding: 0 8px; font-size: 16px; }
+  table.mo .mo-valor b { font-size: 16px; }
+  table.mo td.c { position: relative; height: 62px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  table.mo td.c.ev { border-color: var(--link); }
+  table.mo td.c.tem { border-color: var(--primary); }
+  table.mo td.c::before { content: attr(data-rot); position: absolute; inset: 5px 0 auto; font-size: 11px; font-weight: 600; color: var(--muted-2); pointer-events: none; }
+  table.mo td.c::after { content: attr(data-data); position: absolute; inset: 18px 0 auto; font-size: 10px; color: var(--muted); pointer-events: none; }
+  table.mo td.c.tem::before, table.mo td.c.tem::after { color: var(--on-primary); }
+  table.mo td.c input { height: 60px; padding-top: 28px; font-size: 17px; }
+  table.mo tr.nova { display: block; padding: 6px 0; }
+  table.mo tr.nova .cel { height: 40px; font-size: 16px; }
+  table.mo tfoot tr { padding-bottom: 0; }
+  table.mo tfoot td.c { height: 44px !important; padding-top: 18px; border-radius: 6px; }
+  table.mo tfoot td.c:empty, table.mo tfoot td.c::after { display: none; }
+}
+@media print {
+  .mo-quadros { display: block; }
+  .mo-quadro { break-inside: avoid; margin-bottom: 16px; }
+  .mo-quadro .tw { overflow: visible; }
+  table.mo .n, table.mo tfoot td { background: #fff !important; color: #000; }
+  table.mo input { color: #000 !important; }
+}

@@ -390,6 +390,18 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 | Atividades avulsas | criar · editar · apagar | criar · editar · apagar | criar · editar | criar · editar |
 | Trocar o responsável da atividade | editar | editar | editar | editar |
 
+**Mão de obra** (28/12/2026; proposta seguindo as regras da Planilha e das memórias)
+
+| Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |
+|---|---|---|---|---|
+| Ver pessoas por dia e imprimir | ver | ver | ver | ver |
+| Marcar pessoas no dia | editar | editar | editar | editar |
+| Trocar o fornecedor da linha | editar | editar | editar | editar |
+| Adicionar fornecedor | criar | criar | criar | — |
+| Tirar fornecedor | apagar | apagar | apagar | — |
+| Valor unitário e valor final **R$** | ver · editar | ver · editar | ver · editar | — |
+| Mudar dias de item aprovado **R$** | editar | editar | — | — |
+
 **Artístico · Atrações**
 
 | Funcionalidade | Gestor | Planejamento | Produtor | Freelancer |

@@ -19,7 +19,7 @@ Sistema web de controle e gestão de eventos que substitui a planilha **"MOLDE -
 cada pessoa vê só os eventos em que trabalha.
 
 Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+ catálogo, detalhe do item, conferência em campo)
-· 10 Memórias de cálculo · Cronograma · Artístico · Documentação · Estoque · Cadastros · Pagamentos (pausado) · Mão de obra (futuro).
+· 10 Memórias de cálculo · Cronograma · Artístico · Documentação · Estoque · Cadastros · Pagamentos (pausado) · Mão de obra.
 
 ## Onde paramos (26/11/2026)
 
@@ -77,7 +77,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **Eventos → Relatórios (beta)** (`relatorios.html`: ano, período mês/bimestre/trimestre/semestre/ano, Fechado | Estimado, eventos;
   medidas por período, **pacotes por item** com qtd, qtd × diárias, valor, preço médio/mín/máx e fornecedores; eventos lado a lado; Copiar p/ Excel).
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
-- **Contagem de telas (20/12/2026)**: o sistema tem **78 telas** = 45 vistas (29 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
+- **Contagem de telas (20/12/2026)**: o sistema tem **79 telas** (78 + Mão de obra, 28/12) = 46 vistas (30 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
   as 3 abas ativas de Cadastros e Atrações | Lineup) + **33 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
   O wireframe tem 81 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
   e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer).
@@ -94,6 +94,11 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
   Produtor: o mais enxuto possível, tudo o que não pode usar **some**. Freelancer: nenhum valor em R$. **Visualizar como** (só planejamento) acima do tema.
   **Toda tela nova**: marcar botões e valores com `data-pode`; coluna nova com R$ entra vazia na visão `r_*`. Banco e site se publicam **juntos**.
+- **Mão de obra (28/12/2026, falta aplicar as migrations 43 e 44 e publicar)**: aba do evento `mao-de-obra.html` (módulo `mao_de_obra`): 5 quadros um embaixo do outro, na largura toda (Carregadores, Seguranças,
+  Brigadistas, Limpeza, Barman), fornecedor × dia (D-7 a D+3), célula = pessoas; no celular, cartões com os dias em fileiras de 6. Cada linha **é um item da planilha** (Staff); os dias ficam em `mao_obra_dias` e o banco
+  sobe quantidade e valor (soma dos dias × unitário) por `v_memoria_resultado`. `catalogo_itens.mao_obra` diz qual item vai em qual quadro.
+  Tarefa diária às 6h para o Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
+  **Faltam wireframe, tutorial, guia rápido e Obsidian** (depois que o Della aprovar a tela).
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -110,7 +115,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Layout | **Computador e celular** (11/12/2026, pedido do Della: acesso completo pelo celular, sem perder nada). Mesmo código; até 760 px vira celular: topo com ☰, menu em gaveta, barra de baixo, Planilha em cartões, grades roláveis com 1ª coluna fixa, toque no lugar de arrastar. Regras e como fazer telas novas: `docs/celular.md`. Toda tela nova é conferida em 390 px. |
 | Visual | Dark mode por padrão; temas claros: Roxo (Light mode) e Timeline. Fonte Inter. Dois temas selecionáveis (ver Design). |
 | Datas | Evento tem **dia 0** (`data_evento`). Cronograma e prazos guardam **dia relativo** (D-x / D+x). Mudou a data do evento, tudo acompanha. Evento tem também **horário de início e de término** (`hora_inicio`, `hora_fim`, migration 21): termina em `data_fim` (ou dia 0) às `hora_fim`; se não passar do início, é no dia seguinte (22:00 às 08:00). `periodoEvento()`/`horarioEvento()` em `util.js`. |
-| Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a futura aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
+| Cronograma | Por **setor** (Portaria, Palco, VIP…, ordem livre) × dia × **período** (manhã, tarde, noite) × **fase** (M montagem, O operação, D desmontagem). **Só estruturas**; Staff vai para a aba Mão de obra. Linha pode abrir as linhas da memória. Linha de marcos no topo (documentos, passagem de som, show). |
 | Checklist de telas | Ao criar evento escolhe-se quais telas ele terá (`evento_modulos`). Desligar só esconde, não apaga. Visão geral e Planilha são fixas. |
 | Memórias | Cada uma tem tabela própria; o banco calcula; **só o resultado sobe** para o item da planilha. |
 | Situação do valor | Item da planilha: Sem valor → Estimado (liberado p/ negociar) → Orçado (esperando aprovação) → Aprovado (fechado) · Cancelado (não soma). Só gestor/planejamento aprovam e mexem em item aprovado. Estimativa guardada ao sair de Estimado. Acima de R$ 2.000 → alerta “precisa de contrato” (só se o evento tiver **Exigir contratos?** marcado: `eventos.exige_contratos`, migration 34, padrão Não, só gestor/planejamento mudam; tarefas e Vigia avisam sempre) com “Subir assinado” (anexo do tipo Contrato → “Contrato anexado”). Cards da Visão geral: **Valor estimado** = todos os itens sem cancelados · **Valor orçado** = só orçados · **Valor fechado** = só aprovados · rosca **Contratação dos itens** (contratado/pagamento solicitado/concluído × o resto, sem cancelados) · Documentos aprovados em cartão estreito (20/12/2026). |
@@ -155,7 +160,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral (item 8, 19/12/2026, `js/layout.js`): logo com **↻ Atualizar** redondo ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) · **Eventos** (Eventos — dentro de um evento, recolhível ▾/▸ com as abas; Controle de tarefas e Relatórios (beta) para gestão/planejamento) · **Empresa** (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve) · **Administração** (planejamento; gestor vê só Histórico; era "Controle geral": **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 —, Histórico e **Bugs**, migration 33) · Tema · Sair. Itens com filhos são recolhíveis: o submenu do evento (a escolha fica no navegador, `backstage-menu-recolhido`) e "Memórias de cálculo (N)" dentro da Planilha (abertas na Planilha e nas memórias, recolhidas nas outras telas).
-- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento), Pagamentos (desabilitada, última).
+- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, **Mão de obra** (módulo `mao_de_obra`), Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento), Pagamentos (desabilitada, última).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
   carregado antes do módulo da tela; cada tela só declara as peças em ordem no `<main data-esqueleto="cab:m2 abas kpis:4 lista:3">`
@@ -249,7 +254,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 9. ~~**Permissões**~~ decidido em 26/12/2026 (4 tipos, `docs/permissoes.md`); falta só o usuário editar o próprio perfil.
 10. ~~Botão "+ Cadastrar fornecedor"~~ resolvido (19/12/2026).
 11. ~~Estoque: saída baixa a reserva?~~ decidido: sim (11/12/2026). 12. ~~Filtro de status em Eventos~~ feito.
-13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros · Usuários, Administração da empresa, Configurações, Mão de obra (feitos: Fornecedores e Hotéis, Relatório beta, celular).
+13. ~~Login por e-mail e senha~~ decidido: só Google. 14. Telas a desenhar: Cadastros · Usuários, Administração da empresa, Configurações (feitos: Mão de obra, Fornecedores e Hotéis, Relatório beta, celular).
 
 ## Histórico das versões do banco
 
@@ -295,7 +300,7 @@ Instaladas e testadas **no Mac do Della em 28/12/2026** (Intel, 8 GB, Ventura; s
 ### Testes
 
 ```
-node --test tests/js/*.mjs                 # regras puras (64 testes em 28/12/2026)
+node --test tests/js/*.mjs                 # regras puras (69 testes em 28/12/2026)
 npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
 ```
 
