@@ -106,7 +106,7 @@ export function montarDados(container, evento, opc) {
  * @param opc { modelos: [{id, nome, modulos}], bloqueado: bool, texto, mudou: () => void }
  */
 export function montarChecklist(container, modulos, selecionados, opc = {}) {
-  const opcionais = modulos.filter((m) => !m.sempre_ativo && m.codigo !== 'pagamentos').sort((a, b) => a.ordem - b.ordem);
+  const opcionais = modulos.filter((m) => !m.sempre_ativo).sort((a, b) => a.ordem - b.ordem);
   const fixas = modulos.filter((m) => m.sempre_ativo).sort((a, b) => a.ordem - b.ordem);
   const modelos = (opc.modelos || []).filter((m) => m.modulos.length);
   const bloq = !!opc.bloqueado;

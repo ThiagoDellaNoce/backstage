@@ -852,9 +852,9 @@ Arquivo do protótipo: `prototipo/Pagamentos.html`
 - **Parcelas:** Filtros Todas, Atrasadas, Aguardando NF, Próx. 7 dias; colunas Venc. · D-x · Item / atração · Fornecedor · Parcela · Condição · Valor · NF · Status e ações Dar baixa, Anexar NF, Comprovante.
 
 **Regras:**
-- Na v0.3 não há tabela de pagamentos: a planilha e os custos da atração guardam só uma referência externa.
+- Não há nada de pagamentos no banco além das situações e tarefas de Pagamento do item (`docs/tarefas.md`).
 
-**Dados:** `planilha_itens.pagamento_ref_externa, atracao_custos.pagamento_ref_externa`
+**Dados:** nenhum (o campo `pagamento_ref_externa` saiu do banco na migration 48).
 
 **Quem pode:** —
 

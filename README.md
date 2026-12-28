@@ -65,6 +65,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   44. `supabase/migrations/20261228010000_mao_de_obra_d3.sql` (tarefa diária até D+3)
   45. `supabase/migrations/20261228020000_mao_de_obra_16h.sql` (tarefa diária às 16h)
   46. `supabase/migrations/20261228030000_mao_de_obra_responsaveis.sql` (responsável por quadro; publicar junto com o site)
+  48. `supabase/migrations/20261228110000_limpeza_pagamentos.sql` (tira o módulo e o campo do antigo Pagamentos; a 47 é a dos agentes)
   47. `supabase/seed.sql`
   48. (opcional) `supabase/exemplos.sql`: eventos de exemplo
   49. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
