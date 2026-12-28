@@ -47,6 +47,7 @@ export const ABAS_EVENTO = [
   { codigo: 'artistico', nome: 'Artístico', href: 'artistico.html' },
   { codigo: 'documentacao', nome: 'Documentação', href: 'documentacao.html' },
   { codigo: 'frete', nome: 'Lista de frete', href: 'frete.html' },
+  { codigo: 'agentes', nome: 'Agentes', href: 'agentes.html', fixa: true, admin: true },   // blocos 2 a 4: só gestão e planejamento
   { codigo: 'relatorio', nome: 'Relatório (beta)', href: 'relatorio.html', fixa: true, admin: true },   // item 9: só gestão e planejamento
 ];
 

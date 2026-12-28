@@ -146,7 +146,7 @@ BEGIN
 
   FOR r IN SELECT * FROM parametros_dimensionamento WHERE empresa_id = e.empresa_id ORDER BY ordem LOOP
     v_n := ceil(e.publico_estimado / r.pessoas_por_unidade);
-    v_conta := format('Público de %s, 1 para cada %s pessoas.', e.publico_estimado, fn_agente_num(r.pessoas_por_unidade));
+    v_conta := format('Público de %s, 1 para cada %s pessoas.', replace(to_char(e.publico_estimado, 'FM999,999,999'), ',', '.'), fn_agente_num(r.pessoas_por_unidade));
     v_tem := NULL;
 
     IF r.codigo = 'banheiros' THEN
@@ -305,8 +305,8 @@ BEGIN
 
   -- preço unitário médio do item no evento (linhas iguais somadas; diárias contam)
   SELECT coalesce(jsonb_agg(fn_agente_sug(format('preco:%s:%s', x.catalogo_item_id, x.unit), 'preco_catalogo',
-           format('%s: R$ %s por %s', x.item_nome, replace(to_char(x.unit, 'FM999999990.00'), '.', ','), x.unidade),
-           format('Fechado em R$ %s neste evento (%s %s%s).', replace(to_char(x.valor, 'FM999999999990.00'), '.', ','), fn_agente_num(x.qtd), x.unidade,
+           format('%s: R$ %s por %s', x.item_nome, translate(to_char(x.unit, 'FM999,999,990.00'), ',.', '.,'), x.unidade),
+           format('Fechado em R$ %s neste evento (%s %s%s).', translate(to_char(x.valor, 'FM999,999,999,990.00'), ',.', '.,'), fn_agente_num(x.qtd), x.unidade,
                   coalesce(', ' || x.forn, '')),
            jsonb_strip_nulls(jsonb_build_object('catalogo_item_id', x.catalogo_item_id, 'valor_unitario', x.unit, 'quantidade', x.qtd, 'fornecedor_nome', x.forn)))
            ORDER BY x.cat_ordem, x.item_nome), '[]')
@@ -421,7 +421,7 @@ DECLARE
 BEGIN
   IF NEW.status IN ('encerrado', 'cancelado') THEN RETURN NULL; END IF;
   FOR r IN
-    SELECT 'hospedagens' AS tabela, h.id, 'Hotel ' || ho.nome || ' · ' || a.nome || coalesce(' (' || nullif(btrim(h.quem), '') || ')', '') AS nome,
+    SELECT 'hospedagens' AS tabela, h.id, 'Hospedagem em ' || ho.nome || ' · ' || a.nome || coalesce(' (' || nullif(btrim(h.quem), '') || ')', '') AS nome,
            jsonb_strip_nulls(jsonb_build_object('checkin', h.checkin, 'checkout', h.checkout)) AS atual
       FROM hospedagens h JOIN atracoes a ON a.id = h.atracao_id JOIN hoteis ho ON ho.id = h.hotel_id WHERE a.evento_id = NEW.id
     UNION ALL

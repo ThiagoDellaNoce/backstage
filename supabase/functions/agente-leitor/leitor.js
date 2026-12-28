@@ -118,7 +118,7 @@ export function dataValida(v) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v ? v : null;
 }
 
-const citar = (t) => (t ? `No arquivo: “${cortar(t, 220)}”` : '');
+const citar = (t) => (t ? `Trecho: “${cortar(t, 220)}”` : '');
 
 function sugestoesDeItens(itens, ctx, prefixo, observacao) {
   const vistos = new Set();

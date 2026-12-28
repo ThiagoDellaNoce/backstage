@@ -1348,3 +1348,32 @@ table.mo tfoot .n { padding-left: 13px; background: var(--surface-2); font-weigh
   table.mo .n, table.mo tfoot td { background: #fff !important; color: #000; }
   table.mo input { color: #000 !important; }
 }
+
+/* ---------- Aba Agentes ---------- */
+.ag-caixa { display: flex; flex-direction: column; gap: 12px; }
+.ag-caixa p, .ag-caixa .msg { margin: 0; }
+.ag-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.ag-topo h2 { margin: 0 0 4px; font-size: 16px; }
+.ag-rodar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; flex: 0 0 auto; max-width: 50%; font-size: 12px; }
+.ag-medidas { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.ag-medida { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
+.ag-extra ul { margin: 4px 0 0; padding-left: 18px; }
+.ag-extra { font-size: 13px; }
+.ag-todas { display: flex; gap: 8px; flex-wrap: wrap; }
+.ag-lista { list-style: none; margin: 0; padding: 0; }
+.ag-sug { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.ag-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.ag-texto b { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ag-botoes { display: flex; gap: 8px; flex: 0 0 auto; }
+.ag-form { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.ag-form input[type=file] { padding: 8px; height: auto; }
+.ag-form input[type=file]::file-selector-button { font: inherit; font-size: 13px; font-weight: 600; margin-right: 10px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.ag-fim { display: flex; justify-content: flex-end; gap: 8px; }
+.sug-aba { font-size: 13px; font-weight: 400; margin-left: 6px; }
+.sug-grupo h2 a.sug-aba { color: var(--link); }
+.preco-fechado { font-size: 12px; color: var(--ok); overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .ag-topo, .ag-sug { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ag-rodar { justify-content: flex-start; max-width: none; }
+  .ag-botoes .btn { flex: 1; }
+}

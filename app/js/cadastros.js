@@ -33,13 +33,14 @@ try {
       ativoHotel: hoteisBanco.ativo,
     });
   } else {
-    const [cat, itens, ultimos] = await Promise.all([
+    const [cat, itens, ultimos, precos] = await Promise.all([
       supabase.from('categorias').select('id, nome, ordem').order('ordem'),
       supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categoria_id, ativo, ordem'),
       catalogoBanco.ultimosValores(),
+      catalogoBanco.precosFechados(),
     ]);
     for (const r of [cat, itens]) if (r.error) throw r.error;
-    desenharCadastros(main, usuario, { categorias: cat.data, catalogo: itens.data, ultimos });
+    desenharCadastros(main, usuario, { categorias: cat.data, catalogo: itens.data, ultimos, precos });
   }
 } catch (e) {
   console.error(e);
