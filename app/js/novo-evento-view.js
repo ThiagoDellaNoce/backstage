@@ -15,7 +15,7 @@ const num = new Intl.NumberFormat('pt-BR');
  * @param criar    async (payload) => void  — chamado no "Criar evento"
  */
 export function desenharNovoEvento(main, usuario, dados, criar) {
-  const opcionais = dados.modulos.filter((m) => !m.sempre_ativo && m.codigo !== 'pagamentos').sort((a, b) => a.ordem - b.ordem);
+  const opcionais = dados.modulos.filter((m) => !m.sempre_ativo).sort((a, b) => a.ordem - b.ordem);
   const fixas = dados.modulos.filter((m) => m.sempre_ativo).sort((a, b) => a.ordem - b.ordem);
 
   const st = {

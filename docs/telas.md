@@ -122,7 +122,7 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 **Blocos:**
 - **Cabeçalho:** Caminho, nome, data · local, cidade · D-x, lista de Status (Planejamento, Montagem, Operação, Desmontagem, Encerrado, Cancelado) e “Editar evento”.
 - **Abas do evento** (19/12/2026): Visão geral · Pontos de atenção · Tarefas · Planilha de trabalho · Cronograma · Artístico · Documentação ·
-  Lista de frete · Relatório (beta) (só gestão/planejamento) · Pagamentos (em breve). As que dependem do checklist só aparecem ligadas.
+  Lista de frete · Relatório (beta) (só gestão/planejamento). As que dependem do checklist só aparecem ligadas.
   O submenu lateral repete as abas e recolhe (▾/▸).
 - **Indicadores:** **Valor estimado** = soma de todos os itens (estimados + orçados + fechados), sem os cancelados ·
   **Valor orçado** = só os orçados · **Valor fechado** = só os aprovados (com “estimado era R$ X · −/+ diferença”) · **Contratação dos itens** (20/12/2026): rosca com o miolo “N de M”,
@@ -838,12 +838,12 @@ Arquivo do protótipo: `prototipo/Documentacao.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
-## 23. Evento · Pagamentos (desabilitada)
+## 23. Evento · Pagamentos (fora do sistema)
 Arquivo do protótipo: `prototipo/Pagamentos.html`
 
 **Objetivo:** Fica como referência. Os pagamentos seguem no sistema atual da EXP.
 
-**Como chegar:** Evento → aba Pagamentos (marcada “em breve”).
+**Como chegar:** Não se chega: a aba “em breve” saiu das telas em 28/12/2026. O que segue descreve só o protótipo.
 
 **Blocos:**
 - **Aviso:** “Desabilitado · Módulo de pagamentos pausado por enquanto.”
@@ -852,9 +852,9 @@ Arquivo do protótipo: `prototipo/Pagamentos.html`
 - **Parcelas:** Filtros Todas, Atrasadas, Aguardando NF, Próx. 7 dias; colunas Venc. · D-x · Item / atração · Fornecedor · Parcela · Condição · Valor · NF · Status e ações Dar baixa, Anexar NF, Comprovante.
 
 **Regras:**
-- Na v0.3 não há tabela de pagamentos: a planilha e os custos da atração guardam só uma referência externa.
+- Não há nada de pagamentos no banco além das situações e tarefas de Pagamento do item (`docs/tarefas.md`).
 
-**Dados:** `planilha_itens.pagamento_ref_externa, atracao_custos.pagamento_ref_externa`
+**Dados:** nenhum (o campo `pagamento_ref_externa` saiu do banco na migration 48).
 
 **Quem pode:** —
 

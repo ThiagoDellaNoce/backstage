@@ -7,7 +7,7 @@
 | 3 | Gradil e tendas | Confirmar a regra do valor total (Tenda e Balcão = qtd × unitário; Lona = M² × unitário; Gradil = ML × unitário). Lona: valor total pode ser digitado (decidido 30/11/2026). | Memória Gradil e tendas |
 | 4 | Quantidade que sobe | Piso: só a área; Gradil e tendas: só m² de tenda; Mesas e cadeiras: mesas + cadeiras somadas. Confirmar. | Planilha · v_memoria_resultado |
 | 5 | Checklist de telas | Confirmar que só gestor e planejamento ligam e desligam telas do evento. | Novo evento · Editar evento |
-| 6 | Pagamentos nas telas | Remover ou ligar ao sistema atual: Painel (indicador, coluna, selos, tabela), Eventos (Pago, alertas), Visão geral (Pago, Saldo), Planilha (coluna, parcelas), Detalhe do item (parcelas), Artístico (status), Cadastros (Em aberto). | Várias telas |
+| 6 | Pagamentos nas telas | ✅ Feito (28/12/2026): conferido no app inteiro; o último resto era a aba “Pagamentos (em breve)” do evento, retirada. As tarefas e situações de Pagamento continuam. No banco, a migration 48 tirou o módulo `pagamentos` e o campo `pagamento_ref_externa` (estava vazio). | — |
 | 7 | Catálogo | Trocar os modelos de memória antigos (piso, tenda, box, elétrica) pelos 10 tipos da v0.3; Pisos e Fechamentos viraram um item. | Adicionar itens · Novo item · Piso |
 | 8 | Setor nas memórias | ✅ Feito (29/11/2026): nas 10 memórias o setor é a lista dos setores do evento + “Novo setor”. Banheiros e Barricadas também (conferido em 19/12/2026). | Memórias |
 | 9 | Permissões | **Decidido em 26/12/2026** (4 tipos, mapa em `docs/permissoes.md`, migration 42). Falta decidir só: usuário editar o próprio nome e telefone. | Banco (RLS) |

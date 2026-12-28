@@ -71,7 +71,6 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 | Menu: Bugs | — | ver | — | — |
 | Atalho “Criar tarefa” | criar | criar | criar | — |
 | Escolher o tema | ver · editar | ver · editar | ver · editar | ver · editar |
-| Aba Pagamentos (em breve) **R$** | — | — | — | — |
 
 ### Meu dia
 
