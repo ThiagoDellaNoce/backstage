@@ -100,7 +100,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Tarefa diária às **16h** para o **responsável de cada quadro** (escolhido na aba, gente da equipe: `mao_obra_responsaveis`, migration 46); quadro sem responsável → Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
   **Ordem das colunas**: em produção a `v_tarefas` tem `cronograma_linha_id` antes de `frete_fase` (a 31 entrou depois da 38); num banco criado do zero essa coluna não existe na visão.
   A 43 foi aplicada com essa coluna a mais. Migration que recriar a `v_tarefas`: compare antes com `pg_get_viewdef` em produção.
-- **Agentes, blocos 2 a 4 (28/12/2026, em pull request; falta aplicar a migration 47 e publicar o site, juntos)**: aba do evento `agentes.html` (fixa, só gestão/planejamento) com 8 agentes.
+- **Agentes, blocos 2 a 4 (28/12/2026, no ar desde 28/12: migration 47 aplicada, site e `deploy` publicados)**: aba do evento `agentes.html` (fixa, só gestão/planejamento) com 8 agentes.
   Regra fixa no banco: Dimensionamento, Cronograma reverso, Fechamento, validade dos documentos e Mudança de data (gatilho). Leem arquivo: Briefing, Rider, Documentação e Check, por
   **copiar e colar no Claude da assinatura** (`js/agentes-leitor.js`). **Sem cobrança extra (decisão do Della): não usar a API paga nem pedir `ANTHROPIC_API_KEY`.**
   Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
