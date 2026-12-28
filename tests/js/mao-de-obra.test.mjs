@@ -23,9 +23,9 @@ test('célula: vazio e 0 apagam; só inteiro', () => {
   for (const x of ['7,5', '-1', 'sete']) assert.ok(Number.isNaN(lerPessoas(x)), x);
 });
 
-test('período: D-7 até fim + 2, esticado pelo que já foi marcado', () => {
-  assert.deepEqual(periodo({ data_evento: '2027-01-10' }, []), { de: -7, ate: 2, duracao: 0 });
-  assert.deepEqual(periodo({ data_evento: '2027-01-10', data_fim: '2027-01-12' }, [linha([[-9, 1]])]), { de: -9, ate: 4, duracao: 2 });
+test('período: D-7 até fim + 3, esticado pelo que já foi marcado', () => {
+  assert.deepEqual(periodo({ data_evento: '2027-01-10' }, []), { de: -7, ate: 3, duracao: 0 });
+  assert.deepEqual(periodo({ data_evento: '2027-01-10', data_fim: '2027-01-12' }, [linha([[-9, 1]])]), { de: -9, ate: 5, duracao: 2 });
 });
 
 test('os quadros da tela são os do banco', () => {

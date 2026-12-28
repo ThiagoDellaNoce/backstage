@@ -37,7 +37,7 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
     <div class="mo-quadros">${QUADROS.map((q) => `<section class="box mo-quadro" data-quadro="${q.id}" aria-label="${q.nome}"></section>`).join('')}</div>
     <datalist id="mo-fornecedores">${dados.fornecedores.map((f) => `<option value="${esc(f.nome)}"></option>`).join('')}</datalist>
     <div class="regras sem-print">
-      <div><b>Digite</b> quantas pessoas vão em cada dia. <b>Arraste</b> a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.</div>
+      <div><b>Digite</b> quantas pessoas vão em cada dia. <span class="so-mouse"><b>Arraste</b> a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.</span></div>
       <div>Cada linha é um item da <a href="planilha.html?id=${evento.id}">Planilha de trabalho</a>: a soma dos dias vira a quantidade${pode('valores') ? ' e o valor final sobe sozinho' : ''}.</div>
     </div>`;
 
@@ -63,12 +63,12 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
     const t = travada(l), nome = l.fornecedor_nome || 'fornecedor';
     const dis = t ? ' disabled title="Item aprovado: só gestor e planejamento alteram"' : '';
     return `<tr data-id="${l.id}" class="${l.situacao === 'cancelado' ? 'cancelada' : ''}">
-      <td class="n"><div class="mo-forn">
+      <td class="n"><div class="mo-lin"><div class="mo-forn">
           <input class="cel" data-forn list="mo-fornecedores" value="${esc(l.fornecedor_nome || '')}" placeholder="Fornecedor" aria-label="Fornecedor" title="${esc(l.fornecedor_nome || '')}">
           <a class="sem-print" href="${pode('valores') ? 'item' : 'planilha'}.html?id=${evento.id}&item=${l.id}" title="Abrir o item · ${esc(SITUACAO[l.situacao]?.nome || '')}" aria-label="Abrir o item de ${esc(nome)}">↗</a>
           ${t ? '' : `<button type="button" class="x-linha sem-print" data-pode="item.tirar" data-tirar title="Tirar (sai também da planilha)" aria-label="Tirar ${esc(nome)}">×</button>`}</div>
-        <div class="mo-valor" data-pode="valores"><label><span data-diarias>${diarias(l.dias)}</span> × <input class="cel num" data-unit inputmode="decimal" value="${Number(l.valor_unitario) ? dinBr(l.valor_unitario) : ''}" placeholder="unitário" aria-label="Valor unitário de ${esc(nome)} (por pessoa, por dia)"${dis}></label><span data-final>${htmlFinal(l)}</span></div></td>
-      ${dias().map((d) => { const n = l.dias.get(d); return `<td class="c${classeDia(d)}${n ? ' tem' : ''}"><input data-dia="${d}" inputmode="numeric" maxlength="4" autocomplete="off" value="${n || ''}" aria-label="${esc(nome)}, ${rotuloDia(d)}"${dis}></td>`; }).join('')}</tr>`;
+        <div class="mo-valor" data-pode="valores"><label><span data-diarias>${diarias(l.dias)}</span> × <input class="cel num" data-unit inputmode="decimal" value="${Number(l.valor_unitario) ? dinBr(l.valor_unitario) : ''}" placeholder="unitário" aria-label="Valor unitário de ${esc(nome)} (por pessoa, por dia)"${dis}></label><span data-final>${htmlFinal(l)}</span></div></div></td>
+      ${dias().map((d) => { const n = l.dias.get(d); return `<td class="c${classeDia(d)}${n ? ' tem' : ''}" data-rot="${rotuloDia(d)}" data-data="${ddmm(d)}"><input data-dia="${d}" inputmode="numeric" maxlength="4" autocomplete="off" value="${n || ''}" aria-label="${esc(nome)}, ${rotuloDia(d)}"${dis}></td>`; }).join('')}</tr>`;
   }
 
   function desenharQuadro(q) {
@@ -76,11 +76,11 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
     const ls = doQuadro(q.id), t = totais(ls);
     el.innerHTML = `<div class="cab-box"><h2>${q.nome}</h2><span class="muted" data-resumo>${resumoQuadro(t)}</span></div>
       <div class="tw"><table class="mo">
-        <thead><tr><th class="n">Fornecedor</th>${dias().map((d) => `<th class="${classeDia(d)}">${rotuloDia(d)}<small>${ddmm(d)}</small></th>`).join('')}</tr></thead>
+        <thead><tr><th class="n"><div class="mo-lin"><span>Fornecedor</span><div class="mo-valor" data-pode="valores"><span>Diárias × unitário</span><span>Valor final</span></div></div></th>${dias().map((d) => `<th class="${classeDia(d)}">${rotuloDia(d)}<small>${ddmm(d)}</small></th>`).join('')}</tr></thead>
         <tbody>${ls.map(htmlLinha).join('')}
           ${pode('item.adicionar') && dados.catalogo[q.id] ? `<tr class="nova sem-print"><td class="n"><input class="cel" data-novo list="mo-fornecedores" placeholder="+ Fornecedor" aria-label="Novo fornecedor em ${q.nome}"></td><td colspan="${dias().length}"></td></tr>` : ''}
           ${!ls.length && !(pode('item.adicionar') && dados.catalogo[q.id]) ? `<tr><td class="n vazio">Nenhum fornecedor ainda.</td><td colspan="${dias().length}"></td></tr>` : ''}</tbody>
-        <tfoot><tr><td class="n">Pessoas no dia</td>${dias().map((d) => `<td class="c${classeDia(d)}" data-soma="${d}">${t.porDia.get(d) || ''}</td>`).join('')}</tr></tfoot>
+        <tfoot><tr><td class="n">Pessoas no dia</td>${dias().map((d) => `<td class="c${classeDia(d)}" data-rot="${rotuloDia(d)}" data-soma="${d}">${t.porDia.get(d) || ''}</td>`).join('')}</tr></tfoot>
       </table></div>`;
     if (rol != null) el.querySelector('.tw').scrollLeft = rol;
   }
@@ -96,7 +96,7 @@ export function desenharMaoDeObra(main, usuario, dados, acoes, h = hoje()) {
   const desenharGeral = () => { main.querySelector('#mo-geral').innerHTML = resumoQuadro(totais(dados.linhas)); };
   const mostrarCelula = (inp, n) => { inp.value = n || ''; inp.parentElement.classList.toggle('tem', n > 0); };
 
-  // Os 5 quadros rolam juntos: o mesmo dia fica sempre na mesma posição
+  // Se os dias não couberem, os 5 quadros rolam juntos: o mesmo dia fica sempre na mesma posição
   const rolagens = () => [...main.querySelectorAll('.mo-quadro .tw')];
   const mandadas = new WeakMap();   // onde a tela pôs cada quadro: o scroll que ela mesma causa não puxa os outros (os largos param antes)
   function rolar(x, menos) {

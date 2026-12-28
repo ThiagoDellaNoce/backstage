@@ -1,4 +1,4 @@
--- Mão de obra (migration 43). Rodar depois de stub + migrations + seed.
+-- Mão de obra (migrations 43 e 44). Rodar depois de stub + migrations + seed.
 -- 1 Della (planejamento) · 2 Diego (produtor de mão de obra) · 3 Paulo (produtor geral) · 4 Fora (produtor fora da equipe) · 5 Fred (freelancer)
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
 INSERT INTO auth.users SELECT ('00000000-0000-0000-0000-00000000000' || n)::uuid, n || '@exp' FROM generate_series(1, 5) n;
@@ -26,7 +26,7 @@ INSERT INTO eventos (id, empresa_id, nome, data_evento, criado_por) OVERRIDING S
   (900, 1, 'Festa', fn_hoje() + 4, '00000000-0000-0000-0000-000000000001'),
   (901, 1, 'Longe', fn_hoje() + 60, '00000000-0000-0000-0000-000000000001'),
   (902, 1, 'Sem a tela', fn_hoje() + 4, '00000000-0000-0000-0000-000000000001'),
-  (903, 1, 'Só geral', fn_hoje() - 1, '00000000-0000-0000-0000-000000000001'),
+  (903, 1, 'Só geral', fn_hoje() - 2, '00000000-0000-0000-0000-000000000001'),
   (904, 1, 'Sem produtor', fn_hoje() + 1, '00000000-0000-0000-0000-000000000001'),
   (905, 1, 'Cancelado', fn_hoje() + 4, '00000000-0000-0000-0000-000000000001');
 UPDATE eventos SET status = 'cancelado' WHERE id = 905;
@@ -78,11 +78,11 @@ SELECT ok('item aprovado: gestão muda', quantidade = 8) FROM mao_obra_dias WHER
 
 -- Tarefa do dia seguinte (roda sem usuário, como no agendamento)
 RESET ROLE; RESET request.jwt.claim.sub;
-SELECT ok('nascem 3: Festa, Só geral (D+2) e Sem produtor', fn_mao_obra_tarefas() = 3);
+SELECT ok('nascem 3: Festa, Só geral (D+3) e Sem produtor', fn_mao_obra_tarefas() = 3);
 SELECT ok('rodar de novo não repete', fn_mao_obra_tarefas() = 0);
 SELECT ok('Festa: fica com o Planejamento (sem responsável), prazo hoje, título com D-3', responsavel_id IS NULL AND prazo = fn_hoje() AND titulo LIKE 'Defina a mão de obra de amanhã (D-3 · %) no evento Festa')
   FROM tarefas WHERE evento_id = 900 AND mao_obra_data IS NOT NULL;
-SELECT ok('depois do evento: D+2', titulo LIKE '%(D+2 ·%') FROM tarefas WHERE evento_id = 903 AND mao_obra_data IS NOT NULL;
+SELECT ok('depois do evento: D+3', titulo LIKE '%(D+3 ·%') FROM tarefas WHERE evento_id = 903 AND mao_obra_data IS NOT NULL;
 SELECT ok('véspera: dia do evento', titulo LIKE '%(dia do evento ·%') FROM tarefas WHERE evento_id = 904 AND mao_obra_data IS NOT NULL;
 SET ROLE authenticated; SET request.jwt.claim.sub = '00000000-0000-0000-0000-000000000005';
 SELECT ok('freelancer enxerga a tarefa na aba do evento', count(*) = 1) FROM r_v_tarefas WHERE mao_obra_data IS NOT NULL;

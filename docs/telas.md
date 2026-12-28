@@ -1148,9 +1148,10 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 ## 34. Evento · Mão de obra (`mao-de-obra.html?id=`, 28/12/2026, migration 43)
 **Objetivo:** dizer quantas pessoas de cada função vão em cada dia do evento, por fornecedor, e quanto isso custa.
 
-**Quadros (5):** Carregadores · Seguranças · Brigadistas (três em cima) · Limpeza · Barman (dois embaixo). No celular, um embaixo do outro.
+**Quadros (5):** Carregadores · Seguranças · Brigadistas · Limpeza · Barman, **um por linha, na largura toda** (pedido do Della em 28/12/2026).
 Cada quadro é uma grade: linha = **fornecedor**, coluna = **dia** (D-x, dia do evento, D+x, com a data), célula = **pessoas no dia**.
-Vai de D-7 a 2 dias depois do evento; “mostrar dia antes/depois” abre mais dias. Os 5 quadros rolam juntos.
+Vai de D-7 a **3 dias depois do evento** (D+3); “mostrar dia antes/depois” abre mais dias. Se não couberem, os 5 quadros rolam juntos.
+**No celular** cada fornecedor vira um cartão: nome e valores em cima e todos os dias embaixo, em fileiras de 6, sem rolar para o lado.
 
 **Regras:**
 - Cada linha **é um item da Planilha de trabalho** (categoria Staff). “+ Fornecedor” cria o item; “×” tira (arquiva) dos dois lugares.

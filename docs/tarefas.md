@@ -139,7 +139,7 @@ Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fase
 - Todo dia às **6h** (Brasília, `pg_cron`, `fn_mao_obra_tarefas()`), cada evento com a aba Mão de obra ligada ganha **uma** tarefa:
   “Defina a mão de obra de amanhã (D-3 · dd/mm) no evento X”. Uma só vale para as 5 funções.
 - Fica com o **Planejamento** (sem responsável; todos do papel veem e qualquer um conclui). Prazo = o próprio dia.
-- Nasce para os dias entre D-7 e 2 dias depois do evento (estica se houver dia marcado fora disso). Evento encerrado não gera.
+- Nasce para os dias entre D-7 e 3 dias depois do evento (estica se houver dia marcado fora disso). Evento encerrado não gera.
 - Não respondida: no dia seguinte é cancelada sozinha e entra a nova, para não acumular.
 - O painel da tarefa tem **Abrir a Mão de obra**. Tipo no banco: `manual` com `tarefas.mao_obra_data` preenchida.
 

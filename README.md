@@ -62,6 +62,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   41. `supabase/migrations/20261227000000_papeis_produtores.sql` (papéis produtor de mão de obra e produtor estrutural)
   42. `supabase/migrations/20261227010000_permissoes_por_tipo.sql` (o que cada tipo de usuário vê e altera; publicar junto com o site)
   43. `supabase/migrations/20261228000000_mao_de_obra.sql` (aba Mão de obra e a tarefa diária das 6h, que usa o pg_cron; publicar junto com o site)
+  44. `supabase/migrations/20261228010000_mao_de_obra_d3.sql` (tarefa diária até D+3)
   43. `supabase/seed.sql`
   44. (opcional) `supabase/exemplos.sql`: eventos de exemplo
   45. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;

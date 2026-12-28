@@ -1,7 +1,7 @@
 // Contas da Mão de obra (puras, testadas em tests/js/mao-de-obra.test.mjs).
 import { diasEntre } from './util.js';
 
-/** Os 5 quadros, na ordem da tela: 3 em cima e 2 embaixo. id = catalogo_itens.mao_obra (migration 43). */
+/** Os 5 quadros, na ordem da tela, um embaixo do outro. id = catalogo_itens.mao_obra (migration 43). */
 export const QUADROS = [
   { id: 'carregador', nome: 'Carregadores' },
   { id: 'seguranca', nome: 'Seguranças' },
@@ -39,9 +39,9 @@ export function totais(linhas) {
   return t;
 }
 
-/** Primeiro e último dia da grade: D-7 até 2 dias depois do evento, esticando para caber o que já foi marcado. */
+/** Primeiro e último dia da grade: D-7 até 3 dias depois do evento, esticando para caber o que já foi marcado. */
 export function periodo(evento, linhas) {
   const duracao = evento.data_fim ? Math.max(0, diasEntre(evento.data_evento, evento.data_fim)) : 0;
   const usados = linhas.flatMap((l) => [...l.dias.keys()]);
-  return { de: Math.min(-7, ...usados), ate: Math.max(duracao + 2, ...usados), duracao };
+  return { de: Math.min(-7, ...usados), ate: Math.max(duracao + 3, ...usados), duracao };
 }

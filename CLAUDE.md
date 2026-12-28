@@ -94,8 +94,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
   Produtor: o mais enxuto possível, tudo o que não pode usar **some**. Freelancer: nenhum valor em R$. **Visualizar como** (só planejamento) acima do tema.
   **Toda tela nova**: marcar botões e valores com `data-pode`; coluna nova com R$ entra vazia na visão `r_*`. Banco e site se publicam **juntos**.
-- **Mão de obra (28/12/2026, falta aplicar a migration 43 e publicar)**: aba do evento `mao-de-obra.html` (módulo `mao_de_obra`): 5 quadros (Carregadores, Seguranças,
-  Brigadistas; Limpeza, Barman), fornecedor × dia D-x, célula = pessoas. Cada linha **é um item da planilha** (Staff); os dias ficam em `mao_obra_dias` e o banco
+- **Mão de obra (28/12/2026, falta aplicar as migrations 43 e 44 e publicar)**: aba do evento `mao-de-obra.html` (módulo `mao_de_obra`): 5 quadros um embaixo do outro, na largura toda (Carregadores, Seguranças,
+  Brigadistas, Limpeza, Barman), fornecedor × dia (D-7 a D+3), célula = pessoas; no celular, cartões com os dias em fileiras de 6. Cada linha **é um item da planilha** (Staff); os dias ficam em `mao_obra_dias` e o banco
   sobe quantidade e valor (soma dos dias × unitário) por `v_memoria_resultado`. `catalogo_itens.mao_obra` diz qual item vai em qual quadro.
   Tarefa diária às 6h para o Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
   **Faltam wireframe, tutorial, guia rápido e Obsidian** (depois que o Della aprovar a tela).
