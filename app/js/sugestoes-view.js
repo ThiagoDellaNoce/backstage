@@ -1,9 +1,8 @@
 // Sugestões dos agentes: desenho da tela (sem acesso ao banco). Branch agentes · docs/agentes.md.
 import { esc, dataCurta } from './util.js';
-import { seloPrioridade, ICONE } from './pontos-comum.js';
+import { seloPrioridade } from './pontos-comum.js';
+import { AGENTES, ACOES, oQueFaz } from './agentes-comum.js';
 
-export const AGENTES = { vigia: 'Vigia' };
-const ACAO = { ponto_atencao: (d) => `vira ponto de atenção do evento (${ICONE} ${Number(d.prioridade) || 70})` };
 const STATUS = {
   pendente: { nome: 'Pendentes', vazio: 'Nenhuma sugestão esperando aprovação. 🎉' },
   aprovada: { nome: 'Aprovadas', vazio: 'Nenhuma sugestão aprovada ainda.' },
@@ -24,7 +23,8 @@ export function porEvento(lista) {
 function cartao(s, nomeUsuario) {
   const d = s.dados || {};
   const decidida = s.status !== 'pendente';
-  const destino = s.acao === 'ponto_atencao' && s.resultado_id ? `pontos.html?id=${s.evento_id}` : null;
+  const a = ACOES[s.acao];
+  const destino = s.status === 'aprovada' && a?.href ? a.href(s) : null;
   return `<article class="box sug-card${decidida ? ' sug-decidida' : ''}" data-id="${s.id}">
     <div class="sug-topo">
       <div class="selos">${s.acao === 'ponto_atencao' ? seloPrioridade(d.prioridade ?? 70) : ''}
@@ -33,11 +33,11 @@ function cartao(s, nomeUsuario) {
     </div>
     <div class="sug-titulo">${esc(s.titulo)}</div>
     ${s.motivo ? `<div class="muted">${esc(s.motivo)}</div>` : ''}
-    <div class="muted">Ao aprovar: ${ACAO[s.acao] ? ACAO[s.acao](d) : esc(s.acao)}.</div>
+    <div class="muted">Ao aprovar: ${esc(oQueFaz(s))}.</div>
     ${decidida
       ? `<div class="sug-decisao">${s.status === 'aprovada' ? '<span class="tag ok">Aprovada</span>' : '<span class="tag">Recusada</span>'}
           <span class="muted">por ${esc(nomeUsuario(s.decidido_por))} · ${quando(s.decidido_em)}</span>
-          ${destino ? `<a href="${destino}">ver ponto de atenção →</a>` : ''}</div>`
+          ${destino ? `<a href="${destino}">abrir ${esc(a.tela)} →</a>` : ''}</div>`
       : `<div class="sug-acoes">
           <button type="button" class="btn btn-primary btn-sm" data-aprovar="${s.id}">✓ Aprovar</button>
           <button type="button" class="btn btn-ghost btn-sm" data-recusar="${s.id}">Recusar</button>
@@ -68,7 +68,7 @@ export function desenharSugestoes(main, dados, acoes) {
         `<button type="button" class="chip" data-filtro="${k}" aria-pressed="${filtro === k}">${v.nome} (${conta(k)})</button>`).join('')}</div>
       ${grupos.length ? grupos.map((g) => `
         <section class="sug-grupo">
-          <h2><a href="evento.html?id=${g.id}">${esc(g.evento.nome)}</a>${g.evento.data_evento ? ` <span class="muted">· ${dataCurta(g.evento.data_evento)}</span>` : ''}</h2>
+          <h2><a href="evento.html?id=${g.id}">${esc(g.evento.nome)}</a>${g.evento.data_evento ? ` <span class="muted">· ${dataCurta(g.evento.data_evento)}</span>` : ''}${filtro === 'pendente' ? ` <a class="sug-aba" href="agentes.html?id=${g.id}">abrir aba Agentes →</a>` : ''}</h2>
           <div class="sug-lista">${g.itens.map((s) => cartao(s, nomeUsuario)).join('')}</div>
         </section>`).join('')
       : `<div class="box vazio">${STATUS[filtro].vazio}</div>`}`;
@@ -87,7 +87,7 @@ export function desenharSugestoes(main, dados, acoes) {
       const r = await acoes.decidir(id, aprovar);
       Object.assign(s, { status: r.status, resultado_id: r.resultado_id, decidido_por: dados.eu, decidido_em: new Date().toISOString() });
       aviso = aprovar
-        ? { tipo: 'info', html: `Aprovada: virou ponto de atenção em <b>${esc(s.eventos?.nome || 'evento')}</b>. <a href="pontos.html?id=${s.evento_id}">Abrir pontos de atenção →</a>` }
+        ? { tipo: 'info', html: `Aprovada em <b>${esc(s.eventos?.nome || 'evento')}</b>. ${ACOES[s.acao]?.href ? `<a href="${ACOES[s.acao].href(s)}">Abrir ${esc(ACOES[s.acao].tela)} →</a>` : ''}` }
         : { tipo: 'info', html: 'Recusada. O agente não vai sugerir isso de novo.' };
     } catch (err) {
       console.error(err);

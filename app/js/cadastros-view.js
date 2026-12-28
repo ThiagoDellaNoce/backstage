@@ -1,7 +1,7 @@
 // Cadastros · Catálogo de itens (Fornecedores e Hotéis: cadastros-parceiros.js): lista, busca, novo, editar, tirar/voltar ao catálogo e último valor orçado (sem acesso direto ao banco).
 import { esc, MEMORIAS } from './util.js';
 import { arrastarComToque } from './arrastar-toque.js';
-import { janelaItemCatalogo, textoUltimo, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
+import { janelaItemCatalogo, textoUltimo, textoPrecos, catalogoBanco, ordemCatalogo } from './catalogo-comum.js';
 import { htmlAbasCadastros } from './cadastros-parceiros.js';
 import { pode } from './permissoes.js';
 
@@ -55,12 +55,12 @@ export function desenharCadastros(main, usuario, dados) {
       <thead><tr><th>Item</th><th>Unidade</th><th>Memória de cálculo</th><th data-pode="valores">Último valor</th><th></th></tr></thead>
       <tbody>${grupos.map(({ c, itens }) => `<tr class="cat"><td colspan="${pode('valores') ? 5 : 4}">${esc(c.nome.toUpperCase())} <span class="muted" style="font-weight:400">· ${itens.length}</span></td></tr>
         ${itens.map((i) => {
-          const u = dados.ultimos.get(i.id);
+          const u = dados.ultimos.get(i.id), ps = dados.precos?.get(i.id);
           return `<tr data-id="${i.id}" data-cat-item="${i.categoria_id}"${i.ativo ? '' : ' class="fora"'}>
             <td>${admin && i.ativo ? '<span class="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span>' : ''}<b>${esc(i.nome)}</b>${i.ativo ? '' : ' <span class="tag">Fora do catálogo</span>'}</td>
             <td>${esc(i.unidade)}</td>
             <td>${i.tipo_memoria === 'nenhuma' ? '<span class="muted">—</span>' : esc(MEMORIAS[i.tipo_memoria])}</td>
-            <td class="w-ult" data-pode="valores">${u ? `<span title="${esc(textoUltimo(u, i))}">${esc(textoUltimo(u, i))}</span>` : '<span class="muted">sem orçamento ainda</span>'}</td>
+            <td class="w-ult" data-pode="valores">${u ? `<span title="${esc(textoUltimo(u, i))}">${esc(textoUltimo(u, i))}</span>` : '<span class="muted">sem orçamento ainda</span>'}${ps ? `<div class="preco-fechado" title="${esc(textoPrecos(ps, i))}">${esc(textoPrecos(ps, i))}</div>` : ''}</td>
             <td style="text-align:right">${admin ? (i.ativo
               ? `<button type="button" class="btn-link" data-editar="${i.id}">✎ Editar</button>`
               : `<button type="button" class="btn-link" data-voltar="${i.id}">Voltar ao catálogo</button>`) : ''}</td>

@@ -1141,7 +1141,7 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 - **Desempenho** (`desempenho.html`, aba ao lado do Controle): por evento, por produtor no evento e por produtor (geral): no prazo, com atraso,
   tempo médio para concluir.
 - **Sugestões dos agentes** (`sugestoes.html`, menu Meu dia): sugestões do Vigia (negociar item atrasado, cadastrar fornecedor, item sem
-  orçamento…) com Aprovar / Recusar; abas Pendentes · Aprovadas · Recusadas. Quem acessa o evento decide; aprovar cria o ponto de atenção.
+  orçamento…) com Aprovar / Recusar; abas Pendentes · Aprovadas · Recusadas. Gestor e planejamento decidem; aprovar cria o ponto de atenção ou faz a mudança do agente (§35).
 - **Botão flutuante +** (todas as telas internas): atalho “Criar tarefa”.
 
 ---
@@ -1171,6 +1171,18 @@ Vai de D-7 a **3 dias depois do evento** (D+3); “mostrar dia antes/depois” a
 banco `supabase/tests/mao-de-obra.sql`.
 
 ---
+## 35. Evento · Agentes (`agentes.html?id=`, 28/12/2026, migration 47; só gestor e planejamento)
+
+Uma caixa por agente, na ordem da vida do evento: Briefing, Dimensionamento, Cronograma reverso, Rider, Documentação, Mudança de data, Check, Fechamento.
+Cada caixa tem o que ele faz, o botão de rodar, a última vez, o que achou e as sugestões com **Aprovar** / **Recusar** (e **Aprovar todas** / **Recusar todas**).
+Depois de aprovar aparece o link da tela que mudou. Regras de cada agente em `docs/agentes.md`.
+
+- **Janela de leitura** (Briefing, Rider, Documentação e Check): escolhe a atração, o documento ou o item; 1. Copiar pedido, 2. colar no Claude com o arquivo
+  (os já anexados aparecem para baixar), 3. colar a resposta e **Ver sugestões**. Usa a conta do Claude da pessoa, sem cobrança extra.
+- **Editar evento**: mudou a data, a mensagem de salvo diz quantas datas esperam aprovação aqui.
+- **Cadastros · Catálogo**: "Preço fechado: R$ … · evento · fornecedor" em verde, sob o último valor, quando o Fechamento foi aprovado.
+- **Sugestões dos agentes** continua juntando as pendentes de todos os eventos, com link para a aba.
+
 ## Telas ainda não desenhadas
 
 - ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).

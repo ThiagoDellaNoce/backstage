@@ -3,6 +3,7 @@
 import { supabase } from './supabase.js';
 import { esc, brl, numBr, MEMORIAS } from './util.js';
 import { abrirJanela } from './janela.js';
+import { pode } from './permissoes.js';
 
 export const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'Diária', 'Verba'];
 const COLS = 'id, nome, unidade, tipo_memoria, categoria_id, ativo, ordem';
@@ -49,9 +50,24 @@ export const catalogoBanco = {
     if (r.error) { console.warn('Último valor orçado indisponível (migration 10?)', r.error); return new Map(); }
     return new Map(r.data.map((u) => [u.catalogo_item_id, u]));
   },
+  /** Map catalogo_item_id → [preços confirmados pelo agente Fechamento, do evento mais novo para o mais antigo] (migration 47). */
+  async precosFechados() {
+    const m = new Map();
+    if (!pode('valores')) return m;
+    const r = await supabase.from('catalogo_precos').select('catalogo_item_id, evento_nome, data_evento, valor_unitario, fornecedor_nome').order('data_evento', { ascending: false });
+    if (r.error) { console.warn('Preços fechados indisponíveis (migration 47?)', r.error); return m; }
+    for (const p of r.data) m.set(p.catalogo_item_id, [...(m.get(p.catalogo_item_id) || []), p]);
+    return m;
+  },
 };
 
 const dataBr = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('/') : '');
+
+/** "Preço fechado: R$ 225,00 / UND · Evento X (01/06/2026) · Fornecedor · +2 eventos" */
+export function textoPrecos(ps, item) {
+  const p = ps[0];
+  return `Preço fechado: ${brl.format(p.valor_unitario)} / ${item.unidade} · ${p.evento_nome} (${dataBr(p.data_evento)})${p.fornecedor_nome ? ` · ${p.fornecedor_nome}` : ''}${ps.length > 1 ? ` · +${ps.length - 1} ${ps.length === 2 ? 'evento' : 'eventos'}` : ''}`;
+}
 
 /** "Último orçado: R$ 1.200,00 / UND · Evento X (01/06/2026) · Fornecedor" */
 // Memórias em que o valor soma coisas de medidas diferentes (tenda + gradil + lona; piso + fechamento):
