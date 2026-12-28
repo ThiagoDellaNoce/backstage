@@ -44,8 +44,7 @@ export function compactar(fatos) {
 export function montarPedido(fatos, modelo = MODELO_PADRAO, hora = 8) {
   return {
     model: modelo,
-    max_tokens: 4000,                     // o raciocínio do modelo conta aqui; com 1000 a resposta podia vir cortada
-    output_config: { effort: 'low' },
+    max_tokens: 1000,
     system: SISTEMA,
     messages: [{
       role: 'user',

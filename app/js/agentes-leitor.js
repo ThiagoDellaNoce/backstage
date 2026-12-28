@@ -1,15 +1,9 @@
-// Agentes que leem arquivo (Documentação, Briefing, Rider, Check): o pedido ao Claude e a resposta → sugestões.
-// Puro (sem Deno e sem rede): roda na Edge Function e nos testes do node (tests/js/leitor.test.mjs).
+// Agentes que leem arquivo (Documentação, Briefing, Rider, Check): o pedido para colar no Claude e a resposta → sugestões.
+// Sem API e sem cobrança extra (Della, 28/12/2026): a pessoa cola o pedido e o arquivo no Claude da própria assinatura e traz a resposta.
+// Puro (sem banco e sem tela): tests/js/leitor.test.mjs.
 // O Claude só lê e transcreve. Quantidade que não está escrita no trecho citado é descartada aqui; valor em R$ nunca entra.
 
-export const MODELO_PADRAO = 'claude-opus-5-6';
-export const LIMITE_LEITURAS_POR_DIA = 30;            // por pessoa, somando os quatro agentes
-export const MAX_ARQUIVOS = 8;
-export const MAX_BASE64 = 14_000_000;                 // ~10 MB de arquivo, somados
-export const MAX_TEXTO = 60_000;
 export const AGENTES = ['documentacao', 'briefing', 'rider', 'check'];
-const IMAGENS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-
 const cortar = (t, n) => { const s = String(t ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 const lista = (v) => (Array.isArray(v) ? v : []);
 const dataBr = (iso) => iso.split('-').reverse().join('/');
@@ -59,45 +53,40 @@ ${ITENS}`,
 O motivo tem até 300 caracteres e diz o que foi visto e o que a foto não permite confirmar.`,
 };
 
-// ---------- Pedido ----------
-/** Confere os arquivos que vieram do navegador. Devolve a mensagem de erro, ou null. */
-export function erroEntrada(agente, { arquivos, texto: t }) {
-  if (!AGENTES.includes(agente)) return 'Agente desconhecido.';
-  if (arquivos.length > MAX_ARQUIVOS) return `No máximo ${MAX_ARQUIVOS} arquivos por vez.`;
-  if (arquivos.reduce((n, a) => n + String(a?.base64 || '').length, 0) > MAX_BASE64) return 'Os arquivos somam mais de 10 MB. Envie menos páginas ou fotos por vez.';
-  if (arquivos.some((a) => !a?.base64 || !(IMAGENS.includes(a.mime) || a.mime === 'application/pdf'))) return 'Só dá para ler PDF e imagem (JPG, PNG, WEBP). De Word ou e-mail, cole o texto.';
-  if (t.length > MAX_TEXTO) return 'O texto é grande demais. Cole só a parte que interessa.';
-  if (agente === 'check' && !arquivos.some((a) => IMAGENS.includes(a.mime))) return 'O Check precisa de pelo menos uma foto do item.';
-  if (!arquivos.length && !t.trim()) return 'Envie um arquivo ou cole o texto.';
-  return null;
+// ---------- Pedido e resposta ----------
+/** Identifica o pedido: a resposta colada tem de ser do mesmo evento, documento, atração ou item. */
+export const codigoPedido = (agente, ctx) => [agente, ctx.eventoId, ctx.alvoId || 0, ctx.fase].filter((x) => x != null).join(':');
+
+/** Texto para colar no Claude, junto com o arquivo. */
+export function montarPedido(agente, ctx) {
+  const esquema = { ...ESQUEMAS[agente], properties: { pedido: { type: 'string', const: codigoPedido(agente, ctx) }, ...ESQUEMAS[agente].properties },
+    required: ['pedido', ...ESQUEMAS[agente].required] };
+  return `${INSTRUCOES[agente]}
+
+${REGRAS}
+
+O material para ler é o que eu anexar ou colar nesta conversa. Se não houver nenhum, peça antes de responder.
+Responda só com um bloco de código JSON, sem mais nada, seguindo este esquema:
+${JSON.stringify(esquema)}
+
+Contexto do Backstage (JSON):
+${JSON.stringify(ctx.paraIA)}`;
 }
 
-/** Corpo do pedido (Messages API): arquivos primeiro, depois o contexto. */
-export function montarPedido(agente, contexto, { arquivos = [], texto: t = '' }, modelo = MODELO_PADRAO) {
-  return {
-    model: modelo,
-    max_tokens: 16000,
-    system: `${INSTRUCOES[agente]}\n\n${REGRAS}`,
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: ESQUEMAS[agente] } },
-    messages: [{
-      role: 'user',
-      content: [
-        ...arquivos.map((a) => ({ type: a.mime === 'application/pdf' ? 'document' : 'image', source: { type: 'base64', media_type: a.mime, data: a.base64 } })),
-        ...(t.trim() ? [{ type: 'text', text: `<texto_colado>\n${t.trim()}\n</texto_colado>` }] : []),
-        { type: 'text', text: `Contexto do Backstage (JSON):\n${JSON.stringify(contexto.paraIA)}` },
-      ],
-    }],
-  };
-}
-
-/** Objeto da resposta. Lança erro se o Claude recusou, cortou ou não seguiu o esquema. */
-export function lerResposta(resp) {
-  if (resp?.stop_reason !== 'end_turn') throw new Error(resp?.stop_reason === 'refusal' ? 'o Claude não quis ler este arquivo' : `resposta incompleta (${resp?.stop_reason})`);
-  const t = lista(resp.content).filter((b) => b.type === 'text').map((b) => b.text).join('');
-  const o = JSON.parse(t);
-  if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('resposta fora do formato');
+const RUIM = 'Não reconheci a resposta. Copie a resposta inteira do Claude, do primeiro { ao último }.';
+/** Objeto da resposta colada. Lança erro com texto para a pessoa. */
+export function lerResposta(agente, ctx, colado) {
+  const t = String(colado || '');
+  let o;
+  try { o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { throw new Error(RUIM); }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error(RUIM);
+  if (o.pedido !== codigoPedido(agente, ctx)) throw new Error('Esta resposta é de outro pedido. Confira o que está escolhido acima ou copie o pedido de novo.');
+  if (ESQUEMAS[agente].required.some((k) => !(k in o))) throw new Error(RUIM);
   return o;
 }
+
+/** Marca curta do texto: colar a mesma resposta duas vezes não repete a sugestão. */
+export const marca = (t) => { let h = 5381; for (const c of String(t)) h = (h * 33 + c.codePointAt(0)) >>> 0; return h.toString(36); };
 
 // ---------- Resposta → sugestões ----------
 const EXTENSO = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, quinze: 15, vinte: 20 };

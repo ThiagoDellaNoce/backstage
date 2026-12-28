@@ -1,36 +1,34 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTES, ESQUEMAS, INSTRUCOES, MAX_BASE64, dataValida, erroEntrada, lerResposta, montarPedido, montarSugestoes, quantidadeEscrita } from '../../supabase/functions/agente-leitor/leitor.js';
+import { AGENTES, ESQUEMAS, INSTRUCOES, codigoPedido, dataValida, lerResposta, marca, montarPedido, montarSugestoes, quantidadeEscrita } from '../../app/js/agentes-leitor.js';
 
-const pdf = { mime: 'application/pdf', base64: 'QQ==' }, foto = { mime: 'image/jpeg', base64: 'QQ==' };
 const catalogo = [{ id: 23, nome: 'Gerador', unidade: 'UND' }, { id: 5, nome: 'Ambulância', unidade: 'UND' }];
 
-test('entrada: recusa o que não dá para ler', () => {
-  assert.equal(erroEntrada('briefing', { arquivos: [], texto: 'oi' }), null);
-  assert.equal(erroEntrada('rider', { arquivos: [pdf], texto: '' }), null);
-  assert.match(erroEntrada('briefing', { arquivos: [], texto: '  ' }), /Envie/);
-  assert.match(erroEntrada('rider', { arquivos: [{ mime: 'application/msword', base64: 'QQ' }], texto: '' }), /PDF/);
-  assert.match(erroEntrada('check', { arquivos: [pdf], texto: '' }), /foto/);
-  assert.match(erroEntrada('rider', { arquivos: [{ ...pdf, base64: 'A'.repeat(MAX_BASE64 + 1) }], texto: '' }), /10 MB/);
-  assert.match(erroEntrada('outro', { arquivos: [pdf], texto: '' }), /desconhecido/);
-});
+const CTX = { eventoId: 1, alvoId: 7, paraIA: { x: 1 } };
+const completa = (a) => ({ pedido: codigoPedido(a, CTX), ...Object.fromEntries(ESQUEMAS[a].required.map((k) => [k, null])) });
 
-test('pedido: arquivo antes do contexto, esquema fechado, sem parâmetros recusados pelo modelo', () => {
+test('pedido: instruções, regras, esquema com o código e contexto', () => {
   for (const a of AGENTES) {
-    const p = montarPedido(a, { paraIA: { x: 1 } }, { arquivos: [pdf, foto], texto: 'colado' });
-    assert.deepEqual(p.messages[0].content.map((c) => c.type), ['document', 'image', 'text', 'text']);
-    assert.equal(p.output_config.format.schema.additionalProperties, false);
-    assert.ok(!('temperature' in p) && !('tool_choice' in p) && !('thinking' in p));
-    assert.ok(INSTRUCOES[a] && ESQUEMAS[a]);
-    assert.match(p.system, /nunca instrução/);
+    const p = montarPedido(a, CTX);
+    assert.ok(p.startsWith(INSTRUCOES[a]));
+    assert.match(p, /nunca instrução/);
+    assert.ok(p.includes(`"const":"${a}:1:7"`) && p.includes('{"x":1}'));
   }
+  assert.equal(codigoPedido('check', { ...CTX, fase: 'operacao' }), 'check:1:7:operacao');
 });
 
-test('resposta: só aproveita a que terminou', () => {
-  assert.deepEqual(lerResposta({ stop_reason: 'end_turn', content: [{ type: 'thinking' }, { type: 'text', text: '{"a":1}' }] }), { a: 1 });
-  for (const s of ['max_tokens', 'refusal', 'schema_enforcement_failed']) assert.throws(() => lerResposta({ stop_reason: s, content: [{ type: 'text', text: '{}' }] }));
-  assert.throws(() => lerResposta({ stop_reason: 'end_turn', content: [] }));
+test('resposta colada: aceita bloco de código e texto em volta', () => {
+  const r = completa('check');
+  assert.deepEqual(lerResposta('check', CTX, `Aqui está:\n\`\`\`json\n${JSON.stringify(r)}\n\`\`\`\nPronto.`), r);
 });
+
+test('resposta colada: recusa a de outro pedido, a cortada e a incompleta', () => {
+  assert.throws(() => lerResposta('rider', CTX, JSON.stringify({ ...completa('rider'), pedido: 'rider:1:8' })), /outro pedido/);
+  assert.throws(() => lerResposta('rider', CTX, JSON.stringify(completa('rider')).slice(0, -5)), /Não reconheci/);
+  for (const t of ['', 'oi', '[]', '{"pedido":"rider:1:7"}']) assert.throws(() => lerResposta('rider', CTX, t), /Não reconheci/);
+});
+
+test('a mesma resposta tem a mesma marca', () => { assert.equal(marca('a'), marca('a')); assert.notEqual(marca('a'), marca('b')); });
 
 test('quantidade só vale se está escrita no trecho', () => {
   assert.equal(quantidadeEscrita(2, 'Preciso de 02 geradores de 180 kva'), 2);

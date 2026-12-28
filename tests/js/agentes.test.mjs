@@ -2,10 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { ACOES, AGENTES, oQueFaz } from '../../app/js/agentes-comum.js';
 
-globalThis.location ??= { search: '', href: 'http://localhost/agentes.html' };
-const { ACOES, AGENTES, oQueFaz } = await import('../../app/js/agentes-comum.js');
-const { tipoLeitura } = await import('../../app/js/agentes-arquivo.js');
 const sql = readFileSync(new URL('../../supabase/migrations/20261228100000_agentes_blocos.sql', import.meta.url), 'utf8');
 
 test('toda ação que o banco aceita tem texto e destino na tela', () => {
@@ -21,10 +19,3 @@ test('toda ação que o banco aceita tem texto e destino na tela', () => {
 test('conferência abre o item do evento', () => assert.equal(ACOES.conferencia.href({ evento_id: 7, dados: { planilha_item_id: 9 } }), 'item.html?id=7&item=9'));
 test('ação desconhecida não quebra a tela', () => assert.equal(oQueFaz({ acao: 'nova' }), 'nova'));
 test('os 9 agentes têm nome', () => assert.equal(Object.keys(AGENTES).length, 9));
-test('arquivos que dá para ler', () => {
-  assert.equal(tipoLeitura('Alvará.PDF'), 'pdf');
-  assert.equal(tipoLeitura('foto', 'image/jpeg'), 'imagem');
-  assert.equal(tipoLeitura('IMG_1.HEIC'), 'imagem');
-  assert.equal(tipoLeitura('briefing.txt'), 'texto');
-  assert.equal(tipoLeitura('rider.docx'), null);
-});

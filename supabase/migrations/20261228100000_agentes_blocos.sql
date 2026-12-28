@@ -6,7 +6,7 @@
 --
 --  • agente_sugestoes.acao   novas ações (o que acontece ao aprovar), aplicadas por fn_sugestao_aplicar.
 --  • fn_agente_rodar         agentes só com regras: dimensionamento, cronograma, fechamento, documentacao (vencimentos).
---  • fn_agente_registrar     agentes que leem arquivo (Edge Function agente-leitor): documentacao, briefing, rider, check.
+--  • fn_agente_registrar     agentes que leem arquivo (copiar e colar no Claude da assinatura, sem API): documentacao, briefing, rider, check.
 --  • gatilho em eventos      mudança de data: sugere mover hospedagem, transporte, show e passagem de som.
 --  • fn_sugestoes_decidir    aprova ou recusa várias de uma vez.
 --  • catalogo_precos         preço unitário fechado em cada evento (agente Fechamento).

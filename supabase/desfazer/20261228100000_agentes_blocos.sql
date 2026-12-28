@@ -2,7 +2,6 @@
 -- DESFAZ a migration 47 (20261228100000_agentes_blocos.sql) · Agentes, blocos 2 a 4
 -- O Vigia (migration 28) continua funcionando. O que já foi aprovado fica (datas, itens, linhas do cronograma…).
 -- Apaga: preços fechados do catálogo e as sugestões e execuções dos agentes novos.
--- Depois, no terminal: supabase functions delete agente-leitor
 -- =====================================================================
 BEGIN;
 DROP TRIGGER IF EXISTS trg_evento_mudou_data ON eventos;

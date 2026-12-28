@@ -45,7 +45,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   (base + **Vigia**: cartão no Painel e tela "Sugestões dos agentes", migration 28 que só acrescenta, Edge Function `agente-vigia`,
   script em `supabase/desfazer/`). Tudo em `docs/agentes.md`. Na `main` desde 11/12 (pedido do Della) e **no ar desde 11/12**: migration 28 aplicada no Supabase
   (pelo conector, nome `agentes_base`), função `agente-vigia` publicada sem verify_jwt (confere o login por dentro) e `main` → `deploy`.
-  Falta a chave `ANTHROPIC_API_KEY` nos Secrets (opcional). Próximo: bloco 2, depois do Della testar.
+  Roda sem chave do Claude, por decisão do Della (sem cobrança extra).
 
 - **Estoque e Lista de frete (11/12/2026)**: design `docs/superpowers/specs/2026-12-11-estoque-design.md`, plano `docs/superpowers/plans/2026-12-11-estoque.md`.
   Migration 29 (`20261211010000_estoque.sql`): depósitos, itens com os campos da planilha CONTROLE_DE_ESTOQUE, lugares por depósito, **livro de movimentos**
@@ -77,8 +77,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **Eventos → Relatórios (beta)** (`relatorios.html`: ano, período mês/bimestre/trimestre/semestre/ano, Fechado | Estimado, eventos;
   medidas por período, **pacotes por item** com qtd, qtd × diárias, valor, preço médio/mín/máx e fornecedores; eventos lado a lado; Copiar p/ Excel).
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
-- **Contagem de telas (20/12/2026)**: o sistema tem **79 telas** (78 + Mão de obra, 28/12) = 46 vistas (30 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
-  as 3 abas ativas de Cadastros e Atrações | Lineup) + **33 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
+- **Contagem de telas (20/12/2026)**: o sistema tem **81 telas** (78 + Mão de obra + Agentes e a janela de leitura, 28/12) = 47 vistas (31 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
+  as 3 abas ativas de Cadastros e Atrações | Lineup) + **34 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
   O wireframe tem 83 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
   e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer).
   Login e as abas do evento (Visão geral, Pontos de atenção, Tarefas, Planilha, Cronograma, Artístico, Lineup, Documentação, Lista de frete, Relatório)
@@ -100,6 +100,10 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Tarefa diária às **16h** para o **responsável de cada quadro** (escolhido na aba, gente da equipe: `mao_obra_responsaveis`, migration 46); quadro sem responsável → Planejamento (`fn_mao_obra_tarefas`, pg_cron, `tarefas.mao_obra_data`). Detalhes: `docs/telas.md` §34 e `docs/tarefas.md`.
   **Ordem das colunas**: em produção a `v_tarefas` tem `cronograma_linha_id` antes de `frete_fase` (a 31 entrou depois da 38); num banco criado do zero essa coluna não existe na visão.
   A 43 foi aplicada com essa coluna a mais. Migration que recriar a `v_tarefas`: compare antes com `pg_get_viewdef` em produção.
+- **Agentes, blocos 2 a 4 (28/12/2026, em pull request; falta aplicar a migration 47 e publicar o site, juntos)**: aba do evento `agentes.html` (fixa, só gestão/planejamento) com 8 agentes.
+  Regra fixa no banco: Dimensionamento, Cronograma reverso, Fechamento, validade dos documentos e Mudança de data (gatilho). Leem arquivo: Briefing, Rider, Documentação e Check, por
+  **copiar e colar no Claude da assinatura** (`js/agentes-leitor.js`). **Sem cobrança extra (decisão do Della): não usar a API paga nem pedir `ANTHROPIC_API_KEY`.**
+  Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -161,7 +165,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral (item 8, 19/12/2026, `js/layout.js`): logo com **↻ Atualizar** redondo ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) · **Eventos** (Eventos — dentro de um evento, recolhível ▾/▸ com as abas; Controle de tarefas e Relatórios (beta) para gestão/planejamento) · **Empresa** (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve) · **Administração** (planejamento; gestor vê só Histórico; era "Controle geral": **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 —, Histórico e **Bugs**, migration 33) · Tema · Sair. Itens com filhos são recolhíveis: o submenu do evento (a escolha fica no navegador, `backstage-menu-recolhido`) e "Memórias de cálculo (N)" dentro da Planilha (abertas na Planilha e nas memórias, recolhidas nas outras telas).
-- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, **Mão de obra** (módulo `mao_de_obra`), Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento).
+- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, **Mão de obra** (módulo `mao_de_obra`), Artístico, Documentação, **Lista de frete** (módulo `frete`), **Agentes** e **Relatório (beta)** (fixas, só gestão/planejamento).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
   carregado antes do módulo da tela; cada tela só declara as peças em ordem no `<main data-esqueleto="cab:m2 abas kpis:4 lista:3">`
@@ -301,7 +305,7 @@ Instaladas e testadas **no Mac do Della em 28/12/2026** (Intel, 8 GB, Ventura; s
 ### Testes
 
 ```
-node --test tests/js/*.mjs                 # regras puras (69 testes em 28/12/2026)
+node --test tests/js/*.mjs                 # regras puras (83 testes em 28/12/2026)
 npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
 ```
 

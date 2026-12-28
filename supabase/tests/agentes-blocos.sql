@@ -90,7 +90,7 @@ SELECT ok('mudou a data: hotel, van e show', count(*) = 3) FROM agente_sugestoes
 SELECT ok('nada mudou ainda', checkin = '2027-01-26') FROM hospedagens WHERE id = 900;
 UPDATE eventos SET data_evento = data_evento + 3 WHERE id = 900;
 SELECT ok('mudou de novo: soma e não duplica', count(*) = 3 AND bool_or(dados->'depois'->>'checkin' = '2027-02-05')) FROM agente_sugestoes WHERE agente = 'mudanca_data' AND status = 'pendente';
-SELECT fn_sugestao_decidir(sug('Hotel Center'), true) IS NOT NULL;
+SELECT fn_sugestao_decidir(sug('Hospedagem em Center'), true) IS NOT NULL;
 SELECT ok('aprovar move o hotel 10 dias', checkin = '2027-02-05' AND checkout = '2027-02-07') FROM hospedagens WHERE id = 900;
 UPDATE transportes SET saida_em = '2027-02-06 19:00-03' WHERE id = 900;
 SELECT barra('alguém mexeu na van: aprovação recusada', 'SELECT fn_sugestao_decidir(' || sug('Transporte') || ', true)', 'Alguém mudou');

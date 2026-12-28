@@ -116,6 +116,7 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 |---|---|---|---|---|
 | Ver sugestões | ver | ver | — | — |
 | Aprovar ou recusar sugestão | editar | editar | — | — |
+| Aba Agentes do evento (rodar, ler, aprovar) | editar | editar | — | — |
 
 ### Eventos
 

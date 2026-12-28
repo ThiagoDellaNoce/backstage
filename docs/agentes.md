@@ -3,7 +3,7 @@
 Agentes que olham os eventos e **sugerem**; uma pessoa da equipe **aprova**. Inspirado no ShowOps.AI
 (produtor de eventos que trocou a planilha por um sistema com agentes). Feito na branch `agentes` e levado
 para a `main` em 11/12/2026 a pedido do Della. **Ligado em 11/12/2026**: migration 28 aplicada, função `agente-vigia`
-publicada (versão 1) e site publicado. Falta só a chave do Claude (opcional; sem ela vale o resumo automático).
+publicada (versão 1) e site publicado. Roda sem a chave do Claude, com o resumo automático (decisão do Della: sem cobrança extra).
 
 ## Regras de todos os agentes
 
@@ -20,11 +20,13 @@ publicada (versão 1) e site publicado. Falta só a chave do Claude (opcional; s
 | Bloco | Agentes | Situação |
 |---|---|---|
 | 1 | **Base** (sugestões, aprovar/recusar, registro) + **Vigia** | ✅ feito (migration 28) |
-| 2 | **Documentação** (lê validade dos anexos) · **Mudança de data** (hospedagem e transporte; regra fixa, sem IA — cronograma e prazos já seguem o dia 0) | a fazer |
-| 3 | **Briefing** (briefing → módulos + rascunho da planilha) · **Dimensionamento** (preenche as entradas das memórias) · **Cronograma reverso** | a fazer |
-| 4 | **Rider** (rider da atração → itens, hospedagem, transporte) · **Check** (foto da montagem × item da planilha) · **Fechamento** (orçado × realizado, preços de volta ao catálogo) | a fazer |
+| 2 | **Documentação** · **Mudança de data** | ✅ feito (migration 47) |
+| 3 | **Briefing** · **Dimensionamento** · **Cronograma reverso** | ✅ feito (migration 47) |
+| 4 | **Rider** · **Check** · **Fechamento** | ✅ feito (migration 47) |
 
-Cada bloco é testado pelo Della antes do próximo.
+Os blocos 2 a 4 saíram juntos, a pedido do Della (28/12/2026). Ficam na aba **Agentes** do evento, uma caixa por agente.
+
+**Sem cobrança extra (decisão do Della, 28/12/2026):** nada usa a API paga do Claude. Não criar `ANTHROPIC_API_KEY` sem ele pedir.
 
 ## Bloco 1: Vigia
 
@@ -71,6 +73,43 @@ Ninguém grava direto nas tabelas novas (só leitura + RLS); tudo passa pelas fu
 **Edge Function**: `supabase/functions/agente-vigia/` (`index.ts` + `vigia.js`, a parte pura, testada com `node --test`).
 Modelo padrão `claude-haiku-5-5` (rápido e barato para resumo); troque com o segredo `AGENTE_MODELO`.
 
+## Blocos 2 a 4: aba Agentes do evento
+
+`agentes.html?id=`, só gestor e planejamento. Desenho: `docs/superpowers/specs/2026-12-28-agentes-blocos-2-a-4-design.md`.
+
+| Agente | Como roda | Olha | Sugere |
+|---|---|---|---|
+| Briefing | copiar e colar | briefing do cliente | ligar telas do evento; itens do catálogo na planilha, sem valor |
+| Dimensionamento | botão | público × `parametros_dimensionamento` | banheiros (memória) e seguranças (item); se o lançado é menos, ponto de atenção. Baias e bar só informam |
+| Cronograma reverso | botão | estruturas fora do cronograma | setor e dias de montagem, operação e desmontagem |
+| Rider | copiar e colar | rider da atração | itens técnicos; hotel, van, ônibus, aéreo e alimentação nos custos do artista (cachê nunca) |
+| Documentação | copiar e colar; "Conferir validades" é botão | arquivo do documento | validade, emissão e protocolo; ponto de atenção se vence antes do fim do evento |
+| Mudança de data | sozinho (gatilho em `eventos`) | a data do evento mudou | mover hotel, transporte, show e passagem de som pelo mesmo número de dias |
+| Check | copiar e colar | fotos × item da planilha | conferência conforme ou divergente |
+| Fechamento | botão, depois do evento | estimado × fechado | preço fechado no catálogo (`catalogo_precos`); aviso do que ficou aberto |
+
+**Copiar e colar** (`js/agentes-leitor.js`): a janela monta o pedido (regras + contexto do evento, sem valores em R$), a pessoa cola no Claude da
+própria conta junto com o arquivo e traz a resposta. O pedido leva um código (`rider:12:3`): resposta de outro evento, atração ou documento é recusada.
+Quantidade que não está escrita no trecho citado é descartada. O Claude nunca informa valor.
+
+**Dias padrão do Cronograma reverso** (quando a empresa ainda não tem o item em outro evento; com histórico vale a mediana):
+
+| Categoria | Montagem | Desmontagem |
+|---|---|---|
+| Estrutura geral | D-3 a D-1 | 2 dias |
+| Estrutura eventual, Técnica, Cenografia | D-2 a D-1 | 1 dia |
+| Demais (menos Staff) | D-1 | 1 dia |
+
+Operação no dia 0, tarde e noite (manhã também se começa antes do meio-dia). Evento que termina de madrugada desmonta a partir da tarde.
+Setor: o da memória do item; sem memória, "Geral" (criado na hora).
+
+**Banco** (migration 47, `20261228100000_agentes_blocos.sql`): `catalogo_precos`, `fn_agente_rodar` (regra fixa), `fn_agente_registrar` (leituras),
+`fn_sugestoes_decidir` (várias de uma vez), `trg_evento_mudou_data`; `fn_sugestao_decidir` aplica cada ação. Se alguém mudou o dado depois da
+sugestão, a aprovação é recusada. Desfazer: `supabase/desfazer/20261228100000_agentes_blocos.sql`. Testes: `supabase/tests/agentes-blocos.sql`,
+`tests/js/leitor.test.mjs` e `tests/js/agentes.test.mjs`.
+
+**Ligar**: rodar a migration 47 e publicar o site juntos. Não há função nova nem chave.
+
 ## Vigias no Claude (19/12/2026)
 
 Dois agentes que **não ficam no Backstage**: são tarefas agendadas no Claude do Della (conta dele, de hora em hora) e avisam por
@@ -88,7 +127,7 @@ e `drop function fn_registrar_bug(text,text,text,text,jsonb), fn_bug_status(bigi
 ## Como ligar (quando o Della liberar)
 
 1. **Banco**: Supabase → SQL Editor → rodar `supabase/migrations/20261211000000_agentes_base.sql`.
-2. **Chave do Claude**: em console.anthropic.com, criar uma API key. No Supabase → Edge Functions → Secrets, criar
+2. **Chave do Claude** (paga por uso; o Della decidiu **não usar**, 28/12/2026): em console.anthropic.com, criar uma API key. No Supabase → Edge Functions → Secrets, criar
    `ANTHROPIC_API_KEY` com ela (opcional: `AGENTE_MODELO`). A chave nunca vai para o código nem para o GitHub.
    Sem a chave o Vigia funciona com o resumo automático.
 3. **Função**: `supabase functions deploy agente-vigia --no-verify-jwt --project-ref yhholpjhwvkvmmgewxjz`
