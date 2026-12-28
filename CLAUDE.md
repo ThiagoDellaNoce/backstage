@@ -79,7 +79,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
 - **Contagem de telas (20/12/2026)**: o sistema tem **78 telas** = 45 vistas (29 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
   as 3 abas ativas de Cadastros e Atrações | Lineup) + **33 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
-  O wireframe tem 79 pranchas (as 78 + Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu em 20/12).
+  O wireframe tem 81 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
+  e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer).
   Login e as abas do evento (Visão geral, Pontos de atenção, Tarefas, Planilha, Cronograma, Artístico, Lineup, Documentação, Lista de frete, Relatório)
   são cópias do app rodando com dados de exemplo **inventados** (`docs/pdf/fotos/falso.js` + `dados-demo.json` gerado por script, nada do banco).
   **Regra do Della: mudou tela ou janela, atualize SEMPRE juntos o wireframe, o tutorial em texto, o guia rápido, as notas do Obsidian
@@ -88,7 +89,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   (a 29 sim). **Evento encerrado fecha as tarefas** (migration 40, `20261220000000_evento_encerrado_tarefas.sql`): virar Encerrado conclui
   todas as tarefas abertas do evento, sem exceção; teste `supabase/tests/evento-encerrado.sql`. Visão geral: rosca contratados × a contratar
   (`js/contratacao.js`, teste `tests/js/contratacao.test.mjs`) e cartão de documentos estreito.
-- **Permissões por tipo de usuário (26/12/2026)**: 4 tipos — gestor, planejamento, produtor (arquiteto e todos os `produtor_*`) e freelancer — com o mapa que o Della
+- **Permissões por tipo de usuário (26/12/2026, no ar desde 26/12: migrations 41 e 42 aplicadas, site e `deploy` publicados)**: 4 tipos — gestor, planejamento, produtor (arquiteto e todos os `produtor_*`) e freelancer — com o mapa que o Della
   marcou em `docs/permissoes.md` (fonte da verdade). Migrations 41 (papéis `produtor_mao_obra` e `produtor_estrutural`) e 42 (`20261227010000_permissoes_por_tipo.sql`: regras,
   visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
   Produtor: o mais enxuto possível, tudo o que não pode usar **some**. Freelancer: nenhum valor em R$. **Visualizar como** (só planejamento) acima do tema.
@@ -311,7 +312,7 @@ Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: clie
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
-- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (79 pranchas; conferido com a main em 20/12/2026; é **público**: só dados de exemplo)
+- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (81 pranchas; menu e abas do evento conferidos com a main em 26/12/2026; é **público**: só dados de exemplo)
 - Tutorial em texto (Claude Doc): https://claude.ai/artifact/C9wwhbGd7UNku8SSgzK1QJ · Guia rápido (prints com balões): https://claude.ai/artifact/GdGiVJLRixYBbYDME4ULgV
 - Apresentação v1 para a diretoria: https://claude.ai/artifact/53YPWkzZ7tQ5iwaoysiT7p
 - Apresentação v2 (19/12/2026: o que está em uso, telas com os dados reais do INTEGRABIXOS; privada): https://claude.ai/artifact/D379ZWnV6VyFUn2JGCEKEv
