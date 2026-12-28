@@ -79,8 +79,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
 - **Contagem de telas (20/12/2026)**: o sistema tem **81 telas** (78 + Mão de obra + Agentes e a janela de leitura, 28/12) = 47 vistas (31 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
   as 3 abas ativas de Cadastros e Atrações | Lineup) + **34 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
-  O wireframe tem 83 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
-  e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer).
+  O wireframe tem 85 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
+  e, desde 26/12, a linha "Permissões por tipo de usuário" (Visão geral do produtor e Planilha como freelancer),
+  a Mão de obra (computador e celular) e a aba Agentes com a janela "Ler rider" (28/12).
   Login e as abas do evento (Visão geral, Pontos de atenção, Tarefas, Planilha, Cronograma, Artístico, Lineup, Documentação, Lista de frete, Relatório)
   são cópias do app rodando com dados de exemplo **inventados** (`docs/pdf/fotos/falso.js` + `dados-demo.json` gerado por script, nada do banco).
   **Regra do Della: mudou tela ou janela, atualize SEMPRE juntos o wireframe, o tutorial em texto, o guia rápido, as notas do Obsidian
@@ -322,7 +323,7 @@ Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: clie
 - Marca (canvas de design, página "v3 · fita gaffer"): https://claude.ai/artifact/QwLsAQitnPyLEkC7sT3oXr
 - Protótipo navegável (com "Comentar" e mapa do banco): https://claude.ai/artifact/C4QrBgZ2pkFH6iL799svZx
 - Mapa interativo do banco (avulso): https://claude.ai/artifact/4iquUTwFKxiP4N7CAUfmdk
-- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (83 pranchas; menu e abas do evento conferidos com a main em 28/12/2026; é **público**: só dados de exemplo)
+- Wireframes (canvas de design): https://claude.ai/artifact/9oywfGA3ccdMiKqTzZbiaB (85 pranchas; menu e abas do evento conferidos com a main em 28/12/2026; é **público**: só dados de exemplo)
 - Tutorial em texto (Claude Doc): https://claude.ai/artifact/C9wwhbGd7UNku8SSgzK1QJ · Guia rápido (prints com balões): https://claude.ai/artifact/GdGiVJLRixYBbYDME4ULgV
 - Apresentação v1 para a diretoria: https://claude.ai/artifact/53YPWkzZ7tQ5iwaoysiT7p
 - Apresentação v2 (19/12/2026: o que está em uso, telas com os dados reais do INTEGRABIXOS; privada): https://claude.ai/artifact/D379ZWnV6VyFUn2JGCEKEv
