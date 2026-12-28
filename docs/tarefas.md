@@ -134,13 +134,14 @@ Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fase
   com **Criar tarefa** (mesma janela da tarefa manual; dentro de um evento ele já vem escolhido). Ao criar, abre o painel lateral da tarefa
   e as listas de Minhas tarefas e da aba Tarefas se atualizam (evento `backstage:tarefa-criada`).
 
-## Tarefa diária da Mão de obra (28/12/2026, migration 43)
+## Tarefa diária da Mão de obra (28/12/2026, migrations 43 a 46)
 
-- Todo dia às **6h** (Brasília, `pg_cron`, `fn_mao_obra_tarefas()`), cada evento com a aba Mão de obra ligada ganha **uma** tarefa:
-  “Defina a mão de obra de amanhã (D-3 · dd/mm) no evento X”. Uma só vale para as 5 funções.
-- Fica com o **Planejamento** (sem responsável; todos do papel veem e qualquer um conclui). Prazo = o próprio dia.
+- Todo dia às **16h** (Brasília, `pg_cron`, `fn_mao_obra_tarefas()`), cada evento com a aba Mão de obra ligada ganha **uma tarefa por responsável**:
+  “Defina carregadores e limpeza de amanhã (D-3 · dd/mm) no evento X”. O responsável é escolhido em cada quadro da aba (`mao_obra_responsaveis`), entre as pessoas da equipe do evento.
+- Os quadros **sem responsável** vão juntos numa tarefa do **Planejamento** (sem responsável; todos do papel veem e qualquer um conclui). Ninguém escolhido = “Defina a mão de obra de amanhã”. Prazo = o próprio dia.
+- Quem é escolhido depois das 16h recebe a partir do dia seguinte.
 - Nasce para os dias entre D-7 e 3 dias depois do evento (estica se houver dia marcado fora disso). Evento encerrado não gera.
-- Não respondida: no dia seguinte é cancelada sozinha e entra a nova, para não acumular.
+- Não respondida: quando o dia dela passa, é cancelada sozinha, para não acumular.
 - O painel da tarefa tem **Abrir a Mão de obra**. Tipo no banco: `manual` com `tarefas.mao_obra_data` preenchida.
 
 ## Próximos passos
