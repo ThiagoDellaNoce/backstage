@@ -28,7 +28,7 @@ Valem as 6 regras de `docs/agentes.md` (sugere e alguém aprova; conta nunca é 
 ## Decisões minhas (o Della pode mudar)
 - Só gestor e planejamento, como as sugestões do Vigia (`docs/permissoes.md`).
 - O Briefing roda dentro de um evento já criado, não na tela Novo evento.
-- A IA nunca devolve valor em R$, e quantidade só quando está escrita no documento lido. Item sem quantidade escrita entra com 0.
+- A IA nunca devolve valor em R$, e quantidade só quando está escrita no documento lido. Item sem quantidade escrita entra como na tela Adicionar itens (1, ou o que a memória somar).
 - Preço: o Fechamento guarda o preço unitário fechado em `catalogo_precos` (com evento e fornecedor); aparece no Catálogo.
   "Realizado" = valor fechado da planilha, porque o banco não tem valor pago.
 - Dias padrão do cronograma quando não há histórico da empresa: ver a tabela em `docs/agentes.md`. Com histórico, vale a mediana dos eventos anteriores.
