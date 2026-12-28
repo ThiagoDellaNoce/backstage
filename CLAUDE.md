@@ -280,9 +280,15 @@ Testadas em 28/12/2026 num ambiente de nuvem, com o código deste repositório; 
 ### Testes
 
 ```
-node --test tests/js/*.mjs                 # regras puras (58 testes em 28/12/2026)
+node --test tests/js/*.mjs                 # regras puras (64 testes em 28/12/2026)
 npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
 ```
+
+**Trava e testes automáticos** (28/12/2026, `.claude/settings.json` + `.claude/hooks/`): valem para o Claude Code em qualquer computador; precisa de Node.
+- Migration que já está no git não pode ser editada, apagada nem movida: crie outra. A nova, ainda sem commit, é livre.
+- `.env` não é lido nem editado. Publicar (`deploy`, `wrangler deploy`) e `supabase db push` sempre perguntam antes.
+- Mexeu em `app/js/*.js`, `app/*.html` ou `tests/js/`: os testes rodam sozinhos e só avisam se algo quebrar.
+- Não cobre o conector do Supabase nem o que um script abrir por dentro. Teste: `tests/js/trava.test.mjs`.
 
 Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: cliente falso em `docs/pdf/fotos/` (só dados inventados vão para o git).
 
