@@ -36,7 +36,7 @@ function guardarRecolhido(chave, recolhido) {
 const seta = (aberto, chave, rotulo, alvo) =>
   `<button type="button" class="recolher" data-recolher="${chave}" aria-expanded="${aberto}" aria-controls="${alvo}" title="${aberto ? 'Recolher' : 'Abrir'} ${esc(rotulo)}">${aberto ? '▾' : '▸'}</button>`;
 
-// Abas do evento, na ordem combinada. Pagamentos fica sempre por último e desabilitada.
+// Abas do evento, na ordem combinada.
 export const ABAS_EVENTO = [
   { codigo: 'visao_geral', nome: 'Visão geral', href: 'evento.html' },
   { codigo: 'pontos', nome: 'Pontos de atenção', href: 'pontos.html', fixa: true },   // não depende do checklist
@@ -63,11 +63,10 @@ function itemAba(a, eventoId, ativa) {
   const on = a.codigo === ativa;
   return `<a href="${a.href}?id=${eventoId}"${on ? ' class="on" aria-current="page"' : ''}>${esc(a.nome)}</a>`;
 }
-const PAGAMENTOS = '<span class="item-off" aria-disabled="true" title="Os pagamentos seguem no sistema atual da EXP">Pagamentos<span class="breve">em breve</span></span>';
 
 /** Barra de abas do evento (topo do conteúdo). */
 export function htmlAbas(evento, abas, ativa) {
-  return `<nav class="abas" aria-label="Seções do evento">${abas.map((a) => itemAba(a, evento.id, ativa)).join('')}${PAGAMENTOS}</nav>`;
+  return `<nav class="abas" aria-label="Seções do evento">${abas.map((a) => itemAba(a, evento.id, ativa)).join('')}</nav>`;
 }
 
 /**
@@ -104,7 +103,7 @@ export function montarLayout(usuario, ativo, noEvento) {
       : `<span class="item-off" aria-disabled="true" title="Memória de cálculo: em breve">${esc(MEMORIAS[m])}</span>`)).join('')}</div>`;
   const sub = noEvento
     ? `<div class="sub" id="menu-evento"${subAberto ? '' : ' hidden'}><div class="ev" title="${esc(noEvento.evento.nome)}">${esc(noEvento.evento.nome)}</div>${noEvento.abas.map((a) => itemAba(a, noEvento.evento.id, noEvento.aba)
-      + (a.codigo === 'planilha' && memorias.length ? htmlMemorias() : '')).join('')}${PAGAMENTOS}</div>`
+      + (a.codigo === 'planilha' && memorias.length ? htmlMemorias() : '')).join('')}</div>`
     : '';
 
   nav.innerHTML = '<div class="topo-marca"><div class="marca">backstage</div><button type="button" class="atualizar" data-atualizar title="Atualizar: recarregar os dados desta tela" aria-label="Atualizar">↻</button></div>'

@@ -19,7 +19,7 @@ Sistema web de controle e gestão de eventos que substitui a planilha **"MOLDE -
 cada pessoa vê só os eventos em que trabalha.
 
 Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+ catálogo, detalhe do item, conferência em campo)
-· 10 Memórias de cálculo · Cronograma · Artístico · Documentação · Estoque · Cadastros · Pagamentos (pausado) · Mão de obra.
+· 10 Memórias de cálculo · Cronograma · Artístico · Documentação · Estoque · Cadastros · Mão de obra. Pagamentos fica fora (sistema próprio da EXP).
 
 ## Onde paramos (26/11/2026)
 
@@ -111,7 +111,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Branches | Trabalho na **`main`**. O Cloudflare publica só a branch **`deploy`**. Publicar = levar a main para a deploy (`git push origin main:deploy`), **só quando o Della pedir**. |
 | Banco e login | **Supabase**: PostgreSQL com RLS, gatilhos e visões; login **Google** (conta da EXP, domínio exp.rec.br); Storage para anexos; Edge Functions; Vault para tokens. |
 | Apps Script | Só para integrações Google (ex.: exportar planilha para Sheets). |
-| Pagamentos | **Fora do MVP.** A EXP já tem um sistema de pagamentos em Apps Script. A aba aparece desabilitada ("em breve") e no fim dos menus. No banco há só `pagamento_ref_externa`. Tentativa de iframe foi descartada (exige `setXFrameOptionsMode(ALLOWALL)` e há problemas de login/cookie). |
+| Pagamentos | **Fora do MVP.** A EXP já tem um sistema de pagamentos em Apps Script. A aba desabilitada ("em breve") saiu das telas em 28/12/2026. No banco ficam, sem uso, o módulo `pagamentos` (indisponível) e `pagamento_ref_externa` (vazio). As tarefas e situações de Pagamento **não** são resto: continuam e levam ao sistema atual. Tentativa de iframe foi descartada (exige `setXFrameOptionsMode(ALLOWALL)` e há problemas de login/cookie). |
 | Tarefas (no lugar do Asana) | Módulo próprio (02/12/2026, `docs/tarefas.md`): tarefas automáticas Negociar → Aprovar → Contratar → Pagamento ligadas à situação do item da planilha (novas situações **Contratado**, **Pagamento solicitado** e **Concluído**), mais tarefas manuais. Prazo padrão 3 dias; aprovação para qualquer gestor/planejamento; item sem Resp. → quem criou o item; contrato > R$ 2.000 avisa sem travar. Painel "Minhas tarefas", aba Tarefas do evento, painel lateral. Migrations 14–16. **Custos do artista** (migrations 22–23): cada atração gera 6 itens na categoria Artístico (Hotel, Van, Ônibus, Aérea, Cachê, Diária de alimentação), editados só na aba Artístico (travados na planilha), com as mesmas tarefas; responsável = **produtor de logística** da equipe (papel `produtor_logistica`), sem ele o grupo Planejamento; "Não necessário" = Cancelado. |
 | Layout | **Computador e celular** (11/12/2026, pedido do Della: acesso completo pelo celular, sem perder nada). Mesmo código; até 760 px vira celular: topo com ☰, menu em gaveta, barra de baixo, Planilha em cartões, grades roláveis com 1ª coluna fixa, toque no lugar de arrastar. Regras e como fazer telas novas: `docs/celular.md`. Toda tela nova é conferida em 390 px. |
 | Visual | Dark mode por padrão; temas claros: Roxo (Light mode) e Timeline. Fonte Inter. Dois temas selecionáveis (ver Design). |
@@ -161,7 +161,7 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   usada em `.side .marca` e no `<h1>` do login. Toda página tem os 3 links de favicon no `<head>`. Nunca trocar a logo por texto com fonte.
 - Tema salvo por usuário no navegador (`localStorage` chave `backstage-tema`, atributo `data-tema` no `<html>`); seletor no fim do menu lateral e no login.
 - Menu lateral (item 8, 19/12/2026, `js/layout.js`): logo com **↻ Atualizar** redondo ao lado · **Meu dia** (Painel, Minhas tarefas, Sugestões dos agentes) · **Eventos** (Eventos — dentro de um evento, recolhível ▾/▸ com as abas; Controle de tarefas e Relatórios (beta) para gestão/planejamento) · **Empresa** (Estoque, Cadastros — abas Catálogo de itens com último valor orçado, **Fornecedores** e **Hotéis** (migration 35: várias categorias por fornecedor, PIX, desativar em vez de apagar, nome único), Usuários em breve) · **Administração** (planejamento; gestor vê só Histórico; era "Controle geral": **Novos usuários** — pedidos de acesso, aceitar com papel/recusar/revogar, migration 24, sem SQL manual; último acesso de cada usuário, migration 25 —, Histórico e **Bugs**, migration 33) · Tema · Sair. Itens com filhos são recolhíveis: o submenu do evento (a escolha fica no navegador, `backstage-menu-recolhido`) e "Memórias de cálculo (N)" dentro da Planilha (abertas na Planilha e nas memórias, recolhidas nas outras telas).
-- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, **Mão de obra** (módulo `mao_de_obra`), Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento), Pagamentos (desabilitada, última).
+- Abas do evento: Visão geral, **Pontos de atenção** (fixa; ☠ na planilha, cartão na Visão geral, alta prioridade no Painel), Planilha de trabalho, Cronograma, **Mão de obra** (módulo `mao_de_obra`), Artístico, Documentação, **Lista de frete** (módulo `frete`), **Relatório (beta)** (fixa, só gestão/planejamento).
 - **Botão flutuante +** em todas as telas internas (`js/flutuante.js`, montado pelo `montarLayout`): menu de atalhos, hoje só "Criar tarefa".
 - Carregando: *skeleton screen* em todas as telas internas pelo **kit de esqueleto** (`js/esqueleto.js`, 11/12/2026): script comum (não módulo)
   carregado antes do módulo da tela; cada tela só declara as peças em ordem no `<main data-esqueleto="cab:m2 abas kpis:4 lista:3">`
@@ -249,7 +249,7 @@ Chaves: a `anon key` e a URL do Supabase podem ir no front (a segurança está n
 2. "Preço Duzão" da Cenografia = teto orçamentário? 3. Regra do valor total em Gradil e tendas.
 4. Quantidade que sobe: Piso (só área), Gradil (só m² de tenda), Mesas e cadeiras (soma) — confirmar.
 5. Só gestor/planejamento ligam telas do evento — confirmar.
-6. Restos de pagamento nas telas do protótipo (Painel, Eventos, Visão geral, Planilha, Detalhe do item, Artístico, Cadastros).
+6. ~~Restos de pagamento nas telas~~ feito em 28/12/2026 (o protótipo ainda mostra, só como referência antiga).
 7. Catálogo: trocar modelos antigos (piso, tenda, box, elétrica) pelos 10 tipos; Pisos + Fechamentos = 1 item.
 8. ~~Setor nas memórias~~ feito: lista dos setores do evento em todas.
 9. ~~**Permissões**~~ decidido em 26/12/2026 (4 tipos, `docs/permissoes.md`); falta só o usuário editar o próprio perfil.
