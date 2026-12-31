@@ -53,13 +53,13 @@ uso dela ficam prontos.**
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
 | UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
-| UC24 | Anexar arquivos | anexos-nome | anexos | **falta** |  |
+| UC24 | Anexar arquivos | anexos-nome | anexos | documentacao | falta o Detalhe do item |
 | UC25 | Conferir itens em campo | — | — | — | ainda não existe |
 | UC26 | Organizar setores | — | — | **falta** |  |
 | UC27 | Marcar montagem, operação e desmontagem | — | fail | **falta** |  |
 | UC28 | Adicionar atividade avulsa | — | atividade-tarefa | **falta** |  |
 | UC29 | Imprimir cronograma | — | — | **falta** |  |
-| UC30 | Controlar documentos do evento | — | — | **falta** |  |
+| UC30 | Controlar documentos do evento | documentacao | — | documentacao |  |
 | UC31 | Cadastrar atrações e horários | — | — | **falta** |  |
 | UC32 | Controlar cachê e custos da atração | — | artistico | **falta** |  |
 | UC33 | Organizar hospedagem e roomlist | — | — | **falta** |  |

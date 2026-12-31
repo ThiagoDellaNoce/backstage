@@ -95,6 +95,8 @@ const PADRAO = {
   fornecedores: () => ({ ativo: true }),
   hoteis: () => ({ ativo: true }),
   frases_do_dia: () => ({ ativa: true }),
+  documentos: () => ({ status: 'pendente', descricao: null, protocolo: null, prazo_dia_relativo: null, depende_de_id: null, responsavel_id: null }),
+  anexos: () => ({ enviado_por: U, enviado_em: agora() }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
 let proximoId = 900000;
@@ -154,7 +156,7 @@ function consulta(tab) {
     anotar({ tab, escrita, payload });
     if (localStorage.getItem('__quebrar') === tab) return { data: null, count: null, error: { message: 'falha de teste' } };
     if (escrita) {
-      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)));
+      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r))).map((r) => montar(tab, { ...r }, sel));
       const data = um ? linhas[0] ?? null : linhas;
       return { data, error: null, count: linhas.length };
     }
@@ -200,9 +202,12 @@ const EFEITOS = {
     return mudou;
   },
   fn_tarefa_responder: ({ p_tarefa, p_acao }) => gravar('tarefas', 'update', { status: p_acao === 'cancelar_item' ? 'cancelada' : 'concluida', concluida_por: U, concluida_em: agora() }, (r) => r.id === p_tarefa),
+  fn_atividade_tarefa: ({ p_linha, p_responsavel }) => gravar('tarefas', 'insert', { evento_id: DADOS.cronograma_linhas.find((l) => l.id === p_linha).evento_id, cronograma_linha_id: p_linha, responsavel_id: p_responsavel, prazo: daquiA(2) })[0].id,
+  fn_atividade_responsavel: ({ p_linha, p_responsavel }) => gravar('tarefas', 'update', { responsavel_id: p_responsavel }, (r) => r.cronograma_linha_id === p_linha && r.status === 'aberta'),
   fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
   fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
 };
+const daquiA = (dias) => new Date(Date.now() + dias * 864e5).toISOString().slice(0, 10);
 const decidirPedido = (id, status) => gravar('acesso_pedidos', 'update', { status, decidido_por: U, decidido_em: new Date().toISOString() }, (r) => r.id === id);
 
 export function createClient() {
