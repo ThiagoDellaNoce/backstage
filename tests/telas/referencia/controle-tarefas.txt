@@ -1,0 +1,611 @@
+===== planejamento · computador
+Controle de tarefas
+Todas as tarefas de todos os eventos. Visível só para gestão e planejamento.
++ Nova tarefa
+Todas as tarefas
+Desempenho
+Abertas
+18
+Atrasadas
+0
+Concluídas · últimos 30 dias
+0
+No prazo · últimos 30 dias
+—
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Todas as etapas
+Negociar
+Aprovar
+Contratar
+Pagamento
+Frete
+Geral
+Todos os eventos
+Tarefas gerais (sem evento)
+Festival Horizonte
+Réveillon da Praia
+Agrupar por evento
+Agrupar por produtor
+Eventos encerrados e cancelados
+Abertas (18)
+Atrasadas (0)
+Concluídas (1)
+Canceladas (0)
+Todas (19)
+Abertas
+▸ Recolher todos
+▾
+Festival Horizonte
+· 13/12 · D-12 · 6 produtores · 16 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Negocie o item Internet
+Maquinário/Serviços · 1 UND · estimado R$ 950,00
+Negociar
+sem responsável
+03/12
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Térmicas
+Estrutura bar · 4 UND · estimado R$ 3.400,00
+Negociar
+Marina Costa
+04/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Negocie o item Barricadas
+Estrutura eventual · 48 UND · estimado R$ 12.000,00
+Negociar
+Júlia Rocha
+05/12
+Mapa de palco com a produção da Banda Aurora
+criada por Della
+Geral
+Júlia Rocha
+06/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 1 produtor · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
+--- campos
+[Produtor] Sem responsável
+[Etapa] Todas as etapas
+[Evento] Todos os eventos
+[Buscar] 
+[Agrupar] Agrupar por evento
+[c-enc] desmarcado
+
+===== planejamento · celular
+Controle de tarefas
+Todas as tarefas de todos os eventos. Visível só para gestão e planejamento.
++ Nova tarefa
+Todas as tarefas
+Desempenho
+Abertas
+18
+Atrasadas
+0
+Concluídas · últimos 30 dias
+0
+No prazo · últimos 30 dias
+—
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Todas as etapas
+Negociar
+Aprovar
+Contratar
+Pagamento
+Frete
+Geral
+Todos os eventos
+Tarefas gerais (sem evento)
+Festival Horizonte
+Réveillon da Praia
+Agrupar por evento
+Agrupar por produtor
+Eventos encerrados e cancelados
+Abertas (18)
+Atrasadas (0)
+Concluídas (1)
+Canceladas (0)
+Todas (19)
+Abertas
+▸ Recolher todos
+▾
+Festival Horizonte
+· 13/12 · D-12 · 6 produtores · 16 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Negocie o item Internet
+Maquinário/Serviços · 1 UND · estimado R$ 950,00
+Negociar
+sem responsável
+03/12
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Térmicas
+Estrutura bar · 4 UND · estimado R$ 3.400,00
+Negociar
+Marina Costa
+04/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Negocie o item Barricadas
+Estrutura eventual · 48 UND · estimado R$ 12.000,00
+Negociar
+Júlia Rocha
+05/12
+Mapa de palco com a produção da Banda Aurora
+criada por Della
+Geral
+Júlia Rocha
+06/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 1 produtor · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
+--- campos
+[Produtor] Sem responsável
+[Etapa] Todas as etapas
+[Evento] Todos os eventos
+[Buscar] 
+[Agrupar] Agrupar por evento
+[c-enc] desmarcado
+
+===== gestor · computador
+Controle de tarefas
+Todas as tarefas de todos os eventos. Visível só para gestão e planejamento.
++ Nova tarefa
+Todas as tarefas
+Desempenho
+Abertas
+18
+Atrasadas
+0
+Concluídas · últimos 30 dias
+0
+No prazo · últimos 30 dias
+—
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Todas as etapas
+Negociar
+Aprovar
+Contratar
+Pagamento
+Frete
+Geral
+Todos os eventos
+Tarefas gerais (sem evento)
+Festival Horizonte
+Réveillon da Praia
+Agrupar por evento
+Agrupar por produtor
+Eventos encerrados e cancelados
+Abertas (18)
+Atrasadas (0)
+Concluídas (1)
+Canceladas (0)
+Todas (19)
+Abertas
+▸ Recolher todos
+▾
+Festival Horizonte
+· 13/12 · D-12 · 6 produtores · 16 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Negocie o item Internet
+Maquinário/Serviços · 1 UND · estimado R$ 950,00
+Negociar
+sem responsável
+03/12
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Térmicas
+Estrutura bar · 4 UND · estimado R$ 3.400,00
+Negociar
+Marina Costa
+04/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Negocie o item Barricadas
+Estrutura eventual · 48 UND · estimado R$ 12.000,00
+Negociar
+Júlia Rocha
+05/12
+Mapa de palco com a produção da Banda Aurora
+criada por Della
+Geral
+Júlia Rocha
+06/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 1 produtor · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
+--- campos
+[Produtor] Sem responsável
+[Etapa] Todas as etapas
+[Evento] Todos os eventos
+[Buscar] 
+[Agrupar] Agrupar por evento
+[c-enc] desmarcado
+
+===== gestor · celular
+Controle de tarefas
+Todas as tarefas de todos os eventos. Visível só para gestão e planejamento.
++ Nova tarefa
+Todas as tarefas
+Desempenho
+Abertas
+18
+Atrasadas
+0
+Concluídas · últimos 30 dias
+0
+No prazo · últimos 30 dias
+—
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Todas as etapas
+Negociar
+Aprovar
+Contratar
+Pagamento
+Frete
+Geral
+Todos os eventos
+Tarefas gerais (sem evento)
+Festival Horizonte
+Réveillon da Praia
+Agrupar por evento
+Agrupar por produtor
+Eventos encerrados e cancelados
+Abertas (18)
+Atrasadas (0)
+Concluídas (1)
+Canceladas (0)
+Todas (19)
+Abertas
+▸ Recolher todos
+▾
+Festival Horizonte
+· 13/12 · D-12 · 6 produtores · 16 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Negocie o item Internet
+Maquinário/Serviços · 1 UND · estimado R$ 950,00
+Negociar
+sem responsável
+03/12
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Térmicas
+Estrutura bar · 4 UND · estimado R$ 3.400,00
+Negociar
+Marina Costa
+04/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Negocie o item Barricadas
+Estrutura eventual · 48 UND · estimado R$ 12.000,00
+Negociar
+Júlia Rocha
+05/12
+Mapa de palco com a produção da Banda Aurora
+criada por Della
+Geral
+Júlia Rocha
+06/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 1 produtor · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
+--- campos
+[Produtor] Sem responsável
+[Etapa] Todas as etapas
+[Evento] Todos os eventos
+[Buscar] 
+[Agrupar] Agrupar por evento
+[c-enc] desmarcado
+
+===== produtor · computador
+O Controle de tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== produtor · celular
+O Controle de tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== freelancer · computador
+O Controle de tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== freelancer · celular
+O Controle de tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+

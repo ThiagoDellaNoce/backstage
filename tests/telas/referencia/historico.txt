@@ -1,0 +1,291 @@
+===== planejamento · computador
+Histórico
+Quem criou, editou ou apagou o quê. Visível só para o planejamento.
+Hoje
+Últimos 7 dias
+Últimos 30 dias
+Últimos 90 dias
+Tudo
+Todos os usuários
+Della
+Todas as ações
+Criou
+Editou
+Apagou
+Todas as áreas
+Eventos
+Pontos de atenção
+Planilha
+Memórias
+Cronograma
+Mão de obra
+Documentação
+Artístico
+Conferência e anexos
+Estoque
+Cadastros
+Todos os eventos
+Festival Horizonte
+Ações
+1
+Usuários ativos
+1
+Eventos mexidos
+1
+Remoções
+0
+Uso por usuário
+Criou
+Editou
+Apagou
+Della
+Planejamento
+1
+0 criou · 1 editou · 0 apagou
+Atividade por dia
+Criou
+Editou
+Apagou
+25/11
+26/11
+27/11
+28/11
+29/11
+30/11
+01/12
+Maior dia: 1 ação
+Registros
+1 registro
+Quando Quem Ação O quê Registro Evento Mudou
+01/12/2026 09:00 Della Editou Item da planilha Ambulância Festival Horizonte ▸ 1 campo
+--- campos
+[Período] Tudo
+[Usuário] Todos os usuários
+[Ação] Todas as ações
+[Área] Todas as áreas
+[Evento] Todos os eventos
+[Buscar] 
+
+===== planejamento · celular
+Histórico
+Quem criou, editou ou apagou o quê. Visível só para o planejamento.
+Hoje
+Últimos 7 dias
+Últimos 30 dias
+Últimos 90 dias
+Tudo
+Todos os usuários
+Della
+Todas as ações
+Criou
+Editou
+Apagou
+Todas as áreas
+Eventos
+Pontos de atenção
+Planilha
+Memórias
+Cronograma
+Mão de obra
+Documentação
+Artístico
+Conferência e anexos
+Estoque
+Cadastros
+Todos os eventos
+Festival Horizonte
+Ações
+1
+Usuários ativos
+1
+Eventos mexidos
+1
+Remoções
+0
+Uso por usuário
+Criou
+Editou
+Apagou
+Della
+Planejamento
+1
+0 criou · 1 editou · 0 apagou
+Atividade por dia
+Criou
+Editou
+Apagou
+25/11
+26/11
+27/11
+28/11
+29/11
+30/11
+01/12
+Maior dia: 1 ação
+Registros
+1 registro
+Quando Quem Ação O quê Registro Evento Mudou
+01/12/2026 09:00 Della Editou Item da planilha Ambulância Festival Horizonte ▸ 1 campo
+--- campos
+[Período] Tudo
+[Usuário] Todos os usuários
+[Ação] Todas as ações
+[Área] Todas as áreas
+[Evento] Todos os eventos
+[Buscar] 
+
+===== gestor · computador
+Histórico
+Quem criou, editou ou apagou o quê. Visível só para o planejamento.
+Hoje
+Últimos 7 dias
+Últimos 30 dias
+Últimos 90 dias
+Tudo
+Todos os usuários
+Della
+Todas as ações
+Criou
+Editou
+Apagou
+Todas as áreas
+Eventos
+Pontos de atenção
+Planilha
+Memórias
+Cronograma
+Mão de obra
+Documentação
+Artístico
+Conferência e anexos
+Estoque
+Cadastros
+Todos os eventos
+Festival Horizonte
+Ações
+1
+Usuários ativos
+1
+Eventos mexidos
+1
+Remoções
+0
+Uso por usuário
+Criou
+Editou
+Apagou
+Della
+Planejamento
+1
+0 criou · 1 editou · 0 apagou
+Atividade por dia
+Criou
+Editou
+Apagou
+25/11
+26/11
+27/11
+28/11
+29/11
+30/11
+01/12
+Maior dia: 1 ação
+Registros
+1 registro
+Quando Quem Ação O quê Registro Evento Mudou
+01/12/2026 09:00 Della Editou Item da planilha Ambulância Festival Horizonte ▸ 1 campo
+--- campos
+[Período] Tudo
+[Usuário] Todos os usuários
+[Ação] Todas as ações
+[Área] Todas as áreas
+[Evento] Todos os eventos
+[Buscar] 
+
+===== gestor · celular
+Histórico
+Quem criou, editou ou apagou o quê. Visível só para o planejamento.
+Hoje
+Últimos 7 dias
+Últimos 30 dias
+Últimos 90 dias
+Tudo
+Todos os usuários
+Della
+Todas as ações
+Criou
+Editou
+Apagou
+Todas as áreas
+Eventos
+Pontos de atenção
+Planilha
+Memórias
+Cronograma
+Mão de obra
+Documentação
+Artístico
+Conferência e anexos
+Estoque
+Cadastros
+Todos os eventos
+Festival Horizonte
+Ações
+1
+Usuários ativos
+1
+Eventos mexidos
+1
+Remoções
+0
+Uso por usuário
+Criou
+Editou
+Apagou
+Della
+Planejamento
+1
+0 criou · 1 editou · 0 apagou
+Atividade por dia
+Criou
+Editou
+Apagou
+25/11
+26/11
+27/11
+28/11
+29/11
+30/11
+01/12
+Maior dia: 1 ação
+Registros
+1 registro
+Quando Quem Ação O quê Registro Evento Mudou
+01/12/2026 09:00 Della Editou Item da planilha Ambulância Festival Horizonte ▸ 1 campo
+--- campos
+[Período] Tudo
+[Usuário] Todos os usuários
+[Ação] Todas as ações
+[Área] Todas as áreas
+[Evento] Todos os eventos
+[Buscar] 
+
+===== produtor · computador
+O Histórico é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+O Histórico é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+O Histórico é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+O Histórico é só para gestores e planejamento. Voltar para o Painel
+--- campos
+

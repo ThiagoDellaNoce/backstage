@@ -1,0 +1,649 @@
+===== planejamento · computador
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Salvar
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto. Enviar foto
+Onde está guardado
+Transferir
+Depósito Local Prateleira / gaveta Caixa Qtd Disponível
+Galpão Central 12 4 (8 res.)
++ Guardar em outro depósito
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Evento Qtd Situação De onde
+Festival Horizonte · lista de frete 8 Reservado Galpão Central
+Histórico
+Nenhum movimento ainda.
+Excluir item Só para item nunca movimentado; senão, marque como Baixado.
+--- campos
+[i-nome] Caixa térmica 120 L
+[i-tipo] Material
+[i-tprod] Permanente
+[i-grupo] Bar
+[i-sub] Refrigeração
+[i-valor] 
+[i-custo] 320,00
+[i-sit] Ativo
+[i-unid] UND
+[i-lote] 
+[i-val] 
+[i-obs] 
+[local] Sala B
+[prateleira] 2
+[caixa] 
+
+===== planejamento · celular
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Salvar
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto. Enviar foto
+Onde está guardado
+Transferir
+Galpão Central
+12
+4
+(8 res.)
++ Guardar em outro depósito
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Festival Horizonte · lista de frete
+8
+Reservado
+Galpão Central
+Histórico
+Nenhum movimento ainda.
+Excluir item Só para item nunca movimentado; senão, marque como Baixado.
+--- campos
+[i-nome] Caixa térmica 120 L
+[i-tipo] Material
+[i-tprod] Permanente
+[i-grupo] Bar
+[i-sub] Refrigeração
+[i-valor] 
+[i-custo] 320,00
+[i-sit] Ativo
+[i-unid] UND
+[i-lote] 
+[i-val] 
+[i-obs] 
+[local] Sala B
+[prateleira] 2
+[caixa] 
+
+===== gestor · computador
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Salvar
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto. Enviar foto
+Onde está guardado
+Transferir
+Depósito Local Prateleira / gaveta Caixa Qtd Disponível
+Galpão Central 12 4 (8 res.)
++ Guardar em outro depósito
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Evento Qtd Situação De onde
+Festival Horizonte · lista de frete 8 Reservado Galpão Central
+Histórico
+Nenhum movimento ainda.
+Excluir item Só para item nunca movimentado; senão, marque como Baixado.
+--- campos
+[i-nome] Caixa térmica 120 L
+[i-tipo] Material
+[i-tprod] Permanente
+[i-grupo] Bar
+[i-sub] Refrigeração
+[i-valor] 
+[i-custo] 320,00
+[i-sit] Ativo
+[i-unid] UND
+[i-lote] 
+[i-val] 
+[i-obs] 
+[local] Sala B
+[prateleira] 2
+[caixa] 
+
+===== gestor · celular
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Salvar
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto. Enviar foto
+Onde está guardado
+Transferir
+Galpão Central
+12
+4
+(8 res.)
++ Guardar em outro depósito
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Festival Horizonte · lista de frete
+8
+Reservado
+Galpão Central
+Histórico
+Nenhum movimento ainda.
+Excluir item Só para item nunca movimentado; senão, marque como Baixado.
+--- campos
+[i-nome] Caixa térmica 120 L
+[i-tipo] Material
+[i-tprod] Permanente
+[i-grupo] Bar
+[i-sub] Refrigeração
+[i-valor] 
+[i-custo] 320,00
+[i-sit] Ativo
+[i-unid] UND
+[i-lote] 
+[i-val] 
+[i-obs] 
+[local] Sala B
+[prateleira] 2
+[caixa] 
+
+===== produtor · computador
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto.
+Onde está guardado
+Transferir
+Depósito Local Prateleira / gaveta Caixa Qtd Disponível
+Galpão Central 12 4 (8 res.)
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Evento Qtd Situação De onde
+Festival Horizonte · lista de frete 8 Reservado Galpão Central
+Histórico
+Nenhum movimento ainda.
+--- campos
+[i-nome] Caixa térmica 120 L (travado)
+[i-tipo] Material (travado)
+[i-tprod] Permanente (travado)
+[i-grupo] Bar (travado)
+[i-sub] Refrigeração (travado)
+[i-valor]  (travado)
+[i-custo] 320,00 (travado)
+[i-sit] Ativo (travado)
+[i-unid] UND (travado)
+[i-lote]  (travado)
+[i-val]  (travado)
+[i-obs]  (travado)
+[local] Sala B (travado)
+[prateleira] 2 (travado)
+[caixa]  (travado)
+
+===== produtor · celular
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Valor (R$)
+Custo und. (R$)
+Custo total: R$ 3.840,00
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto.
+Onde está guardado
+Transferir
+Galpão Central
+12
+4
+(8 res.)
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Festival Horizonte · lista de frete
+8
+Reservado
+Galpão Central
+Histórico
+Nenhum movimento ainda.
+--- campos
+[i-nome] Caixa térmica 120 L (travado)
+[i-tipo] Material (travado)
+[i-tprod] Permanente (travado)
+[i-grupo] Bar (travado)
+[i-sub] Refrigeração (travado)
+[i-valor]  (travado)
+[i-custo] 320,00 (travado)
+[i-sit] Ativo (travado)
+[i-unid] UND (travado)
+[i-lote]  (travado)
+[i-val]  (travado)
+[i-obs]  (travado)
+[local] Sala B (travado)
+[prateleira] 2 (travado)
+[caixa]  (travado)
+
+===== freelancer · computador
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto.
+Onde está guardado
+Transferir
+Depósito Local Prateleira / gaveta Caixa Qtd Disponível
+Galpão Central 12 4 (8 res.)
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Evento Qtd Situação De onde
+Festival Horizonte · lista de frete 8 Reservado Galpão Central
+Histórico
+Nenhum movimento ainda.
+--- campos
+[i-nome] Caixa térmica 120 L (travado)
+[i-tipo] Material (travado)
+[i-tprod] Permanente (travado)
+[i-grupo] Bar (travado)
+[i-sub] Refrigeração (travado)
+[i-sit] Ativo (travado)
+[i-unid] UND (travado)
+[i-lote]  (travado)
+[i-val]  (travado)
+[i-obs]  (travado)
+[local] Sala B (travado)
+[prateleira] 2 (travado)
+[caixa]  (travado)
+
+===== freelancer · celular
+Estoque / Item 1
+Caixa térmica 120 L
+Ativo
+Mandar p/ manutenção
+Registrar movimento
+Total
+12
+soma dos depósitos
+Disponível
+4
+para novas listas
+Reservado
+8
+Festival Horizonte
+Fora em evento
+0
+Em manutenção
+0
+Dados do item
+Nome do item
+Tipo
+—
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Material
+Tipo de produto
+Grupo
+Subgrupo
+Status
+Ativo
+Baixado (não usa mais)
+Em manutenção aparece sozinho quando há peças em manutenção.
+Unidade
+Lote
+Validade
+Observação
+Foto
+Sem foto.
+Onde está guardado
+Transferir
+Galpão Central
+12
+4
+(8 res.)
+O total do item é a soma dos depósitos. Mudar de lugar = Transferir (fica no histórico).
+Reservas e saídas
+Festival Horizonte · lista de frete
+8
+Reservado
+Galpão Central
+Histórico
+Nenhum movimento ainda.
+--- campos
+[i-nome] Caixa térmica 120 L (travado)
+[i-tipo] Material (travado)
+[i-tprod] Permanente (travado)
+[i-grupo] Bar (travado)
+[i-sub] Refrigeração (travado)
+[i-sit] Ativo (travado)
+[i-unid] UND (travado)
+[i-lote]  (travado)
+[i-val]  (travado)
+[i-obs]  (travado)
+[local] Sala B (travado)
+[prateleira] 2 (travado)
+[caixa]  (travado)

@@ -1,0 +1,87 @@
+===== planejamento · computador
+← Eventos
+Importar planilha
+Arquivo
+Dados do evento
+Itens
+Telas e equipe
+Resumo
+Escolha a planilha de planejamento do evento (.xlsx, no modelo da MOLDE - PLANILHA DE PLANEJAMENTO). Vem do Google Planilhas? Use Arquivo → Fazer download → Microsoft Excel (.xlsx). A importação sempre cria um evento novo; nada é gravado antes do último passo.
+Toque para escolher o arquivo
+ou arraste o .xlsx até aqui
+Cancelar
+Avançar →
+--- campos
+[arquivo] 
+
+===== planejamento · celular
+← Eventos
+Importar planilha
+Arquivo
+Dados do evento
+Itens
+Telas e equipe
+Resumo
+Escolha a planilha de planejamento do evento (.xlsx, no modelo da MOLDE - PLANILHA DE PLANEJAMENTO). Vem do Google Planilhas? Use Arquivo → Fazer download → Microsoft Excel (.xlsx). A importação sempre cria um evento novo; nada é gravado antes do último passo.
+Toque para escolher o arquivo
+ou arraste o .xlsx até aqui
+Cancelar
+Avançar →
+--- campos
+[arquivo] 
+
+===== gestor · computador
+← Eventos
+Importar planilha
+Arquivo
+Dados do evento
+Itens
+Telas e equipe
+Resumo
+Escolha a planilha de planejamento do evento (.xlsx, no modelo da MOLDE - PLANILHA DE PLANEJAMENTO). Vem do Google Planilhas? Use Arquivo → Fazer download → Microsoft Excel (.xlsx). A importação sempre cria um evento novo; nada é gravado antes do último passo.
+Toque para escolher o arquivo
+ou arraste o .xlsx até aqui
+Cancelar
+Avançar →
+--- campos
+[arquivo] 
+
+===== gestor · celular
+← Eventos
+Importar planilha
+Arquivo
+Dados do evento
+Itens
+Telas e equipe
+Resumo
+Escolha a planilha de planejamento do evento (.xlsx, no modelo da MOLDE - PLANILHA DE PLANEJAMENTO). Vem do Google Planilhas? Use Arquivo → Fazer download → Microsoft Excel (.xlsx). A importação sempre cria um evento novo; nada é gravado antes do último passo.
+Toque para escolher o arquivo
+ou arraste o .xlsx até aqui
+Cancelar
+Avançar →
+--- campos
+[arquivo] 
+
+===== produtor · computador
+Importar planilha
+Só gestor e planejamento podem importar planilhas. Voltar para Eventos
+--- campos
+
+
+===== produtor · celular
+Importar planilha
+Só gestor e planejamento podem importar planilhas. Voltar para Eventos
+--- campos
+
+
+===== freelancer · computador
+Importar planilha
+Só gestor e planejamento podem importar planilhas. Voltar para Eventos
+--- campos
+
+
+===== freelancer · celular
+Importar planilha
+Só gestor e planejamento podem importar planilhas. Voltar para Eventos
+--- campos
+

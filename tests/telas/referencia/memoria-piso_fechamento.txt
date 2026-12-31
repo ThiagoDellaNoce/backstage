@@ -1,0 +1,807 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 11.400,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.560,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 2.540,00 ×
++ Escolha o item…
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso
+[Setor] Palco
+[Posicionamento] Palco
+[Altura] 1,8
+[Qtd] 1
+[Largura] 12
+[Compr.] 10
+[Área M²] 120
+[Valor unit.] 95,00
+[Item] Piso
+[Setor] VIP
+[Posicionamento] Camarote
+[Altura] 1
+[Qtd] 1
+[Largura] 8
+[Compr.] 6
+[Área M²] 48
+[Valor unit.] 95,00
+[Item] Fechamento
+[Setor] VIP
+[Posicionamento] Fundo VIP
+[Altura] 2,2
+[Qtd] 1
+[Largura] 
+[Compr.] 20
+[Metr. linear] 20
+[Valor unit.] 127,00
+[Nova linha: escolha o item] + Escolha o item…
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 11.400,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.560,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 2.540,00 ×
++ Escolha o item…
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso
+[Setor] Palco
+[Posicionamento] Palco
+[Altura] 1,8
+[Qtd] 1
+[Largura] 12
+[Compr.] 10
+[Área M²] 120
+[Valor unit.] 95,00
+[Item] Piso
+[Setor] VIP
+[Posicionamento] Camarote
+[Altura] 1
+[Qtd] 1
+[Largura] 8
+[Compr.] 6
+[Área M²] 48
+[Valor unit.] 95,00
+[Item] Fechamento
+[Setor] VIP
+[Posicionamento] Fundo VIP
+[Altura] 2,2
+[Qtd] 1
+[Largura] 
+[Compr.] 20
+[Metr. linear] 20
+[Valor unit.] 127,00
+[Nova linha: escolha o item] + Escolha o item…
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 11.400,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.560,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 2.540,00 ×
++ Escolha o item…
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso
+[Setor] Palco
+[Posicionamento] Palco
+[Altura] 1,8
+[Qtd] 1
+[Largura] 12
+[Compr.] 10
+[Área M²] 120
+[Valor unit.] 95,00
+[Item] Piso
+[Setor] VIP
+[Posicionamento] Camarote
+[Altura] 1
+[Qtd] 1
+[Largura] 8
+[Compr.] 6
+[Área M²] 48
+[Valor unit.] 95,00
+[Item] Fechamento
+[Setor] VIP
+[Posicionamento] Fundo VIP
+[Altura] 2,2
+[Qtd] 1
+[Largura] 
+[Compr.] 20
+[Metr. linear] 20
+[Valor unit.] 127,00
+[Nova linha: escolha o item] + Escolha o item…
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 11.400,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.560,00 ×
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 2.540,00 ×
++ Escolha o item…
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso
+[Setor] Palco
+[Posicionamento] Palco
+[Altura] 1,8
+[Qtd] 1
+[Largura] 12
+[Compr.] 10
+[Área M²] 120
+[Valor unit.] 95,00
+[Item] Piso
+[Setor] VIP
+[Posicionamento] Camarote
+[Altura] 1
+[Qtd] 1
+[Largura] 8
+[Compr.] 6
+[Área M²] 48
+[Valor unit.] 95,00
+[Item] Fechamento
+[Setor] VIP
+[Posicionamento] Fundo VIP
+[Altura] 2,2
+[Qtd] 1
+[Largura] 
+[Compr.] 20
+[Metr. linear] 20
+[Valor unit.] 127,00
+[Nova linha: escolha o item] + Escolha o item…
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
+Item aprovado: só gestor e planejamento alteram a memória. Você pode consultar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 11.400,00
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 4.560,00
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 2.540,00
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso (travado)
+[Setor] Palco (travado)
+[Posicionamento] Palco (travado)
+[Altura] 1,8 (travado)
+[Qtd] 1 (travado)
+[Largura] 12 (travado)
+[Compr.] 10 (travado)
+[Área M²] 120 (travado)
+[Valor unit.] 95,00 (travado)
+[Item] Piso (travado)
+[Setor] VIP (travado)
+[Posicionamento] Camarote (travado)
+[Altura] 1 (travado)
+[Qtd] 1 (travado)
+[Largura] 8 (travado)
+[Compr.] 6 (travado)
+[Área M²] 48 (travado)
+[Valor unit.] 95,00 (travado)
+[Item] Fechamento (travado)
+[Setor] VIP (travado)
+[Posicionamento] Fundo VIP (travado)
+[Altura] 2,2 (travado)
+[Qtd] 1 (travado)
+[Largura]  (travado)
+[Compr.] 20 (travado)
+[Metr. linear] 20 (travado)
+[Valor unit.] 127,00 (travado)
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
+Item aprovado: só gestor e planejamento alteram a memória. Você pode consultar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 18.500,00
+quantidade: 168 m² · Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear Valor unit. Valor
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 11.400,00
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 4.560,00
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+R$ 2.540,00
+Total 168 m² 20 m R$ 18.500,00
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Valor = valor unitário × área (ou × metragem linear no Fechamento).
+Sobe para a planilha: a soma dos valores; a quantidade é a área total.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso (travado)
+[Setor] Palco (travado)
+[Posicionamento] Palco (travado)
+[Altura] 1,8 (travado)
+[Qtd] 1 (travado)
+[Largura] 12 (travado)
+[Compr.] 10 (travado)
+[Área M²] 120 (travado)
+[Valor unit.] 95,00 (travado)
+[Item] Piso (travado)
+[Setor] VIP (travado)
+[Posicionamento] Camarote (travado)
+[Altura] 1 (travado)
+[Qtd] 1 (travado)
+[Largura] 8 (travado)
+[Compr.] 6 (travado)
+[Área M²] 48 (travado)
+[Valor unit.] 95,00 (travado)
+[Item] Fechamento (travado)
+[Setor] VIP (travado)
+[Posicionamento] Fundo VIP (travado)
+[Altura] 2,2 (travado)
+[Qtd] 1 (travado)
+[Largura]  (travado)
+[Compr.] 20 (travado)
+[Metr. linear] 20 (travado)
+[Valor unit.] 127,00 (travado)
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
+Item aprovado: só gestor e planejamento alteram a memória. Você pode consultar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+168 m²
+· Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Total 168 m² 20 m
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso (travado)
+[Setor] Palco (travado)
+[Posicionamento] Palco (travado)
+[Altura] 1,8 (travado)
+[Qtd] 1 (travado)
+[Largura] 12 (travado)
+[Compr.] 10 (travado)
+[Área M²] 120 (travado)
+[Item] Piso (travado)
+[Setor] VIP (travado)
+[Posicionamento] Camarote (travado)
+[Altura] 1 (travado)
+[Qtd] 1 (travado)
+[Largura] 8 (travado)
+[Compr.] 6 (travado)
+[Área M²] 48 (travado)
+[Item] Fechamento (travado)
+[Setor] VIP (travado)
+[Posicionamento] Fundo VIP (travado)
+[Altura] 2,2 (travado)
+[Qtd] 1 (travado)
+[Largura]  (travado)
+[Compr.] 20 (travado)
+[Metr. linear] 20 (travado)
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Piso e fechamentos · memória de cálculo
+Detalhe do item
+Item aprovado: só gestor e planejamento alteram a memória. Você pode consultar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+168 m²
+· Piso e fechamentos (Aprovado)
+Área total
+168 m²
+Metragem linear
+20 m
+Linhas
+3
+Item Setor Posicionamento Altura Qtd Largura Compr. Área M² Metr. linear
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Piso
+Escada
+Arquibancada
+Rampa
+Fechamento
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
+Total 168 m² 20 m
+Área M² só para Piso, Escada, Arquibancada e Rampa: sugere qtd × largura × comprimento e aceita ajuste.
+Metragem linear só para Fechamento.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Piso (travado)
+[Setor] Palco (travado)
+[Posicionamento] Palco (travado)
+[Altura] 1,8 (travado)
+[Qtd] 1 (travado)
+[Largura] 12 (travado)
+[Compr.] 10 (travado)
+[Área M²] 120 (travado)
+[Item] Piso (travado)
+[Setor] VIP (travado)
+[Posicionamento] Camarote (travado)
+[Altura] 1 (travado)
+[Qtd] 1 (travado)
+[Largura] 8 (travado)
+[Compr.] 6 (travado)
+[Área M²] 48 (travado)
+[Item] Fechamento (travado)
+[Setor] VIP (travado)
+[Posicionamento] Fundo VIP (travado)
+[Altura] 2,2 (travado)
+[Qtd] 1 (travado)
+[Largura]  (travado)
+[Compr.] 20 (travado)
+[Metr. linear] 20 (travado)

@@ -1,0 +1,635 @@
+===== planejamento · computador
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Última alteração: hoje 15:00 por Rafael Lima
+Tirar da planilha
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
++ Cadastrar fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== planejamento · celular
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Última alteração: hoje 15:00 por Rafael Lima
+Tirar da planilha
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
++ Cadastrar fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== gestor · computador
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Última alteração: hoje 15:00 por Rafael Lima
+Tirar da planilha
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
++ Cadastrar fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== gestor · celular
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Última alteração: hoje 15:00 por Rafael Lima
+Tirar da planilha
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
++ Cadastrar fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== produtor · computador
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado (gestor)
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== produtor · celular
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado (gestor)
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade e valor
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+Valor unitário (R$)
+170 × 1 × R$ 0,00
+R$ 0,00
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Contrato
+Orçamento
+Foto
+Outro
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. Contratos, orçamentos e fotos ficam aqui.
+Voltar
+Salvar
+--- campos
+[situacao] Sem valor
+[status_producao] Pendente
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] —
+[observacao] 
+[quantidade] 170
+[unidade] UND
+[frequencia] 1
+[valor_unitario] 
+[Tipo do arquivo] Orçamento
+
+===== freelancer · computador
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado (gestor)
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+só produtores e gestão alteram
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Foto
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. As fotos ficam aqui.
+--- campos
+[situacao] Sem valor (travado)
+[status_producao] Pendente (travado)
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] — (travado)
+[observacao] 
+[quantidade] 170
+[unidade] UND (travado)
+[frequencia] 1
+[Tipo do arquivo] Foto
+
+===== freelancer · celular
+← Planilha · Festival Horizonte · Estrutura bar
+Mesas e cadeiras
+Situação
+Sem valor
+Estimado
+Orçado
+Aprovado (gestor)
+Contratado
+Pagamento solicitado
+Concluído
+Cancelado
+Produção
+Pendente
+Em andamento
+Concluído
+Cancelado
+Contratação
+Descritivo da contratação
+Fornecedor
+Responsável
+—
+Bruno Alves
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+Observação
+Quantidade
+Quantidade
+vem da memória Mesas e cadeiras
+Unidade
+UND
+M²
+ML
+PCT
+PACOTE
+Diária
+Frequência (diárias)
+só produtores e gestão alteram
+Memória de cálculo
+Abrir memória →
+Mesas e cadeiras
+2 linhas
+Resultado que sobe para a planilha
+170 UND
+No cronograma
+EM BREVE
+Montagem
+D0
+Operação
+D0
+Desmontagem
+D+1
+Anexos
+Foto
++ Arquivo
+ou solte os arquivos aqui · até 25 MB
+Nenhum arquivo ainda. As fotos ficam aqui.
+--- campos
+[situacao] Sem valor (travado)
+[status_producao] Pendente (travado)
+[descritivo] 
+[fornecedor_nome] 
+[responsavel_id] — (travado)
+[observacao] 
+[quantidade] 170
+[unidade] UND (travado)
+[frequencia] 1
+[Tipo do arquivo] Foto

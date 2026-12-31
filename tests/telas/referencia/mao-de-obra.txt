@@ -1,0 +1,2191 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+41
+×
+R$ 7.380,00
+↗
+10
+×
+R$ 1.650,00
+Pessoas no dia 4 6 10 10 5 12 4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+50
+×
+R$ 11.000,00
+↗
+12
+×
+R$ 2.400,00
+Pessoas no dia 2 2 4 52 2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+14
+×
+R$ 3.500,00
+Pessoas no dia 2 12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+31
+×
+R$ 4.650,00
+Pessoas no dia 2 4 15 10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+20
+×
+R$ 4.600,00
+↗
+6
+×
+R$ 1.260,00
+Pessoas no dia 2 18
+Digite quantas pessoas vão em cada dia. Arraste a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00
+[Força Total, D-7] 
+[Força Total, D-6] 
+[Força Total, D-5] 4
+[Força Total, D-4] 6
+[Força Total, D-3] 7
+[Força Total, D-2] 7
+[Força Total, D-1] 5
+[Força Total, EV] 
+[Força Total, D+1] 8
+[Força Total, D+2] 4
+[Força Total, D+3] 
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00
+[Brigada Uberaba, D-7] 
+[Brigada Uberaba, D-6] 
+[Brigada Uberaba, D-5] 
+[Brigada Uberaba, D-4] 
+[Brigada Uberaba, D-3] 
+[Brigada Uberaba, D-2] 
+[Brigada Uberaba, D-1] 2
+[Brigada Uberaba, EV] 12
+[Brigada Uberaba, D+1] 
+[Brigada Uberaba, D+2] 
+[Brigada Uberaba, D+3] 
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+↗
+×
+41
+×
+R$ 7.380,00
+↗
+×
+10
+×
+R$ 1.650,00
+Pessoas no dia
+4
+6
+10
+10
+5
+12
+4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+↗
+×
+50
+×
+R$ 11.000,00
+↗
+×
+12
+×
+R$ 2.400,00
+Pessoas no dia
+2
+2
+4
+52
+2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+↗
+×
+14
+×
+R$ 3.500,00
+Pessoas no dia
+2
+12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+↗
+×
+31
+×
+R$ 4.650,00
+Pessoas no dia
+2
+4
+15
+10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+↗
+×
+20
+×
+R$ 4.600,00
+↗
+×
+6
+×
+R$ 1.260,00
+Pessoas no dia
+2
+18
+Digite quantas pessoas vão em cada dia.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00
+[Força Total, D-7] 
+[Força Total, D-6] 
+[Força Total, D-5] 4
+[Força Total, D-4] 6
+[Força Total, D-3] 7
+[Força Total, D-2] 7
+[Força Total, D-1] 5
+[Força Total, EV] 
+[Força Total, D+1] 8
+[Força Total, D+2] 4
+[Força Total, D+3] 
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00
+[Brigada Uberaba, D-7] 
+[Brigada Uberaba, D-6] 
+[Brigada Uberaba, D-5] 
+[Brigada Uberaba, D-4] 
+[Brigada Uberaba, D-3] 
+[Brigada Uberaba, D-2] 
+[Brigada Uberaba, D-1] 2
+[Brigada Uberaba, EV] 12
+[Brigada Uberaba, D+1] 
+[Brigada Uberaba, D+2] 
+[Brigada Uberaba, D+3] 
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+41
+×
+R$ 7.380,00
+↗
+10
+×
+R$ 1.650,00
+Pessoas no dia 4 6 10 10 5 12 4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+50
+×
+R$ 11.000,00
+↗
+12
+×
+R$ 2.400,00
+Pessoas no dia 2 2 4 52 2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+14
+×
+R$ 3.500,00
+Pessoas no dia 2 12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+31
+×
+R$ 4.650,00
+Pessoas no dia 2 4 15 10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+20
+×
+R$ 4.600,00
+↗
+6
+×
+R$ 1.260,00
+Pessoas no dia 2 18
+Digite quantas pessoas vão em cada dia. Arraste a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00
+[Força Total, D-7] 
+[Força Total, D-6] 
+[Força Total, D-5] 4
+[Força Total, D-4] 6
+[Força Total, D-3] 7
+[Força Total, D-2] 7
+[Força Total, D-1] 5
+[Força Total, EV] 
+[Força Total, D+1] 8
+[Força Total, D+2] 4
+[Força Total, D+3] 
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00
+[Brigada Uberaba, D-7] 
+[Brigada Uberaba, D-6] 
+[Brigada Uberaba, D-5] 
+[Brigada Uberaba, D-4] 
+[Brigada Uberaba, D-3] 
+[Brigada Uberaba, D-2] 
+[Brigada Uberaba, D-1] 2
+[Brigada Uberaba, EV] 12
+[Brigada Uberaba, D+1] 
+[Brigada Uberaba, D+2] 
+[Brigada Uberaba, D+3] 
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+↗
+×
+41
+×
+R$ 7.380,00
+↗
+×
+10
+×
+R$ 1.650,00
+Pessoas no dia
+4
+6
+10
+10
+5
+12
+4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+↗
+×
+50
+×
+R$ 11.000,00
+↗
+×
+12
+×
+R$ 2.400,00
+Pessoas no dia
+2
+2
+4
+52
+2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+↗
+×
+14
+×
+R$ 3.500,00
+Pessoas no dia
+2
+12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+↗
+×
+31
+×
+R$ 4.650,00
+Pessoas no dia
+2
+4
+15
+10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+↗
+×
+20
+×
+R$ 4.600,00
+↗
+×
+6
+×
+R$ 1.260,00
+Pessoas no dia
+2
+18
+Digite quantas pessoas vão em cada dia.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00
+[Força Total, D-7] 
+[Força Total, D-6] 
+[Força Total, D-5] 4
+[Força Total, D-4] 6
+[Força Total, D-3] 7
+[Força Total, D-2] 7
+[Força Total, D-1] 5
+[Força Total, EV] 
+[Força Total, D+1] 8
+[Força Total, D+2] 4
+[Força Total, D+3] 
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00
+[Brigada Uberaba, D-7] 
+[Brigada Uberaba, D-6] 
+[Brigada Uberaba, D-5] 
+[Brigada Uberaba, D-4] 
+[Brigada Uberaba, D-3] 
+[Brigada Uberaba, D-2] 
+[Brigada Uberaba, D-1] 2
+[Brigada Uberaba, EV] 12
+[Brigada Uberaba, D+1] 
+[Brigada Uberaba, D+2] 
+[Brigada Uberaba, D+3] 
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+41
+×
+R$ 7.380,00
+↗
+10
+×
+R$ 1.650,00
+Pessoas no dia 4 6 10 10 5 12 4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+50
+×
+R$ 11.000,00
+↗
+12
+×
+R$ 2.400,00
+Pessoas no dia 2 2 4 52 2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+14
+×
+R$ 3.500,00
+Pessoas no dia 2 12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+31
+×
+R$ 4.650,00
+Pessoas no dia 2 4 15 10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+Fornecedor
+Diárias × unitário
+Valor final
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+20
+×
+R$ 4.600,00
+↗
+6
+×
+R$ 1.260,00
+Pessoas no dia 2 18
+Digite quantas pessoas vão em cada dia. Arraste a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00 (travado)
+[Força Total, D-7]  (travado)
+[Força Total, D-6]  (travado)
+[Força Total, D-5] 4 (travado)
+[Força Total, D-4] 6 (travado)
+[Força Total, D-3] 7 (travado)
+[Força Total, D-2] 7 (travado)
+[Força Total, D-1] 5 (travado)
+[Força Total, EV]  (travado)
+[Força Total, D+1] 8 (travado)
+[Força Total, D+2] 4 (travado)
+[Força Total, D+3]  (travado)
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00 (travado)
+[Brigada Uberaba, D-7]  (travado)
+[Brigada Uberaba, D-6]  (travado)
+[Brigada Uberaba, D-5]  (travado)
+[Brigada Uberaba, D-4]  (travado)
+[Brigada Uberaba, D-3]  (travado)
+[Brigada Uberaba, D-2]  (travado)
+[Brigada Uberaba, D-1] 2 (travado)
+[Brigada Uberaba, EV] 12 (travado)
+[Brigada Uberaba, D+1]  (travado)
+[Brigada Uberaba, D+2]  (travado)
+[Brigada Uberaba, D+3]  (travado)
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Mão de obra do evento: 178 diárias · R$ 35.180,00
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+51 diárias · R$ 9.030,00
+↗
+41
+×
+R$ 7.380,00
+↗
+×
+10
+×
+R$ 1.650,00
+Pessoas no dia
+4
+6
+10
+10
+5
+12
+4
+Seguranças
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+62 diárias · R$ 13.400,00
+↗
+×
+50
+×
+R$ 11.000,00
+↗
+×
+12
+×
+R$ 2.400,00
+Pessoas no dia
+2
+2
+4
+52
+2
+Brigadistas
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+14 diárias · R$ 3.500,00
+↗
+14
+×
+R$ 3.500,00
+Pessoas no dia
+2
+12
+Limpeza
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+31 diárias · R$ 4.650,00
+↗
+×
+31
+×
+R$ 4.650,00
+Pessoas no dia
+2
+4
+15
+10
+Barman
+Responsável
+Planejamento
+Caio Mendes
+Della
+Júlia Rocha
+Marina Costa
+Rafael Lima
+20 diárias · R$ 4.600,00
+↗
+×
+20
+×
+R$ 4.600,00
+↗
+×
+6
+×
+R$ 1.260,00
+Pessoas no dia
+2
+18
+Digite quantas pessoas vão em cada dia.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade e o valor final sobe sozinho.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Responsável por Carregadores. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Força Total
+[Valor unitário de Força Total (por pessoa, por dia)] 180,00 (travado)
+[Força Total, D-7]  (travado)
+[Força Total, D-6]  (travado)
+[Força Total, D-5] 4 (travado)
+[Força Total, D-4] 6 (travado)
+[Força Total, D-3] 7 (travado)
+[Força Total, D-2] 7 (travado)
+[Força Total, D-1] 5 (travado)
+[Força Total, EV]  (travado)
+[Força Total, D+1] 8 (travado)
+[Força Total, D+2] 4 (travado)
+[Força Total, D+3]  (travado)
+[Fornecedor] Carga & Cia
+[Valor unitário de Carga & Cia (por pessoa, por dia)] 165,00
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Novo fornecedor em Carregadores] 
+[Responsável por Seguranças. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Júlia Rocha
+[Fornecedor] Guarda Segura
+[Valor unitário de Guarda Segura (por pessoa, por dia)] 220,00
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Valor unitário de Apoio Eventos (por pessoa, por dia)] 200,00
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Novo fornecedor em Seguranças] 
+[Responsável por Brigadistas. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Brigada Uberaba
+[Valor unitário de Brigada Uberaba (por pessoa, por dia)] 250,00 (travado)
+[Brigada Uberaba, D-7]  (travado)
+[Brigada Uberaba, D-6]  (travado)
+[Brigada Uberaba, D-5]  (travado)
+[Brigada Uberaba, D-4]  (travado)
+[Brigada Uberaba, D-3]  (travado)
+[Brigada Uberaba, D-2]  (travado)
+[Brigada Uberaba, D-1] 2 (travado)
+[Brigada Uberaba, EV] 12 (travado)
+[Brigada Uberaba, D+1]  (travado)
+[Brigada Uberaba, D+2]  (travado)
+[Brigada Uberaba, D+3]  (travado)
+[Novo fornecedor em Brigadistas] 
+[Responsável por Limpeza. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Rafael Lima
+[Fornecedor] Limpa Tudo
+[Valor unitário de Limpa Tudo (por pessoa, por dia)] 150,00
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Novo fornecedor em Limpeza] 
+[Responsável por Barman. Recebe todo dia, às 16h, a tarefa de definir este quadro para o dia seguinte] Planejamento
+[Fornecedor] Bar em Festa
+[Valor unitário de Bar em Festa (por pessoa, por dia)] 230,00
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Valor unitário de Equipe Extra (por pessoa, por dia)] 210,00
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+[Novo fornecedor em Barman] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Mão de obra do evento: 178 diárias
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável: Rafael Lima
+51 diárias
+Fornecedor
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+↗
+Pessoas no dia 4 6 10 10 5 12 4
+Seguranças
+Responsável: Júlia Rocha
+62 diárias
+Fornecedor
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+↗
+Pessoas no dia 2 2 4 52 2
+Brigadistas
+Responsável: Planejamento
+14 diárias
+Fornecedor
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+Pessoas no dia 2 12
+Limpeza
+Responsável: Rafael Lima
+31 diárias
+Fornecedor
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+Pessoas no dia 2 4 15 10
+Barman
+Responsável: Planejamento
+20 diárias
+Fornecedor
+D-7
+06/12
+D-6
+07/12
+D-5
+08/12
+D-4
+09/12
+D-3
+10/12
+D-2
+11/12
+D-1
+12/12
+EV
+13/12
+D+1
+14/12
+D+2
+15/12
+D+3
+16/12
+↗
+↗
+Pessoas no dia 2 18
+Digite quantas pessoas vão em cada dia. Arraste a partir de um número para repetir nos outros dias. Enter desce, setas andam pela grade.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Fornecedor] Força Total
+[Força Total, D-7]  (travado)
+[Força Total, D-6]  (travado)
+[Força Total, D-5] 4 (travado)
+[Força Total, D-4] 6 (travado)
+[Força Total, D-3] 7 (travado)
+[Força Total, D-2] 7 (travado)
+[Força Total, D-1] 5 (travado)
+[Força Total, EV]  (travado)
+[Força Total, D+1] 8 (travado)
+[Força Total, D+2] 4 (travado)
+[Força Total, D+3]  (travado)
+[Fornecedor] Carga & Cia
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Fornecedor] Guarda Segura
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Fornecedor] Brigada Uberaba
+[Brigada Uberaba, D-7]  (travado)
+[Brigada Uberaba, D-6]  (travado)
+[Brigada Uberaba, D-5]  (travado)
+[Brigada Uberaba, D-4]  (travado)
+[Brigada Uberaba, D-3]  (travado)
+[Brigada Uberaba, D-2]  (travado)
+[Brigada Uberaba, D-1] 2 (travado)
+[Brigada Uberaba, EV] 12 (travado)
+[Brigada Uberaba, D+1]  (travado)
+[Brigada Uberaba, D+2]  (travado)
+[Brigada Uberaba, D+3]  (travado)
+[Fornecedor] Limpa Tudo
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Fornecedor] Bar em Festa
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Mão de obra do evento: 178 diárias
+◀ mostrar dia antes
+mostrar dia depois ▶
+Carregadores
+Responsável: Rafael Lima
+51 diárias
+↗
+↗
+Pessoas no dia
+4
+6
+10
+10
+5
+12
+4
+Seguranças
+Responsável: Júlia Rocha
+62 diárias
+↗
+↗
+Pessoas no dia
+2
+2
+4
+52
+2
+Brigadistas
+Responsável: Planejamento
+14 diárias
+↗
+Pessoas no dia
+2
+12
+Limpeza
+Responsável: Rafael Lima
+31 diárias
+↗
+Pessoas no dia
+2
+4
+15
+10
+Barman
+Responsável: Planejamento
+20 diárias
+↗
+↗
+Pessoas no dia
+2
+18
+Digite quantas pessoas vão em cada dia.
+Cada linha é um item da Planilha de trabalho: a soma dos dias vira a quantidade.
+Responsável do quadro recebe, todo dia às 16h, a tarefa de definir o dia seguinte. Sem responsável, ela vai para o Planejamento. Só aparece quem está na equipe do evento.
+--- campos
+[Fornecedor] Força Total
+[Força Total, D-7]  (travado)
+[Força Total, D-6]  (travado)
+[Força Total, D-5] 4 (travado)
+[Força Total, D-4] 6 (travado)
+[Força Total, D-3] 7 (travado)
+[Força Total, D-2] 7 (travado)
+[Força Total, D-1] 5 (travado)
+[Força Total, EV]  (travado)
+[Força Total, D+1] 8 (travado)
+[Força Total, D+2] 4 (travado)
+[Força Total, D+3]  (travado)
+[Fornecedor] Carga & Cia
+[Carga & Cia, D-7] 
+[Carga & Cia, D-6] 
+[Carga & Cia, D-5] 
+[Carga & Cia, D-4] 
+[Carga & Cia, D-3] 3
+[Carga & Cia, D-2] 3
+[Carga & Cia, D-1] 
+[Carga & Cia, EV] 
+[Carga & Cia, D+1] 4
+[Carga & Cia, D+2] 
+[Carga & Cia, D+3] 
+[Fornecedor] Guarda Segura
+[Guarda Segura, D-7] 
+[Guarda Segura, D-6] 
+[Guarda Segura, D-5] 
+[Guarda Segura, D-4] 
+[Guarda Segura, D-3] 2
+[Guarda Segura, D-2] 2
+[Guarda Segura, D-1] 4
+[Guarda Segura, EV] 40
+[Guarda Segura, D+1] 2
+[Guarda Segura, D+2] 
+[Guarda Segura, D+3] 
+[Fornecedor] Apoio Eventos
+[Apoio Eventos, D-7] 
+[Apoio Eventos, D-6] 
+[Apoio Eventos, D-5] 
+[Apoio Eventos, D-4] 
+[Apoio Eventos, D-3] 
+[Apoio Eventos, D-2] 
+[Apoio Eventos, D-1] 
+[Apoio Eventos, EV] 12
+[Apoio Eventos, D+1] 
+[Apoio Eventos, D+2] 
+[Apoio Eventos, D+3] 
+[Fornecedor] Brigada Uberaba
+[Brigada Uberaba, D-7]  (travado)
+[Brigada Uberaba, D-6]  (travado)
+[Brigada Uberaba, D-5]  (travado)
+[Brigada Uberaba, D-4]  (travado)
+[Brigada Uberaba, D-3]  (travado)
+[Brigada Uberaba, D-2]  (travado)
+[Brigada Uberaba, D-1] 2 (travado)
+[Brigada Uberaba, EV] 12 (travado)
+[Brigada Uberaba, D+1]  (travado)
+[Brigada Uberaba, D+2]  (travado)
+[Brigada Uberaba, D+3]  (travado)
+[Fornecedor] Limpa Tudo
+[Limpa Tudo, D-7] 
+[Limpa Tudo, D-6] 
+[Limpa Tudo, D-5] 
+[Limpa Tudo, D-4] 
+[Limpa Tudo, D-3] 
+[Limpa Tudo, D-2] 2
+[Limpa Tudo, D-1] 4
+[Limpa Tudo, EV] 15
+[Limpa Tudo, D+1] 10
+[Limpa Tudo, D+2] 
+[Limpa Tudo, D+3] 
+[Fornecedor] Bar em Festa
+[Bar em Festa, D-7] 
+[Bar em Festa, D-6] 
+[Bar em Festa, D-5] 
+[Bar em Festa, D-4] 
+[Bar em Festa, D-3] 
+[Bar em Festa, D-2] 
+[Bar em Festa, D-1] 2
+[Bar em Festa, EV] 18
+[Bar em Festa, D+1] 
+[Bar em Festa, D+2] 
+[Bar em Festa, D+3] 
+[Fornecedor] Equipe Extra
+[Equipe Extra, D-7] 
+[Equipe Extra, D-6] 
+[Equipe Extra, D-5] 
+[Equipe Extra, D-4] 
+[Equipe Extra, D-3] 
+[Equipe Extra, D-2] 
+[Equipe Extra, D-1] 
+[Equipe Extra, EV] 6
+[Equipe Extra, D+1] 
+[Equipe Extra, D+2] 
+[Equipe Extra, D+3] 

@@ -1,0 +1,479 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12 ×
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12 ×
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12 ×
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12 ×
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 3.350,00
+quantidade: 30 m² · Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M² Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12
+Total 30 m² R$ 3.350,00
+M² = largura × altura (calculado).
+O valor total é digitado por linha.
+Sobe para a planilha: a soma dos valores; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Valor total] 1.900,00
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Valor total] 1.450,00
+[Nova linha: Item] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+30 m²
+· Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M²
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12
+Total 30 m²
+M² = largura × altura (calculado).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Nova linha: Item] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Comunicação visual · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+30 m²
+· Comunicação visual (Orçado)
+Peças
+2
+Área total
+30 m²
+Item Setor Código Largura (m) Altura (m) M²
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+18
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+12
+Total 30 m²
+M² = largura × altura (calculado).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Lona de entrada
+[Setor] Portaria
+[Código] CV-01
+[Largura (m)] 6
+[Altura (m)] 3
+[Item] Testeira do palco
+[Setor] Palco
+[Código] CV-02
+[Largura (m)] 12
+[Altura (m)] 1
+[Nova linha: Item] 

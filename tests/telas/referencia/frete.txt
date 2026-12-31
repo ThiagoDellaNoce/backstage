@@ -1,0 +1,1045 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+Qtd Item Origem Sai de Separado Saiu Voltou Obs.
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+×
+⋮⋮ Rádio HT Estoque
+4º andar · 24 disp.
+— — ×
+⋮⋮ Extensão 20 m Estoque
+Galpão Central · 23 disp.
+— — ×
+⋮⋮ Cone de sinalização Estoque
+Galpão Central · 40 disp.
+— — ×
+⋮⋮ Refletor LED 100 W Estoque
+Galpão Central · 16 disp.
+— — ×
+◇
+BAR
+· 3
+↑
+↓
+✎
+×
+⋮⋮ Caixa térmica 120 L Estoque
+Galpão Central · 12 disp.
+— — ×
+⋮⋮ Mesa dobrável Estoque
+Galpão Central · 22 disp.
+— — ×
+⋮⋮ Avulso compra · não mexe no estoque
+— — ×
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+×
+⋮⋮
+Rádio HT
+Estoque
+4º andar · 24 disp.
+—
+—
+×
+⋮⋮
+Extensão 20 m
+Estoque
+Galpão Central · 23 disp.
+—
+—
+×
+⋮⋮
+Cone de sinalização
+Estoque
+Galpão Central · 40 disp.
+—
+—
+×
+⋮⋮
+Refletor LED 100 W
+Estoque
+Galpão Central · 16 disp.
+—
+—
+×
+◇
+BAR
+· 3
+↑
+↓
+✎
+×
+⋮⋮
+Caixa térmica 120 L
+Estoque
+Galpão Central · 12 disp.
+—
+—
+×
+⋮⋮
+Mesa dobrável
+Estoque
+Galpão Central · 22 disp.
+—
+—
+×
+⋮⋮
+Avulso
+compra · não mexe no estoque
+—
+—
+×
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+Qtd Item Origem Sai de Separado Saiu Voltou Obs.
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+×
+⋮⋮ Rádio HT Estoque
+4º andar · 24 disp.
+— — ×
+⋮⋮ Extensão 20 m Estoque
+Galpão Central · 23 disp.
+— — ×
+⋮⋮ Cone de sinalização Estoque
+Galpão Central · 40 disp.
+— — ×
+⋮⋮ Refletor LED 100 W Estoque
+Galpão Central · 16 disp.
+— — ×
+◇
+BAR
+· 3
+↑
+↓
+✎
+×
+⋮⋮ Caixa térmica 120 L Estoque
+Galpão Central · 12 disp.
+— — ×
+⋮⋮ Mesa dobrável Estoque
+Galpão Central · 22 disp.
+— — ×
+⋮⋮ Avulso compra · não mexe no estoque
+— — ×
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+×
+⋮⋮
+Rádio HT
+Estoque
+4º andar · 24 disp.
+—
+—
+×
+⋮⋮
+Extensão 20 m
+Estoque
+Galpão Central · 23 disp.
+—
+—
+×
+⋮⋮
+Cone de sinalização
+Estoque
+Galpão Central · 40 disp.
+—
+—
+×
+⋮⋮
+Refletor LED 100 W
+Estoque
+Galpão Central · 16 disp.
+—
+—
+×
+◇
+BAR
+· 3
+↑
+↓
+✎
+×
+⋮⋮
+Caixa térmica 120 L
+Estoque
+Galpão Central · 12 disp.
+—
+—
+×
+⋮⋮
+Mesa dobrável
+Estoque
+Galpão Central · 22 disp.
+—
+—
+×
+⋮⋮
+Avulso
+compra · não mexe no estoque
+—
+—
+×
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+Qtd Item Origem Sai de Separado Saiu Voltou Obs.
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+⋮⋮ Rádio HT Estoque
+4º andar · 24 disp.
+— —
+⋮⋮ Extensão 20 m Estoque
+Galpão Central · 23 disp.
+— —
+⋮⋮ Cone de sinalização Estoque
+Galpão Central · 40 disp.
+— —
+⋮⋮ Refletor LED 100 W Estoque
+Galpão Central · 16 disp.
+— —
+◇
+BAR
+· 3
+↑
+↓
+✎
+⋮⋮ Caixa térmica 120 L Estoque
+Galpão Central · 12 disp.
+— —
+⋮⋮ Mesa dobrável Estoque
+Galpão Central · 22 disp.
+— —
+⋮⋮ Avulso compra · não mexe no estoque
+— —
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+⋮⋮
+Rádio HT
+Estoque
+4º andar · 24 disp.
+—
+—
+⋮⋮
+Extensão 20 m
+Estoque
+Galpão Central · 23 disp.
+—
+—
+⋮⋮
+Cone de sinalização
+Estoque
+Galpão Central · 40 disp.
+—
+—
+⋮⋮
+Refletor LED 100 W
+Estoque
+Galpão Central · 16 disp.
+—
+—
+◇
+BAR
+· 3
+↑
+↓
+✎
+⋮⋮
+Caixa térmica 120 L
+Estoque
+Galpão Central · 12 disp.
+—
+—
+⋮⋮
+Mesa dobrável
+Estoque
+Galpão Central · 22 disp.
+—
+—
+⋮⋮
+Avulso
+compra · não mexe no estoque
+—
+—
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+Qtd Item Origem Sai de Separado Saiu Voltou Obs.
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+⋮⋮ Rádio HT Estoque
+4º andar · 24 disp.
+— —
+⋮⋮ Extensão 20 m Estoque
+Galpão Central · 23 disp.
+— —
+⋮⋮ Cone de sinalização Estoque
+Galpão Central · 40 disp.
+— —
+⋮⋮ Refletor LED 100 W Estoque
+Galpão Central · 16 disp.
+— —
+◇
+BAR
+· 3
+↑
+↓
+✎
+⋮⋮ Caixa térmica 120 L Estoque
+Galpão Central · 12 disp.
+— —
+⋮⋮ Mesa dobrável Estoque
+Galpão Central · 22 disp.
+— —
+⋮⋮ Avulso compra · não mexe no estoque
+— —
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Lista de frete
+domingo, 13 de dezembro · Arena Horizonte, Uberaba · D-12
+Imagem p/ celular
+Imprimir folha A4
+Registrar retorno
+Registrar saída
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Montando a lista
+Separando no depósito · 3 de 6
+Saiu
+Voltou
+Última alteração: Marina Costa · hoje 10:00
+Itens na lista
+7
+2 grupos
+Do estoque
+6
+64 peças reservadas
+Avulsos
+1
+compra · não mexe no estoque
+Saíram
+0 / 6
+itens do estoque
+Voltaram
+0 / 6
+itens do estoque
++ Do estoque
++ Item avulso
++ Grupo
+Copiar de outro evento
+Mostrar tudo
+Só do estoque
+Só avulsos
+Falta separar
+◇
+PRODUÇÃO
+· 4
+↑
+↓
+✎
+⋮⋮
+Rádio HT
+Estoque
+4º andar · 24 disp.
+—
+—
+⋮⋮
+Extensão 20 m
+Estoque
+Galpão Central · 23 disp.
+—
+—
+⋮⋮
+Cone de sinalização
+Estoque
+Galpão Central · 40 disp.
+—
+—
+⋮⋮
+Refletor LED 100 W
+Estoque
+Galpão Central · 16 disp.
+—
+—
+◇
+BAR
+· 3
+↑
+↓
+✎
+⋮⋮
+Caixa térmica 120 L
+Estoque
+Galpão Central · 12 disp.
+—
+—
+⋮⋮
+Mesa dobrável
+Estoque
+Galpão Central · 22 disp.
+—
+—
+⋮⋮
+Avulso
+compra · não mexe no estoque
+—
+—
+Como funciona
+Item do estoque entra reservado no depósito escolhido em “Sai de”. Ao registrar a saída, a reserva vira saída (baixa a reserva).
+Item avulso (bebidas, copos, compras) não mexe no estoque: só aparece na imagem e na folha.
+Separado é o check do pessoal do depósito enquanto separa. Saiu e Voltou vêm de Registrar saída e Registrar retorno.
+Imagem p/ celular e Imprimir folha A4 usam esta lista, na ordem dos grupos.
+--- campos
+[Quantidade] 12
+[Sai de] 4º andar · 24 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 8
+[Sai de] Galpão Central · 23 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 20
+[Sai de] Galpão Central · 40 disp.
+[separado] marcado
+[Observação] 
+[Quantidade] 6
+[Sai de] Galpão Central · 16 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 
+[Quantidade] 8
+[Sai de] Galpão Central · 12 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 10
+[Sai de] Galpão Central · 22 disp.
+[separado] desmarcado
+[Observação] 
+[Quantidade] 15
+[Nome do item avulso] Copos descartáveis (caixa)
+[separado] desmarcado
+[Observação] 
+[Quantidade do novo item] 1
+[Adicionar item] 

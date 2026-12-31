@@ -1,0 +1,238 @@
+===== planejamento · computador
+Novos usuários
+Quem entra com o Google da EXP e ainda não tem acesso aparece aqui. Escolha o papel e aceite, ou recuse. Só o planejamento vê esta tela.
+Esperando liberação (1)
+Nome E-mail Pediu em Último login Papel
+lia.exemplo@exp.rec.br 01/12/26, 09:00 01/12/26, 09:00
+Escolha o papel…
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+Aceitar Recusar
+Usuários com acesso (6)
+Nome E-mail Papel Último acesso Desde
+Bruno Alves bruno.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00 14/10/26, 10:00 Revogar acesso
+Caio Mendes caio.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+nunca registrado 14/10/26, 10:00 Revogar acesso
+Della (você) della.exemplo@exp.rec.br Planejamento hoje 09:00 14/10/26, 10:00
+Júlia Rocha julia.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00 14/10/26, 10:00 Revogar acesso
+Marina Costa marina.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00 14/10/26, 10:00 Revogar acesso
+Rafael Lima rafael.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00 14/10/26, 10:00 Revogar acesso
+Acesso revogado (0)
+Ninguém com acesso revogado.
+Recusados (0)
+Ninguém recusado.
+Revogar não apaga nada: a pessoa só deixa de entrar e o que ela fez continua no sistema e no Histórico. Tudo o que muda aqui fica registrado no Histórico.
+--- campos
+[Nome] Lia Souza
+[Papel] Escolha o papel…
+[Papel] Gestor
+[Papel] Freelancer
+[Papel] Produtor de palco
+[Papel] Produtor de logística
+[Papel] Produtor geral
+
+===== planejamento · celular
+Novos usuários
+Quem entra com o Google da EXP e ainda não tem acesso aparece aqui. Escolha o papel e aceite, ou recuse. Só o planejamento vê esta tela.
+Esperando liberação (1)
+lia.exemplo@exp.rec.br
+01/12/26, 09:00
+01/12/26, 09:00
+Escolha o papel…
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+Aceitar Recusar
+Usuários com acesso (6)
+Bruno Alves
+bruno.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00
+14/10/26, 10:00
+Revogar acesso
+Caio Mendes
+caio.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+nunca registrado
+14/10/26, 10:00
+Revogar acesso
+Della (você)
+della.exemplo@exp.rec.br
+Planejamento
+hoje 09:00
+14/10/26, 10:00
+Júlia Rocha
+julia.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00
+14/10/26, 10:00
+Revogar acesso
+Marina Costa
+marina.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00
+14/10/26, 10:00
+Revogar acesso
+Rafael Lima
+rafael.exemplo@exp.rec.br
+Gestor
+Planejamento
+Arquiteto
+Produtor de bar
+Produtor de palco
+Produtor geral
+Produtor de logística
+Produtor de mão de obra
+Produtor estrutural
+Freelancer
+hoje 09:00
+14/10/26, 10:00
+Revogar acesso
+Acesso revogado (0)
+Ninguém com acesso revogado.
+Recusados (0)
+Ninguém recusado.
+Revogar não apaga nada: a pessoa só deixa de entrar e o que ela fez continua no sistema e no Histórico. Tudo o que muda aqui fica registrado no Histórico.
+--- campos
+[Nome] Lia Souza
+[Papel] Escolha o papel…
+[Papel] Gestor
+[Papel] Freelancer
+[Papel] Produtor de palco
+[Papel] Produtor de logística
+[Papel] Produtor geral
+
+===== gestor · computador
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== gestor · celular
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · computador
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+Novos usuários é só para o planejamento. Voltar para o Painel
+--- campos
+

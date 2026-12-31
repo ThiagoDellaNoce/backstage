@@ -1,0 +1,15 @@
+{
+  "name": "backstage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "npm run teste:regras && npm run teste:telas",
+    "teste:regras": "node --test \"tests/js/*.test.mjs\"",
+    "teste:telas": "node --test \"tests/telas/*.test.mjs\"",
+    "teste:telas:atualizar": "ATUALIZAR=1 node --test tests/telas/abrir.test.mjs",
+    "teste:banco": "bash supabase/tests/rodar.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

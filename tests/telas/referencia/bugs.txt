@@ -1,0 +1,109 @@
+===== planejamento · computador
+Bugs
+Erros que aconteceram no Backstage, no app e no servidor. O mesmo erro na mesma tela aparece uma vez só, com o número de vezes. O agente Vigia de bugs avisa no Claude quando surge um novo. Só o planejamento vê esta tela.
+Abertos
+1
+nenhum reapareceu
+Novos hoje
+1
+erros que apareceram hoje
+Ocorrências
+3
+nos últimos 7 dias
+Resolvidos
+0
+nos últimos 30 dias
+Abertos (1)
+Resolvidos (0)
+Ignorados (0)
+Todos (1)
+Todas as origens
+App
+Banco
+Função
+Login
+App
+Aberto
+Novo
+3×
+Erro de exemplo na planilha
+Tela: planilha.html?id=25
+Último: hoje 09:00
+Primeiro: hoje 09:00
+Com: Della
+Detalhes técnicos
+Resolvido
+Ignorar
+--- campos
+[Buscar] 
+[Origem] Todas as origens
+
+===== planejamento · celular
+Bugs
+Erros que aconteceram no Backstage, no app e no servidor. O mesmo erro na mesma tela aparece uma vez só, com o número de vezes. O agente Vigia de bugs avisa no Claude quando surge um novo. Só o planejamento vê esta tela.
+Abertos
+1
+nenhum reapareceu
+Novos hoje
+1
+erros que apareceram hoje
+Ocorrências
+3
+nos últimos 7 dias
+Resolvidos
+0
+nos últimos 30 dias
+Abertos (1)
+Resolvidos (0)
+Ignorados (0)
+Todos (1)
+Todas as origens
+App
+Banco
+Função
+Login
+App
+Aberto
+Novo
+3×
+Erro de exemplo na planilha
+Tela: planilha.html?id=25
+Último: hoje 09:00
+Primeiro: hoje 09:00
+Com: Della
+Detalhes técnicos
+Resolvido
+Ignorar
+--- campos
+[Buscar] 
+[Origem] Todas as origens
+
+===== gestor · computador
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== gestor · celular
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · computador
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+Bugs é só para o planejamento. Voltar para o Painel
+--- campos
+

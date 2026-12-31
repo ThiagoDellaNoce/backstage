@@ -1,0 +1,403 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Editar
+Editar evento
+Dados do evento
+Nome do evento *
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+8.000 pessoas
+Baias de entrada
+32
+Banheiros
+100
+Seguranças
+80
+Metragem de bar
+80 m
+Telas do evento
+Desligar uma tela só a esconde: nada é apagado e, ao religar, tudo volta. Ligar a Documentação cria os documentos padrão que faltarem.
+Marcar todas
+Limpar
+SEMPRE LIGADAS
+Visão geral
+Planilha de trabalho
+MÓDULOS
+Cronograma
+Artístico
+Documentação
+Mão de obra
+Lista de frete
+Pagamentos EM BREVE
+ESTRUTURAS
+Piso e fechamentos
+Gradil e tendas
+Barricadas
+Banheiros químicos
+TÉCNICA E VISUAL
+Painel de LED
+Comunicação visual
+Forração
+Cenografia geral
+MOBILIÁRIO
+Mesas e cadeiras
+Mobília
+Cancelar
+Salvar alterações
+--- campos
+[nome] Festival Horizonte
+[status] Planejamento
+[contratante] Prefeitura Exemplo
+[publico_estimado] 8000
+[local] Arena Horizonte
+[cidade] Uberaba
+[data_evento] 2026-12-13
+[data_fim] 
+[hora_inicio] 16:00
+[hora_fim] 02:00
+[exige_contratos] marcado
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] desmarcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Editar
+Editar evento
+Dados do evento
+Nome do evento *
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+8.000 pessoas
+Baias de entrada
+32
+Banheiros
+100
+Seguranças
+80
+Metragem de bar
+80 m
+Telas do evento
+Desligar uma tela só a esconde: nada é apagado e, ao religar, tudo volta. Ligar a Documentação cria os documentos padrão que faltarem.
+Marcar todas
+Limpar
+SEMPRE LIGADAS
+Visão geral
+Planilha de trabalho
+MÓDULOS
+Cronograma
+Artístico
+Documentação
+Mão de obra
+Lista de frete
+Pagamentos EM BREVE
+ESTRUTURAS
+Piso e fechamentos
+Gradil e tendas
+Barricadas
+Banheiros químicos
+TÉCNICA E VISUAL
+Painel de LED
+Comunicação visual
+Forração
+Cenografia geral
+MOBILIÁRIO
+Mesas e cadeiras
+Mobília
+Cancelar
+Salvar alterações
+--- campos
+[nome] Festival Horizonte
+[status] Planejamento
+[contratante] Prefeitura Exemplo
+[publico_estimado] 8000
+[local] Arena Horizonte
+[cidade] Uberaba
+[data_evento] 2026-12-13
+[data_fim] 
+[hora_inicio] 16:00
+[hora_fim] 02:00
+[exige_contratos] marcado
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] desmarcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+
+===== gestor · computador
+Eventos / Festival Horizonte / Editar
+Editar evento
+Dados do evento
+Nome do evento *
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+8.000 pessoas
+Baias de entrada
+32
+Banheiros
+100
+Seguranças
+80
+Metragem de bar
+80 m
+Telas do evento
+Desligar uma tela só a esconde: nada é apagado e, ao religar, tudo volta. Ligar a Documentação cria os documentos padrão que faltarem.
+Marcar todas
+Limpar
+SEMPRE LIGADAS
+Visão geral
+Planilha de trabalho
+MÓDULOS
+Cronograma
+Artístico
+Documentação
+Mão de obra
+Lista de frete
+Pagamentos EM BREVE
+ESTRUTURAS
+Piso e fechamentos
+Gradil e tendas
+Barricadas
+Banheiros químicos
+TÉCNICA E VISUAL
+Painel de LED
+Comunicação visual
+Forração
+Cenografia geral
+MOBILIÁRIO
+Mesas e cadeiras
+Mobília
+Cancelar
+Salvar alterações
+--- campos
+[nome] Festival Horizonte
+[status] Planejamento
+[contratante] Prefeitura Exemplo
+[publico_estimado] 8000
+[local] Arena Horizonte
+[cidade] Uberaba
+[data_evento] 2026-12-13
+[data_fim] 
+[hora_inicio] 16:00
+[hora_fim] 02:00
+[exige_contratos] marcado
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] desmarcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+
+===== gestor · celular
+Eventos / Festival Horizonte / Editar
+Editar evento
+Dados do evento
+Nome do evento *
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+8.000 pessoas
+Baias de entrada
+32
+Banheiros
+100
+Seguranças
+80
+Metragem de bar
+80 m
+Telas do evento
+Desligar uma tela só a esconde: nada é apagado e, ao religar, tudo volta. Ligar a Documentação cria os documentos padrão que faltarem.
+Marcar todas
+Limpar
+SEMPRE LIGADAS
+Visão geral
+Planilha de trabalho
+MÓDULOS
+Cronograma
+Artístico
+Documentação
+Mão de obra
+Lista de frete
+Pagamentos EM BREVE
+ESTRUTURAS
+Piso e fechamentos
+Gradil e tendas
+Barricadas
+Banheiros químicos
+TÉCNICA E VISUAL
+Painel de LED
+Comunicação visual
+Forração
+Cenografia geral
+MOBILIÁRIO
+Mesas e cadeiras
+Mobília
+Cancelar
+Salvar alterações
+--- campos
+[nome] Festival Horizonte
+[status] Planejamento
+[contratante] Prefeitura Exemplo
+[publico_estimado] 8000
+[local] Arena Horizonte
+[cidade] Uberaba
+[data_evento] 2026-12-13
+[data_fim] 
+[hora_inicio] 16:00
+[hora_fim] 02:00
+[exige_contratos] marcado
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] desmarcado (travado)
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+
+===== produtor · computador
+Editar evento é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+Editar evento é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+Editar evento é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+Editar evento é só para gestores e planejamento. Voltar para o Painel
+--- campos
+

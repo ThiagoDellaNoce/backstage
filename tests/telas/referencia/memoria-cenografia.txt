@@ -1,0 +1,495 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima ×
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima ×
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima ×
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima ×
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 6.600,00
+quantidade: 3 peças · Cenografia geral (Orçado)
+Teto orçamentário somado
+R$ 7.500,00
+Acima do teto
+1 item
+Item Setor Descritivo Preço und. Qtd Total Teto orçamentário Teto Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 4.800,00 Dentro
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+R$ 1.800,00 Acima
+Total R$ 6.600,00 R$ 7.500,00
+Total = preço und. × quantidade.
+Selo Acima quando o total passa do teto orçamentário da linha.
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Preço und.] 4.800,00
+[Qtd] 1
+[Teto orçamentário] 6.000,00
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Preço und.] 900,00
+[Qtd] 2
+[Teto orçamentário] 1.500,00
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+3 peças
+· Cenografia geral (Orçado)
+Item Setor Descritivo Qtd Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+Total
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Qtd] 1
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Qtd] 2
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Cenografia geral · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+3 peças
+· Cenografia geral (Orçado)
+Item Setor Descritivo Qtd Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+Total
+Sobe para a planilha: a soma dos totais.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Backdrop
+[Setor] VIP
+[Descritivo] Estrutura de madeira
+[Qtd] 1
+[Local de aplicação] Entrada VIP
+[Cor] Preto
+[Item] Letreiro
+[Setor] VIP
+[Descritivo] Letras em MDF
+[Qtd] 2
+[Local de aplicação] Lounge
+[Cor] Branco
+[Nova linha: Item] 

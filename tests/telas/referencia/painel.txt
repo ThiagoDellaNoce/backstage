@@ -1,0 +1,703 @@
+===== planejamento · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+5
+Sugestões dos agentes
+1
+EVENTOS
+Eventos
+Controle de tarefas
+Relatórios (beta)
+EMPRESA
+Estoque
+Cadastros
+ADMINISTRAÇÃO
+Novos usuários
+1
+Histórico
+Bugs
+1
+Visualizar como produtor
+Visualizar como gestor
+Visualizar como freelancer
+Voltar ao normal
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Della
+Della · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+✎ Frases do dia
++ Novo evento
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+1
+1 ☠ prioridade alta
+Vigia
+agente
+1 sugestão para aprovar →
+↻ Olhar de novo
+1 ponto para olhar
+Olhou às 09:00 · resumo automático, sem IA
+Minhas tarefas
+Abertas (5)
+Atrasadas (0)
+Para hoje (1)
+Que eu criei (5)
+Concluídas (0)
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 5 tarefas
+Tarefas do evento →
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Evento Data Faltam Status
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12 Planejamento ✎ Editar Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30 Planejamento ✎ Editar Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53 Planejamento ✎ Editar Entrar no evento →
+Pontos de atenção
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som. · Festival Horizonte
++
+--- campos
+
+
+===== planejamento · celular
+Painel
+↻
+Della · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+✎ Frases do dia
++ Novo evento
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+1
+1 ☠ prioridade alta
+Vigia
+agente
+1 sugestão para aprovar →
+↻ Olhar de novo
+1 ponto para olhar
+Olhou às 09:00 · resumo automático, sem IA
+Minhas tarefas
+Abertas (5)
+Atrasadas (0)
+Para hoje (1)
+Que eu criei (5)
+Concluídas (0)
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 5 tarefas
+Tarefas do evento →
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Geral
+Planejamento
+Hoje
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12
+Planejamento
+✎ Editar
+Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30
+Planejamento
+✎ Editar
+Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53
+Planejamento
+✎ Editar
+Entrar no evento →
+Pontos de atenção
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som. · Festival Horizonte
+Painel
+Eventos
+Tarefas
+5
+Sugestões
+1
+Menu
++
+--- campos
+
+
+===== gestor · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+4
+Sugestões dos agentes
+1
+EVENTOS
+Eventos
+Controle de tarefas
+Relatórios (beta)
+EMPRESA
+Estoque
+Cadastros
+ADMINISTRAÇÃO
+Histórico
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Bruno Alves
+Bruno · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+✎ Frases do dia
++ Novo evento
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+1
+1 ☠ prioridade alta
+Vigia
+agente
+1 sugestão para aprovar →
+↻ Olhar de novo
+Nada pedindo atenção nos seus eventos dos próximos 30 dias.
+O Vigia ainda não está publicado no Supabase: estes são os fatos direto do banco, sem resumo e sem sugestões.
+resumo automático, sem IA
+Minhas tarefas
+Abertas (4)
+Atrasadas (0)
+Para hoje (0)
+Que eu criei (0)
+Concluídas (0)
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 4 tarefas
+Tarefas do evento →
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Evento Data Faltam Status
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12 Planejamento ✎ Editar Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30 Planejamento ✎ Editar Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53 Planejamento ✎ Editar Entrar no evento →
+Pontos de atenção
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som. · Festival Horizonte
++
+--- campos
+
+
+===== gestor · celular
+Painel
+↻
+Bruno · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+✎ Frases do dia
++ Novo evento
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+1
+1 ☠ prioridade alta
+Vigia
+agente
+1 sugestão para aprovar →
+↻ Olhar de novo
+Nada pedindo atenção nos seus eventos dos próximos 30 dias.
+O Vigia ainda não está publicado no Supabase: estes são os fatos direto do banco, sem resumo e sem sugestões.
+resumo automático, sem IA
+Minhas tarefas
+Abertas (4)
+Atrasadas (0)
+Para hoje (0)
+Que eu criei (0)
+Concluídas (0)
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 4 tarefas
+Tarefas do evento →
+Aprove o item Banheiros químicos
+Pista e VIP · Sanitários Já · orçado R$ 5.310,00 (estimado R$ 5.735,00 · -7%)
+Aprovar
+Gestão
+Amanhã
+Aprove o item Som e Luz Palco
+PA, monitor e luz · Som & Luz Brasil · orçado R$ 22.000,00 (estimado R$ 24.200,00 · -9%)
+Aprovar
+Gestão
+03/12
+Aprove o item Painel de LED
+Som & Luz Brasil · orçado R$ 15.600,00 (estimado R$ 16.848,00 · -7%)
+Aprovar
+Gestão
+03/12
+Aprove o item Comunicação visual
+Gráfica Traço · orçado R$ 3.350,00 (estimado R$ 3.618,00 · -7%)
+Aprovar
+Gestão
+04/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12
+Planejamento
+✎ Editar
+Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30
+Planejamento
+✎ Editar
+Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53
+Planejamento
+✎ Editar
+Entrar no evento →
+Pontos de atenção
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som. · Festival Horizonte
+Painel
+Eventos
+Tarefas
+4
+Sugestões
+1
+Menu
++
+--- campos
+
+
+===== produtor · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+9
+EVENTOS
+Eventos
+EMPRESA
+Estoque
+Cadastros
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Rafael Lima
+Rafael · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+0
+tudo em dia
+Minhas tarefas
+Abertas (9)
+Atrasadas (0)
+Para hoje (1)
+Que eu criei (0)
+Concluídas (0)
+▸ Recolher todos
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 7 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Evento Data Faltam Status
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12 Planejamento Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30 Planejamento Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53 Planejamento Entrar no evento →
+Pontos de atenção
+Nada pedindo atenção agora.
++
+--- campos
+
+
+===== produtor · celular
+Painel
+↻
+Rafael · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+Eventos ativos
+3
+Eventos esta semana
+0
+30/11 a 06/12
+Pontos de atenção
+0
+tudo em dia
+Minhas tarefas
+Abertas (9)
+Atrasadas (0)
+Para hoje (1)
+Que eu criei (0)
+Concluídas (0)
+▸ Recolher todos
++ Nova tarefa
+▾
+Festival Horizonte
+· 13/12 · D-12 · 7 tarefas
+Tarefas do evento →
+Reservar hotel da equipe técnica
+criada por Della
+Geral
+Rafael Lima
+Hoje
+Negocie o item Ambulância
+UTI móvel · Estrutura geral · 2 UND · estimado R$ 1.500,00
+Negociar
+Rafael Lima
+Amanhã
+Contrate o item Piso e fechamentos
+Palco e camarote · Estrutura Forte · aprovado R$ 18.500,00 · contrato importante
+Contratar
+Rafael Lima
+Amanhã
+Vistoria dos bombeiros
+criada por Della
+Geral
+Rafael Lima
+03/12
+Negocie o item Gradil e tendas
+Portaria e palco · Estrutura geral · 50 M² · estimado R$ 10.620,00
+Negociar
+Rafael Lima
+04/12
+Negocie o item Forração
+Cenografia · 88 M² · estimado R$ 2.744,00
+Negociar
+Rafael Lima
+05/12
+Faça o frete
+0 de 6 itens do estoque saíram · 1 avulso
+Frete
+Rafael Lima
+12/12
+▾
+Réveillon da Praia
+· 31/12 · D-30 · 2 tarefas
+Tarefas do evento →
+Visitar o local com a prefeitura
+criada por Della
+Geral
+Rafael Lima
+04/12
+Pedir orçamento dos fogos
+criada por Della
+Geral
+Rafael Lima
+07/12
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12
+Planejamento
+Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30
+Planejamento
+Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53
+Planejamento
+Entrar no evento →
+Pontos de atenção
+Nada pedindo atenção agora.
+Painel
+Eventos
+Tarefas
+9
+Menu
++
+--- campos
+
+
+===== freelancer · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+EVENTOS
+Eventos
+EMPRESA
+Estoque
+Cadastros
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Caio Mendes
+Caio · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+Minhas tarefas
+Abertas (0)
+Atrasadas (0)
+Para hoje (0)
+Que eu criei (0)
+Concluídas (0)
+Nenhuma tarefa aberta com você. 🎉
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Evento Data Faltam Status
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12 Planejamento Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30 Planejamento Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53 Planejamento Entrar no evento →
+Pontos de atenção
+Nada pedindo atenção agora.
+--- campos
+
+
+===== freelancer · celular
+Painel
+↻
+Caio · terça-feira, 1 de dezembro
+Evento bom é evento com checklist.
+Minhas tarefas
+Abertas (0)
+Atrasadas (0)
+Para hoje (0)
+Que eu criei (0)
+Concluídas (0)
+Nenhuma tarefa aberta com você. 🎉
+Clique na tarefa para abrir. O círculo conclui na hora as tarefas gerais; as automáticas (da planilha) pedem a resposta.
+Próximos eventos
+Festival Horizonte
+Arena Horizonte, Uberaba
+13/12
+16:00 às 02:00 (dia seguinte)
+D-12
+Planejamento
+Entrar no evento →
+Réveillon da Praia
+Orla Norte, Uberaba
+31/12
+16:00 às 02:00 (dia seguinte)
+D-30
+Planejamento
+Entrar no evento →
+Feira Sabores do Sul
+Parque da Cidade, Uberaba
+23/01/2027
+16:00 às 02:00 (dia seguinte)
+D-53
+Planejamento
+Entrar no evento →
+Pontos de atenção
+Nada pedindo atenção agora.
+Painel
+Eventos
+Tarefas
+Menu
+--- campos
+

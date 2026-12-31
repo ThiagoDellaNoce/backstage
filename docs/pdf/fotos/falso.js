@@ -75,6 +75,30 @@ function orStr(s) { // "a.eq.1,b.is.null"
   return partes(s).map((p) => { const [c, op, ...r] = p.split('.'); return (row) => teste(op, val(row, c), r.join('.')); });
 }
 
+// O que a tela grava vale até recarregar a página (também na visão que a tela lê de volta).
+const VISOES = { planilha_itens: ['v_planilha', 'r_planilha_itens', 'r_v_planilha'], tarefas: ['v_tarefas', 'r_v_tarefas'] };
+let proximoId = 900000;
+function gravar(tab, escrita, payload, passa) {
+  const lugares = [tab, ...(VISOES[tab] || [])].filter((t) => DADOS[t]);
+  if (escrita === 'insert') {
+    return [].concat(payload || []).map((x) => {
+      const nova = { id: proximoId++, ...x };
+      for (const t of lugares) {   // na visão, nome e categoria vêm de uma linha do mesmo item do catálogo
+        const modelo = t === tab ? {} : DADOS[t].find((r) => x.catalogo_item_id && r.catalogo_item_id === x.catalogo_item_id) || {};
+        DADOS[t].push({ ...modelo, ...nova });
+      }
+      return nova;
+    });
+  }
+  const linhas = (DADOS[tab] || []).filter(passa), ids = new Set(linhas.map((r) => r.id));
+  if (escrita === 'update') {
+    for (const t of lugares) DADOS[t].filter((r) => ids.has(r.id)).forEach((r) => Object.assign(r, payload));
+  } else if (escrita === 'delete') {
+    for (const t of lugares) DADOS[t] = DADOS[t].filter((r) => (t === tab ? !linhas.includes(r) : !ids.has(r.id)));
+  }
+  return linhas.map((r) => ({ ...r }));
+}
+
 function consulta(tab) {
   let filtros = [], ordem = [], lim = null, ini = 0, um = null, sel = '*', opc = {}, escrita = null, payload = null;
   const q = {
@@ -107,9 +131,9 @@ function consulta(tab) {
     then(res, rej) { return Promise.resolve(executar()).then(res, rej); },
   };
   function executar() {
-    window.__falso.consultas.push({ tab, escrita });
+    window.__falso.consultas.push({ tab, escrita, payload });
     if (escrita) {
-      const linhas = [].concat(payload || []).map((x, i) => ({ id: 900000 + i, ...x }));
+      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)));
       const data = um ? linhas[0] ?? null : linhas;
       return { data, error: null, count: linhas.length };
     }
@@ -143,7 +167,7 @@ export function createClient() {
       signOut: async () => ({}), signInWithOAuth: async () => ({}),
     },
     from: consulta,
-    rpc: async (n, a) => (n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
+    rpc: async (n, a) => (window.__falso.consultas.push({ rpc: n, args: a }), n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
     functions: { invoke: async () => ({ data: null, error: { message: 'sem função no teste' } }) },
     storage: { from: () => ({ upload: async () => ({ error: null }), remove: async () => ({ error: null }), createSignedUrl: async () => ({ data: { signedUrl: '' }, error: null }) }) },
     channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {},

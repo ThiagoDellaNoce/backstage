@@ -122,6 +122,8 @@ aceita (escolhendo o papel), recusa ou revoga em **Administração → Novos usu
   ```
 
 ## Testes do banco
+Para rodar tudo de uma vez: `npm run teste:banco`. Todos os testes do projeto: [`docs/testes.md`](docs/testes.md).
+
 `supabase/tests/`: `stub.sql` simula o `auth` do Supabase num PostgreSQL local; `test.sql` cria um evento de exemplo e confere
 cálculos e permissões; `fail.sql` confere que as regras barram o que devem barrar; `permissoes.sql` confere o que cada tipo de usuário lê e grava; `anexos.sql` confere o Storage (o `stub.sql` também simula o schema `storage`).
 Teste do front: `node --test "tests/js/*.test.mjs"` (49 testes: anexos, Vigia, esqueleto, estoque, frete, importar, relatório…).

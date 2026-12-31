@@ -1,0 +1,879 @@
+===== planejamento · computador
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? + Cadastrar novo item no catálogo · editar itens em Cadastros
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== planejamento · celular
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? + Cadastrar novo item no catálogo · editar itens em Cadastros
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== gestor · computador
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? + Cadastrar novo item no catálogo · editar itens em Cadastros
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== gestor · celular
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? + Cadastrar novo item no catálogo · editar itens em Cadastros
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== produtor · computador
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? Peça ao gestor ou ao planejamento para cadastrar no catálogo.
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== produtor · celular
+← Planilha · Festival Horizonte
+Adicionar itens do catálogo
+Marque os itens que este evento vai contratar. Fornecedor e valores você preenche depois, na planilha.
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
++ Usar itens de outro evento…
+Feira Sabores do Sul
+Réveillon da Praia
+Corrida das Luzes
+ESTRUTURA GERAL
+Piso e fechamentos
+M² · memória: Piso e fechamentos
+Último fechado: R$ 18.500,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gradil e tendas
+M² · memória: Gradil e tendas
+Último fechado: R$ 9.200,00 · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Banheiros químicos
+UND · memória: Banheiros químicos
+Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Ambulância
+UND
+Último fechado: R$ 375,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA EVENTUAL
+Barricadas
+UND · memória: Barricadas
+Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Container
+UND
+Último fechado: R$ 650,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+ESTRUTURA BAR
+Mesas e cadeiras
+UND · memória: Mesas e cadeiras
+Já na planilha · ⧉ duplica lá
+Térmicas
+UND
+Último fechado: R$ 850,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+TÉCNICA
+Som e Luz Palco
+UND
+Último fechado: R$ 5.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Painel de LED
+UND · memória: Painel de LED
+Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Gerador
+UND
+Último fechado: R$ 1.825,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+CENOGRAFIA
+Cenografia geral
+UND · memória: Cenografia geral
+Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Forração
+M² · memória: Forração
+Último fechado: média R$ 23,21 / M² (total R$ 3.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Comunicação visual
+UND · memória: Comunicação visual
+Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Mobília
+UND · memória: Mobília
+Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00) · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+Último fechado: R$ 600,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Internet
+UND
+Último fechado: R$ 237,50 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+STAFF
+Seguranças
+UND
+Último fechado: R$ 1.500,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Brigadistas
+UND
+Último fechado: R$ 800,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Limpeza
+UND
+Já na planilha · ⧉ duplica lá
+Carregadores
+UND
+Já na planilha · ⧉ duplica lá
+Barman
+UND
+Já na planilha · ⧉ duplica lá
+EXTRAS
+Rádios
+UND
+Último fechado: R$ 300,00 / UND · Corrida das Luzes
+Já na planilha · ⧉ duplica lá
+Não achou? Peça ao gestor ou ao planejamento para cadastrar no catálogo.
+0 itens selecionados
+Cancelar
+Adicionar
+--- campos
+[Buscar item] 
+[Usar itens de outro evento] + Usar itens de outro evento…
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+[checkbox] marcado (travado)
+
+===== freelancer · computador
+Adicionar itens é só para produtores e gestão. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+Adicionar itens é só para produtores e gestão. Voltar para o Painel
+--- campos
+

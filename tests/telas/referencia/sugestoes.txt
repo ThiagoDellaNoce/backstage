@@ -1,0 +1,91 @@
+===== planejamento · computador
+Sugestões dos agentes
+Os agentes só sugerem. Nada muda no evento até alguém da equipe aprovar.
+Pendentes (1)
+Aprovadas (0)
+Recusadas (0)
+Festival Horizonte · 13/12 abrir aba Agentes →
+☠ 60
+Vigia
+01/12, 09:00
+Tarefa atrasada: exemplo
+Prazo era 29/11
+Ao aprovar: vira ponto de atenção do evento (☠ 60).
+✓ Aprovar
+Recusar
+--- campos
+
+
+===== planejamento · celular
+Sugestões dos agentes
+Os agentes só sugerem. Nada muda no evento até alguém da equipe aprovar.
+Pendentes (1)
+Aprovadas (0)
+Recusadas (0)
+Festival Horizonte · 13/12 abrir aba Agentes →
+☠ 60
+Vigia
+01/12, 09:00
+Tarefa atrasada: exemplo
+Prazo era 29/11
+Ao aprovar: vira ponto de atenção do evento (☠ 60).
+✓ Aprovar
+Recusar
+--- campos
+
+
+===== gestor · computador
+Sugestões dos agentes
+Os agentes só sugerem. Nada muda no evento até alguém da equipe aprovar.
+Pendentes (1)
+Aprovadas (0)
+Recusadas (0)
+Festival Horizonte · 13/12 abrir aba Agentes →
+☠ 60
+Vigia
+01/12, 09:00
+Tarefa atrasada: exemplo
+Prazo era 29/11
+Ao aprovar: vira ponto de atenção do evento (☠ 60).
+✓ Aprovar
+Recusar
+--- campos
+
+
+===== gestor · celular
+Sugestões dos agentes
+Os agentes só sugerem. Nada muda no evento até alguém da equipe aprovar.
+Pendentes (1)
+Aprovadas (0)
+Recusadas (0)
+Festival Horizonte · 13/12 abrir aba Agentes →
+☠ 60
+Vigia
+01/12, 09:00
+Tarefa atrasada: exemplo
+Prazo era 29/11
+Ao aprovar: vira ponto de atenção do evento (☠ 60).
+✓ Aprovar
+Recusar
+--- campos
+
+
+===== produtor · computador
+A tela de sugestões é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+A tela de sugestões é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+A tela de sugestões é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+A tela de sugestões é só para gestores e planejamento. Voltar para o Painel
+--- campos
+

@@ -662,7 +662,7 @@ dialog.gaveta::backdrop { background: rgba(0, 0, 0, .45); }
 .art-tab tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--secondary); }
 .art-room td:first-child { max-width: none; }
 .art-room td.dir { width: 32px; }
-@media (max-width: 900px) { .art { flex-direction: column; } .art-lista { position: static; flex: none; width: 100%; } }
+@media (max-width: 900px) { .art { flex-direction: column; align-items: stretch; } .art-lista { position: static; flex: none; width: 100%; } }
 
 /* Artístico · Lineup (grade de horários) */
 .lu-ferr { display: inline-flex; gap: 8px; align-items: center; }

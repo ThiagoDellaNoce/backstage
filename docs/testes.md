@@ -1,0 +1,83 @@
+# Testes automáticos
+
+Todo código novo começa pelo teste (TDD): escreva o teste, veja falhar, faça passar, arrume o código. Bug corrigido ganha um teste que o reproduz.
+Os testes rodam sozinhos no GitHub em cada PR e em cada push na `main` (`.github/workflows/testes.yml`).
+
+| O quê | Onde | Rodar | Tempo |
+|---|---|---|---|
+| **Regras**: contas e leitura de arquivos, sem tela nem banco | `tests/js/` | `npm run teste:regras` | 2 s |
+| **Telas**: o app num navegador, com dados inventados no lugar do Supabase | `tests/telas/` | `npm run teste:telas` | 1 min |
+| **Banco**: migrations, permissões e gatilhos num PostgreSQL 16 temporário | `supabase/tests/` | `npm run teste:banco` | 5 s |
+
+Na primeira vez no computador: `npm ci` e `npx playwright install chromium`. O teste do banco precisa do PostgreSQL 16; sem ele, deixe para o GitHub.
+
+## Telas
+
+- `abrir.test.mjs` abre **todas** as telas de `lista.mjs` como planejamento, gestor, produtor e freelancer, em 1440 e 390 px. Reprova se houver erro de
+  JavaScript, arquivo que falta, conteúdo vazando da tela, valor em R$ para freelancer ou acesso diferente de `docs/permissoes.md`.
+- Depois compara o que a pessoa lê com `tests/telas/referencia/`. Mudou a tela de propósito? `npm run teste:telas:atualizar` e confira o diff no PR.
+  A comparação é de **texto e campos**: cor, tamanho e posição não entram.
+- `planilha.test.mjs` é o modelo dos testes de **uso**: clicar, digitar e conferir o que seria gravado.
+- Dados: `tests/dados/exemplo.json`. **Só dados inventados** (o repositório é público). O cliente falso (`docs/pdf/fotos/falso.js`) não tem as regras do banco;
+  elas são testadas em `supabase/tests/`.
+- Tela nova: acrescente em `lista.mjs` (o teste acusa página esquecida).
+
+## Funcionalidades: o que já tem teste
+
+Todas as telas existentes já são abertas por `abrir.test.mjs`. A tabela mostra o que há além disso. **Regra: antes de passar uma tela para React, os testes de
+uso dela ficam prontos.**
+
+| Caso | Funcionalidade | Regras | Banco | Uso na tela | Obs. |
+|---|---|---|---|---|---|
+| UC01 | Entrar no sistema | — | acesso | **falta** |  |
+| UC02 | Ver painel do dia | vigia | — | **falta** |  |
+| UC03 | Criar e concluir tarefas | — | tarefas | **falta** |  |
+| UC04 | Consultar minhas tarefas | — | tarefas | **falta** |  |
+| UC05 | Escolher tema | — | — | **falta** |  |
+| UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
+| UC07 | Listar e filtrar eventos | — | permissoes | **falta** |  |
+| UC08 | Ver visão geral do evento | contratacao | permissoes | **falta** |  |
+| UC09 | Alterar status e dados do evento | — | evento-encerrado | **falta** |  |
+| UC10 | Criar evento | — | test | **falta** |  |
+| UC11 | Ligar ou desligar telas do evento | — | test | **falta** |  |
+| UC12 | Gerenciar equipe do evento | — | permissoes | **falta** |  |
+| UC13 | Excluir evento | — | — | **falta** |  |
+| UC14 | Gerenciar fornecedores | — | permissoes | **falta** |  |
+| UC15 | Gerenciar catálogo de itens | — | permissoes | **falta** |  |
+| UC16 | Gerenciar hotéis | — | permissoes | **falta** |  |
+| UC17 | Gerenciar usuários e papéis | — | acesso | **falta** |  |
+| UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
+| UC19 | Consultar histórico de alterações | — | — | **falta** |  |
+| UC20 | Adicionar itens do catálogo | — | duplicar | **falta** |  |
+| UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
+| UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |
+| UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
+| UC24 | Anexar arquivos | anexos-nome | anexos | **falta** |  |
+| UC25 | Conferir itens em campo | — | — | — | ainda não existe |
+| UC26 | Organizar setores | — | — | **falta** |  |
+| UC27 | Marcar montagem, operação e desmontagem | — | fail | **falta** |  |
+| UC28 | Adicionar atividade avulsa | — | atividade-tarefa | **falta** |  |
+| UC29 | Imprimir cronograma | — | — | **falta** |  |
+| UC30 | Controlar documentos do evento | — | — | **falta** |  |
+| UC31 | Cadastrar atrações e horários | — | — | **falta** |  |
+| UC32 | Controlar cachê e custos da atração | — | artistico | **falta** |  |
+| UC33 | Organizar hospedagem e roomlist | — | — | **falta** |  |
+| UC34 | Organizar transporte | — | — | **falta** |  |
+| UC35 | Consultar estoque | estoque-regras | estoque | **falta** |  |
+| UC36 | Registrar movimento de estoque | estoque-regras | estoque | **falta** |  |
+| UC37 | Cadastrar material do estoque | — | estoque | **falta** |  |
+| UC39 | Levantar ponto de atenção | — | — | **falta** |  |
+| UC40 | Acompanhar pontos de atenção | — | — | **falta** |  |
+| UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
+| UC42 | Controlar as tarefas da equipe | — | tarefas | **falta** |  |
+| UC43 | Decidir sugestões dos agentes | vigia | agentes | **falta** |  |
+| UC44 | Acompanhar bugs do sistema | captura-bugs | — | **falta** |  |
+| UC45 | Importar planilha de planejamento | importar | importar | **falta** |  |
+| UC46 | Ver relatório do evento | relatorio | importar | **falta** |  |
+| UC47 | Comparar eventos e montar pacotes | relatorio | importar | **falta** |  |
+| UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
+| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos | **falta** |  |
+| UC38 | Consultar pagamentos | — | — | — | pausado |
+
+Os testes do banco `artistico`, `duplicar` e `test` hoje só reprovam se der erro; o resultado das contas é impresso para conferência. Falta transformar em
+comparação automática.
