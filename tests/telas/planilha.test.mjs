@@ -250,6 +250,7 @@ naPlanilha('duplicar item com memória não copia a quantidade; sem copiar, só 
 
 /** Arrasta a linha `de` pela alça até passar da metade da linha `ate`. */
 async function arrastar(pagina, de, ate) {
+  await ate.evaluate((e) => e.scrollIntoView({ block: 'center' }));   // as duas linhas à vista, seja qual for a altura delas neste computador
   await de.hover();
   const a = await de.locator('.alca').boundingBox(), b = await ate.boundingBox();
   await pagina.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
