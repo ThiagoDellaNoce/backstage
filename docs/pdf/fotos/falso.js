@@ -77,12 +77,22 @@ function orStr(s) { // "a.eq.1,b.is.null"
 
 // O que a tela grava vale até recarregar a página (também na visão que a tela lê de volta).
 const VISOES = { planilha_itens: ['v_planilha', 'r_planilha_itens', 'r_v_planilha'], tarefas: ['v_tarefas', 'r_v_tarefas'] };
+// O que o banco preenche sozinho numa linha nova.
+const agora = () => new Date().toISOString();
+const nomeDe = (tab, id) => (DADOS[tab] || []).find((r) => r.id === id)?.nome ?? null;
+const PADRAO = {
+  tarefas: (x) => ({ status: 'aberta', criado_por: U, criado_em: agora(), comentarios: 0, titulo_final: x.titulo, criado_por_nome: usuario.nome,
+    evento_nome: nomeDe('eventos', x.evento_id), responsavel_nome: nomeDe('usuarios', x.responsavel_id) }),
+  pontos_atencao: () => ({ status: 'aberto', edicoes: [], criado_por: U, criado_em: agora(), planilha_item_id: null, resolvido_em: null }),
+  pontos_atencao_comentarios: () => ({ usuario_id: U, criado_em: agora() }),
+  tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
+};
 let proximoId = 900000;
 function gravar(tab, escrita, payload, passa) {
   const lugares = [tab, ...(VISOES[tab] || [])].filter((t) => DADOS[t]);
   if (escrita === 'insert') {
     return [].concat(payload || []).map((x) => {
-      const nova = { id: proximoId++, ...x };
+      const nova = { id: proximoId++, ...PADRAO[tab]?.(x), ...x };
       for (const t of lugares) {   // na visão, nome e categoria vêm de uma linha do mesmo item do catálogo
         const modelo = t === tab ? {} : DADOS[t].find((r) => x.catalogo_item_id && r.catalogo_item_id === x.catalogo_item_id) || {};
         DADOS[t].push({ ...modelo, ...nova });
@@ -174,6 +184,7 @@ const EFEITOS = {
     gravar('agente_sugestoes', 'update', mudou, (r) => r.id === p_id);
     return mudou;
   },
+  fn_tarefa_responder: ({ p_tarefa, p_acao }) => gravar('tarefas', 'update', { status: p_acao === 'cancelar_item' ? 'cancelada' : 'concluida', concluida_por: U, concluida_em: agora() }, (r) => r.id === p_tarefa),
   fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
   fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
 };

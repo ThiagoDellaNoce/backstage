@@ -88,7 +88,7 @@ export async function ligar() {
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));
     await pagina.waitForLoadState('networkidle');
-    return { pagina, erros, gravacoes: () => pagina.evaluate(() => window.__falso.consultas.filter((c) => c.escrita || c.rpc)), fechar: () => contexto.close() };
+    return { pagina, erros, gravacoes: () => pagina.evaluate(() => window.__falso.consultas.filter((c) => c.escrita || (c.rpc && c.rpc !== 'fn_registrar_acesso'))), fechar: () => contexto.close() };
   }
   return { abrir, base, fechar: async () => { await navegador.close(); srv.close(); } };
 }
