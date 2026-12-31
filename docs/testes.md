@@ -77,7 +77,7 @@ uso dela ficam prontos.**
 | UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
 | UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
-| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos | **falta** |  |
+| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos | agentes | falta usar os outros sete |
 | UC38 | Consultar pagamentos | — | — | — | pausado |
 
 Os testes do banco `artistico`, `duplicar` e `test` hoje só reprovam se der erro; o resultado das contas é impresso para conferência. Falta transformar em

@@ -90,7 +90,7 @@ Modelo padrão `claude-haiku-5-5` (rápido e barato para resumo); troque com o s
 
 **Copiar e colar** (`js/agentes-leitor.js`): a janela monta o pedido (regras + contexto do evento, sem valores em R$), a pessoa cola no Claude da
 própria conta junto com o arquivo e traz a resposta. O pedido leva um código (`rider:12:3`): resposta de outro evento, atração ou documento é recusada.
-Quantidade que não está escrita no trecho citado é descartada. O Claude nunca informa valor.
+Quantidade que não está escrita no trecho citado é descartada. Em item de M² ou ML só vale o número que vem com a medida: "6 tendas" entra sem quantidade, com o 6 no descritivo e o aviso para lançar a medida. O Claude nunca informa valor.
 
 **Dias padrão do Cronograma reverso** (quando a empresa ainda não tem o item em outro evento; com histórico vale a mediana):
 

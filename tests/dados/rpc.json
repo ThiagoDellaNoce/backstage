@@ -287,5 +287,11 @@
   }
  ],
  "fn_vigia_fatos": {},
- "fn_atividade_tarefa": 1
+ "fn_atividade_tarefa": 1,
+ "fn_agente_registrar": {
+  "novas": 3,
+  "ja_pendentes": 0,
+  "ja_decididas": 0,
+  "saida": {}
+ }
 }
