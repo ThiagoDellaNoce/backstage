@@ -18,9 +18,11 @@ export const Abas = ({ rotulo, itens }) => (
   </nav>
 );
 
-export const Kpi = ({ titulo, valor, sub, cor }) => (
-  <div className="box kpi"><span className="muted">{titulo}</span><b style={cor && { color: cor }}>{valor}</b>{sub && <span className="muted">{sub}</span>}</div>
-);
+/** Cartão de número. href: o cartão inteiro vira link. */
+export const Kpi = ({ titulo, valor, sub, cor, href }) => {
+  const conteudo = <><span className="muted">{titulo}</span><b style={cor && { color: cor }}>{valor}</b>{sub && <span className="muted">{sub}</span>}</>;
+  return href ? <a className="box kpi" href={href} style={{ textDecoration: 'none', color: 'var(--text)' }}>{conteudo}</a> : <div className="box kpi">{conteudo}</div>;
+};
 
 export const Vazio = ({ children }) => <div className="vazio">{children}</div>;
 
