@@ -194,7 +194,10 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
 
 ## Banco v0.3 (resumo)
 
-Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade) e `supabase/seed.sql` (EXP Produções, 8 categorias,
+**Como o banco está hoje, para ler: `docs/banco/`** (`tabelas.md`, `visoes.sql`, `funcoes.sql`), gerado das migrations por `npm run banco:retrato`.
+Migration nova? Gere de novo e inclua no commit; o GitHub acusa se estiver desatualizado. Conferido com a produção em 31/12/2026.
+
+Primeiro schema: `supabase/migrations/20261126000000_schema_v0_3.sql` e `supabase/seed.sql` (EXP Produções, 8 categorias,
 60 itens do catálogo, parâmetros de dimensionamento, tipos de documento CEMIG/AVCB/CODAU/Alvará, frases do dia).
 41 tabelas, 6 visões, 16 listas fixas (enums), 12 gatilhos.
 
@@ -324,6 +327,7 @@ Como funcionam e o que falta cobrir: `docs/testes.md`.
 npm run teste:regras                       # contas e regras puras
 npm run teste:telas                        # todas as telas num navegador, com dados inventados
 npm run teste:banco                        # migrations e permissões num PostgreSQL 16 temporário
+npm run banco:retrato                      # reescreve docs/banco/ depois de uma migration nova
 npm run dev                                # app local em http://localhost:5500
 ```
 

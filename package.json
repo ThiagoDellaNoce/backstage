@@ -9,7 +9,8 @@
     "teste:regras": "node --test \"tests/js/*.test.mjs\"",
     "teste:telas": "vite build --logLevel warn && node --test \"tests/telas/*.test.mjs\"",
     "teste:telas:atualizar": "vite build --logLevel warn && ATUALIZAR=1 node --test tests/telas/abrir.test.mjs",
-    "teste:banco": "bash supabase/tests/rodar.sh"
+    "teste:banco": "bash supabase/tests/rodar.sh",
+    "banco:retrato": "bash supabase/retrato.sh"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.4.0",
