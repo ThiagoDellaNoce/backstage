@@ -106,8 +106,12 @@ const PADRAO = {
   estoque_itens: () => ({ criado_em: agora() }),
   estoque_necessidades: () => ({ situacao: 'a_comprar', criado_por: U, criado_em: agora() }),
   estoque_movimentos: (x) => ({ data: agora(), usuario_id: U, evento_nome: nomeDe('eventos', x.evento_id) }),
+  anexos: () => ({ enviado_por: U, enviado_em: agora() }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
+// Item sem memória: a visão v_planilha calcula o total.
+const contaDoItem = (i) => (i.tipo_memoria === 'nenhuma' && 'quantidade_final' in i
+  ? { quantidade_final: i.quantidade, valor_total: i.valor_unitario == null ? null : i.quantidade * i.frequencia * i.valor_unitario } : null);
 let proximoId = 900000;
 function gravar(tab, escrita, payload, passa) {
   const lugares = [tab, ...(VISOES[tab] || [])].filter((t) => DADOS[t]);
@@ -123,7 +127,7 @@ function gravar(tab, escrita, payload, passa) {
   }
   const linhas = (DADOS[tab] || []).filter(passa), ids = new Set(linhas.map((r) => r.id));
   if (escrita === 'update') {
-    for (const t of lugares) DADOS[t].filter((r) => ids.has(r.id)).forEach((r) => Object.assign(r, payload));
+    for (const t of lugares) DADOS[t].filter((r) => ids.has(r.id)).forEach((r) => Object.assign(r, payload, t.includes('v_planilha') && contaDoItem({ ...r, ...payload })));
   } else if (escrita === 'delete') {
     for (const t of lugares) DADOS[t] = DADOS[t].filter((r) => (t === tab ? !linhas.includes(r) : !ids.has(r.id)));
   }
