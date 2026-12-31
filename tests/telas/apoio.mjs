@@ -58,8 +58,8 @@ export async function ligar() {
   const [srv, navegador] = await Promise.all([servidor(), chromium.launch({ args: ['--lang=pt-BR'] })]);
   const base = `http://127.0.0.1:${srv.address().port}/`;
 
-  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `quebrar` = tabela ou função que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
-  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null } = {}) {
+  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `vazias` = tabelas sem nenhuma linha; `quebrar` = tabela ou função que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
+  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null, vazias = [] } = {}) {
     const celular = tamanho === 'celular';
     const contexto = await navegador.newContext({
       viewport: TAMANHOS[tamanho], isMobile: celular, hasTouch: celular, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
@@ -69,7 +69,8 @@ export async function ligar() {
     await contexto.route((u) => !u.href.startsWith(base), (r) => r.abort());
     await contexto.route('https://fonts.googleapis.com/**', js('', 'text/css'));
     await contexto.route('https://esm.sh/**', js(FALSO, 'text/javascript'));
-    const dados = mais ? comVisoesSemValor({ ...DADOS, ...Object.fromEntries(Object.entries(mais).map(([t, l]) => [t, [...DADOS[t], ...l]])) }) : TODOS_OS_DADOS;
+    const dados = mais || vazias.length ? comVisoesSemValor({ ...DADOS, ...Object.fromEntries(vazias.map((t) => [t, []])),
+      ...Object.fromEntries(Object.entries(mais || {}).map(([t, l]) => [t, [...DADOS[t], ...l]])) }) : TODOS_OS_DADOS;
     await contexto.route('**/__dados.json', js(dados, 'application/json'));
     await contexto.route('**/__rpc.json', js(RPC, 'application/json'));
 
@@ -88,7 +89,7 @@ export async function ligar() {
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));
     await pagina.waitForLoadState('networkidle');
-    return { pagina, erros, gravacoes: () => pagina.evaluate(() => window.__falso.consultas.filter((c) => c.escrita || (c.rpc && c.rpc !== 'fn_registrar_acesso'))), fechar: () => contexto.close() };
+    return { pagina, erros, gravacoes: () => pagina.evaluate(() => JSON.parse(sessionStorage.getItem('__gravacoes') || '[]')), fechar: () => contexto.close() };
   }
   return { abrir, base, fechar: async () => { await navegador.close(); srv.close(); } };
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Backstage · Eventos</title>
+  <title>Backstage · Editar evento</title>
   <link rel="icon" href="img/marca/favicon.ico" sizes="32x32">
   <link rel="icon" href="img/marca/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
@@ -14,14 +14,14 @@
 </head>
 <body>
   <div class="app">
-    <nav class="side" aria-busy="true" aria-label="Menu principal">
+    <nav class="side" aria-busy="true" aria-label="Menu principal" data-esqueleto-menu="evento">
       <div class="marca">backstage</div>
     </nav>
-    <main class="main" aria-busy="true" data-esqueleto="cab:2 filtros:2 texto cards:6">
+    <main class="main" aria-busy="true" data-esqueleto="cab:m form:5 lista:1 botoes:2">
       <span class="sr-only">Carregando…</span>
     </main>
   </div>
   <script src="js/esqueleto.js"></script>
-  <script type="module" src="js/eventos.js"></script>
+  <script type="module" src="./editar-evento.jsx"></script>
 </body>
 </html>

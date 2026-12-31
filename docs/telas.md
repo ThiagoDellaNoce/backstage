@@ -96,7 +96,7 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 - Nenhuma (filtro com os 6 status feito; pagamentos fora do MVP).
 
 ## 3b. Novo evento
-Arquivo: `app/novo-evento.html` (26/11/2026; não existia no protótipo). Eventos ou Painel → “+ Novo evento” (só gestor/planejamento).
+Arquivo: `telas/novo-evento.html` (26/11/2026; não existia no protótipo). Eventos ou Painel → “+ Novo evento” (só gestor/planejamento).
 
 **Assistente em 4 passos:** **1 · Dados do evento** (Nome*, Contratante, Público estimado, Local, Cidade, Data do evento*, Data de término,
 Horário de início e de término, **Exigir contratos?** — padrão Não, 19/12/2026) com o **Dimensionamento** ao lado, recalculado pelo público ·
@@ -162,7 +162,7 @@ Arquivo do protótipo: `prototipo/EventoGeral.html`
 - Nenhuma.
 
 ## 4b. Evento · Editar
-Arquivo: `app/editar-evento.html?id=` (não existia no protótipo).
+Arquivo: `telas/editar-evento.html?id=` (não existia no protótipo).
 
 **Objetivo:** Corrigir os dados do evento e ligar/desligar telas depois de criado.
 
@@ -1052,7 +1052,7 @@ Arquivo: `app/bugs.html` (19/12/2026, migration 33). Menu **Administração** (s
 
 ---
 ## 30. Importar planilha (gestão e planejamento)
-Arquivo: `app/importar.html` (19/12/2026, migrations 36 e 37). Em **Eventos**, botão **Importar planilha** ao lado de "+ Novo evento".
+Arquivo: `telas/importar.html` (19/12/2026, migrations 36 e 37). Em **Eventos**, botão **Importar planilha** ao lado de "+ Novo evento".
 
 **Objetivo:** Trazer para o Backstage os eventos que estão na planilha **MOLDE - PLANILHA DE PLANEJAMENTO** (v3) — os de 2026, para
 comparar e para os relatórios. Sempre cria um **evento novo** (mesmo que já exista um com o mesmo nome e data).
@@ -1185,7 +1185,7 @@ Depois de aprovar aparece o link da tela que mudou. Regras de cada agente em `do
 
 ## Telas ainda não desenhadas
 
-- ~~Novo evento~~ e ~~Editar evento~~: feitas (`app/novo-evento.html`, `app/editar-evento.html`).
+- ~~Novo evento~~ e ~~Editar evento~~: feitas (`telas/novo-evento.html`, `telas/editar-evento.html`).
 - ~~Cadastros · Catálogo, Fornecedores e Hotéis~~: feitas (30/11 e 19/12/2026). **Cadastros · Usuários:** a desenhar (hoje: Administração → Novos usuários).
 - **Configurações:** Parâmetros de dimensionamento, tipos de documento, modelos de evento, frases do dia.
 - ~~Histórico~~: feita (`app/historico.html`, gestor e planejamento).

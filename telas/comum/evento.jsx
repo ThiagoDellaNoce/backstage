@@ -5,6 +5,15 @@ import { MEMORIAS } from '../../app/js/util.js';
 import { abrirTela, ok } from './tela.jsx';
 import { Abas } from './pecas.jsx';
 
+export const SemEvento = () => <div className="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div>;
+
+/** Menu lateral com o submenu do evento. ativos: telas ligadas; aba: a que está aberta. Devolve as abas. */
+export function montarMenuDoEvento(usuario, evento, ativos, aba) {
+  const abas = abasDoEvento(ativos);
+  montarLayout(usuario, 'eventos', { evento, abas, aba, memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)) });
+  return abas;
+}
+
 /**
  * @param {string} aba  código da aba (app/js/abas-evento.js)
  * @param {object} t
@@ -21,14 +30,12 @@ export const abrirAba = (aba, { titulo, Tela, buscar, colunas = 'id, nome, data_
   async buscar(usuario) {
     const id = Number(new URLSearchParams(location.search).get('id'));
     const evento = id ? ok(await supabase.from('eventos').select(colunas).eq('id', id).maybeSingle()) : null;
-    if (!evento) return { aviso: <div className="msg msg-info">Evento não encontrado, ou você não está na equipe dele. <a href="eventos.html">Voltar para Eventos</a></div> };
+    if (!evento) return { aviso: <SemEvento /> };
     if (!podeVer(usuario)) return { aviso: <><h1>{titulo}</h1><div className="msg msg-info">{semAcesso} <a href={`evento.html?id=${id}`}>Voltar para o evento</a></div></> };
     const modulos = ok(await supabase.from('evento_modulos').select('modulo, ativo').eq('evento_id', id));
     const ativos = modulos.filter((m) => m.ativo).map((m) => m.modulo);
-    const abas = abasDoEvento(ativos);
     document.title = `Backstage · ${titulo} · ${evento.nome}`;
-    montarLayout(usuario, 'eventos', { evento, abas, aba, memorias: Object.keys(MEMORIAS).filter((k) => ativos.includes(k)) });
-    const itens = abas.map((a) => ({ href: `${a.href}?id=${id}`, nome: a.nome, ativa: a.codigo === aba }));
+    const itens = montarMenuDoEvento(usuario, evento, ativos, aba).map((a) => ({ href: `${a.href}?id=${id}`, nome: a.nome, ativa: a.codigo === aba }));
     return { evento, abas: <Abas rotulo="Seções do evento" itens={itens} />, dados: await buscar?.(evento, usuario) };
   },
   Tela: ({ usuario, dados: { aviso, ...resto } }) => aviso ?? <Tela usuario={usuario} {...resto} />,
