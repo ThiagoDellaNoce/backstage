@@ -921,7 +921,7 @@ Arquivo do protótipo: `prototipo/Cadastros.html`
 
 **Quem pode:** Todos leem; catálogo só gestor/planejamento editam; fornecedores e hotéis, produtores também cadastram e editam (sem CNPJ, PIX e banco).
 
-**Catálogo de itens (30/11/2026, `app/cadastros.html`):** a primeira aba. Fornecedores e Hotéis vieram em 19/12/2026 (abaixo); Usuários segue “em breve”.
+**Catálogo de itens (30/11/2026, `telas/cadastros.html`):** a primeira aba. Fornecedores e Hotéis vieram em 19/12/2026 (abaixo); Usuários segue “em breve”.
 - Menu lateral → Empresa → Cadastros (todos veem; quem edita: ver “Quem pode”).
 - Busca, chips de categoria, “No catálogo / Fora do catálogo / Todos”, “+ Novo item”.
 - Tabela por categoria: Item · Unidade · Memória de cálculo · **Último valor** · ✎ Editar (ou “Voltar ao catálogo” para itens fora).

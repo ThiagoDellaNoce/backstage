@@ -986,7 +986,7 @@ table.planilha tr.selecionada td { background: var(--active-bg); }
   .lu-alca { height: 16px; }
 
   /* Alça de ordem (⋮⋮) para o dedo */
-  .alca { touch-action: none; opacity: 1 !important; padding: 6px 4px; }
+  .alca { display: inline-block; touch-action: none; opacity: 1 !important; padding: 6px 4px; }
 
   /* ---------- Planilha de trabalho em cartões ---------- */
   #tabela:has(> table.planilha) { max-height: none; overflow: visible; margin: 0; padding: 0; }
