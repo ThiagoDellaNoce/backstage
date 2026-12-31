@@ -51,19 +51,19 @@ uso dela ficam prontos.**
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | adicionar-itens |  |
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
-| UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |
+| UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
-| UC24 | Anexar arquivos | anexos-nome | anexos | **falta** |  |
+| UC24 | Anexar arquivos | anexos-nome | anexos | documentacao | falta o Detalhe do item |
 | UC25 | Conferir itens em campo | — | — | — | ainda não existe |
-| UC26 | Organizar setores | — | — | **falta** |  |
-| UC27 | Marcar montagem, operação e desmontagem | — | fail | **falta** |  |
-| UC28 | Adicionar atividade avulsa | — | atividade-tarefa | **falta** |  |
-| UC29 | Imprimir cronograma | — | — | **falta** |  |
-| UC30 | Controlar documentos do evento | — | — | **falta** |  |
-| UC31 | Cadastrar atrações e horários | — | — | **falta** |  |
-| UC32 | Controlar cachê e custos da atração | — | artistico | **falta** |  |
-| UC33 | Organizar hospedagem e roomlist | — | — | **falta** |  |
-| UC34 | Organizar transporte | — | — | **falta** |  |
+| UC26 | Organizar setores | — | — | cronograma |  |
+| UC27 | Marcar montagem, operação e desmontagem | cronograma | fail | cronograma |  |
+| UC28 | Adicionar atividade avulsa | — | atividade-tarefa | cronograma |  |
+| UC29 | Imprimir cronograma | — | — | cronograma |  |
+| UC30 | Controlar documentos do evento | documentacao | — | documentacao |  |
+| UC31 | Cadastrar atrações e horários | artistico | — | artistico | com a Lineup |
+| UC32 | Controlar cachê e custos da atração | artistico | artistico | artistico |  |
+| UC33 | Organizar hospedagem e roomlist | artistico | — | artistico |  |
+| UC34 | Organizar transporte | artistico | — | artistico |  |
 | UC35 | Consultar estoque | estoque-telas | estoque | estoque |  |
 | UC36 | Registrar movimento de estoque | estoque-regras | estoque | estoque, estoque-item |  |
 | UC37 | Cadastrar material do estoque | — | estoque | estoque-item |  |
@@ -76,8 +76,8 @@ uso dela ficam prontos.**
 | UC45 | Importar planilha de planejamento | importar | importar | importar |  |
 | UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
-| UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
-| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos, agentes-correcao | agentes | falta usar os outros sete |
+| UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | mao-de-obra |  |
+| UC49 | Rodar os agentes do evento | agentes, agentes-regras, leitor | agentes-blocos, agentes-correcao | agentes |  |
 | UC38 | Consultar pagamentos | — | — | — | pausado |
 
 Os testes do banco `artistico`, `duplicar` e `test` hoje só reprovam se der erro; o resultado das contas é impresso para conferência. Falta transformar em
