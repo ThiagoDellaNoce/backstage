@@ -38,6 +38,34 @@ test('quantidade só vale se está escrita no trecho', () => {
   assert.equal(quantidadeEscrita(7, '4 single e 3 duplo'), null);   // soma feita pela IA não entra
   assert.equal(quantidadeEscrita(0, '0'), null);
   assert.equal(quantidadeEscrita(null, '3'), null);
+  assert.equal(quantidadeEscrita(12, 'uma dúzia de brigadistas'), 12);
+  assert.equal(quantidadeEscrita(6, 'meia dúzia de mesas'), 6);
+  assert.equal(quantidadeEscrita(24, '2 dúzias de copos'), 24);
+  assert.equal(quantidadeEscrita(12, 'duas dúzias'), null);
+});
+
+test('item em m² ou metro: contagem de peças ou outra medida não vira quantidade', () => {
+  const area = 'M²', linear = 'ML';
+  for (const t of ['piso, uns 200 m2', '200 m² de piso', '200m²', '200 metros quadrados']) assert.equal(quantidadeEscrita(200, t, area), 200, t);
+  assert.equal(quantidadeEscrita(1500, '1.500 m² de piso', area), 1500);
+  assert.equal(quantidadeEscrita(6, 'tendas 10x10: 6 no bar', area), null);
+  assert.equal(quantidadeEscrita(450, 'o perímetro dá 450 metros', area), null);
+  assert.equal(quantidadeEscrita(6, '6 tendas somando 600 m²', area), null);
+  for (const t of ['450 metros de box', '450m', '450 ml', '450 metros lineares']) assert.equal(quantidadeEscrita(450, t, linear), 450, t);
+  assert.equal(quantidadeEscrita(200, '200 m² de box', linear), null);
+  assert.equal(quantidadeEscrita(200, '200 metros quadrados', linear), null);
+  assert.equal(quantidadeEscrita(6, '6 tendas', 'UND'), 6);
+});
+
+test('briefing: tendas contadas em item de m² entram sem quantidade, com o aviso', () => {
+  const ctx = { catalogo: [{ id: 2, nome: 'Gradil e tendas', unidade: 'M²' }], telas: [] };
+  const ler = (descritivo) => montarSugestoes('briefing', { resumo: '', modulos: [], itens: [{ catalogo_item_id: 2, quantidade: 6, descritivo, trecho: 'tendas 10x10: 6 no bar' }],
+    sem_catalogo: [], duvidas: [] }, ctx).sugestoes[0];
+  const s = ler('6 tendas 10x10 no bar');
+  assert.equal(s.titulo, 'Pôr na planilha: Gradil e tendas · 6 tendas 10x10 no bar');
+  assert.equal(s.dados.quantidade, undefined);
+  assert.match(s.motivo, /não está em M²/);
+  assert.equal(ler('Tendas no bar').dados.descritivo, 'Tendas no bar · pedido: 6');   // o número não se perde
 });
 
 test('data que não existe é descartada', () => {

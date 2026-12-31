@@ -33,7 +33,8 @@ const REGRAS = `Regras de sempre:
 - Nunca informe valores em dinheiro.
 - Português do Brasil, frases curtas.`;
 const ITENS = `Em "itens", use só os ids de "catalogo", o item mais específico que serve. O que não tem item correspondente vai em "sem_catalogo", com a quantidade se houver.
-Não repita o que já está em "na_planilha". Em "duvidas", escreva até 5 perguntas curtas que alguém precisa responder ao cliente ou à produção.`;
+"quantidade" é na "unidade" do item no catálogo. Se o material usa outra (6 tendas num item em M²), "quantidade" é null e o que ele pede vai em "descritivo".
+Não repita o que já está em "na_planilha". Se o material pede mais ou diferente do que está lá, pergunte em "duvidas". Em "duvidas", escreva até 5 perguntas curtas que alguém precisa responder ao cliente ou à produção.`;
 
 export const INSTRUCOES = {
   documentacao: `Você lê documentos de licenciamento de eventos (alvará, AVCB, protocolos de concessionárias) para a EXP Produções.
@@ -90,13 +91,17 @@ export const marca = (t) => { let h = 5381; for (const c of String(t)) h = (h * 
 
 // ---------- Resposta → sugestões ----------
 const EXTENSO = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, quinze: 15, vinte: 20 };
-/** A quantidade está mesmo escrita no trecho? ("1.500", "2,5", "02", "duas") */
-export function quantidadeEscrita(q, trecho) {
+const MEDIDA = { 'M²': /^\s*(?:m2|m²|metros? quadrados?)(?![a-z0-9])/, ML: /^\s*(?:ml|m|metros?)(?![a-z0-9²])(?!\s+quadrad)/ };
+/** A quantidade está mesmo escrita no trecho? ("1.500", "2,5", "02", "duas", "meia dúzia"). Item em m² ou metro: só vale o número que vem com a medida. */
+export function quantidadeEscrita(q, trecho, unidade) {
   const n = Number(q);
   if (q == null || !Number.isFinite(n) || n <= 0 || n > 1e6) return null;
-  const t = String(trecho || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const numeros = (t.match(/\d+(?:[.,]\d+)*/g) || []).flatMap((x) => [Number(x.replace(/\./g, '').replace(',', '.')), Number(x.replace(',', '.'))]);
-  const palavras = (t.match(/[a-z]+/g) || []).map((p) => EXTENSO[p]);
+  const t = String(trecho || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/(?:(\d+|[a-z]+)\s+)?duzias?\b/g, (_, x) => ` ${x === 'meia' ? 6 : 12 * (Number(x) || EXTENSO[x] || 1)} `);
+  const medida = MEDIDA[unidade];
+  const numeros = [...t.matchAll(/\d+(?:[.,]\d+)*/g)].filter((m) => !medida || medida.test(t.slice(m.index + m[0].length)))
+    .flatMap(([x]) => [Number(x.replace(/\./g, '').replace(',', '.')), Number(x.replace(',', '.'))]);
+  const palavras = medida ? [] : (t.match(/[a-z]+/g) || []).map((p) => EXTENSO[p]);
   return numeros.includes(n) || palavras.includes(n) ? n : null;
 }
 
@@ -114,8 +119,10 @@ function sugestoesDeItens(itens, ctx, prefixo, observacao) {
   return lista(itens).flatMap((i) => {
     const c = ctx.catalogo.find((x) => x.id === Number(i?.catalogo_item_id));
     if (!c) return [];
-    const q = quantidadeEscrita(i.quantidade, i.trecho);
-    const desc = cortar(i.descritivo, 200);
+    const q = quantidadeEscrita(i.quantidade, i.trecho, c.unidade);
+    const outra = q == null ? quantidadeEscrita(i.quantidade, i.trecho) : null;   // número escrito, mas em outra unidade: vai no descritivo para não se perder
+    let desc = cortar(i.descritivo, 200);
+    if (outra != null && quantidadeEscrita(outra, desc) == null) desc = [desc, `pedido: ${String(outra).replace('.', ',')}`].filter(Boolean).join(' · ');
     const chave = `${prefixo}:${c.id}:${q ?? ''}:${desc.toLowerCase()}`.slice(0, 200);
     if (vistos.has(chave)) return [];
     vistos.add(chave);
@@ -123,7 +130,7 @@ function sugestoesDeItens(itens, ctx, prefixo, observacao) {
     if (q != null) dados.quantidade = q;
     if (desc) dados.descritivo = desc;
     return [{ chave, acao: 'item_criar', titulo: `Pôr na planilha: ${c.nome}${q != null ? ` · ${String(q).replace('.', ',')} ${c.unidade || ''}`.trimEnd() : ''}${desc ? ` · ${desc}` : ''}`,
-      motivo: [citar(i.trecho), q == null ? 'Sem quantidade escrita: confira depois de aprovar.' : ''].filter(Boolean).join(' '), dados }];
+      motivo: [citar(i.trecho), q != null ? '' : outra != null ? `A quantidade escrita não está em ${c.unidade}: lance a medida depois de aprovar.` : 'Sem quantidade escrita: confira depois de aprovar.'].filter(Boolean).join(' '), dados }];
   });
 }
 
