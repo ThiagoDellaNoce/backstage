@@ -64,12 +64,12 @@ uso dela ficam prontos.**
 | UC32 | Controlar cachê e custos da atração | artistico | artistico | artistico |  |
 | UC33 | Organizar hospedagem e roomlist | artistico | — | artistico |  |
 | UC34 | Organizar transporte | artistico | — | artistico |  |
-| UC35 | Consultar estoque | estoque-regras | estoque | **falta** |  |
-| UC36 | Registrar movimento de estoque | estoque-regras | estoque | **falta** |  |
-| UC37 | Cadastrar material do estoque | — | estoque | **falta** |  |
+| UC35 | Consultar estoque | estoque-telas | estoque | estoque |  |
+| UC36 | Registrar movimento de estoque | estoque-regras | estoque | estoque, estoque-item |  |
+| UC37 | Cadastrar material do estoque | — | estoque | estoque-item |  |
 | UC39 | Levantar ponto de atenção | — | — | pontos |  |
 | UC40 | Acompanhar pontos de atenção | — | — | pontos |  |
-| UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** | a folha A4 (frete-folha) já tem |
+| UC41 | Montar a lista de frete | estoque-regras, frete-telas, frete-imagem | estoque, frete-tarefas | frete, frete-folha |  |
 | UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes, agentes-correcao | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
