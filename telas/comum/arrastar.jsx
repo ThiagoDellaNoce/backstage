@@ -5,13 +5,14 @@ import { mover } from './ordem.js';
 export const Alca = () => <span className="alca" title="Arraste para mudar a ordem" aria-hidden="true">⋮⋮</span>;
 
 /**
- * As linhas são <tr data-id data-grupo> e só trocam de lugar dentro do grupo.
+ * As linhas são <tr data-id data-grupo>. Elas só trocam de lugar dentro do grupo, a não ser com entreGrupos:
+ * aí uma <tr data-grupo> sem data-id vale como o fim daquele grupo.
  * @param {Function} o.podeComecar  () => boolean
  * @param {Function} o.idsDoGrupo   (grupo) => [id], na ordem da tela
- * @param {Function} o.aoSoltar     (ids, grupo) => void, só se a ordem mudou
+ * @param {Function} o.aoSoltar     (ids, grupo, id) => void, só se mudou de lugar
  * @returns { arrasto: null | { id, grupo, ids }, eventos: vão no elemento que contém a tabela }
  */
-export function useArrastar({ podeComecar = () => true, idsDoGrupo, aoSoltar }) {
+export function useArrastar({ podeComecar = () => true, entreGrupos = false, idsDoGrupo, aoSoltar }) {
   const [arrasto, setArrasto] = useState(null);
   const atual = useRef(null);   // o mesmo valor, sem esperar a tela redesenhar
   const guardar = (a) => { atual.current = a; setArrasto(a); };
@@ -22,22 +23,24 @@ export function useArrastar({ podeComecar = () => true, idsDoGrupo, aoSoltar }) 
       if (!linha || e.button || !podeComecar()) return;
       e.currentTarget.setPointerCapture(e.pointerId);
       const { id, grupo } = linha.dataset;
-      guardar({ id: Number(id), grupo, ids: idsDoGrupo(grupo) });
+      guardar({ id: Number(id), grupo, origem: grupo, ids: idsDoGrupo(grupo) });
       if (e.pointerType !== 'mouse') navigator.vibrate?.(10);
     },
     onPointerMove(e) {
       const a = atual.current;
-      const alvo = a && document.elementFromPoint(e.clientX, e.clientY)?.closest('tr[data-id]');
-      if (alvo?.dataset.grupo !== a?.grupo || !alvo) return;
-      const { top, height } = alvo.getBoundingClientRect();
-      const ids = mover(a.ids, a.id, Number(alvo.dataset.id), e.clientY >= top + height / 2);
-      if (ids !== a.ids) guardar({ ...a, ids });
+      const alvo = a && document.elementFromPoint(e.clientX, e.clientY)?.closest(entreGrupos ? 'tr[data-grupo]' : 'tr[data-id]');
+      if (!alvo) return;
+      const { id, grupo } = alvo.dataset, { top, height } = alvo.getBoundingClientRect();
+      if (grupo !== a.grupo && !entreGrupos) return;
+      const doGrupo = grupo === a.grupo ? a.ids : idsDoGrupo(grupo).filter((x) => x !== a.id);
+      const ids = id ? mover(doGrupo, a.id, Number(id), e.clientY >= top + height / 2) : [...doGrupo.filter((x) => x !== a.id), a.id];
+      if (ids !== a.ids) guardar({ ...a, grupo, ids });
     },
     onPointerUp() {
       const a = atual.current;
       if (!a) return;
       guardar(null);
-      if (a.ids.some((id, i) => id !== idsDoGrupo(a.grupo)[i])) aoSoltar(a.ids, a.grupo);
+      if (a.grupo !== a.origem || a.ids.some((id, i) => id !== idsDoGrupo(a.grupo)[i])) aoSoltar(a.ids, a.grupo, a.id);
     },
     onPointerCancel: () => guardar(null),
   };

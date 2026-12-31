@@ -114,7 +114,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
   Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
   Relatórios, Relatório do evento, Tarefas, Controle de tarefas, Pontos de atenção, Eventos, Novo evento, Editar evento, Importar planilha,
-  Cadastros, Folha de estoque, Painel e Adicionar itens (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`).
+  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque e Lista de frete (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`;
+  janela em React, `telas/comum/janela.jsx`; campos de formulário, `telas/comum/formulario.jsx`).
   O painel lateral da tarefa e as janelas continuam em `app/js/` até a última
   tela antiga que os usa sair.
 - As decisões em aberto estão em `docs/pendencias.md`.
