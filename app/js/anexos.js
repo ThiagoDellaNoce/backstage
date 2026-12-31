@@ -2,9 +2,9 @@
 // O acesso ao arquivo é o do evento (1ª pasta do caminho). Bloco na tela: telas/comum/anexos.jsx.
 import { supabase } from './supabase.js';
 import { caminhoAnexo, validarArquivo } from './anexos-nome.js';
+import { ok } from './util.js';
 
 const BUCKET = 'anexos';
-const ok = (r) => { if (r.error) throw r.error; return r.data; };
 
 /** Anexos de uma entidade do evento (todas, ou só as de entidadeIds), mais recente primeiro. */
 export async function listarAnexos(eventoId, entidade, entidadeIds) {

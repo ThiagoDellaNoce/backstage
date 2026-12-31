@@ -4,7 +4,7 @@ import { excluirEvento } from '../app/js/excluir-evento.js';
 import { pode } from '../app/js/permissoes.js';
 import { ABERTOS, faixa, ICONE, pontosBanco, STATUS_PONTO } from '../app/js/pontos-comum.js';
 import { supabase } from '../app/js/supabase.js';
-import { brl, dx, faltam, hoje, horarioEvento, lerAviso, LIMITE_CONTRATO, numBr, somarDias, STATUS_EVENTO } from '../app/js/util.js';
+import { brl, dataBr, dx, faltam, hoje, horarioEvento, lerAviso, LIMITE_CONTRATO, numBr, somarDias, STATUS_EVENTO } from '../app/js/util.js';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
 import { Aviso, Cabecalho, SeloPrioridade, Vazio } from './comum/pecas.jsx';
 import { ok } from './comum/tela.jsx';
@@ -42,7 +42,6 @@ async function gravarStatus(id, status) {
 }
 
 // ---------- partes ----------
-const dataBr = (iso) => iso.split('-').reverse().join('/');
 const datasDe = (e) => (e.data_fim && e.data_fim !== e.data_evento ? `${dataBr(e.data_evento)} a ${dataBr(e.data_fim)}` : dataBr(e.data_evento));
 
 function Subtitulo({ evento: e }) {

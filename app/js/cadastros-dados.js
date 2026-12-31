@@ -1,7 +1,7 @@
 // Fornecedores e hotéis no banco (migration 35). Usado pela tela Cadastros e pelo Detalhe do item (+ Cadastrar fornecedor).
 import { supabase } from './supabase.js';
+import { ok } from './util.js';
 
-const ok = (r) => { if (r.error) throw r.error; return r.data; };
 const COLS_F = 'id, nome, cnpj, cidade, contato, telefone, email, pix, dados_bancarios, observacao, ativo';   // CNPJ, PIX e banco vêm vazios para quem não vê (r_fornecedores)
 const COLS_H = 'id, nome, cidade, endereco, contato, telefone, email, observacao, ativo';
 

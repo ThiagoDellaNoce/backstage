@@ -5,7 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { lerXlsx, refParaLC, serialParaData } from '../../app/js/xlsx-ler.js';
 import { lerImportacao, numero, chave, referencias, tipoDaAba } from '../../app/js/importar-ler.js';
-import { montarPlano, situacaoDe, producaoDe, acharUsuario, valoresDe, dimensao, faseDoDia, converterMemoria, linhaVazia } from '../../app/js/importar-plano.js';
+import { converterMemoria, dimensao } from '../../app/js/importar-memorias.js';
+import { montarPlano } from '../../app/js/importar-montar.js';
+import { acharUsuario, faseDoDia, linhaVazia, producaoDe, situacaoDe, valoresDe } from '../../app/js/importar-plano.js';
 
 const raiz = new URL('../../', import.meta.url);
 const ler = async (rel) => lerImportacao(await lerXlsx(readFileSync(new URL(rel, raiz))));

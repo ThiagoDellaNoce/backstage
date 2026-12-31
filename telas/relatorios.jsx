@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
 import { brl, dataCurta, dx, numBr } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
-import { Aviso, Cabecalho, Escolha, Kpi, Vazio } from './comum/pecas.jsx';
+import { Aviso, Cabecalho, Escolha, Kpi, Nada, Vazio } from './comum/pecas.jsx';
 import { Beta, EscolhaModo, Imprimir } from './comum/relatorio.jsx';
 import { dadosRelatorio } from './relatorio-dados.js';
 import { filtrarPacotes, MEDIDAS, medidasPorPeriodo, pacotes, periodoDe, PERIODOS, periodosDoAno, resumoEvento, tsv } from './relatorio-regras.js';
@@ -31,7 +31,6 @@ function Bloco({ titulo, nota, filtro, aoCopiar, children }) {
     </section>
   );
 }
-const Nada = () => <span className="muted">—</span>;
 
 function Medidas({ medidas, periodos, eventosNo }) {
   const tem = MEDIDAS.filter((m) => medidas[m.k]?.total);

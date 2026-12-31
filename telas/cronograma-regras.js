@@ -1,6 +1,6 @@
 // Contas do Cronograma (dias, fases, marcos e resumos), sem tela nem banco.
 import { MEMORIAS_CONFIG } from '../app/js/memoria-config.js';
-import { dx, numBr } from '../app/js/util.js';
+import { dx, hora, numBr } from '../app/js/util.js';
 
 export const PERIODOS = [['manha', 'ma'], ['tarde', 'ta'], ['noite', 'no']];   // [código, como aparece na grade]
 export const FASES = ['montagem', 'operacao', 'desmontagem'];
@@ -19,7 +19,6 @@ export const noEvento = (d, duracao) => d >= 0 && d <= duracao;
 export const rotuloDoDia = (d, duracao) => (!noEvento(d, duracao) ? dx(d) : duracao ? `EVENTO ${d + 1}` : 'EVENTO');
 
 const periodoDe = (iso) => { const h = new Date(iso).getHours(); return h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite'; };
-const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 /** Map 'dia|período' → { simbolos, texto }. */
 export function marcosPorPeriodo(marcos) {

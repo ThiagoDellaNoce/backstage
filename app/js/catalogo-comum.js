@@ -1,7 +1,7 @@
 // Catálogo de itens: o que Cadastros · Catálogo e Adicionar itens usam em comum
 // (gravar no banco, janela de novo/editar item e o texto do "último valor orçado").
 import { supabase } from './supabase.js';
-import { esc, brl, numBr, MEMORIAS } from './util.js';
+import { esc, brl, dataBr, numBr, MEMORIAS } from './util.js';
 import { abrirJanela } from './janela.js';
 import { pode } from './permissoes.js';
 
@@ -61,7 +61,6 @@ export const catalogoBanco = {
   },
 };
 
-const dataBr = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('/') : '');
 
 /** "Preço fechado: R$ 225,00 / UND · Evento X (01/06/2026) · Fornecedor · +2 eventos" */
 export function textoPrecos(ps, item) {

@@ -1,6 +1,6 @@
 // Janela "Registrar movimento" (item avulso, fora da lista de frete): saída, retorno, manutenção, volta da
 // manutenção, perda, entrada (compra), transferência e ajuste de contagem.
-import { esc, numBr, lerNumero } from './util.js';
+import { esc, numBr, lerNumero, paraIso } from './util.js';
 import { abrirJanela } from './janela.js';
 import { TIPO_MOV } from './estoque-regras.js';
 import { gravarMovimentos } from './estoque-dados.js';
@@ -16,7 +16,6 @@ export function agoraLocal() {
   return d.toISOString().slice(0, 16);
 }
 /** Valor do datetime-local → ISO com fuso (o banco guarda timestamptz). */
-export const paraIso = (v) => (v ? new Date(v).toISOString() : null);
 
 /**
  * Abre a janela. base = carregarBase(); opcoes = { tipo, itemId, eventoId }.

@@ -1,5 +1,5 @@
 // Contas da Documentação (etapas, prazos e dependências), sem tela nem banco.
-import { diasEntre, dx, hoje, somarDias } from '../app/js/util.js';
+import { dataBr as dataOuVazio, diasEntre, dx, hoje, somarDias } from '../app/js/util.js';
 import { plural } from './comum/texto.js';
 
 export const ETAPAS = ['pendente', 'protocolado', 'em_analise', 'aprovado'];
@@ -12,7 +12,7 @@ export const STATUS_DOC = {
 };
 
 export const nomeDoc = (d) => d.tipos_documento?.nome || d.descricao || 'Documento';
-export const dataBr = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('/') : '—');
+export const dataBr = (iso) => dataOuVazio(iso) || '—';
 
 /** O próximo passo de um clique (Protocolar pede o número, por isso é à parte). */
 export const etapaSeguinte = (status) => ({ protocolado: 'em_analise', em_analise: 'aprovado' }[status]);

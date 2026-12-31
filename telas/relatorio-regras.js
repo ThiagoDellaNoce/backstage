@@ -3,7 +3,7 @@
 //
 // Modo do valor (escolhido na tela): 'fechado' = aprovado, contratado, pagamento solicitado e concluído · 'estimado' = tudo menos cancelado.
 
-import { FECHADO, hoje as diaDeHoje } from '../app/js/util.js';
+import { FECHADO, hoje as diaDeHoje, numero as num } from '../app/js/util.js';
 import { somarTarefas } from '../app/js/tarefas-regras.js';
 
 export const entra = (situacao, modo) => (modo === 'fechado' ? FECHADO.has(situacao) : situacao !== 'cancelado');
@@ -35,7 +35,6 @@ export const UNIDADE_MEMORIA = {
   com_visual: 'm²', forracao: 'm²', cenografia: 'un.', mesas_cadeiras: 'mesas + cadeiras', mobilia: 'un.',
 };
 
-const num = (v) => Number(v) || 0;
 const r2 = (v) => Math.round(v * 100) / 100;
 
 // ---------- períodos ----------

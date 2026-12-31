@@ -1,9 +1,10 @@
 // O que as telas de tarefas têm em comum: a linha da lista e as ações (abrir, concluir, criar).
-// O painel lateral e a janela de nova tarefa são de app/js/tarefas-comum.js, usados também pelas telas antigas.
+// O painel lateral e a janela de nova tarefa são de app/js/tarefa-painel.js e tarefas-comum.js, usados também pelas telas antigas.
 import { useEffect, useState } from 'react';
 import {
-  abrirTarefa, janelaTarefa, nomeResponsavel, podeResponder, prazoInfo, resumoItem, tarefasBanco, textoErro, TIPO, tituloCurto,
+  janelaTarefa, nomeResponsavel, podeResponder, prazoInfo, resumoItem, tarefasBanco, textoErro, TIPO, tituloCurto,
 } from '../../app/js/tarefas-comum.js';
+import { abrirTarefa } from '../../app/js/tarefa-painel.js';
 import { dataCurta } from '../../app/js/util.js';
 import { Abas, comoBotao } from './pecas.jsx';
 import { plural } from './texto.js';
