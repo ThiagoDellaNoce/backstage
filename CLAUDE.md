@@ -89,7 +89,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 - **Correções de 20/12/2026**: erro `invalid input value for enum tipo_tarefa: "frete"` = migrations 30 e 31 nunca aplicadas no Supabase
   (a 29 sim). **Evento encerrado fecha as tarefas** (migration 40, `20261220000000_evento_encerrado_tarefas.sql`): virar Encerrado conclui
   todas as tarefas abertas do evento, sem exceção; teste `supabase/tests/evento-encerrado.sql`. Visão geral: rosca contratados × a contratar
-  (`js/contratacao.js`, teste `tests/js/contratacao.test.mjs`) e cartão de documentos estreito.
+  (`telas/evento-regras.js`, teste `tests/js/visao-geral.test.mjs`) e cartão de documentos estreito.
 - **Permissões por tipo de usuário (26/12/2026, no ar desde 26/12: migrations 41 e 42 aplicadas, site e `deploy` publicados)**: 4 tipos — gestor, planejamento, produtor (arquiteto e todos os `produtor_*`) e freelancer — com o mapa que o Della
   marcou em `docs/permissoes.md` (fonte da verdade). Migrations 41 (papéis `produtor_mao_obra` e `produtor_estrutural`) e 42 (`20261227010000_permissoes_por_tipo.sql`: regras,
   visões `r_*` sem valores, `fn_tipo_usuario`, `fn_ve_valores`), `js/permissoes.js` (`data-pode="chave"`, `pode('chave')`), desfazer em `supabase/desfazer/`.
@@ -114,7 +114,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
   Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
   Relatórios, Relatório do evento, Tarefas, Controle de tarefas, Pontos de atenção, Eventos, Novo evento, Editar evento, Importar planilha,
-  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete e Detalhe do item (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
+  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete, Detalhe do item e Visão geral do evento (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
   janela em React, `telas/comum/janela.jsx`; campos de formulário, `telas/comum/formulario.jsx`).
   O painel lateral da tarefa e as janelas continuam em `app/js/` até a última
   tela antiga que os usa sair.
