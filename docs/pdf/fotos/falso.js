@@ -132,6 +132,7 @@ function consulta(tab) {
   };
   function executar() {
     window.__falso.consultas.push({ tab, escrita, payload });
+    if (localStorage.getItem('__quebrar') === tab) return { data: null, count: null, error: { message: 'falha de teste' } };
     if (escrita) {
       const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)));
       const data = um ? linhas[0] ?? null : linhas;
@@ -157,6 +158,22 @@ function consulta(tab) {
   return q;
 }
 
+// Funções do banco que a tela chama e cujo efeito ela lê de volta.
+const EFEITOS = {
+  fn_bug_status: ({ p_id, p_status, p_nota }) => gravar('bugs', 'update', { status: p_status, nota: p_nota, reapareceu: false, decidido_por: U, decidido_em: new Date().toISOString() }, (r) => r.id === p_id),
+  fn_aceitar_acesso({ p_usuario, p_papel, p_nome }) {
+    const pedido = DADOS.acesso_pedidos.find((p) => p.id === p_usuario);
+    const novo = { papel: p_papel, ativo: true, ...(p_nome && { nome: p_nome }) };
+    if (!gravar('usuarios', 'update', novo, (r) => r.id === p_usuario).length) {
+      gravar('usuarios', 'insert', { id: p_usuario, empresa_id: 1, nome: pedido.nome, email: pedido.email, criado_em: new Date().toISOString(), ...novo });
+    }
+    decidirPedido(p_usuario, 'aceito');
+  },
+  fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
+  fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
+};
+const decidirPedido = (id, status) => gravar('acesso_pedidos', 'update', { status, decidido_por: U, decidido_em: new Date().toISOString() }, (r) => r.id === id);
+
 export function createClient() {
   const sessao = { user: { id: U, email: usuario.email || 'della@exp.rec.br' }, access_token: 'x' };
   return {
@@ -167,7 +184,7 @@ export function createClient() {
       signOut: async () => ({}), signInWithOAuth: async () => ({}),
     },
     from: consulta,
-    rpc: async (n, a) => (window.__falso.consultas.push({ rpc: n, args: a }), n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
+    rpc: async (n, a) => (window.__falso.consultas.push({ rpc: n, args: a }), EFEITOS[n]?.(a), n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
     functions: { invoke: async () => ({ data: null, error: { message: 'sem função no teste' } }) },
     storage: { from: () => ({ upload: async () => ({ error: null }), remove: async () => ({ error: null }), createSignedUrl: async () => ({ data: { signedUrl: '' }, error: null }) }) },
     channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {},

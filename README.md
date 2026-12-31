@@ -84,7 +84,7 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   `https://<seu-site>.pages.dev/**` e `http://localhost:5500/**` (servidor local de testes).
 
 ### Testar no computador
-Servidor local: `npx http-server app -p 5500 -c-1` e abrir `http://localhost:5500`.
+Na primeira vez, `npm ci`. Depois `npm run dev` e abrir `http://localhost:5500` (atualiza sozinho ao salvar uma tela em React).
 
 ### 4. Primeiro usuário
 Depois de entrar uma vez com o Google (o login cria a conta em `auth.users`), rode no SQL Editor trocando o e-mail:
@@ -100,7 +100,7 @@ Só o primeiro precisa disso. Os próximos (migration 24): a pessoa entra com o 
 aceita (escolhendo o papel), recusa ou revoga em **Administração → Novos usuários**. Sem SQL.
 
 ### 5. Cloudflare (Workers)
-- O projeto é um Worker com arquivos estáticos; a configuração está em `wrangler.jsonc` (publica só a pasta `app`).
+- O projeto é um Worker com arquivos estáticos; a configuração está em `wrangler.jsonc` (o próprio `npx wrangler deploy` monta e publica a pasta `dist`: `app/` + as telas em React de `telas/`; precisa de Node 22.12 ou mais novo).
 - **Workers & Pages → backstage → Settings → Build**: repositório ligado, **Production branch = `deploy`**,
   deploy command `npx wrangler deploy`. Desligue os builds de outras branches (non-production).
 

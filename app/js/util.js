@@ -5,9 +5,8 @@ export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/** Data de hoje no fuso do navegador, como 'AAAA-MM-DD'. */
-export function hoje() {
-  const d = new Date();
+/** Data de hoje (ou de `d`) no fuso do navegador, como 'AAAA-MM-DD'. */
+export function hoje(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 

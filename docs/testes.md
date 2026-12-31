@@ -17,7 +17,8 @@ Na primeira vez no computador: `npm ci` e `npx playwright install chromium`. O t
   JavaScript, arquivo que falta, conteúdo vazando da tela, valor em R$ para freelancer ou acesso diferente de `docs/permissoes.md`.
 - Depois compara o que a pessoa lê com `tests/telas/referencia/`. Mudou a tela de propósito? `npm run teste:telas:atualizar` e confira o diff no PR.
   A comparação é de **texto e campos**: cor, tamanho e posição não entram.
-- `planilha.test.mjs` é o modelo dos testes de **uso**: clicar, digitar e conferir o que seria gravado.
+- Os testes usam o site montado (`dist/`). `npm run teste:telas` monta antes; rodando um arquivo só, rode `npm run build` antes.
+- `planilha.test.mjs` e `bugs.test.mjs` são os modelos dos testes de **uso**: clicar, digitar e conferir o que seria gravado.
 - Dados: `tests/dados/exemplo.json`. **Só dados inventados** (o repositório é público). O cliente falso (`docs/pdf/fotos/falso.js`) não tem as regras do banco;
   elas são testadas em `supabase/tests/`.
 - Tela nova: acrescente em `lista.mjs` (o teste acusa página esquecida).
@@ -45,9 +46,9 @@ uso dela ficam prontos.**
 | UC14 | Gerenciar fornecedores | — | permissoes | **falta** |  |
 | UC15 | Gerenciar catálogo de itens | — | permissoes | **falta** |  |
 | UC16 | Gerenciar hotéis | — | permissoes | **falta** |  |
-| UC17 | Gerenciar usuários e papéis | — | acesso | **falta** |  |
+| UC17 | Gerenciar usuários e papéis | — | acesso | novos-usuarios |  |
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
-| UC19 | Consultar histórico de alterações | — | — | **falta** |  |
+| UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | **falta** |  |
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
 | UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |
@@ -71,7 +72,7 @@ uso dela ficam prontos.**
 | UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
 | UC42 | Controlar as tarefas da equipe | — | tarefas | **falta** |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes | **falta** |  |
-| UC44 | Acompanhar bugs do sistema | captura-bugs | — | **falta** |  |
+| UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
 | UC45 | Importar planilha de planejamento | importar | importar | **falta** |  |
 | UC46 | Ver relatório do evento | relatorio | importar | **falta** |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | **falta** |  |

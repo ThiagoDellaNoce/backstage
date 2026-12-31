@@ -106,6 +106,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
 - **Refatoração (começou em 31/12/2026)**: plano em https://claude.ai/artifact/93GMNdRd7gsHAXP84TjqQU. Regras do Della: reaproveitar função que já existe em vez de copiar,
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
+- **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`
+  e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
+  Feitas: Bugs, Novos usuários e Histórico.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -113,7 +116,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 | Tema | Decisão |
 |---|---|
 | Front-end | HTML, CSS e JavaScript puro, **passando para React tela por tela** (decisão do Della, 31/12/2026). Telas antigas e novas convivem; publicar continua sendo `npx wrangler deploy`. |
-| Hospedagem | **Cloudflare** (Workers com arquivos estáticos, pasta `app`, config em `wrangler.jsonc`). Endereço: https://backstage.thiago-2dd.workers.dev |
+| Hospedagem | **Cloudflare** (Workers com arquivos estáticos; `npx wrangler deploy` monta a pasta `dist` sozinho, config em `wrangler.jsonc`). Endereço: https://backstage.thiago-2dd.workers.dev |
 | Branches | Trabalho na **`main`**. O Cloudflare publica só a branch **`deploy`**. Publicar = levar a main para a deploy (`git push origin main:deploy`), **só quando o Della pedir**. |
 | Banco e login | **Supabase**: PostgreSQL com RLS, gatilhos e visões; login **Google** (conta da EXP, domínio exp.rec.br); Storage para anexos; Edge Functions; Vault para tokens. |
 | Apps Script | Só para integrações Google (ex.: exportar planilha para Sheets). |
@@ -237,10 +240,13 @@ Não copie restos de pagamentos do protótipo (ver pendências).
 ## Estrutura sugerida
 
 ```
-/app/             o sistema publicado (Cloudflare Pages usa só esta pasta)
+/app/             telas ainda em JavaScript puro e tudo o que é comum (copiado como está para dist/)
   index.html      login; demais páginas .html ao lado
   css/            tokens.css (temas), base.css, componentes
   js/             supabase.js (cliente), auth.js, tema.js, um arquivo por tela
+/telas/           telas já em React (uma .html e uma .jsx por tela; o endereço não muda)
+  comum/          tela.jsx (login, menu, busca dos dados) e pecas.jsx (Cabecalho, Kpi, Aviso, Chips, Escolha, ComDica); contas da tela em <tela>-regras.js, testadas em tests/js/
+/dist/            site montado pelo `npm run build` (não vai para o git)
 /supabase/        migrations/, seed.sql, tests/, functions/ (Edge Functions)
 /docs/            especificações (telas, casos de uso, permissões, pendências) e o PDF
 /prototipo/       protótipo de referência (não publicar; o botão "Comentar" só funciona na versão online)
@@ -312,7 +318,7 @@ Como funcionam e o que falta cobrir: `docs/testes.md`.
 npm run teste:regras                       # contas e regras puras
 npm run teste:telas                        # todas as telas num navegador, com dados inventados
 npm run teste:banco                        # migrations e permissões num PostgreSQL 16 temporário
-npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
+npm run dev                                # app local em http://localhost:5500
 ```
 
 **Trava e testes automáticos** (28/12/2026, `.claude/settings.json` + `.claude/hooks/`): valem para o Claude Code em qualquer computador; precisa de Node.

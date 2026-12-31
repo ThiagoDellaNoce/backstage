@@ -1,0 +1,33 @@
+// Começo de toda tela em React: confere o login, monta o menu, busca os dados e só então desenha.
+// Até lá o esqueleto do HTML (js/esqueleto.js) continua na tela.
+import { createRoot } from 'react-dom/client';
+import { exigirLogin } from '../../app/js/auth.js';
+import { montarLayout } from '../../app/js/layout.js';
+
+/**
+ * @param {string} menu  id do item do menu (app/js/layout.js)
+ * @param {object} t
+ * @param {Function} t.Tela        componente; recebe { usuario, dados }
+ * @param {Function} [t.buscar]    async (usuario) => dados da tela
+ * @param {Function} [t.podeVer]   (usuario) => boolean; sem permissão nada é buscado
+ * @param {string} [t.semAcesso]   aviso para quem não pode ver
+ * @param {string|Function} [t.erro]  aviso quando a busca falha, ou (e) => aviso
+ */
+export async function abrirTela(menu, { Tela, buscar, podeVer = () => true, semAcesso, erro = 'Não foi possível carregar esta tela. Atualize a página.' }) {
+  const usuario = await exigirLogin();
+  const raiz = createRoot(montarLayout(usuario, menu));
+  if (!podeVer(usuario)) {
+    raiz.render(<div className="msg msg-info">{semAcesso} <a href="painel.html">Voltar para o Painel</a></div>);
+    return;
+  }
+  try {
+    const dados = await buscar?.(usuario);
+    raiz.render(<Tela usuario={usuario} dados={dados} />);
+  } catch (e) {
+    console.error(e);
+    raiz.render(<div className="msg msg-erro">{typeof erro === 'function' ? erro(e) : erro}</div>);
+  }
+}
+
+/** Resposta do Supabase: devolve os dados ou lança o erro. */
+export const ok = (r) => { if (r.error) throw r.error; return r.data; };

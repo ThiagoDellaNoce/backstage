@@ -8,15 +8,15 @@ Novos hoje
 1
 erros que apareceram hoje
 Ocorrências
-3
+5
 nos últimos 7 dias
 Resolvidos
-0
+1
 nos últimos 30 dias
 Abertos (1)
-Resolvidos (0)
-Ignorados (0)
-Todos (1)
+Resolvidos (1)
+Ignorados (1)
+Todos (3)
 Todas as origens
 App
 Banco
@@ -48,15 +48,15 @@ Novos hoje
 1
 erros que apareceram hoje
 Ocorrências
-3
+5
 nos últimos 7 dias
 Resolvidos
-0
+1
 nos últimos 30 dias
 Abertos (1)
-Resolvidos (0)
-Ignorados (0)
-Todos (1)
+Resolvidos (1)
+Ignorados (1)
+Todos (3)
 Todas as origens
 App
 Banco

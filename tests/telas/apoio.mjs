@@ -8,7 +8,7 @@ import { extname, join, resolve } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const RAIZ = resolve(import.meta.dirname, '../..');
-const APP = join(RAIZ, 'app');
+export const APP = join(RAIZ, 'dist');   // o site montado (npm run build): app/ + telas/ em React
 const ler = (p) => readFileSync(join(RAIZ, p), 'utf8');
 
 const FALSO = ler('docs/pdf/fotos/falso.js');
@@ -58,8 +58,8 @@ export async function ligar() {
   const [srv, navegador] = await Promise.all([servidor(), chromium.launch({ args: ['--lang=pt-BR'] })]);
   const base = `http://127.0.0.1:${srv.address().port}/`;
 
-  /** Abre uma tela já carregada. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
-  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador' } = {}) {
+  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `quebrar` = tabela que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
+  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null } = {}) {
     const celular = tamanho === 'celular';
     const contexto = await navegador.newContext({
       viewport: TAMANHOS[tamanho], isMobile: celular, hasTouch: celular, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
@@ -69,7 +69,8 @@ export async function ligar() {
     await contexto.route((u) => !u.href.startsWith(base), (r) => r.abort());
     await contexto.route('https://fonts.googleapis.com/**', js('', 'text/css'));
     await contexto.route('https://esm.sh/**', js(FALSO, 'text/javascript'));
-    await contexto.route('**/__dados.json', js(TODOS_OS_DADOS, 'application/json'));
+    const dados = mais ? comVisoesSemValor({ ...DADOS, ...Object.fromEntries(Object.entries(mais).map(([t, l]) => [t, [...DADOS[t], ...l]])) }) : TODOS_OS_DADOS;
+    await contexto.route('**/__dados.json', js(dados, 'application/json'));
     await contexto.route('**/__rpc.json', js(RPC, 'application/json'));
 
     const pagina = await contexto.newPage();
@@ -78,10 +79,11 @@ export async function ligar() {
     pagina.on('console', (c) => { if (c.type() === 'error') erros.push(`console: ${c.text()}`); });
     pagina.on('response', (r) => { if (r.status() >= 400) erros.push(`arquivo que falta: ${r.url().replace(base, '')}`); });
     await pagina.clock.setFixedTime(new Date(AGORA));
-    await pagina.addInitScript(([id]) => {
+    await pagina.addInitScript(([id, quebrar]) => {
+      if (quebrar) localStorage.setItem('__quebrar', quebrar);   // esta tabela responde erro
       if (id) localStorage.setItem('__usuario', id); else localStorage.setItem('__semsessao', '1');
       Math.random = () => 0;   // frase do dia sempre igual
-    }, [tipo ? USUARIOS[tipo] : null]);
+    }, [tipo ? USUARIOS[tipo] : null, quebrar]);
     await pagina.goto(base + url, { waitUntil: 'load' });
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));
