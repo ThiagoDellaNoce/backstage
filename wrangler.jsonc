@@ -1,13 +1,14 @@
 // Configuração do Cloudflare Workers (site estático).
-// Publica só a pasta app/. Rode `npx wrangler deploy` na RAIZ do projeto, nunca dentro de app/.
+// Antes de publicar ele mesmo monta a pasta dist/ (app/ + telas em React de telas/). Rode `npx wrangler deploy` na RAIZ do projeto, nunca dentro de app/.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "backstage",
   "compatibility_date": "2026-11-26",
   // Sem endereços de prévia por versão (desligados em 26/12/2026): só o endereço normal fica no ar.
   "preview_urls": false,
+  "build": { "command": "npm ci && npm run build" },
   "assets": {
-    "directory": "./app",
+    "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   }

@@ -8,7 +8,7 @@ import { extname, join, resolve } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const RAIZ = resolve(import.meta.dirname, '../..');
-const APP = join(RAIZ, 'app');
+export const APP = join(RAIZ, 'dist');   // o site montado (npm run build): app/ + telas/ em React
 const ler = (p) => readFileSync(join(RAIZ, p), 'utf8');
 
 const FALSO = ler('docs/pdf/fotos/falso.js');
@@ -59,7 +59,7 @@ export async function ligar() {
   const base = `http://127.0.0.1:${srv.address().port}/`;
 
   /** Abre uma tela já carregada. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
-  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador' } = {}) {
+  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null } = {}) {
     const celular = tamanho === 'celular';
     const contexto = await navegador.newContext({
       viewport: TAMANHOS[tamanho], isMobile: celular, hasTouch: celular, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
@@ -78,10 +78,11 @@ export async function ligar() {
     pagina.on('console', (c) => { if (c.type() === 'error') erros.push(`console: ${c.text()}`); });
     pagina.on('response', (r) => { if (r.status() >= 400) erros.push(`arquivo que falta: ${r.url().replace(base, '')}`); });
     await pagina.clock.setFixedTime(new Date(AGORA));
-    await pagina.addInitScript(([id]) => {
+    await pagina.addInitScript(([id, quebrar]) => {
+      if (quebrar) localStorage.setItem('__quebrar', quebrar);   // esta tabela responde erro
       if (id) localStorage.setItem('__usuario', id); else localStorage.setItem('__semsessao', '1');
       Math.random = () => 0;   // frase do dia sempre igual
-    }, [tipo ? USUARIOS[tipo] : null]);
+    }, [tipo ? USUARIOS[tipo] : null, quebrar]);
     await pagina.goto(base + url, { waitUntil: 'load' });
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));

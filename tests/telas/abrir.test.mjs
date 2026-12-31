@@ -4,7 +4,7 @@ import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ligar, textoVisivel, RAIZ, TAMANHOS, USUARIOS } from './apoio.mjs';
+import { APP, ligar, textoVisivel, TAMANHOS, USUARIOS } from './apoio.mjs';
 import { TELAS } from './lista.mjs';
 
 const REF = join(import.meta.dirname, 'referencia');
@@ -15,9 +15,9 @@ let app;
 before(async () => { mkdirSync(REF, { recursive: true }); app = await ligar(); });
 after(() => app.fechar());
 
-test('toda página de app/ está na lista de telas', () => {
+test('toda página do site está na lista de telas', () => {
   const testadas = new Set(Object.values(TELAS).map((t) => t.url.split('?')[0]));
-  assert.deepEqual(readdirSync(join(RAIZ, 'app')).filter((f) => f.endsWith('.html') && !testadas.has(f)), []);
+  assert.deepEqual(readdirSync(APP).filter((f) => f.endsWith('.html') && !testadas.has(f)), []);
 });
 
 test('telas', { concurrency: 10 }, async (t) => {
