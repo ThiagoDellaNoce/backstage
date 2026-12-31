@@ -36,13 +36,13 @@ uso dela ficam prontos.**
 | UC04 | Consultar minhas tarefas | — | tarefas | **falta** | lista do Painel; o painel lateral da tarefa já tem |
 | UC05 | Escolher tema | — | — | **falta** |  |
 | UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
-| UC07 | Listar e filtrar eventos | — | permissoes | **falta** |  |
+| UC07 | Listar e filtrar eventos | evento-regras | permissoes | eventos |  |
 | UC08 | Ver visão geral do evento | contratacao | permissoes | **falta** |  |
-| UC09 | Alterar status e dados do evento | — | evento-encerrado | **falta** |  |
-| UC10 | Criar evento | — | test | **falta** |  |
-| UC11 | Ligar ou desligar telas do evento | — | test | **falta** |  |
+| UC09 | Alterar status e dados do evento | evento-regras | evento-encerrado | editar-evento |  |
+| UC10 | Criar evento | evento-regras | test | novo-evento |  |
+| UC11 | Ligar ou desligar telas do evento | — | test | editar-evento, novo-evento |  |
 | UC12 | Gerenciar equipe do evento | — | permissoes | **falta** |  |
-| UC13 | Excluir evento | — | — | **falta** |  |
+| UC13 | Excluir evento | — | — | eventos |  |
 | UC14 | Gerenciar fornecedores | — | permissoes | **falta** |  |
 | UC15 | Gerenciar catálogo de itens | — | permissoes | **falta** |  |
 | UC16 | Gerenciar hotéis | — | permissoes | **falta** |  |
@@ -73,7 +73,7 @@ uso dela ficam prontos.**
 | UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
-| UC45 | Importar planilha de planejamento | importar | importar | **falta** |  |
+| UC45 | Importar planilha de planejamento | importar | importar | importar |  |
 | UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
 | UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
