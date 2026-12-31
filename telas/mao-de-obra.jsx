@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { brl, diasEntre, dinBr, FECHADO, hoje, lerNumero, numBr, SITUACAO } from '../app/js/util.js';
+import { Campo } from './comum/campo.jsx';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
 import { Cabecalho } from './comum/pecas.jsx';
 import { ok } from './comum/tela.jsx';
@@ -63,17 +64,6 @@ const banco = {
 };
 
 // ---------- peças ----------
-/** Campo que só grava ao sair dele. aoMudar(texto) pode demorar: até lá fica o que foi digitado; depois vale `valor` (o salvo). */
-function Campo({ valor, aoMudar, ...resto }) {
-  const [texto, setTexto] = useState(null);
-  async function sair() {
-    if (texto === null) return;
-    if (texto !== valor) await aoMudar(texto);
-    setTexto((atual) => (atual === texto ? null : atual));
-  }
-  return <input value={texto ?? valor} onChange={(e) => setTexto(e.target.value)} onFocus={(e) => e.target.select()} onBlur={sair} {...resto} />;
-}
-
 const Resumo = ({ total: t }) => <>{numBr(t.diarias)} {t.diarias === 1 ? 'diária' : 'diárias'}{pode('valores') && <> · <b>{brl.format(t.valor)}</b></>}</>;
 
 function ValorFinal({ linha: l }) {

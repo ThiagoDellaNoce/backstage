@@ -1,5 +1,5 @@
 // Configuração de cada memória de cálculo (colunas, regras e o que sobe para a planilha).
-// A tela (memoria-view.js) é a mesma para todas; aqui só muda o que é próprio de cada uma.
+// A tela (telas/memoria.jsx) é a mesma para todas; aqui só muda o que é próprio de cada uma.
 //
 // Tipos de coluna: item (lista do tipo), setor (setores do evento), texto, lista (opcoes), num, din (R$),
 //   calc (calculado pelo banco, nunca editável), calc_din (calculado, em R$).

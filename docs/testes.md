@@ -51,7 +51,7 @@ uso dela ficam prontos.**
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | **falta** |  |
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
-| UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |
+| UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
 | UC24 | Anexar arquivos | anexos-nome | anexos | **falta** |  |
 | UC25 | Conferir itens em campo | — | — | — | ainda não existe |
