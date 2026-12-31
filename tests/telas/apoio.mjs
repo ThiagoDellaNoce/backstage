@@ -21,6 +21,7 @@ export const USUARIOS = {
   gestor: '20000000-0000-4000-8000-000000000004',
   produtor: '20000000-0000-4000-8000-000000000002',
   freelancer: '20000000-0000-4000-8000-000000000006',
+  semCadastro: '20000000-0000-4000-8000-000000000099',   // tem conta do Google, mas não está em usuarios
 };
 export const TAMANHOS = { computador: { width: 1440, height: 900 }, celular: { width: 390, height: 844 } };
 export const AGORA = '2026-12-01T10:00:00-03:00';
@@ -58,8 +59,8 @@ export async function ligar() {
   const [srv, navegador] = await Promise.all([servidor(), chromium.launch({ args: ['--lang=pt-BR'] })]);
   const base = `http://127.0.0.1:${srv.address().port}/`;
 
-  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `vazias` = tabelas sem nenhuma linha; `quebrar` = tabela ou função que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
-  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null, vazias = [] } = {}) {
+  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `vazias` = tabelas sem nenhuma linha; `quebrar` = tabela ou função que responde erro; `email` e `pedido` = conta do Google e situação do pedido de acesso (login). `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
+  async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null, vazias = [], email = null, pedido = null } = {}) {
     const celular = tamanho === 'celular';
     const contexto = await navegador.newContext({
       viewport: TAMANHOS[tamanho], isMobile: celular, hasTouch: celular, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
@@ -80,11 +81,13 @@ export async function ligar() {
     pagina.on('console', (c) => { if (c.type() === 'error') erros.push(`console: ${c.text()}`); });
     pagina.on('response', (r) => { if (r.status() >= 400) erros.push(`arquivo que falta: ${r.url().replace(base, '')}`); });
     await pagina.clock.setFixedTime(new Date(AGORA));
-    await pagina.addInitScript(([id, quebrar]) => {
+    await pagina.addInitScript(([id, quebrar, email, pedido]) => {
       if (quebrar) localStorage.setItem('__quebrar', quebrar);   // esta tabela responde erro
+      if (email) localStorage.setItem('__email', email);
+      if (pedido) localStorage.setItem('__pedido', pedido);
       if (id) localStorage.setItem('__usuario', id); else localStorage.setItem('__semsessao', '1');
       Math.random = () => 0;   // frase do dia sempre igual
-    }, [tipo ? USUARIOS[tipo] : null, quebrar]);
+    }, [tipo ? USUARIOS[tipo] : null, quebrar, email, pedido]);
     await pagina.goto(base + url, { waitUntil: 'load' });
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));
