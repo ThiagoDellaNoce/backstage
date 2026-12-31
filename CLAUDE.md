@@ -247,10 +247,11 @@ Não copie restos de pagamentos do protótipo (ver pendências).
 
 ```
 /app/             o que é comum a todas as telas (copiado como está para dist/)
-  css/            tokens.css (temas), base.css, componentes
+  css/            tokens.css (temas), base.css, login.css, folha.css (folha A4)
   js/             supabase.js (cliente), auth.js, tema.js, layout.js (menu), leitura e gravação no banco, janelas
 /telas/           as telas, em React (uma .html e uma .jsx por tela; index = login)
   comum/          tela.jsx (login, menu, busca dos dados), evento.jsx (abas de um evento) e pecas.jsx (Cabecalho, Abas, Kpi, Aviso, Vazio, Chips, Escolha, LinhaBarra…); contas da tela em <tela>-regras.js, testadas em tests/js/
+  estilos/        um .css por assunto, na ordem de telas.css (a ordem importa); o de celular fica no fim de cada arquivo e o comum em celular.css
 /dist/            site montado pelo `npm run build` (não vai para o git)
 /supabase/        migrations/, seed.sql, tests/, functions/ (Edge Functions)
 /docs/            especificações (telas, casos de uso, permissões, pendências) e o PDF

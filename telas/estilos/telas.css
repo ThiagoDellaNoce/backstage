@@ -1,0 +1,35 @@
+/* Estilos das telas internas: um arquivo por assunto, com as regras de celular no fim de cada um.
+   A ordem importa: o comum, as telas, o celular do que é comum (celular.css) e as telas que mudam algo dele. Cores e fontes em app/css/tokens.css e base.css. */
+@import './estrutura.css';
+@import './pecas.css';
+@import './formulario.css';
+@import './janela.css';
+@import './esqueleto.css';
+@import './situacao.css';
+@import './painel.css';
+@import './evento.css';
+@import './planilha.css';
+@import './adicionar-itens.css';
+@import './item.css';
+@import './memoria.css';
+@import './cronograma.css';
+@import './documentacao.css';
+@import './historico.css';
+@import './pontos.css';
+@import './tarefas.css';
+@import './artistico.css';
+@import './lineup.css';
+@import './novos-usuarios.css';
+@import './anexos.css';
+@import './sugestoes.css';
+@import './catalogo.css';
+@import './celular.css';
+@import './estoque.css';
+@import './frete.css';
+@import './bugs.css';
+@import './cadastros.css';
+@import './importar.css';
+@import './relatorios.css';
+@import './agentes.css';
+@import './mao-de-obra.css';
+@import './ver-como.css';

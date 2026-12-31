@@ -1,0 +1,89 @@
+/* Tarefas: listas, quadro e painel lateral */
+.selo-tarefa { display: inline-block; font: 600 12px var(--font); padding: 2px 10px; border-radius: 99px; border: 1px solid; white-space: nowrap; justify-self: start; }
+.tt-negociar { color: var(--warn); }
+.tt-aprovar { color: var(--danger); }
+.tt-contratar { color: var(--ok); }
+.tt-pagamento { color: var(--link); }
+.tt-frete { color: var(--secondary); }
+.tt-manual { color: var(--muted-2); border-color: var(--border-strong); }
+.g-barra { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 8px 0 6px; }
+.g-barra span { display: block; height: 100%; background: var(--secondary); border-radius: 99px; }
+.tarefas-lista { display: flex; flex-direction: column; }
+.tarefas-grupo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border); padding: 14px 0 6px; }
+.tarefas-grupo b { font-size: 15px; }
+.tarefa { display: grid; grid-template-columns: 26px minmax(0, 1fr) 110px 140px 150px; gap: 12px; align-items: center;
+  padding: 10px 6px; border-bottom: 1px solid var(--surface-2); cursor: pointer; border-radius: 6px; }
+.tarefa:hover, .tarefa:focus-visible { background: var(--surface-2); outline: none; }
+.tarefa .t-txt { display: flex; flex-direction: column; min-width: 0; }
+.tarefa .t-txt b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarefa .t-txt .muted { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarefa .t-resp { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarefa .t-prazo { font-size: 14px; white-space: nowrap; }
+.tarefa.feita .t-txt b { color: var(--muted); text-decoration: line-through; }
+.t-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); background: transparent; padding: 0; display: grid; place-items: center;
+  font-size: 12px; color: var(--on-primary); }
+button.t-check { cursor: pointer; }
+button.t-check:hover { border-color: var(--ok); background: rgba(127, 224, 166, .2); }
+.t-check.ok { background: var(--ok); border-color: var(--ok); color: #0d1a12; }
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.kanban .col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.kanban .col-cab { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; padding: 2px 4px; }
+.cartao-t { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 4px;
+  cursor: pointer; text-align: left; color: var(--text); font: 13px var(--font); }
+.cartao-t:hover { border-color: var(--border-strong); }
+.cartao-t b { font-size: 14px; }
+.cartao-t.atrasada { border-color: rgba(255, 154, 133, .6); }
+.cartao-t.sem-resp { border-style: dashed; border-color: var(--warn); }
+.kanban .col .vazio { text-align: center; }
+dialog.gaveta { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(640px, 100vw); padding: 0; border: 0; border-left: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); }
+dialog.gaveta::backdrop { background: rgba(0, 0, 0, .45); }
+.g-corpo { padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+.g-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.g-cab .btn-x { font-size: 24px; width: 40px; height: 40px; }
+.g-titulo { margin: 0; font-size: 22px; line-height: 1.3; }
+.g-campos { display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; margin: 0; font-size: 14px; align-items: center; }
+.g-campos dt { color: var(--muted); }
+.g-campos dd { margin: 0; }
+.g-campos input[type=date] { height: 34px; padding: 0 8px; }
+.g-desc { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
+.g-rot { font-size: 12px; margin-bottom: 4px; }
+.g-obs { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--warn); }
+.g-cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.g-cartoes > div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; font-size: 12px; }
+.g-cartoes > div b { font-size: 17px; }
+.g-cartoes .dest { border: 1px solid var(--link); }
+.g-resp { border: 1px solid var(--primary); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.g-resp h3, .g-ativ h3 { margin: 0; font-size: 15px; }
+.g-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-ativ { display: flex; flex-direction: column; gap: 8px; }
+.g-log { font-size: 13px; color: var(--muted); }
+.g-log span { color: var(--muted-2); }
+.g-coment { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.g-comentar { display: flex; gap: 8px; align-items: flex-end; }
+.g-comentar textarea { flex: 1; }
+.g-acoes-manual { font-size: 13px; }
+.grupo-gaveta { display: flex; gap: 8px; align-items: baseline; background: none; border: 0; padding: 4px 6px 4px 0; color: var(--text); font: 14px var(--font); cursor: pointer; text-align: left; border-radius: 6px; }
+.grupo-gaveta:hover { background: var(--surface-2); }
+.grupo-gaveta .seta { width: 14px; color: var(--muted-2); }
+.tarefas-grupo.recolhido { border-bottom-style: dashed; }
+.kanban .col-cab .feitas { font-weight: 400; font-size: 12px; }
+
+@media (max-width: 760px) {
+  dialog.gaveta { width: 100vw; }
+
+  /* Listas de tarefas: título em cima; tipo, responsável e prazo embaixo */
+  .tarefa { grid-template-columns: 28px auto minmax(0, 1fr) auto; grid-template-areas: "c t t t" ". s r p"; gap: 6px 10px; padding: 12px 4px; }
+  .tarefa > .t-check { grid-area: c; }
+  .tarefa > .t-txt { grid-area: t; }
+  .tarefa > .selo-tarefa { grid-area: s; justify-self: start; }
+  .tarefa > .t-resp { grid-area: r; }
+  .tarefa > .t-prazo { grid-area: p; font-size: 13px; }
+  .tarefa .t-txt b, .tarefa .t-txt .muted { white-space: normal; }
+  .tarefas-grupo { flex-wrap: wrap; row-gap: 4px; }
+
+  /* Quadro de tarefas do evento: colunas rolando de lado, uma de cada vez */
+  .kanban { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -14px; padding: 0 14px 8px; scrollbar-width: none; }
+  .kanban::-webkit-scrollbar { display: none; }
+  .kanban .col { flex: 0 0 84%; scroll-snap-align: center; }
+}

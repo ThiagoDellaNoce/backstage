@@ -1,0 +1,31 @@
+/* Artístico */
+.art { display: flex; gap: 16px; align-items: flex-start; }
+.art-lista { flex: 0 0 240px; display: flex; flex-direction: column; gap: 8px; position: sticky; top: 16px; }
+.art-lista .at { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: 14px var(--font); cursor: pointer; }
+.art-lista .at:hover { border-color: var(--border-strong); }
+.art-lista .at.on { border-color: var(--primary); box-shadow: inset 3px 0 0 var(--secondary); background: var(--active-bg); }
+.art-lista .at .muted { font-size: 12px; }
+.art-lista .at .tag { align-self: flex-start; }
+.art-det { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.art-cab { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; }
+.art-cab h2 { margin: 0 0 4px; font-size: 20px; }
+.art-horas { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.art-horas > div { display: flex; flex-direction: column; gap: 2px; }
+.art-det h3 { margin: 0; font-size: 15px; }
+.art-tab th.num, .art-tab td.num { text-align: right; }
+.art-tab tfoot td { font-weight: 600; border-top: 2px solid var(--border-strong); border-bottom: 0; }
+.art-tab tr.clicavel { cursor: pointer; }
+.art-tab tr.clicavel:hover td, .art-tab tr.clicavel:focus-visible td { background: var(--surface-2); }
+.art-tab tr.sel td { background: var(--active-bg); }
+.art-tab tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--secondary); }
+.art-room td:first-child { max-width: none; }
+.art-room td.dir { width: 32px; }
+@media (max-width: 900px) { .art { flex-direction: column; align-items: stretch; } .art-lista { position: static; flex: none; width: 100%; } }
+
+/* Artístico · custos do artista (itens da planilha) */
+.art-custos td { vertical-align: middle; }
+.art-custos tr.nao-nec td { color: var(--muted); }
+.art-custos tr.nao-nec td b { text-decoration: line-through; font-weight: 500; }
+.nec { height: 26px; padding: 0 10px; border-radius: 99px; border: 1px dashed var(--border-strong); background: transparent; color: var(--muted-2); font: 600 12px var(--font); cursor: pointer; white-space: nowrap; }
+.nec.on { border: 1px solid rgba(127, 224, 166, .5); background: rgba(127, 224, 166, .12); color: var(--ok); }
+.nec:hover { border-color: var(--text); }

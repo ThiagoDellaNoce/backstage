@@ -1,0 +1,10 @@
+/* Novos usuários */
+.nu-box { margin-top: 16px; }
+.nu-box h2 { font-size: 15px; margin: 0 0 10px; }
+.nu-tabela th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.nu-tabela td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.nu-tabela tr:last-child td { border-bottom: 0; }
+.nu-tabela input, .nu-tabela select { height: 32px; min-width: 150px; }
+.nu-acoes { text-align: right; white-space: nowrap; }
+.nu-revogar { color: var(--danger); }
+.nu-revogar:hover { border-color: var(--danger); color: var(--danger); }
