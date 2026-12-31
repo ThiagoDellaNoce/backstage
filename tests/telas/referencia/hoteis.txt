@@ -1,0 +1,307 @@
+===== planejamento · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Endereço Contato Observações Usado em
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van nenhum ✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h 1 hospedagem · 1 evento ✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+— nenhum ✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== planejamento · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van
+nenhum
+✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h
+1 hospedagem · 1 evento
+✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+—
+nenhum
+✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== gestor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Endereço Contato Observações Usado em
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van nenhum ✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h 1 hospedagem · 1 evento ✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+— nenhum ✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== gestor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van
+nenhum
+✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h
+1 hospedagem · 1 evento
+✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+—
+nenhum
+✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== produtor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Endereço Contato Observações Usado em
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van nenhum ✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h 1 hospedagem · 1 evento ✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+— nenhum ✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== produtor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo hotel
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van
+nenhum
+✎ Editar
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h
+1 hospedagem · 1 evento
+✎ Editar
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+—
+nenhum
+✎ Editar
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== freelancer · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Endereço Contato Observações Usado em
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van nenhum Ver
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h 1 hospedagem · 1 evento Ver
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+— nenhum Ver
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+Só produtores e gestão cadastram e editam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos
+
+===== freelancer · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Hotel Central Park
+Uberlândia
+Av. Central, 900
+Recepção
+(34) 90000-0010
+Tem garagem para van
+nenhum
+Ver
+Hotel Modelo
+Uberaba
+Rua das Flores, 100
+Recepção
+(34) 90000-0010
+Café a partir das 6h
+1 hospedagem · 1 evento
+Ver
+Pousada do Lago
+Uberaba
+Alameda do Lago, 45
+Recepção
+(34) 90000-0010
+—
+nenhum
+Ver
+3 hotéis
+Os hotéis aparecem na hospedagem do Artístico. Desativar tira da escolha, mas as hospedagens que já usam continuam.
+Só produtores e gestão cadastram e editam.
+--- campos
+[Buscar hotel] 
+[Mostrar] Ativos

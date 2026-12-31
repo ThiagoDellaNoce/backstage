@@ -1,0 +1,555 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Relatório beta
+Comparar com outros eventos
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Fechado
+Estimado
+Conta só o que está fechado: aprovado, contratado, pagamento solicitado e concluído.
+Valor estimado
+R$ 225.054,00
+todos os itens, sem cancelados
+Valor orçado
+R$ 70.260,00
+esperando aprovação
+Valor fechado
+R$ 101.080,00
+45% do estimado
+Custo por pessoa
+R$ 12,64
+fechado ÷ 8.000 pessoas
+Valor por categoria (fechado)
+Artístico
+R$ 59.400,00
+Estrutura geral
+R$ 18.500,00
+Staff
+R$ 10.880,00
+Técnica
+R$ 7.300,00
+Estrutura eventual
+R$ 2.600,00
+Maquinário/Serviços
+R$ 2.400,00
+Itens mais caros
+Cachê · Banda Aurora
+Artístico
+R$ 35.000,00
+Piso e fechamentos · Palco e camarote
+Estrutura geral · Estrutura Forte
+R$ 18.500,00
+Cachê · Trio Cerrado
+Artístico
+R$ 18.000,00
+Carregadores · 1ª parcela
+Staff · Força Total
+R$ 7.380,00
+Gerador · 180 kVA
+Técnica · Som & Luz Brasil
+R$ 7.300,00
+Brigadistas · 1ª parcela
+Staff · Brigada Uberaba
+R$ 3.500,00
+Hotel · Banda Aurora
+Artístico · Hotel Modelo
+R$ 3.200,00
+Hotel · Trio Cerrado
+Artístico · Hotel Modelo
+R$ 3.200,00
+Container · Escritório da produção
+Estrutura eventual
+R$ 2.600,00
+Elétrica
+Maquinário/Serviços
+R$ 2.400,00
+Medidas físicas (das memórias de cálculo, fechado)
+Sem medidas: as memórias de cálculo deste evento ainda não têm linhas (ou nenhum item com memória está no modo escolhido).
+Fornecedores (5 · 10 itens)
+Estrutura Forte
+R$ 18.500,00
+Força Total
+R$ 7.380,00
+Som & Luz Brasil
+R$ 7.300,00
+Hotel Modelo
+R$ 6.400,00
+Brigada Uberaba
+R$ 3.500,00
+Cronograma
+Montagem
+4 dia(s)
+Operação
+1 dia(s)
+Desmontagem
+1 dia(s)
+Começa em
+D-3
+Termina em
+D+1
+Setores · linhas
+5 · 8
+Tarefas
+Concluídas
+1 de 17
+Abertas
+16
+Atrasadas
+0
+No prazo
+0%
+Tempo médio p/ concluir
+—
+Etapa Concluídas Abertas Atrasadas
+Negociar 0 6 0
+Aprovar 0 4 0
+Contratar 1 1 0
+Manuais 0 4 0
+Frete 0 1 0
+Artístico
+Atrações
+3
+Custo artístico
+R$ 59.400,00
+Cachês
+R$ 53.000,00
+Hospedagens · hóspedes
+1 · 4
+Trechos de transporte
+2
+Beta: números calculados na hora a partir da Planilha, das memórias de cálculo, do Cronograma, das Tarefas e do Artístico.
+--- campos
+
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Relatório beta
+Comparar com outros eventos
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Fechado
+Estimado
+Conta só o que está fechado: aprovado, contratado, pagamento solicitado e concluído.
+Valor estimado
+R$ 225.054,00
+todos os itens, sem cancelados
+Valor orçado
+R$ 70.260,00
+esperando aprovação
+Valor fechado
+R$ 101.080,00
+45% do estimado
+Custo por pessoa
+R$ 12,64
+fechado ÷ 8.000 pessoas
+Valor por categoria (fechado)
+Artístico
+R$ 59.400,00
+Estrutura geral
+R$ 18.500,00
+Staff
+R$ 10.880,00
+Técnica
+R$ 7.300,00
+Estrutura eventual
+R$ 2.600,00
+Maquinário/Serviços
+R$ 2.400,00
+Itens mais caros
+Cachê · Banda Aurora
+Artístico
+R$ 35.000,00
+Piso e fechamentos · Palco e camarote
+Estrutura geral · Estrutura Forte
+R$ 18.500,00
+Cachê · Trio Cerrado
+Artístico
+R$ 18.000,00
+Carregadores · 1ª parcela
+Staff · Força Total
+R$ 7.380,00
+Gerador · 180 kVA
+Técnica · Som & Luz Brasil
+R$ 7.300,00
+Brigadistas · 1ª parcela
+Staff · Brigada Uberaba
+R$ 3.500,00
+Hotel · Banda Aurora
+Artístico · Hotel Modelo
+R$ 3.200,00
+Hotel · Trio Cerrado
+Artístico · Hotel Modelo
+R$ 3.200,00
+Container · Escritório da produção
+Estrutura eventual
+R$ 2.600,00
+Elétrica
+Maquinário/Serviços
+R$ 2.400,00
+Medidas físicas (das memórias de cálculo, fechado)
+Sem medidas: as memórias de cálculo deste evento ainda não têm linhas (ou nenhum item com memória está no modo escolhido).
+Fornecedores (5 · 10 itens)
+Estrutura Forte
+R$ 18.500,00
+Força Total
+R$ 7.380,00
+Som & Luz Brasil
+R$ 7.300,00
+Hotel Modelo
+R$ 6.400,00
+Brigada Uberaba
+R$ 3.500,00
+Cronograma
+Montagem
+4 dia(s)
+Operação
+1 dia(s)
+Desmontagem
+1 dia(s)
+Começa em
+D-3
+Termina em
+D+1
+Setores · linhas
+5 · 8
+Tarefas
+Concluídas
+1 de 17
+Abertas
+16
+Atrasadas
+0
+No prazo
+0%
+Tempo médio p/ concluir
+—
+Etapa Concluídas Abertas Atrasadas
+Negociar 0 6 0
+Aprovar 0 4 0
+Contratar 1 1 0
+Manuais 0 4 0
+Frete 0 1 0
+Artístico
+Atrações
+3
+Custo artístico
+R$ 59.400,00
+Cachês
+R$ 53.000,00
+Hospedagens · hóspedes
+1 · 4
+Trechos de transporte
+2
+Beta: números calculados na hora a partir da Planilha, das memórias de cálculo, do Cronograma, das Tarefas e do Artístico.
+--- campos
+
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Relatório beta
+Comparar com outros eventos
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Fechado
+Estimado
+Conta só o que está fechado: aprovado, contratado, pagamento solicitado e concluído.
+Valor estimado
+R$ 225.054,00
+todos os itens, sem cancelados
+Valor orçado
+R$ 70.260,00
+esperando aprovação
+Valor fechado
+R$ 101.080,00
+45% do estimado
+Custo por pessoa
+R$ 12,64
+fechado ÷ 8.000 pessoas
+Valor por categoria (fechado)
+Artístico
+R$ 59.400,00
+Estrutura geral
+R$ 18.500,00
+Staff
+R$ 10.880,00
+Técnica
+R$ 7.300,00
+Estrutura eventual
+R$ 2.600,00
+Maquinário/Serviços
+R$ 2.400,00
+Itens mais caros
+Cachê · Banda Aurora
+Artístico
+R$ 35.000,00
+Piso e fechamentos · Palco e camarote
+Estrutura geral · Estrutura Forte
+R$ 18.500,00
+Cachê · Trio Cerrado
+Artístico
+R$ 18.000,00
+Carregadores · 1ª parcela
+Staff · Força Total
+R$ 7.380,00
+Gerador · 180 kVA
+Técnica · Som & Luz Brasil
+R$ 7.300,00
+Brigadistas · 1ª parcela
+Staff · Brigada Uberaba
+R$ 3.500,00
+Hotel · Banda Aurora
+Artístico · Hotel Modelo
+R$ 3.200,00
+Hotel · Trio Cerrado
+Artístico · Hotel Modelo
+R$ 3.200,00
+Container · Escritório da produção
+Estrutura eventual
+R$ 2.600,00
+Elétrica
+Maquinário/Serviços
+R$ 2.400,00
+Medidas físicas (das memórias de cálculo, fechado)
+Sem medidas: as memórias de cálculo deste evento ainda não têm linhas (ou nenhum item com memória está no modo escolhido).
+Fornecedores (5 · 10 itens)
+Estrutura Forte
+R$ 18.500,00
+Força Total
+R$ 7.380,00
+Som & Luz Brasil
+R$ 7.300,00
+Hotel Modelo
+R$ 6.400,00
+Brigada Uberaba
+R$ 3.500,00
+Cronograma
+Montagem
+4 dia(s)
+Operação
+1 dia(s)
+Desmontagem
+1 dia(s)
+Começa em
+D-3
+Termina em
+D+1
+Setores · linhas
+5 · 8
+Tarefas
+Concluídas
+1 de 17
+Abertas
+16
+Atrasadas
+0
+No prazo
+0%
+Tempo médio p/ concluir
+—
+Etapa Concluídas Abertas Atrasadas
+Negociar 0 6 0
+Aprovar 0 4 0
+Contratar 1 1 0
+Manuais 0 4 0
+Frete 0 1 0
+Artístico
+Atrações
+3
+Custo artístico
+R$ 59.400,00
+Cachês
+R$ 53.000,00
+Hospedagens · hóspedes
+1 · 4
+Trechos de transporte
+2
+Beta: números calculados na hora a partir da Planilha, das memórias de cálculo, do Cronograma, das Tarefas e do Artístico.
+--- campos
+
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Relatório beta
+Comparar com outros eventos
+Imprimir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Fechado
+Estimado
+Conta só o que está fechado: aprovado, contratado, pagamento solicitado e concluído.
+Valor estimado
+R$ 225.054,00
+todos os itens, sem cancelados
+Valor orçado
+R$ 70.260,00
+esperando aprovação
+Valor fechado
+R$ 101.080,00
+45% do estimado
+Custo por pessoa
+R$ 12,64
+fechado ÷ 8.000 pessoas
+Valor por categoria (fechado)
+Artístico
+R$ 59.400,00
+Estrutura geral
+R$ 18.500,00
+Staff
+R$ 10.880,00
+Técnica
+R$ 7.300,00
+Estrutura eventual
+R$ 2.600,00
+Maquinário/Serviços
+R$ 2.400,00
+Itens mais caros
+Cachê · Banda Aurora
+Artístico
+R$ 35.000,00
+Piso e fechamentos · Palco e camarote
+Estrutura geral · Estrutura Forte
+R$ 18.500,00
+Cachê · Trio Cerrado
+Artístico
+R$ 18.000,00
+Carregadores · 1ª parcela
+Staff · Força Total
+R$ 7.380,00
+Gerador · 180 kVA
+Técnica · Som & Luz Brasil
+R$ 7.300,00
+Brigadistas · 1ª parcela
+Staff · Brigada Uberaba
+R$ 3.500,00
+Hotel · Banda Aurora
+Artístico · Hotel Modelo
+R$ 3.200,00
+Hotel · Trio Cerrado
+Artístico · Hotel Modelo
+R$ 3.200,00
+Container · Escritório da produção
+Estrutura eventual
+R$ 2.600,00
+Elétrica
+Maquinário/Serviços
+R$ 2.400,00
+Medidas físicas (das memórias de cálculo, fechado)
+Sem medidas: as memórias de cálculo deste evento ainda não têm linhas (ou nenhum item com memória está no modo escolhido).
+Fornecedores (5 · 10 itens)
+Estrutura Forte
+R$ 18.500,00
+Força Total
+R$ 7.380,00
+Som & Luz Brasil
+R$ 7.300,00
+Hotel Modelo
+R$ 6.400,00
+Brigada Uberaba
+R$ 3.500,00
+Cronograma
+Montagem
+4 dia(s)
+Operação
+1 dia(s)
+Desmontagem
+1 dia(s)
+Começa em
+D-3
+Termina em
+D+1
+Setores · linhas
+5 · 8
+Tarefas
+Concluídas
+1 de 17
+Abertas
+16
+Atrasadas
+0
+No prazo
+0%
+Tempo médio p/ concluir
+—
+Etapa Concluídas Abertas Atrasadas
+Negociar 0 6 0
+Aprovar 0 4 0
+Contratar 1 1 0
+Manuais 0 4 0
+Frete 0 1 0
+Artístico
+Atrações
+3
+Custo artístico
+R$ 59.400,00
+Cachês
+R$ 53.000,00
+Hospedagens · hóspedes
+1 · 4
+Trechos de transporte
+2
+Beta: números calculados na hora a partir da Planilha, das memórias de cálculo, do Cronograma, das Tarefas e do Artístico.
+--- campos
+
+
+===== produtor · computador
+Relatório
+O relatório é só para gestão e planejamento. Voltar para o evento
+--- campos
+
+
+===== produtor · celular
+Relatório
+O relatório é só para gestão e planejamento. Voltar para o evento
+--- campos
+
+
+===== freelancer · computador
+Relatório
+O relatório é só para gestão e planejamento. Voltar para o evento
+--- campos
+
+
+===== freelancer · celular
+Relatório
+O relatório é só para gestão e planejamento. Voltar para o evento
+--- campos
+

@@ -1,0 +1,303 @@
+===== planejamento · computador
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== planejamento · celular
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== gestor · computador
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== gestor · celular
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== produtor · computador
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== produtor · celular
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== freelancer · computador
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+
+
+===== freelancer · celular
+CONTROLE DE ESTOQUE
+Evento: Festival Horizonte · 13/12 · Lista de frete: 7 itens · gerada em 01/12, 10:00
+N. PRODUTO / MATERIAL EVENTOS / PROJETO QUANTIDADE RESPONSÁVEL DATA SAÍDA OU ENTRADA
+1 Rádio HT Festival Horizonte 12
+2 Extensão 20 m Festival Horizonte 8
+3 Cone de sinalização Festival Horizonte 20
+4 Refletor LED 100 W Festival Horizonte 6
+5 Caixa térmica 120 L Festival Horizonte 8
+6 Mesa dobrável Festival Horizonte 10
+7 Copos descartáveis (caixa) Festival Horizonte 15
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+backstage · Do check ao evento.
+--- campos
+

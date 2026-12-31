@@ -1,0 +1,539 @@
+===== planejamento · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo item
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+⋮⋮Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já ✎ Editar
+⋮⋮Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+✎ Editar
+ESTRUTURA EVENTUAL · 2
+⋮⋮Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ESTRUTURA BAR · 2
+⋮⋮Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda ✎ Editar
+⋮⋮Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+TÉCNICA · 3
+⋮⋮Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+CENOGRAFIA · 4
+⋮⋮Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço ✎ Editar
+⋮⋮Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+MAQUINÁRIO/SERVIÇOS · 2
+⋮⋮Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+⋮⋮Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+STAFF · 5
+⋮⋮Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Limpeza UND — sem orçamento ainda ✎ Editar
+⋮⋮Carregadores UND — sem orçamento ainda ✎ Editar
+⋮⋮Barman UND — sem orçamento ainda ✎ Editar
+EXTRAS · 1
+⋮⋮Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ARTÍSTICO · 6
+⋮⋮Hotel UND — sem orçamento ainda ✎ Editar
+⋮⋮Van UND — sem orçamento ainda ✎ Editar
+⋮⋮Ônibus UND — sem orçamento ainda ✎ Editar
+⋮⋮Aérea UND — sem orçamento ainda ✎ Editar
+⋮⋮Cachê UND — sem orçamento ainda ✎ Editar
+⋮⋮Diária de alimentação UND — sem orçamento ainda ✎ Editar
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Ordem: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== planejamento · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo item
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+⋮⋮Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já ✎ Editar
+⋮⋮Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+✎ Editar
+ESTRUTURA EVENTUAL · 2
+⋮⋮Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ESTRUTURA BAR · 2
+⋮⋮Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda ✎ Editar
+⋮⋮Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+TÉCNICA · 3
+⋮⋮Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+CENOGRAFIA · 4
+⋮⋮Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço ✎ Editar
+⋮⋮Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+MAQUINÁRIO/SERVIÇOS · 2
+⋮⋮Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+⋮⋮Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+STAFF · 5
+⋮⋮Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Limpeza UND — sem orçamento ainda ✎ Editar
+⋮⋮Carregadores UND — sem orçamento ainda ✎ Editar
+⋮⋮Barman UND — sem orçamento ainda ✎ Editar
+EXTRAS · 1
+⋮⋮Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ARTÍSTICO · 6
+⋮⋮Hotel UND — sem orçamento ainda ✎ Editar
+⋮⋮Van UND — sem orçamento ainda ✎ Editar
+⋮⋮Ônibus UND — sem orçamento ainda ✎ Editar
+⋮⋮Aérea UND — sem orçamento ainda ✎ Editar
+⋮⋮Cachê UND — sem orçamento ainda ✎ Editar
+⋮⋮Diária de alimentação UND — sem orçamento ainda ✎ Editar
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Ordem: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== gestor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo item
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+⋮⋮Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já ✎ Editar
+⋮⋮Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+✎ Editar
+ESTRUTURA EVENTUAL · 2
+⋮⋮Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ESTRUTURA BAR · 2
+⋮⋮Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda ✎ Editar
+⋮⋮Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+TÉCNICA · 3
+⋮⋮Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+CENOGRAFIA · 4
+⋮⋮Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço ✎ Editar
+⋮⋮Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+MAQUINÁRIO/SERVIÇOS · 2
+⋮⋮Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+⋮⋮Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+STAFF · 5
+⋮⋮Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Limpeza UND — sem orçamento ainda ✎ Editar
+⋮⋮Carregadores UND — sem orçamento ainda ✎ Editar
+⋮⋮Barman UND — sem orçamento ainda ✎ Editar
+EXTRAS · 1
+⋮⋮Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ARTÍSTICO · 6
+⋮⋮Hotel UND — sem orçamento ainda ✎ Editar
+⋮⋮Van UND — sem orçamento ainda ✎ Editar
+⋮⋮Ônibus UND — sem orçamento ainda ✎ Editar
+⋮⋮Aérea UND — sem orçamento ainda ✎ Editar
+⋮⋮Cachê UND — sem orçamento ainda ✎ Editar
+⋮⋮Diária de alimentação UND — sem orçamento ainda ✎ Editar
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Ordem: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== gestor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo item
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+⋮⋮Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já ✎ Editar
+⋮⋮Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+✎ Editar
+ESTRUTURA EVENTUAL · 2
+⋮⋮Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte ✎ Editar
+⋮⋮Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ESTRUTURA BAR · 2
+⋮⋮Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda ✎ Editar
+⋮⋮Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+TÉCNICA · 3
+⋮⋮Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+⋮⋮Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil ✎ Editar
+CENOGRAFIA · 4
+⋮⋮Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+⋮⋮Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço ✎ Editar
+⋮⋮Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário ✎ Editar
+MAQUINÁRIO/SERVIÇOS · 2
+⋮⋮Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+⋮⋮Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+STAFF · 5
+⋮⋮Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura ✎ Editar
+⋮⋮Limpeza UND — sem orçamento ainda ✎ Editar
+⋮⋮Carregadores UND — sem orçamento ainda ✎ Editar
+⋮⋮Barman UND — sem orçamento ainda ✎ Editar
+EXTRAS · 1
+⋮⋮Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) ✎ Editar
+ARTÍSTICO · 6
+⋮⋮Hotel UND — sem orçamento ainda ✎ Editar
+⋮⋮Van UND — sem orçamento ainda ✎ Editar
+⋮⋮Ônibus UND — sem orçamento ainda ✎ Editar
+⋮⋮Aérea UND — sem orçamento ainda ✎ Editar
+⋮⋮Cachê UND — sem orçamento ainda ✎ Editar
+⋮⋮Diária de alimentação UND — sem orçamento ainda ✎ Editar
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Ordem: arraste pela alça ⋮⋮ (dentro da categoria). É a ordem da lista de Adicionar itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== produtor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já
+Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+ESTRUTURA EVENTUAL · 2
+Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+ESTRUTURA BAR · 2
+Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda
+Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+TÉCNICA · 3
+Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+CENOGRAFIA · 4
+Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço
+Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+MAQUINÁRIO/SERVIÇOS · 2
+Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+STAFF · 5
+Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura
+Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura
+Limpeza UND — sem orçamento ainda
+Carregadores UND — sem orçamento ainda
+Barman UND — sem orçamento ainda
+EXTRAS · 1
+Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+ARTÍSTICO · 6
+Hotel UND — sem orçamento ainda
+Van UND — sem orçamento ainda
+Ônibus UND — sem orçamento ainda
+Aérea UND — sem orçamento ainda
+Cachê UND — sem orçamento ainda
+Diária de alimentação UND — sem orçamento ainda
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Só gestor e planejamento cadastram e editam itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== produtor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo Último valor
+ESTRUTURA GERAL · 4
+Piso e fechamentos M² Piso e fechamentos Último fechado: R$ 18.500,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Gradil e tendas M² Gradil e tendas Último fechado: R$ 9.200,00 · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Banheiros químicos UND Banheiros químicos Último fechado: média R$ 4.800,00 / UND (total R$ 4.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Sanitários Já
+Ambulância UND — Último fechado: R$ 375,00 / UND (total R$ 1.500,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Preço fechado: R$ 1.800,00 / UND · Corrida das Luzes (21/11/2026)
+ESTRUTURA EVENTUAL · 2
+Barricadas UND Barricadas Último fechado: média R$ 12.000,00 / UND (total R$ 12.000,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Estrutura Forte
+Container UND — Último fechado: R$ 650,00 / UND (total R$ 2.600,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+ESTRUTURA BAR · 2
+Mesas e cadeiras UND Mesas e cadeiras sem orçamento ainda
+Térmicas UND — Último fechado: R$ 850,00 / UND (total R$ 3.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+TÉCNICA · 3
+Som e Luz Palco UND — Último fechado: R$ 5.500,00 / UND (total R$ 22.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+Painel de LED UND Painel de LED Último fechado: média R$ 15.800,00 / UND (total R$ 15.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+Gerador UND — Último fechado: R$ 1.825,00 / UND (total R$ 7.300,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Som & Luz Brasil
+CENOGRAFIA · 4
+Cenografia geral UND Cenografia geral Último fechado: média R$ 6.400,00 / UND (total R$ 6.400,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+Forração M² Forração Último fechado: média R$ 23,21 / M² (total R$ 3.900,00 ÷ 168 M²) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+Comunicação visual UND Comunicação visual Último fechado: média R$ 2.900,00 / UND (total R$ 2.900,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Gráfica Traço
+Mobília UND Mobília Último fechado: média R$ 1.800,00 / UND (total R$ 1.800,00 ÷ 1 UND) · Corrida das Luzes (21/11/2026) · Ateliê Cenário
+MAQUINÁRIO/SERVIÇOS · 2
+Elétrica UND — Último fechado: R$ 600,00 / UND (total R$ 2.400,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+Internet UND — Último fechado: R$ 237,50 / UND (total R$ 950,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+STAFF · 5
+Seguranças UND — Último fechado: R$ 1.500,00 / UND (total R$ 6.000,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura
+Brigadistas UND — Último fechado: R$ 800,00 / UND (total R$ 3.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026) · Guarda Segura
+Limpeza UND — sem orçamento ainda
+Carregadores UND — sem orçamento ainda
+Barman UND — sem orçamento ainda
+EXTRAS · 1
+Rádios UND — Último fechado: R$ 300,00 / UND (total R$ 1.200,00: 4 × 1 diária) · Corrida das Luzes (21/11/2026)
+ARTÍSTICO · 6
+Hotel UND — sem orçamento ainda
+Van UND — sem orçamento ainda
+Ônibus UND — sem orçamento ainda
+Aérea UND — sem orçamento ainda
+Cachê UND — sem orçamento ainda
+Diária de alimentação UND — sem orçamento ainda
+29 itens
+Último valor: o orçamento mais recente do item em qualquer evento da empresa (Orçado ou Aprovado), só como referência. Itens sem memória mostram o valor unitário; com memória, a média por unidade (Gradil e tendas e Piso e fechamentos: só o total).
+Só gestor e planejamento cadastram e editam itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== freelancer · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo
+ESTRUTURA GERAL · 4
+Piso e fechamentos M² Piso e fechamentos
+Gradil e tendas M² Gradil e tendas
+Banheiros químicos UND Banheiros químicos
+Ambulância UND —
+ESTRUTURA EVENTUAL · 2
+Barricadas UND Barricadas
+Container UND —
+ESTRUTURA BAR · 2
+Mesas e cadeiras UND Mesas e cadeiras
+Térmicas UND —
+TÉCNICA · 3
+Som e Luz Palco UND —
+Painel de LED UND Painel de LED
+Gerador UND —
+CENOGRAFIA · 4
+Cenografia geral UND Cenografia geral
+Forração M² Forração
+Comunicação visual UND Comunicação visual
+Mobília UND Mobília
+MAQUINÁRIO/SERVIÇOS · 2
+Elétrica UND —
+Internet UND —
+STAFF · 5
+Seguranças UND —
+Brigadistas UND —
+Limpeza UND —
+Carregadores UND —
+Barman UND —
+EXTRAS · 1
+Rádios UND —
+ARTÍSTICO · 6
+Hotel UND —
+Van UND —
+Ônibus UND —
+Aérea UND —
+Cachê UND —
+Diária de alimentação UND —
+29 itens
+Só gestor e planejamento cadastram e editam itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo
+
+===== freelancer · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+No catálogo
+Fora do catálogo
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Item Unidade Memória de cálculo
+ESTRUTURA GERAL · 4
+Piso e fechamentos M² Piso e fechamentos
+Gradil e tendas M² Gradil e tendas
+Banheiros químicos UND Banheiros químicos
+Ambulância UND —
+ESTRUTURA EVENTUAL · 2
+Barricadas UND Barricadas
+Container UND —
+ESTRUTURA BAR · 2
+Mesas e cadeiras UND Mesas e cadeiras
+Térmicas UND —
+TÉCNICA · 3
+Som e Luz Palco UND —
+Painel de LED UND Painel de LED
+Gerador UND —
+CENOGRAFIA · 4
+Cenografia geral UND Cenografia geral
+Forração M² Forração
+Comunicação visual UND Comunicação visual
+Mobília UND Mobília
+MAQUINÁRIO/SERVIÇOS · 2
+Elétrica UND —
+Internet UND —
+STAFF · 5
+Seguranças UND —
+Brigadistas UND —
+Limpeza UND —
+Carregadores UND —
+Barman UND —
+EXTRAS · 1
+Rádios UND —
+ARTÍSTICO · 6
+Hotel UND —
+Van UND —
+Ônibus UND —
+Aérea UND —
+Cachê UND —
+Diária de alimentação UND —
+29 itens
+Só gestor e planejamento cadastram e editam itens.
+--- campos
+[Buscar item] 
+[Mostrar] No catálogo

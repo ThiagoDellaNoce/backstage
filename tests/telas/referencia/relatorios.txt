@@ -1,0 +1,515 @@
+===== planejamento · computador
+Relatórios beta
+Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
+Imprimir
+2027
+2026
+Por mês
+Por bimestre
+Por trimestre
+Por semestre
+Por ano
+Fechado
+Estimado
+Eventos do ano · 3 de 3 no relatório
+Corrida das Luzes
+21/11 · 5.000 pessoas
+Festival Horizonte
+13/12 · 8.000 pessoas
+Réveillon da Praia
+31/12 · 3.000 pessoas
+Marcar todos · Desmarcar todos
+Eventos
+3
+em 2026
+Público somado
+16.000
+pessoas
+Total fechado
+R$ 108.380,00
+soma dos eventos
+Custo médio por pessoa
+R$ 6,77
+total ÷ público
+Medidas físicas por bimestre
+Copiar p/ Excel
+Das memórias de cálculo (ex.: m² de piso somados em cada período).
+As memórias de cálculo destes eventos ainda não têm linhas neste modo.
+Pacotes por item
+Copiar p/ Excel
+Soma de cada item do catálogo por período: quantidade, quantidade × diárias e valor. Preço médio = valor ÷ (quantidade × diárias).
+Item
+unidade
+1º bim. 26 2º bim. 26 3º bim. 26 4º bim. 26 5º bim. 26 6º bim. 26 Qtd Qtd × diárias Valor Preço médio
+por unid. × diária
+Mín – máx Eventos Fornecedores
+ESTRUTURA GERAL
+Piso e fechamentos
+m² de piso
+— — — — — 168
+R$ 18.500,00
+168 168 R$ 18.500,00 R$ 110,12 R$ 110,12 1 1 · Estrutura Forte
+ESTRUTURA EVENTUAL
+Container
+UND
+— — — — — 1
+R$ 2.600,00
+1 1 R$ 2.600,00 R$ 2.600,00 R$ 2.600,00 1 —
+TÉCNICA
+Gerador
+UND
+— — — — — 4
+R$ 14.600,00
+4 4 R$ 14.600,00 R$ 3.650,00 R$ 3.650,00 2 1 · Som & Luz Brasil
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+— — — — — 1
+R$ 2.400,00
+1 1 R$ 2.400,00 R$ 2.400,00 R$ 2.400,00 1 —
+STAFF
+Carregadores
+Diária
+— — — — — 41
+R$ 7.380,00
+41 41 R$ 7.380,00 R$ 180,00 R$ 180,00 1 1 · Força Total
+Brigadistas
+Diária
+— — — — — 14
+R$ 3.500,00
+14 14 R$ 3.500,00 R$ 250,00 R$ 250,00 1 1 · Brigada Uberaba
+ARTÍSTICO
+Cachê
+UND
+— — — — — 2
+R$ 53.000,00
+2 2 R$ 53.000,00 R$ 26.500,00 R$ 18.000,00 – R$ 35.000,00 1 —
+Hotel
+UND
+— — — — — 2
+R$ 6.400,00
+2 2 R$ 6.400,00 R$ 3.200,00 R$ 3.200,00 1 1 · Hotel Modelo
+Eventos lado a lado
+Copiar p/ Excel
+Indicador Corrida das Luzes
+21/11
+Festival Horizonte
+13/12
+Réveillon da Praia
+31/12
+Público 5.000 8.000 3.000
+Valor estimado R$ 0,00 R$ 225.054,00 R$ 29.300,00
+Valor orçado R$ 0,00 R$ 70.260,00 R$ 22.000,00
+Valor fechado R$ 0,00
+0%
+R$ 101.080,00
+45%
+R$ 7.300,00
+25%
+Custo por pessoa (fechado) R$ 0,00 R$ 12,64 R$ 2,43
+Itens · fornecedores 0 · 0 10 · 5 1 · 1
+Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
+Começa a montar — D-3 —
+Tarefas concluídas · atrasadas — 1 · 0 0 · 0
+Tarefas no prazo — 0% —
+Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
+--- campos
+[Ano] 2026
+[Período] Por bimestre
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[Filtrar itens] 
+
+===== planejamento · celular
+Relatórios beta
+Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
+Imprimir
+2027
+2026
+Por mês
+Por bimestre
+Por trimestre
+Por semestre
+Por ano
+Fechado
+Estimado
+Eventos do ano · 3 de 3 no relatório
+Corrida das Luzes
+21/11 · 5.000 pessoas
+Festival Horizonte
+13/12 · 8.000 pessoas
+Réveillon da Praia
+31/12 · 3.000 pessoas
+Marcar todos · Desmarcar todos
+Eventos
+3
+em 2026
+Público somado
+16.000
+pessoas
+Total fechado
+R$ 108.380,00
+soma dos eventos
+Custo médio por pessoa
+R$ 6,77
+total ÷ público
+Medidas físicas por bimestre
+Copiar p/ Excel
+Das memórias de cálculo (ex.: m² de piso somados em cada período).
+As memórias de cálculo destes eventos ainda não têm linhas neste modo.
+Pacotes por item
+Copiar p/ Excel
+Soma de cada item do catálogo por período: quantidade, quantidade × diárias e valor. Preço médio = valor ÷ (quantidade × diárias).
+Item
+unidade
+1º bim. 26 2º bim. 26 3º bim. 26 4º bim. 26 5º bim. 26 6º bim. 26 Qtd Qtd × diárias Valor Preço médio
+por unid. × diária
+Mín – máx Eventos Fornecedores
+ESTRUTURA GERAL
+Piso e fechamentos
+m² de piso
+— — — — — 168
+R$ 18.500,00
+168 168 R$ 18.500,00 R$ 110,12 R$ 110,12 1 1 · Estrutura Forte
+ESTRUTURA EVENTUAL
+Container
+UND
+— — — — — 1
+R$ 2.600,00
+1 1 R$ 2.600,00 R$ 2.600,00 R$ 2.600,00 1 —
+TÉCNICA
+Gerador
+UND
+— — — — — 4
+R$ 14.600,00
+4 4 R$ 14.600,00 R$ 3.650,00 R$ 3.650,00 2 1 · Som & Luz Brasil
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+— — — — — 1
+R$ 2.400,00
+1 1 R$ 2.400,00 R$ 2.400,00 R$ 2.400,00 1 —
+STAFF
+Carregadores
+Diária
+— — — — — 41
+R$ 7.380,00
+41 41 R$ 7.380,00 R$ 180,00 R$ 180,00 1 1 · Força Total
+Brigadistas
+Diária
+— — — — — 14
+R$ 3.500,00
+14 14 R$ 3.500,00 R$ 250,00 R$ 250,00 1 1 · Brigada Uberaba
+ARTÍSTICO
+Cachê
+UND
+— — — — — 2
+R$ 53.000,00
+2 2 R$ 53.000,00 R$ 26.500,00 R$ 18.000,00 – R$ 35.000,00 1 —
+Hotel
+UND
+— — — — — 2
+R$ 6.400,00
+2 2 R$ 6.400,00 R$ 3.200,00 R$ 3.200,00 1 1 · Hotel Modelo
+Eventos lado a lado
+Copiar p/ Excel
+Indicador Corrida das Luzes
+21/11
+Festival Horizonte
+13/12
+Réveillon da Praia
+31/12
+Público 5.000 8.000 3.000
+Valor estimado R$ 0,00 R$ 225.054,00 R$ 29.300,00
+Valor orçado R$ 0,00 R$ 70.260,00 R$ 22.000,00
+Valor fechado R$ 0,00
+0%
+R$ 101.080,00
+45%
+R$ 7.300,00
+25%
+Custo por pessoa (fechado) R$ 0,00 R$ 12,64 R$ 2,43
+Itens · fornecedores 0 · 0 10 · 5 1 · 1
+Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
+Começa a montar — D-3 —
+Tarefas concluídas · atrasadas — 1 · 0 0 · 0
+Tarefas no prazo — 0% —
+Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
+--- campos
+[Ano] 2026
+[Período] Por bimestre
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[Filtrar itens] 
+
+===== gestor · computador
+Relatórios beta
+Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
+Imprimir
+2027
+2026
+Por mês
+Por bimestre
+Por trimestre
+Por semestre
+Por ano
+Fechado
+Estimado
+Eventos do ano · 3 de 3 no relatório
+Corrida das Luzes
+21/11 · 5.000 pessoas
+Festival Horizonte
+13/12 · 8.000 pessoas
+Réveillon da Praia
+31/12 · 3.000 pessoas
+Marcar todos · Desmarcar todos
+Eventos
+3
+em 2026
+Público somado
+16.000
+pessoas
+Total fechado
+R$ 108.380,00
+soma dos eventos
+Custo médio por pessoa
+R$ 6,77
+total ÷ público
+Medidas físicas por bimestre
+Copiar p/ Excel
+Das memórias de cálculo (ex.: m² de piso somados em cada período).
+As memórias de cálculo destes eventos ainda não têm linhas neste modo.
+Pacotes por item
+Copiar p/ Excel
+Soma de cada item do catálogo por período: quantidade, quantidade × diárias e valor. Preço médio = valor ÷ (quantidade × diárias).
+Item
+unidade
+1º bim. 26 2º bim. 26 3º bim. 26 4º bim. 26 5º bim. 26 6º bim. 26 Qtd Qtd × diárias Valor Preço médio
+por unid. × diária
+Mín – máx Eventos Fornecedores
+ESTRUTURA GERAL
+Piso e fechamentos
+m² de piso
+— — — — — 168
+R$ 18.500,00
+168 168 R$ 18.500,00 R$ 110,12 R$ 110,12 1 1 · Estrutura Forte
+ESTRUTURA EVENTUAL
+Container
+UND
+— — — — — 1
+R$ 2.600,00
+1 1 R$ 2.600,00 R$ 2.600,00 R$ 2.600,00 1 —
+TÉCNICA
+Gerador
+UND
+— — — — — 4
+R$ 14.600,00
+4 4 R$ 14.600,00 R$ 3.650,00 R$ 3.650,00 2 1 · Som & Luz Brasil
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+— — — — — 1
+R$ 2.400,00
+1 1 R$ 2.400,00 R$ 2.400,00 R$ 2.400,00 1 —
+STAFF
+Carregadores
+Diária
+— — — — — 41
+R$ 7.380,00
+41 41 R$ 7.380,00 R$ 180,00 R$ 180,00 1 1 · Força Total
+Brigadistas
+Diária
+— — — — — 14
+R$ 3.500,00
+14 14 R$ 3.500,00 R$ 250,00 R$ 250,00 1 1 · Brigada Uberaba
+ARTÍSTICO
+Cachê
+UND
+— — — — — 2
+R$ 53.000,00
+2 2 R$ 53.000,00 R$ 26.500,00 R$ 18.000,00 – R$ 35.000,00 1 —
+Hotel
+UND
+— — — — — 2
+R$ 6.400,00
+2 2 R$ 6.400,00 R$ 3.200,00 R$ 3.200,00 1 1 · Hotel Modelo
+Eventos lado a lado
+Copiar p/ Excel
+Indicador Corrida das Luzes
+21/11
+Festival Horizonte
+13/12
+Réveillon da Praia
+31/12
+Público 5.000 8.000 3.000
+Valor estimado R$ 0,00 R$ 225.054,00 R$ 29.300,00
+Valor orçado R$ 0,00 R$ 70.260,00 R$ 22.000,00
+Valor fechado R$ 0,00
+0%
+R$ 101.080,00
+45%
+R$ 7.300,00
+25%
+Custo por pessoa (fechado) R$ 0,00 R$ 12,64 R$ 2,43
+Itens · fornecedores 0 · 0 10 · 5 1 · 1
+Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
+Começa a montar — D-3 —
+Tarefas concluídas · atrasadas — 1 · 0 0 · 0
+Tarefas no prazo — 0% —
+Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
+--- campos
+[Ano] 2026
+[Período] Por bimestre
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[Filtrar itens] 
+
+===== gestor · celular
+Relatórios beta
+Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
+Imprimir
+2027
+2026
+Por mês
+Por bimestre
+Por trimestre
+Por semestre
+Por ano
+Fechado
+Estimado
+Eventos do ano · 3 de 3 no relatório
+Corrida das Luzes
+21/11 · 5.000 pessoas
+Festival Horizonte
+13/12 · 8.000 pessoas
+Réveillon da Praia
+31/12 · 3.000 pessoas
+Marcar todos · Desmarcar todos
+Eventos
+3
+em 2026
+Público somado
+16.000
+pessoas
+Total fechado
+R$ 108.380,00
+soma dos eventos
+Custo médio por pessoa
+R$ 6,77
+total ÷ público
+Medidas físicas por bimestre
+Copiar p/ Excel
+Das memórias de cálculo (ex.: m² de piso somados em cada período).
+As memórias de cálculo destes eventos ainda não têm linhas neste modo.
+Pacotes por item
+Copiar p/ Excel
+Soma de cada item do catálogo por período: quantidade, quantidade × diárias e valor. Preço médio = valor ÷ (quantidade × diárias).
+Item
+unidade
+1º bim. 26 2º bim. 26 3º bim. 26 4º bim. 26 5º bim. 26 6º bim. 26 Qtd Qtd × diárias Valor Preço médio
+por unid. × diária
+Mín – máx Eventos Fornecedores
+ESTRUTURA GERAL
+Piso e fechamentos
+m² de piso
+— — — — — 168
+R$ 18.500,00
+168 168 R$ 18.500,00 R$ 110,12 R$ 110,12 1 1 · Estrutura Forte
+ESTRUTURA EVENTUAL
+Container
+UND
+— — — — — 1
+R$ 2.600,00
+1 1 R$ 2.600,00 R$ 2.600,00 R$ 2.600,00 1 —
+TÉCNICA
+Gerador
+UND
+— — — — — 4
+R$ 14.600,00
+4 4 R$ 14.600,00 R$ 3.650,00 R$ 3.650,00 2 1 · Som & Luz Brasil
+MAQUINÁRIO/SERVIÇOS
+Elétrica
+UND
+— — — — — 1
+R$ 2.400,00
+1 1 R$ 2.400,00 R$ 2.400,00 R$ 2.400,00 1 —
+STAFF
+Carregadores
+Diária
+— — — — — 41
+R$ 7.380,00
+41 41 R$ 7.380,00 R$ 180,00 R$ 180,00 1 1 · Força Total
+Brigadistas
+Diária
+— — — — — 14
+R$ 3.500,00
+14 14 R$ 3.500,00 R$ 250,00 R$ 250,00 1 1 · Brigada Uberaba
+ARTÍSTICO
+Cachê
+UND
+— — — — — 2
+R$ 53.000,00
+2 2 R$ 53.000,00 R$ 26.500,00 R$ 18.000,00 – R$ 35.000,00 1 —
+Hotel
+UND
+— — — — — 2
+R$ 6.400,00
+2 2 R$ 6.400,00 R$ 3.200,00 R$ 3.200,00 1 1 · Hotel Modelo
+Eventos lado a lado
+Copiar p/ Excel
+Indicador Corrida das Luzes
+21/11
+Festival Horizonte
+13/12
+Réveillon da Praia
+31/12
+Público 5.000 8.000 3.000
+Valor estimado R$ 0,00 R$ 225.054,00 R$ 29.300,00
+Valor orçado R$ 0,00 R$ 70.260,00 R$ 22.000,00
+Valor fechado R$ 0,00
+0%
+R$ 101.080,00
+45%
+R$ 7.300,00
+25%
+Custo por pessoa (fechado) R$ 0,00 R$ 12,64 R$ 2,43
+Itens · fornecedores 0 · 0 10 · 5 1 · 1
+Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
+Começa a montar — D-3 —
+Tarefas concluídas · atrasadas — 1 · 0 0 · 0
+Tarefas no prazo — 0% —
+Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
+--- campos
+[Ano] 2026
+[Período] Por bimestre
+[checkbox] marcado
+[checkbox] marcado
+[checkbox] marcado
+[Filtrar itens] 
+
+===== produtor · computador
+Relatórios
+Os relatórios são só para gestão e planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+Relatórios
+Os relatórios são só para gestão e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+Relatórios
+Os relatórios são só para gestão e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+Relatórios
+Os relatórios são só para gestão e planejamento. Voltar para o Painel
+--- campos
+

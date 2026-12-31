@@ -1,0 +1,937 @@
+===== planejamento · computador
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
++ Item
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+ID Item Tipo Grupo / subgrupo Onde está Total Disponível Reservado Fora Manutenção Status
+1 Caixa térmica 120 L Material Bar / Refrigeração Galpão Central · prat. 2 12 4 8 0 0 Ativo
+2 Cone de sinalização Material Sinalização / Trânsito Galpão Central · prat. 3 60 20 20 20 0 Ativo
+3 Extensão 20 m Material Elétrica / Cabos Galpão Central · prat. 4 25 15 8 0 2 Ativo
+6 Filtro de linha Material Elétrica / Cabos 4º andar · prat. 2 14 14 0 0 0 Ativo
+4 Fita gaffer Material Consumo / Fitas 4º andar · prat. 5 18 18 0 0 0 Ativo
+5 Fita zebrada Material Sinalização / Fitas 4º andar · prat. 1 20 20 0 0 0 Ativo
+7 Mesa dobrável Material Mobiliário / Mesas Galpão Central · prat. 3 22 12 10 0 0 Ativo
+8 Rádio HT Material Comunicação / Rádios 4º andar · prat. 4 30 12 12 6 0 Ativo
+9 Refletor LED 100 W Material Elétrica / Iluminação Galpão Central · prat. 5 16 10 6 0 0 Ativo
+10 Tenda sanfonada 3×3 Material Estrutura / Tendas Galpão Central · prat. 1 6 6 0 0 0 Ativo
+Necessidades (lista de compras)
+Ver todas
+O que falta Para quê Situação
+Fita dupla face Comunicação visual do Festival Horizonte A comprar
+Pilhas AA (caixa) Rádios HT A comprar
+Fora agora
+Ver saídas e retornos
+Evento Situação Peças Volta prevista
+Corrida das Luzes Fora 26 —
+Festival Horizonte Reservado ainda não saiu 64 —
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== planejamento · celular
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
++ Item
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+Caixa térmica 120 L
+Material
+Galpão Central · prat. 2
+12
+4
+8
+0
+0
+Ativo
+Cone de sinalização
+Material
+Galpão Central · prat. 3
+60
+20
+20
+20
+0
+Ativo
+Extensão 20 m
+Material
+Galpão Central · prat. 4
+25
+15
+8
+0
+2
+Ativo
+Filtro de linha
+Material
+4º andar · prat. 2
+14
+14
+0
+0
+0
+Ativo
+Fita gaffer
+Material
+4º andar · prat. 5
+18
+18
+0
+0
+0
+Ativo
+Fita zebrada
+Material
+4º andar · prat. 1
+20
+20
+0
+0
+0
+Ativo
+Mesa dobrável
+Material
+Galpão Central · prat. 3
+22
+12
+10
+0
+0
+Ativo
+Rádio HT
+Material
+4º andar · prat. 4
+30
+12
+12
+6
+0
+Ativo
+Refletor LED 100 W
+Material
+Galpão Central · prat. 5
+16
+10
+6
+0
+0
+Ativo
+Tenda sanfonada 3×3
+Material
+Galpão Central · prat. 1
+6
+6
+0
+0
+0
+Ativo
+Necessidades (lista de compras)
+Ver todas
+Fita dupla face
+Comunicação visual do Festival Horizonte
+A comprar
+Pilhas AA (caixa)
+Rádios HT
+A comprar
+Fora agora
+Ver saídas e retornos
+Corrida das Luzes
+Fora
+26
+—
+Festival Horizonte
+Reservado ainda não saiu
+64
+—
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== gestor · computador
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
++ Item
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+ID Item Tipo Grupo / subgrupo Onde está Total Disponível Reservado Fora Manutenção Status
+1 Caixa térmica 120 L Material Bar / Refrigeração Galpão Central · prat. 2 12 4 8 0 0 Ativo
+2 Cone de sinalização Material Sinalização / Trânsito Galpão Central · prat. 3 60 20 20 20 0 Ativo
+3 Extensão 20 m Material Elétrica / Cabos Galpão Central · prat. 4 25 15 8 0 2 Ativo
+6 Filtro de linha Material Elétrica / Cabos 4º andar · prat. 2 14 14 0 0 0 Ativo
+4 Fita gaffer Material Consumo / Fitas 4º andar · prat. 5 18 18 0 0 0 Ativo
+5 Fita zebrada Material Sinalização / Fitas 4º andar · prat. 1 20 20 0 0 0 Ativo
+7 Mesa dobrável Material Mobiliário / Mesas Galpão Central · prat. 3 22 12 10 0 0 Ativo
+8 Rádio HT Material Comunicação / Rádios 4º andar · prat. 4 30 12 12 6 0 Ativo
+9 Refletor LED 100 W Material Elétrica / Iluminação Galpão Central · prat. 5 16 10 6 0 0 Ativo
+10 Tenda sanfonada 3×3 Material Estrutura / Tendas Galpão Central · prat. 1 6 6 0 0 0 Ativo
+Necessidades (lista de compras)
+Ver todas
+O que falta Para quê Situação
+Fita dupla face Comunicação visual do Festival Horizonte A comprar
+Pilhas AA (caixa) Rádios HT A comprar
+Fora agora
+Ver saídas e retornos
+Evento Situação Peças Volta prevista
+Corrida das Luzes Fora 26 —
+Festival Horizonte Reservado ainda não saiu 64 —
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== gestor · celular
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
++ Item
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+Caixa térmica 120 L
+Material
+Galpão Central · prat. 2
+12
+4
+8
+0
+0
+Ativo
+Cone de sinalização
+Material
+Galpão Central · prat. 3
+60
+20
+20
+20
+0
+Ativo
+Extensão 20 m
+Material
+Galpão Central · prat. 4
+25
+15
+8
+0
+2
+Ativo
+Filtro de linha
+Material
+4º andar · prat. 2
+14
+14
+0
+0
+0
+Ativo
+Fita gaffer
+Material
+4º andar · prat. 5
+18
+18
+0
+0
+0
+Ativo
+Fita zebrada
+Material
+4º andar · prat. 1
+20
+20
+0
+0
+0
+Ativo
+Mesa dobrável
+Material
+Galpão Central · prat. 3
+22
+12
+10
+0
+0
+Ativo
+Rádio HT
+Material
+4º andar · prat. 4
+30
+12
+12
+6
+0
+Ativo
+Refletor LED 100 W
+Material
+Galpão Central · prat. 5
+16
+10
+6
+0
+0
+Ativo
+Tenda sanfonada 3×3
+Material
+Galpão Central · prat. 1
+6
+6
+0
+0
+0
+Ativo
+Necessidades (lista de compras)
+Ver todas
+Fita dupla face
+Comunicação visual do Festival Horizonte
+A comprar
+Pilhas AA (caixa)
+Rádios HT
+A comprar
+Fora agora
+Ver saídas e retornos
+Corrida das Luzes
+Fora
+26
+—
+Festival Horizonte
+Reservado ainda não saiu
+64
+—
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== produtor · computador
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+ID Item Tipo Grupo / subgrupo Onde está Total Disponível Reservado Fora Manutenção Status
+1 Caixa térmica 120 L Material Bar / Refrigeração Galpão Central · prat. 2 12 4 8 0 0 Ativo
+2 Cone de sinalização Material Sinalização / Trânsito Galpão Central · prat. 3 60 20 20 20 0 Ativo
+3 Extensão 20 m Material Elétrica / Cabos Galpão Central · prat. 4 25 15 8 0 2 Ativo
+6 Filtro de linha Material Elétrica / Cabos 4º andar · prat. 2 14 14 0 0 0 Ativo
+4 Fita gaffer Material Consumo / Fitas 4º andar · prat. 5 18 18 0 0 0 Ativo
+5 Fita zebrada Material Sinalização / Fitas 4º andar · prat. 1 20 20 0 0 0 Ativo
+7 Mesa dobrável Material Mobiliário / Mesas Galpão Central · prat. 3 22 12 10 0 0 Ativo
+8 Rádio HT Material Comunicação / Rádios 4º andar · prat. 4 30 12 12 6 0 Ativo
+9 Refletor LED 100 W Material Elétrica / Iluminação Galpão Central · prat. 5 16 10 6 0 0 Ativo
+10 Tenda sanfonada 3×3 Material Estrutura / Tendas Galpão Central · prat. 1 6 6 0 0 0 Ativo
+Necessidades (lista de compras)
+Ver todas
+O que falta Para quê Situação
+Fita dupla face Comunicação visual do Festival Horizonte A comprar
+Pilhas AA (caixa) Rádios HT A comprar
+Fora agora
+Ver saídas e retornos
+Evento Situação Peças Volta prevista
+Corrida das Luzes Fora 26 —
+Festival Horizonte Reservado ainda não saiu 64 —
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== produtor · celular
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Custo do estoque
+R$ 34.731,00
+custo und. × total
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+Caixa térmica 120 L
+Material
+Galpão Central · prat. 2
+12
+4
+8
+0
+0
+Ativo
+Cone de sinalização
+Material
+Galpão Central · prat. 3
+60
+20
+20
+20
+0
+Ativo
+Extensão 20 m
+Material
+Galpão Central · prat. 4
+25
+15
+8
+0
+2
+Ativo
+Filtro de linha
+Material
+4º andar · prat. 2
+14
+14
+0
+0
+0
+Ativo
+Fita gaffer
+Material
+4º andar · prat. 5
+18
+18
+0
+0
+0
+Ativo
+Fita zebrada
+Material
+4º andar · prat. 1
+20
+20
+0
+0
+0
+Ativo
+Mesa dobrável
+Material
+Galpão Central · prat. 3
+22
+12
+10
+0
+0
+Ativo
+Rádio HT
+Material
+4º andar · prat. 4
+30
+12
+12
+6
+0
+Ativo
+Refletor LED 100 W
+Material
+Galpão Central · prat. 5
+16
+10
+6
+0
+0
+Ativo
+Tenda sanfonada 3×3
+Material
+Galpão Central · prat. 1
+6
+6
+0
+0
+0
+Ativo
+Necessidades (lista de compras)
+Ver todas
+Fita dupla face
+Comunicação visual do Festival Horizonte
+A comprar
+Pilhas AA (caixa)
+Rádios HT
+A comprar
+Fora agora
+Ver saídas e retornos
+Corrida das Luzes
+Fora
+26
+—
+Festival Horizonte
+Reservado ainda não saiu
+64
+—
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== freelancer · computador
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+ID Item Tipo Grupo / subgrupo Onde está Total Disponível Reservado Fora Manutenção Status
+1 Caixa térmica 120 L Material Bar / Refrigeração Galpão Central · prat. 2 12 4 8 0 0 Ativo
+2 Cone de sinalização Material Sinalização / Trânsito Galpão Central · prat. 3 60 20 20 20 0 Ativo
+3 Extensão 20 m Material Elétrica / Cabos Galpão Central · prat. 4 25 15 8 0 2 Ativo
+6 Filtro de linha Material Elétrica / Cabos 4º andar · prat. 2 14 14 0 0 0 Ativo
+4 Fita gaffer Material Consumo / Fitas 4º andar · prat. 5 18 18 0 0 0 Ativo
+5 Fita zebrada Material Sinalização / Fitas 4º andar · prat. 1 20 20 0 0 0 Ativo
+7 Mesa dobrável Material Mobiliário / Mesas Galpão Central · prat. 3 22 12 10 0 0 Ativo
+8 Rádio HT Material Comunicação / Rádios 4º andar · prat. 4 30 12 12 6 0 Ativo
+9 Refletor LED 100 W Material Elétrica / Iluminação Galpão Central · prat. 5 16 10 6 0 0 Ativo
+10 Tenda sanfonada 3×3 Material Estrutura / Tendas Galpão Central · prat. 1 6 6 0 0 0 Ativo
+Necessidades (lista de compras)
+Ver todas
+O que falta Para quê Situação
+Fita dupla face Comunicação visual do Festival Horizonte A comprar
+Pilhas AA (caixa) Rádios HT A comprar
+Fora agora
+Ver saídas e retornos
+Evento Situação Peças Volta prevista
+Corrida das Luzes Fora 26 —
+Festival Horizonte Reservado ainda não saiu 64 —
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações
+
+===== freelancer · celular
+Estoque
+Material próprio da EXP guardado nos depósitos
+Imprimir folha
+Registrar movimento
+Itens
+Saídas e retornos
+Listas de frete
+Depósitos
+Necessidades
+Itens cadastrados
+10
+223 peças
+Fora em eventos agora
+26
+1 evento
+Reservadas
+64
+para listas de frete
+Em manutenção
+2
+peças
+Todos os depósitos · 10
+Galpão Central · 6
+4º andar · 4
+✎ Depósitos
+Todos os tipos
+Bebidas
+Ferragem
+Segurança
+Tecidos
+Volumosos
+Elétrica
+Esportivo
+Ativação
+Hidráulica
+Lonas
+Sinalização
+Estrutura
+Todas as situações
+Com disponível
+Reservado
+Fora em evento
+Em manutenção
+Baixado
+Caixa térmica 120 L
+Material
+Galpão Central · prat. 2
+12
+4
+8
+0
+0
+Ativo
+Cone de sinalização
+Material
+Galpão Central · prat. 3
+60
+20
+20
+20
+0
+Ativo
+Extensão 20 m
+Material
+Galpão Central · prat. 4
+25
+15
+8
+0
+2
+Ativo
+Filtro de linha
+Material
+4º andar · prat. 2
+14
+14
+0
+0
+0
+Ativo
+Fita gaffer
+Material
+4º andar · prat. 5
+18
+18
+0
+0
+0
+Ativo
+Fita zebrada
+Material
+4º andar · prat. 1
+20
+20
+0
+0
+0
+Ativo
+Mesa dobrável
+Material
+Galpão Central · prat. 3
+22
+12
+10
+0
+0
+Ativo
+Rádio HT
+Material
+4º andar · prat. 4
+30
+12
+12
+6
+0
+Ativo
+Refletor LED 100 W
+Material
+Galpão Central · prat. 5
+16
+10
+6
+0
+0
+Ativo
+Tenda sanfonada 3×3
+Material
+Galpão Central · prat. 1
+6
+6
+0
+0
+0
+Ativo
+Necessidades (lista de compras)
+Ver todas
+Fita dupla face
+Comunicação visual do Festival Horizonte
+A comprar
+Pilhas AA (caixa)
+Rádios HT
+A comprar
+Fora agora
+Ver saídas e retornos
+Corrida das Luzes
+Fora
+26
+—
+Festival Horizonte
+Reservado ainda não saiu
+64
+—
+--- campos
+[Buscar] 
+[Tipo] Todos os tipos
+[Situação] Todas as situações

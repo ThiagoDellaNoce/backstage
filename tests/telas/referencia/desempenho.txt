@@ -1,0 +1,355 @@
+===== planejamento · computador
+Desempenho das tarefas
+Prazos cumpridos por evento e por produtor. Visível só para gestão e planejamento.
+Todas as tarefas
+Desempenho
+Últimos 30 dias
+Últimos 90 dias
+Últimos 6 meses
+Último ano
+Tudo
+Todos os eventos
+Réveillon da Praia
+Festival Horizonte
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Tarefas
+19
+Concluídas
+1
+No prazo
+100%
+Abertas atrasadas
+0
+Tempo médio para concluir
+sem conclusões
+Concluída no prazo
+Concluída com atraso
+Aberta no prazo
+Aberta atrasada
+Por evento
+Clique num evento para ver os produtores dele abaixo.
+Réveillon da Praia
+31/12 · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Festival Horizonte
+13/12 · tempo médio sem conclusões
+100% no prazo
+17 tarefas · 1 no prazo · 0 com atraso
+Por produtor no evento
+Réveillon da Praia
+Festival Horizonte
+Rafael Lima
+tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Por produtor (geral)
+Ordenado por % no prazo
+Rafael Lima
+2 eventos · tempo médio sem conclusões
+100% no prazo
+10 tarefas · 1 no prazo · 0 com atraso
+Gestão (aprovações)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+4 tarefas · 0 no prazo · 0 com atraso
+Júlia Rocha
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Planejamento (artístico sem logística)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Sem responsável
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Marina Costa
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasadas); abertas ainda dentro do prazo não contam nem a favor nem contra. Canceladas ficam de fora. O período conta pela data de criação da tarefa. Tempo médio = da criação até a conclusão. Aprovações contam para quem aprovou; as abertas ficam em "Gestão (aprovações)".
+--- campos
+[Período] Últimos 90 dias
+[Evento] Todos os eventos
+[Produtor] Sem responsável
+[Evento do gráfico] Réveillon da Praia
+
+===== planejamento · celular
+Desempenho das tarefas
+Prazos cumpridos por evento e por produtor. Visível só para gestão e planejamento.
+Todas as tarefas
+Desempenho
+Últimos 30 dias
+Últimos 90 dias
+Últimos 6 meses
+Último ano
+Tudo
+Todos os eventos
+Réveillon da Praia
+Festival Horizonte
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Tarefas
+19
+Concluídas
+1
+No prazo
+100%
+Abertas atrasadas
+0
+Tempo médio para concluir
+sem conclusões
+Concluída no prazo
+Concluída com atraso
+Aberta no prazo
+Aberta atrasada
+Por evento
+Clique num evento para ver os produtores dele abaixo.
+Réveillon da Praia
+31/12 · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Festival Horizonte
+13/12 · tempo médio sem conclusões
+100% no prazo
+17 tarefas · 1 no prazo · 0 com atraso
+Por produtor no evento
+Réveillon da Praia
+Festival Horizonte
+Rafael Lima
+tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Por produtor (geral)
+Ordenado por % no prazo
+Rafael Lima
+2 eventos · tempo médio sem conclusões
+100% no prazo
+10 tarefas · 1 no prazo · 0 com atraso
+Gestão (aprovações)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+4 tarefas · 0 no prazo · 0 com atraso
+Júlia Rocha
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Planejamento (artístico sem logística)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Sem responsável
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Marina Costa
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasadas); abertas ainda dentro do prazo não contam nem a favor nem contra. Canceladas ficam de fora. O período conta pela data de criação da tarefa. Tempo médio = da criação até a conclusão. Aprovações contam para quem aprovou; as abertas ficam em "Gestão (aprovações)".
+--- campos
+[Período] Últimos 90 dias
+[Evento] Todos os eventos
+[Produtor] Sem responsável
+[Evento do gráfico] Réveillon da Praia
+
+===== gestor · computador
+Desempenho das tarefas
+Prazos cumpridos por evento e por produtor. Visível só para gestão e planejamento.
+Todas as tarefas
+Desempenho
+Últimos 30 dias
+Últimos 90 dias
+Últimos 6 meses
+Último ano
+Tudo
+Todos os eventos
+Réveillon da Praia
+Festival Horizonte
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Tarefas
+19
+Concluídas
+1
+No prazo
+100%
+Abertas atrasadas
+0
+Tempo médio para concluir
+sem conclusões
+Concluída no prazo
+Concluída com atraso
+Aberta no prazo
+Aberta atrasada
+Por evento
+Clique num evento para ver os produtores dele abaixo.
+Réveillon da Praia
+31/12 · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Festival Horizonte
+13/12 · tempo médio sem conclusões
+100% no prazo
+17 tarefas · 1 no prazo · 0 com atraso
+Por produtor no evento
+Réveillon da Praia
+Festival Horizonte
+Rafael Lima
+tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Por produtor (geral)
+Ordenado por % no prazo
+Rafael Lima
+2 eventos · tempo médio sem conclusões
+100% no prazo
+10 tarefas · 1 no prazo · 0 com atraso
+Gestão (aprovações)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+4 tarefas · 0 no prazo · 0 com atraso
+Júlia Rocha
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Planejamento (artístico sem logística)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Sem responsável
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Marina Costa
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasadas); abertas ainda dentro do prazo não contam nem a favor nem contra. Canceladas ficam de fora. O período conta pela data de criação da tarefa. Tempo médio = da criação até a conclusão. Aprovações contam para quem aprovou; as abertas ficam em "Gestão (aprovações)".
+--- campos
+[Período] Últimos 90 dias
+[Evento] Todos os eventos
+[Produtor] Sem responsável
+[Evento do gráfico] Réveillon da Praia
+
+===== gestor · celular
+Desempenho das tarefas
+Prazos cumpridos por evento e por produtor. Visível só para gestão e planejamento.
+Todas as tarefas
+Desempenho
+Últimos 30 dias
+Últimos 90 dias
+Últimos 6 meses
+Último ano
+Tudo
+Todos os eventos
+Réveillon da Praia
+Festival Horizonte
+Todos os produtores
+Gestão (aprovações)
+Júlia Rocha
+Marina Costa
+Planejamento (artístico sem logística)
+Rafael Lima
+Sem responsável
+Tarefas
+19
+Concluídas
+1
+No prazo
+100%
+Abertas atrasadas
+0
+Tempo médio para concluir
+sem conclusões
+Concluída no prazo
+Concluída com atraso
+Aberta no prazo
+Aberta atrasada
+Por evento
+Clique num evento para ver os produtores dele abaixo.
+Réveillon da Praia
+31/12 · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Festival Horizonte
+13/12 · tempo médio sem conclusões
+100% no prazo
+17 tarefas · 1 no prazo · 0 com atraso
+Por produtor no evento
+Réveillon da Praia
+Festival Horizonte
+Rafael Lima
+tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Por produtor (geral)
+Ordenado por % no prazo
+Rafael Lima
+2 eventos · tempo médio sem conclusões
+100% no prazo
+10 tarefas · 1 no prazo · 0 com atraso
+Gestão (aprovações)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+4 tarefas · 0 no prazo · 0 com atraso
+Júlia Rocha
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+2 tarefas · 0 no prazo · 0 com atraso
+Planejamento (artístico sem logística)
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Sem responsável
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Marina Costa
+1 evento · tempo médio sem conclusões
+nada vencido ainda
+1 tarefa · 0 no prazo · 0 com atraso
+Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasadas); abertas ainda dentro do prazo não contam nem a favor nem contra. Canceladas ficam de fora. O período conta pela data de criação da tarefa. Tempo médio = da criação até a conclusão. Aprovações contam para quem aprovou; as abertas ficam em "Gestão (aprovações)".
+--- campos
+[Período] Últimos 90 dias
+[Evento] Todos os eventos
+[Produtor] Sem responsável
+[Evento do gráfico] Réveillon da Praia
+
+===== produtor · computador
+O Desempenho das tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== produtor · celular
+O Desempenho das tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== freelancer · computador
+O Desempenho das tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+
+
+===== freelancer · celular
+O Desempenho das tarefas é só para gestão e planejamento. Ver minhas tarefas
+--- campos
+

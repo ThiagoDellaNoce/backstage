@@ -1,0 +1,987 @@
+===== planejamento · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+5
+Sugestões dos agentes
+1
+EVENTOS
+Eventos
+▾
+Festival Horizonte
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+▸
+Memórias de cálculo (10)
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Controle de tarefas
+Relatórios (beta)
+EMPRESA
+Estoque
+Cadastros
+ADMINISTRAÇÃO
+Novos usuários
+1
+Histórico
+Bugs
+1
+Visualizar como produtor
+Visualizar como gestor
+Visualizar como freelancer
+Voltar ao normal
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Della
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+✎ Editar evento
+Excluir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Valor estimado
+R$ 225.054,00
+34 itens (sem cancelados) · 15 para negociar
+Valor orçado
+R$ 70.260,00
+8 itens esperando aprovação
+Valor fechado
+R$ 101.080,00
+estimado era R$ 44.760,00 · −R$ 3.080,00
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+☠ Pontos de atenção · 2 abertos · 1 de prioridade alta
+Abrir a aba →
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som.
+Gerador
+Aberto
+💬 1
+☠ 50
+Acesso de carga pela rua lateral só depois das 14h.
+Geral
+Em andamento
+💬 0
+Por responsável
+Fechado
+Orçado
+Estimado
+Marina Costa
+Produtor de logística
+R$ 90.260,00
+15 itens · 7 p/ negociar · 2 p/ aprovar
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Júlia Rocha
+Produtor de palco
+R$ 49.600,00
+3 itens · 1 p/ negociar · 2 p/ aprovar
+Sem responsável
+R$ 950,00
+2 itens · 1 p/ negociar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
++ Adicionar
+Nome Função no evento
+Caio Mendes Freelancer ×
+Della (você) Planejamento ×
+Júlia Rocha Produtor de palco ×
+Marina Costa Produtor de logística ×
+Rafael Lima Produtor geral ×
+Orçamento por categoria
+Categoria Itens Estimado Orçado Fechado
+Estrutura geral 4 R$ 35.930,00 R$ 5.310,00 R$ 18.500,00
+Estrutura eventual 2 R$ 14.600,00 R$ 0,00 R$ 2.600,00
+Estrutura bar 2 R$ 3.400,00 R$ 0,00 R$ 0,00
+Técnica 3 R$ 44.900,00 R$ 37.600,00 R$ 7.300,00
+Cenografia 4 R$ 14.494,00 R$ 11.750,00 R$ 0,00
+Maquinário/Serviços 2 R$ 3.350,00 R$ 0,00 R$ 2.400,00
+Staff 7 R$ 35.180,00 R$ 15.600,00 R$ 10.880,00
+Extras 0 R$ 0,00 R$ 0,00 R$ 0,00
+Artístico 10 R$ 73.200,00 R$ 0,00 R$ 59.400,00
+Total 34 R$ 225.054,00 R$ 70.260,00 R$ 101.080,00
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
++
+--- campos
+[status] Planejamento
+
+===== planejamento · celular
+Festival Horizonte
+↻
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+✎ Editar evento
+Excluir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Valor estimado
+R$ 225.054,00
+34 itens (sem cancelados) · 15 para negociar
+Valor orçado
+R$ 70.260,00
+8 itens esperando aprovação
+Valor fechado
+R$ 101.080,00
+estimado era R$ 44.760,00 · −R$ 3.080,00
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+☠ Pontos de atenção · 2 abertos · 1 de prioridade alta
+Abrir a aba →
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som.
+Gerador
+Aberto
+💬 1
+☠ 50
+Acesso de carga pela rua lateral só depois das 14h.
+Geral
+Em andamento
+💬 0
+Por responsável
+Fechado
+Orçado
+Estimado
+Marina Costa
+Produtor de logística
+R$ 90.260,00
+15 itens · 7 p/ negociar · 2 p/ aprovar
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Júlia Rocha
+Produtor de palco
+R$ 49.600,00
+3 itens · 1 p/ negociar · 2 p/ aprovar
+Sem responsável
+R$ 950,00
+2 itens · 1 p/ negociar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
++ Adicionar
+Nome Função no evento
+Caio Mendes Freelancer ×
+Della (você) Planejamento ×
+Júlia Rocha Produtor de palco ×
+Marina Costa Produtor de logística ×
+Rafael Lima Produtor geral ×
+Orçamento por categoria
+Categoria Itens Estimado Orçado Fechado
+Estrutura geral 4 R$ 35.930,00 R$ 5.310,00 R$ 18.500,00
+Estrutura eventual 2 R$ 14.600,00 R$ 0,00 R$ 2.600,00
+Estrutura bar 2 R$ 3.400,00 R$ 0,00 R$ 0,00
+Técnica 3 R$ 44.900,00 R$ 37.600,00 R$ 7.300,00
+Cenografia 4 R$ 14.494,00 R$ 11.750,00 R$ 0,00
+Maquinário/Serviços 2 R$ 3.350,00 R$ 0,00 R$ 2.400,00
+Staff 7 R$ 35.180,00 R$ 15.600,00 R$ 10.880,00
+Extras 0 R$ 0,00 R$ 0,00 R$ 0,00
+Artístico 10 R$ 73.200,00 R$ 0,00 R$ 59.400,00
+Total 34 R$ 225.054,00 R$ 70.260,00 R$ 101.080,00
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
+Painel
+Evento
+Tarefas
+5
+Sugestões
+1
+Menu
++
+--- campos
+[status] Planejamento
+
+===== gestor · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+4
+Sugestões dos agentes
+1
+EVENTOS
+Eventos
+▾
+Festival Horizonte
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+▸
+Memórias de cálculo (10)
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Controle de tarefas
+Relatórios (beta)
+EMPRESA
+Estoque
+Cadastros
+ADMINISTRAÇÃO
+Histórico
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Bruno Alves
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+✎ Editar evento
+Excluir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Valor estimado
+R$ 225.054,00
+34 itens (sem cancelados) · 15 para negociar
+Valor orçado
+R$ 70.260,00
+8 itens esperando aprovação
+Valor fechado
+R$ 101.080,00
+estimado era R$ 44.760,00 · −R$ 3.080,00
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+☠ Pontos de atenção · 2 abertos · 1 de prioridade alta
+Abrir a aba →
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som.
+Gerador
+Aberto
+💬 1
+☠ 50
+Acesso de carga pela rua lateral só depois das 14h.
+Geral
+Em andamento
+💬 0
+Por responsável
+Fechado
+Orçado
+Estimado
+Marina Costa
+Produtor de logística
+R$ 90.260,00
+15 itens · 7 p/ negociar · 2 p/ aprovar
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Júlia Rocha
+Produtor de palco
+R$ 49.600,00
+3 itens · 1 p/ negociar · 2 p/ aprovar
+Sem responsável
+R$ 950,00
+2 itens · 1 p/ negociar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
++ Adicionar
+Nome Função no evento
+Caio Mendes Freelancer ×
+Della Planejamento ×
+Júlia Rocha Produtor de palco ×
+Marina Costa Produtor de logística ×
+Rafael Lima Produtor geral ×
+Orçamento por categoria
+Categoria Itens Estimado Orçado Fechado
+Estrutura geral 4 R$ 35.930,00 R$ 5.310,00 R$ 18.500,00
+Estrutura eventual 2 R$ 14.600,00 R$ 0,00 R$ 2.600,00
+Estrutura bar 2 R$ 3.400,00 R$ 0,00 R$ 0,00
+Técnica 3 R$ 44.900,00 R$ 37.600,00 R$ 7.300,00
+Cenografia 4 R$ 14.494,00 R$ 11.750,00 R$ 0,00
+Maquinário/Serviços 2 R$ 3.350,00 R$ 0,00 R$ 2.400,00
+Staff 7 R$ 35.180,00 R$ 15.600,00 R$ 10.880,00
+Extras 0 R$ 0,00 R$ 0,00 R$ 0,00
+Artístico 10 R$ 73.200,00 R$ 0,00 R$ 59.400,00
+Total 34 R$ 225.054,00 R$ 70.260,00 R$ 101.080,00
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
++
+--- campos
+[status] Planejamento
+
+===== gestor · celular
+Festival Horizonte
+↻
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+✎ Editar evento
+Excluir
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Valor estimado
+R$ 225.054,00
+34 itens (sem cancelados) · 15 para negociar
+Valor orçado
+R$ 70.260,00
+8 itens esperando aprovação
+Valor fechado
+R$ 101.080,00
+estimado era R$ 44.760,00 · −R$ 3.080,00
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+☠ Pontos de atenção · 2 abertos · 1 de prioridade alta
+Abrir a aba →
+☠ 80
+Gerador sem orçamento até agora. Confirmar potência com o fornecedor de som.
+Gerador
+Aberto
+💬 1
+☠ 50
+Acesso de carga pela rua lateral só depois das 14h.
+Geral
+Em andamento
+💬 0
+Por responsável
+Fechado
+Orçado
+Estimado
+Marina Costa
+Produtor de logística
+R$ 90.260,00
+15 itens · 7 p/ negociar · 2 p/ aprovar
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Júlia Rocha
+Produtor de palco
+R$ 49.600,00
+3 itens · 1 p/ negociar · 2 p/ aprovar
+Sem responsável
+R$ 950,00
+2 itens · 1 p/ negociar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
++ Adicionar
+Nome Função no evento
+Caio Mendes Freelancer ×
+Della Planejamento ×
+Júlia Rocha Produtor de palco ×
+Marina Costa Produtor de logística ×
+Rafael Lima Produtor geral ×
+Orçamento por categoria
+Categoria Itens Estimado Orçado Fechado
+Estrutura geral 4 R$ 35.930,00 R$ 5.310,00 R$ 18.500,00
+Estrutura eventual 2 R$ 14.600,00 R$ 0,00 R$ 2.600,00
+Estrutura bar 2 R$ 3.400,00 R$ 0,00 R$ 0,00
+Técnica 3 R$ 44.900,00 R$ 37.600,00 R$ 7.300,00
+Cenografia 4 R$ 14.494,00 R$ 11.750,00 R$ 0,00
+Maquinário/Serviços 2 R$ 3.350,00 R$ 0,00 R$ 2.400,00
+Staff 7 R$ 35.180,00 R$ 15.600,00 R$ 10.880,00
+Extras 0 R$ 0,00 R$ 0,00 R$ 0,00
+Artístico 10 R$ 73.200,00 R$ 0,00 R$ 59.400,00
+Total 34 R$ 225.054,00 R$ 70.260,00 R$ 101.080,00
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
+Painel
+Evento
+Tarefas
+4
+Sugestões
+1
+Menu
++
+--- campos
+[status] Planejamento
+
+===== produtor · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+9
+EVENTOS
+Eventos
+▾
+Festival Horizonte
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+▸
+Memórias de cálculo (10)
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+EMPRESA
+Estoque
+Cadastros
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Rafael Lima
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Fechado por você
+R$ 36.680,00
+4 itens seus fechados
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+Os seus itens
+Fechado
+Orçado
+Estimado
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
+Nome Função no evento
+Caio Mendes Freelancer
+Della Planejamento
+Júlia Rocha Produtor de palco
+Marina Costa Produtor de logística
+Rafael Lima (você) Produtor geral
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
++
+--- campos
+[status] Planejamento (travado)
+
+===== produtor · celular
+Festival Horizonte
+↻
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Fechado por você
+R$ 36.680,00
+4 itens seus fechados
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+Os seus itens
+Fechado
+Orçado
+Estimado
+Rafael Lima
+Produtor geral
+R$ 84.244,00
+14 itens · 6 p/ negociar · 4 p/ aprovar
+Ver em tabela
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos acima de R$ 2.000,00
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
+Nome Função no evento
+Caio Mendes Freelancer
+Della Planejamento
+Júlia Rocha Produtor de palco
+Marina Costa Produtor de logística
+Rafael Lima (você) Produtor geral
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
+Painel
+Evento
+Tarefas
+9
+Menu
++
+--- campos
+[status] Planejamento (travado)
+
+===== freelancer · computador
+backstage
+↻
+MEU DIA
+Painel
+Minhas tarefas
+EVENTOS
+Eventos
+▾
+Festival Horizonte
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+▸
+Memórias de cálculo (10)
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+EMPRESA
+Estoque
+Cadastros
+TEMA
+Roxo (Dark mode)
+▾
+Sair · Caio Mendes
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
+Nome Função no evento
+Caio Mendes (você) Freelancer
+Della Planejamento
+Júlia Rocha Produtor de palco
+Marina Costa Produtor de logística
+Rafael Lima Produtor geral
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
+--- campos
+[status] Planejamento (travado)
+
+===== freelancer · celular
+Festival Horizonte
+↻
+Eventos / Festival Horizonte
+Festival Horizonte
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+2
+de 34
+Contratação dos itens
+Contratados 2 (6%)
+A contratar 32
+Documentos aprovados
+1 / 4
+Dados do evento
+Local
+Arena Horizonte
+Cidade
+Uberaba
+Data
+13/12/2026
+16:00 às 02:00 (dia seguinte)
+Público estimado
+8.000
+Contratante
+Prefeitura Exemplo
+Contratos
+Exigidos
+Dimensionamento pelo público (8.000)
+Baias de entrada
+32 · 1 para cada 250 pessoas
+Banheiros
+100 · 1 para cada 80 pessoas
+Seguranças
+80 · 1 para cada 100 pessoas
+Metragem de bar
+80 m · 1 m para cada 100 pessoas
+Equipe
+Nome Função no evento
+Caio Mendes (você) Freelancer
+Della Planejamento
+Júlia Rocha Produtor de palco
+Marina Costa Produtor de logística
+Rafael Lima Produtor geral
+Próximos 3 dias
+D-12
+Hoje
+Nada marcado.
+D-11
+qua., 02/12
+Nada marcado.
+D-10
+qui., 03/12
+Nada marcado.
+Painel
+Evento
+Tarefas
+Menu
+--- campos
+[status] Planejamento (travado)

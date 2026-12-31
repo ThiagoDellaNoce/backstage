@@ -1,0 +1,545 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00 ×
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00 ×
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00 ×
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00 ×
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 2.744,00
+quantidade: 88 m² · Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Preço und. Qtd Total Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48 R$ 1.344,00
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40 R$ 1.400,00
+Total 88 m² R$ 2.744,00
+M² = largura × altura.
+Total = M² × preço und. × quantidade.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Preço und.] 28,00
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Preço und.] 35,00
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+88 m²
+· Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Qtd Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40
+Total 88 m²
+M² = largura × altura.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Forração · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+88 m²
+· Forração (Estimado)
+Linhas
+2
+Área total
+88 m²
+Item Setor Código Estilo Largura Altura M² Qtd Local de aplicação Cor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+48
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+40
+Total 88 m²
+M² = largura × altura.
+Sobe para a planilha: a soma dos totais; a quantidade é a soma dos m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Carpete
+[Setor] VIP
+[Código] C-01
+[Estilo] Agulhado
+[Largura] 8
+[Altura] 6
+[Qtd] 1
+[Local de aplicação] Camarote
+[Cor] Grafite
+[Item] Grama sintética
+[Setor] VIP
+[Código] G-02
+[Estilo] 20 mm
+[Largura] 10
+[Altura] 4
+[Qtd] 1
+[Local de aplicação] Lounge
+[Cor] Verde
+[Nova linha: Item] 

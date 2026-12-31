@@ -1,0 +1,535 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+×
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mesas e cadeiras · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+170 peças (mesas + cadeiras)
+· Mesas e cadeiras (Sem valor)
+Mesas · Cadeiras
+50 · 120
+Madeira
+20 mesas · 0 cadeiras
+Plástico
+30 mesas · 120 cadeiras
+Local Setor Descrição Mesas Cadeiras Tipo
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Madeira
+Plástico
+Total 50 mesas 120 cadeiras
+Resumo por tipo (Madeira / Plástico) no topo.
+Sobe para a planilha: mesas + cadeiras somadas (pendência 4: confirmar se vira dois itens).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] VIP
+[Setor] VIP
+[Descrição] Bistrôs
+[Mesas] 20
+[Cadeiras] 0
+[Tipo] Madeira
+[Local] Bar
+[Setor] Bar
+[Descrição] Mesas com 4 cadeiras
+[Mesas] 30
+[Cadeiras] 120
+[Tipo] Plástico
+[Nova linha: Local] 

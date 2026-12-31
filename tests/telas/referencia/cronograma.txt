@@ -1,0 +1,987 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+×
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+×
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+×
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+×
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+×
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+×
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+×
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+×
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+×
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+×
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+×
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+×
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+×
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Festival Horizonte
+Imprimir
++ Setor
++ Atividade
++ Estrutura
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+M · Montagem
+O · Operação
+D · Desmontagem
+Cada dia em 3 períodos: manhã · tarde · noite
+Mostrar
+Todos os setores
+Portaria
+Palco
+Pista
+VIP
+Bar
+Expandir tudo
+◀ mostrar dia antes
+mostrar dia depois ▶
+Setor / estrutura D-7
+dom., 06/12
+D-6
+seg., 07/12
+D-5
+ter., 08/12
+D-4
+qua., 09/12
+D-3
+qui., 10/12
+D-2
+sex., 11/12
+D-1
+sáb., 12/12
+EVENTO
+dom., 13/12
+D+1
+seg., 14/12
+D+2
+ter., 15/12
+ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no ma ta no
+Marcos do evento
+vêm de Artístico e Documentação
+◆ • • ★
+Portaria
+2 linhas
+↑
+↓
+✎
++
+▸
+Gradil e tendas
+50 M² · Estrutura Forte
+M M O O D
+Vistoria dos bombeiros
+☐ Rafael Lima · até 03/12
+M
+Palco
+3 linhas
+↑
+↓
+✎
++
+▸
+Piso e fechamentos
+168 M² · Estrutura Forte
+M M M O D D
+Som e Luz Palco
+1 UND · Som & Luz Brasil
+M M O O D
+▸
+Painel de LED
+60 UND · Som & Luz Brasil
+M O D
+Pista
+1 linha
+↑
+↓
+✎
++
+▸
+Banheiros químicos
+53 UND · Sanitários Já
+M O O D
+VIP
+1 linha
+↑
+↓
+✎
++
+▸
+Mesas e cadeiras
+170 UND
+M O D
+Bar
+1 linha
+↑
+↓
+✎
++
+Térmicas
+4 UND
+M O
+Clique numa célula para marcar: vazio → M → O → D → vazio. Arraste na linha para marcar vários períodos de uma vez.
+▸ abre as linhas da memória de cálculo do item, cada uma com seus próprios dias.
+Só estruturas: itens de Staff ficam fora (vão para a aba Mão de obra). ◆ prazo de documento · ♪ passagem de som · ★ show.
+As marcações guardam o dia relativo (D-x): se a data do evento mudar, o cronograma acompanha.
+--- campos
+[f-setor] Todos os setores

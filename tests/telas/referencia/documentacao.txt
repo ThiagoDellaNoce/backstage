@@ -1,0 +1,727 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Documento
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Aprovados
+1 / 4
+Atrasados
+0
+Vencendo em até 5 dias
+0
+Indeferidos
+0
+Etapas: Pendente → Protocolado → Em análise → Aprovado (ou Indeferido)
+CEMIG
+Aprovado
+Ligação provisória
+Protocolo
+2026-0123
+Prazo
+03/12/2026 · D-10
+Solicitado em
+18/11/2026
+Emitido
+28/11/2026
+Responsável
+Rafael Lima
+✎ Editar
+📎 1
+AVCB
+Em análise
+Projeto e vistoria
+Protocolo
+2026-0456
+Prazo
+08/12/2026 · D-5
+Solicitado em
+23/11/2026
+Emitido
+—
+Vistoria
+11/12, 14:00 · D-2
+Responsável
+Rafael Lima
+→ Aprovado
+✎ Editar
+Anexar
+CODAU
+Protocolado
+Protocolo
+2026-0789
+Prazo
+08/12/2026 · D-5
+Solicitado em
+29/11/2026
+Emitido
+—
+Responsável
+Marina Costa
+→ Em análise
+✎ Editar
+Anexar
+Alvará
+Pendente
+Depende do AVCB
+Protocolo
+—
+Prazo
+10/12/2026 · D-3
+Emitido
+—
+Depende de
+AVCB (em análise)
+Responsável
+Rafael Lima
+⏳ Aguardando AVCB aprovado
+Protocolar
+✎ Editar
+Anexar
+--- campos
+

@@ -1,0 +1,747 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+×
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Mobília · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+16 peças
+· Mobília (Orçado)
+Peças
+16
+Fornecedores
+1
+Item Setor Local Quantidade Fornecedor
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Ateliê Cenário
+Estrutura Forte
+Gráfica Traço
+Guarda Segura
+Rota Transportes
+Sanitários Já
+Som & Luz Brasil
+Total 16 peças
+O fornecedor vem do cadastro da empresa (cadastro de fornecedores em breve).
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Sofá
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Espelho de corpo
+[Setor] VIP
+[Local] Camarim
+[Quantidade] 2
+[Fornecedor] Ateliê Cenário
+[Item] Puff
+[Setor] VIP
+[Local] Lounge VIP
+[Quantidade] 12
+[Fornecedor] Ateliê Cenário
+[Nova linha: Item] 

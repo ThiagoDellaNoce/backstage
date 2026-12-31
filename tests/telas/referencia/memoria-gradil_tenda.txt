@@ -1,0 +1,1001 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81 ×
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81 ×
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81 ×
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00 ×
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81 ×
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 10.620,00
+quantidade: 50 m² de tenda · Gradil e tendas (Estimado)
+Tendas
+R$ 3.000,00
+50 m²
+Fechamento em lona
+R$ 1.620,00
+81 m²
+Gradil
+R$ 6.000,00
+240 ML
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML) Valor unit. Valor total
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50 R$ 3.000,00
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240 R$ 6.000,00
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML R$ 10.620,00
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Valor total: Tenda e Balcão = qtd × unitário · Lona = M² × unitário (ou digitado: vale no lugar do cálculo; apague para voltar) · Gradil = ML × unitário.
+Sobe para a planilha: a soma dos valores; a quantidade é o m² de tenda.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Valor unit.] 60,00
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Valor unit.] 25,00
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Valor unit.] 20,00
+[Valor total] 
+[Nova linha: escolha o item] + Escolha o item…
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+50 m² de tenda
+· Gradil e tendas (Estimado)
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML)
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Nova linha: escolha o item] + Escolha o item…
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Gradil e tendas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+50 m² de tenda
+· Gradil e tendas (Estimado)
+Item Setor Posicionamento Estilo Qtd Largura (ML) Compr. (ML) Altura Tendas (M²) Lonas (M²) Gradil (ML)
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+50
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+240
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Tubular
+Balcão
+Gradil
+Lona
+Calhada
+Arco
+Avance
+81
++ Escolha o item…
+Tenda
+Balcão
+Gradil
+Fechamento em lona
+Total 50 m² 81 m² 240 ML
+Tendas (M²) só para Tenda: qtd × largura × comprimento.
+Lonas (M²) só para Fechamento em lona: qtd × largura × 2,70.
+Gradil (ML) só para Gradil: qtd × 2. As três colunas nunca são editáveis.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Item] Tenda
+[Setor] Portaria
+[Posicionamento] Bilheteria
+[Estilo] Tubular
+[Qtd] 2
+[Largura (ML)] 5
+[Compr. (ML)] 5
+[Altura] 
+[Item] Gradil
+[Setor] Portaria
+[Posicionamento] Fila
+[Estilo] Gradil
+[Qtd] 120
+[Item] Fechamento em lona
+[Setor] Palco
+[Posicionamento] Fundo do palco
+[Estilo] Lona
+[Qtd] 6
+[Largura (ML)] 5
+[Altura] 2,7
+[Nova linha: escolha o item] + Escolha o item…

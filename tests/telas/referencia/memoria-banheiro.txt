@@ -1,0 +1,515 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00 ×
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00 ×
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00 ×
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00 ×
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+R$ 5.310,00
+quantidade: 53 unidades · Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Unit. normal Qtd PNE Unit. PNE Total (un) Valor normais Valor PNE Valor total
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44 R$ 3.800,00 R$ 600,00 R$ 4.400,00
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9 R$ 760,00 R$ 150,00 R$ 910,00
+Total 48 un 5 un 53 un R$ 4.560,00 R$ 750,00 R$ 5.310,00
+Total (un) = quantidade normal + PNE.
+Valor normais = qtd normal × unit. normal · Valor PNE = qtd PNE × unit. PNE · Valor total = normais + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Sobe para a planilha: o valor total (normais + PNE) como valor do item, e o total de unidades como quantidade.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Unit. normal] 95,00
+[Qtd PNE] 4
+[Unit. PNE] 150,00
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Unit. normal] 95,00
+[Qtd PNE] 1
+[Unit. PNE] 150,00
+[Nova linha: Referencial] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+53 unidades
+· Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Qtd PNE Total (un)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9
+Total 48 un 5 un 53 un
+Total (un) = quantidade normal + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Qtd PNE] 4
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Qtd PNE] 1
+[Nova linha: Referencial] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Banheiros químicos · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+53 unidades
+· Banheiros químicos (Orçado)
+Unidades
+53
+48 comuns + 5 PNE
+Necessário pelo público (8.000 ÷ 80)
+100
+Faltam 47
+Referencial Setor Local Qtd normal Qtd PNE Total (un)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+44
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+9
+Total 48 un 5 un 53 un
+Total (un) = quantidade normal + PNE.
+Compara com o necessário pelo público do evento (1 banheiro a cada 80 pessoas, arredondando para cima).
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Referencial] Pista
+[Setor] Pista
+[Local] Lateral esquerda
+[Qtd normal] 40
+[Qtd PNE] 4
+[Referencial] VIP
+[Setor] VIP
+[Local] Fundo
+[Qtd normal] 8
+[Qtd PNE] 1
+[Nova linha: Referencial] 

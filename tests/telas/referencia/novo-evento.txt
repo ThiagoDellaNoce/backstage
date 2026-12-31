@@ -1,0 +1,175 @@
+===== planejamento · computador
+← Eventos
+Novo evento
+Dados do evento
+Telas do evento
+Equipe
+Resumo
+Nome do evento *
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+Informe o público estimado para ver o dimensionamento.
+Cancelar
+Avançar →
+--- campos
+[nome] 
+[contratante] 
+[publico_estimado] 
+[local] 
+[cidade] 
+[data_evento] 
+[data_fim] 
+[hora_inicio] 
+[hora_fim] 
+[exige_contratos] desmarcado
+
+===== planejamento · celular
+← Eventos
+Novo evento
+Dados do evento
+Telas do evento
+Equipe
+Resumo
+Nome do evento *
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+Informe o público estimado para ver o dimensionamento.
+Cancelar
+Avançar →
+--- campos
+[nome] 
+[contratante] 
+[publico_estimado] 
+[local] 
+[cidade] 
+[data_evento] 
+[data_fim] 
+[hora_inicio] 
+[hora_fim] 
+[exige_contratos] desmarcado
+
+===== gestor · computador
+← Eventos
+Novo evento
+Dados do evento
+Telas do evento
+Equipe
+Resumo
+Nome do evento *
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+Informe o público estimado para ver o dimensionamento.
+Cancelar
+Avançar →
+--- campos
+[nome] 
+[contratante] 
+[publico_estimado] 
+[local] 
+[cidade] 
+[data_evento] 
+[data_fim] 
+[hora_inicio] 
+[hora_fim] 
+[exige_contratos] desmarcado
+
+===== gestor · celular
+← Eventos
+Novo evento
+Dados do evento
+Telas do evento
+Equipe
+Resumo
+Nome do evento *
+Contratante
+Público estimado
+Local
+Cidade
+Data do evento *
+É o dia 0 (D0): prazos e cronograma contam a partir dele.
+Data de término
+Só se durar mais de um dia.
+Horário de início
+Abertura dos portões / início da programação.
+Horário de término
+Se for antes do início, é no dia seguinte (ex.: 22:00 às 08:00).
+Exigir contratos?
+Marcado: na Planilha e no Detalhe do item, itens acima de R$ 2.000,00 pedem o contrato assinado. Dá para mudar depois em Editar evento.
+Dimensionamento
+Informe o público estimado para ver o dimensionamento.
+Cancelar
+Avançar →
+--- campos
+[nome] 
+[contratante] 
+[publico_estimado] 
+[local] 
+[cidade] 
+[data_evento] 
+[data_fim] 
+[hora_inicio] 
+[hora_fim] 
+[exige_contratos] desmarcado
+
+===== produtor · computador
+Novo evento
+Só gestor e planejamento podem criar eventos. Voltar para Eventos
+--- campos
+
+
+===== produtor · celular
+Novo evento
+Só gestor e planejamento podem criar eventos. Voltar para Eventos
+--- campos
+
+
+===== freelancer · computador
+Novo evento
+Só gestor e planejamento podem criar eventos. Voltar para Eventos
+--- campos
+
+
+===== freelancer · celular
+Novo evento
+Só gestor e planejamento podem criar eventos. Voltar para Eventos
+--- campos
+

@@ -1,0 +1,651 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+×
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Barricadas · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+48 peças
+· Barricadas (Estimado)
+Retas
+40
+Curvas direita
+4
+Curvas esquerda
+4
+Tipo de peça Setor Quantidade
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+—
+Barricada reta
+Curva direita
+Curva esquerda
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
++ Tipo de peça…
+Barricada reta
+Curva direita
+Curva esquerda
+Total 48 peças
+O resumo por tipo de peça (acima) é o que vai para o fornecedor.
+Sobe para a planilha: o total de peças.
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Tipo de peça] Barricada reta
+[Setor] Palco
+[Quantidade] 40
+[Tipo de peça] Curva direita
+[Setor] Palco
+[Quantidade] 4
+[Tipo de peça] Curva esquerda
+[Setor] Palco
+[Quantidade] 4
+[Nova linha: Tipo de peça] + Tipo de peça…

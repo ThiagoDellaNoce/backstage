@@ -1,0 +1,187 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Agentes
+Eles leem, calculam e sugerem. Nada muda no evento até alguém aprovar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Briefing
+Lê o briefing do cliente e monta um rascunho: telas do evento e itens da planilha.
+Ler briefing
+Dimensionamento
+Pelo público estimado, calcula banheiros e seguranças e avisa quando o lançado é menos.
+Calcular
+Cronograma reverso
+Põe no cronograma as estruturas que faltam, contando os dias de trás para a frente a partir do dia 0.
+Montar cronograma
+Rider
+Lê o rider da atração: itens técnicos para a planilha, hotel, transporte e alimentação para os custos do artista.
+Ler rider
+Documentação
+Lê validade, emissão e protocolo dos arquivos e avisa quando um documento vence antes do fim do evento.
+Conferir validades
+Ler documento
+Mudança de data
+Trabalha sozinho: quando a data do evento muda, sugere as novas datas de hotel, transporte, show e passagem de som.
+Check
+Compara a foto da montagem com o que está na planilha e diz se bate.
+Conferir foto
+Fechamento
+Depois do evento: compara estimado e fechado, mostra o que ficou aberto e guarda os preços no catálogo.
+Fechar evento
+--- campos
+
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Agentes
+Eles leem, calculam e sugerem. Nada muda no evento até alguém aprovar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Briefing
+Lê o briefing do cliente e monta um rascunho: telas do evento e itens da planilha.
+Ler briefing
+Dimensionamento
+Pelo público estimado, calcula banheiros e seguranças e avisa quando o lançado é menos.
+Calcular
+Cronograma reverso
+Põe no cronograma as estruturas que faltam, contando os dias de trás para a frente a partir do dia 0.
+Montar cronograma
+Rider
+Lê o rider da atração: itens técnicos para a planilha, hotel, transporte e alimentação para os custos do artista.
+Ler rider
+Documentação
+Lê validade, emissão e protocolo dos arquivos e avisa quando um documento vence antes do fim do evento.
+Conferir validades
+Ler documento
+Mudança de data
+Trabalha sozinho: quando a data do evento muda, sugere as novas datas de hotel, transporte, show e passagem de som.
+Check
+Compara a foto da montagem com o que está na planilha e diz se bate.
+Conferir foto
+Fechamento
+Depois do evento: compara estimado e fechado, mostra o que ficou aberto e guarda os preços no catálogo.
+Fechar evento
+--- campos
+
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Agentes
+Eles leem, calculam e sugerem. Nada muda no evento até alguém aprovar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Briefing
+Lê o briefing do cliente e monta um rascunho: telas do evento e itens da planilha.
+Ler briefing
+Dimensionamento
+Pelo público estimado, calcula banheiros e seguranças e avisa quando o lançado é menos.
+Calcular
+Cronograma reverso
+Põe no cronograma as estruturas que faltam, contando os dias de trás para a frente a partir do dia 0.
+Montar cronograma
+Rider
+Lê o rider da atração: itens técnicos para a planilha, hotel, transporte e alimentação para os custos do artista.
+Ler rider
+Documentação
+Lê validade, emissão e protocolo dos arquivos e avisa quando um documento vence antes do fim do evento.
+Conferir validades
+Ler documento
+Mudança de data
+Trabalha sozinho: quando a data do evento muda, sugere as novas datas de hotel, transporte, show e passagem de som.
+Check
+Compara a foto da montagem com o que está na planilha e diz se bate.
+Conferir foto
+Fechamento
+Depois do evento: compara estimado e fechado, mostra o que ficou aberto e guarda os preços no catálogo.
+Fechar evento
+--- campos
+
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Agentes
+Eles leem, calculam e sugerem. Nada muda no evento até alguém aprovar.
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Briefing
+Lê o briefing do cliente e monta um rascunho: telas do evento e itens da planilha.
+Ler briefing
+Dimensionamento
+Pelo público estimado, calcula banheiros e seguranças e avisa quando o lançado é menos.
+Calcular
+Cronograma reverso
+Põe no cronograma as estruturas que faltam, contando os dias de trás para a frente a partir do dia 0.
+Montar cronograma
+Rider
+Lê o rider da atração: itens técnicos para a planilha, hotel, transporte e alimentação para os custos do artista.
+Ler rider
+Documentação
+Lê validade, emissão e protocolo dos arquivos e avisa quando um documento vence antes do fim do evento.
+Conferir validades
+Ler documento
+Mudança de data
+Trabalha sozinho: quando a data do evento muda, sugere as novas datas de hotel, transporte, show e passagem de som.
+Check
+Compara a foto da montagem com o que está na planilha e diz se bate.
+Conferir foto
+Fechamento
+Depois do evento: compara estimado e fechado, mostra o que ficou aberto e guarda os preços no catálogo.
+Fechar evento
+--- campos
+
+
+===== produtor · computador
+A aba Agentes é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== produtor · celular
+A aba Agentes é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · computador
+A aba Agentes é só para gestores e planejamento. Voltar para o Painel
+--- campos
+
+
+===== freelancer · celular
+A aba Agentes é só para gestores e planejamento. Voltar para o Painel
+--- campos
+

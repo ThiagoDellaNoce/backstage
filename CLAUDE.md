@@ -104,13 +104,15 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Regra fixa no banco: Dimensionamento, Cronograma reverso, Fechamento, validade dos documentos e Mudança de data (gatilho). Leem arquivo: Briefing, Rider, Documentação e Check, por
   **copiar e colar no Claude da assinatura** (`js/agentes-leitor.js`). **Sem cobrança extra (decisão do Della): não usar a API paga nem pedir `ANTHROPIC_API_KEY`.**
   Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
+- **Refatoração (começou em 31/12/2026)**: plano em https://claude.ai/artifact/93GMNdRd7gsHAXP84TjqQU. Regras do Della: reaproveitar função que já existe em vez de copiar,
+  **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
 
 | Tema | Decisão |
 |---|---|
-| Front-end | HTML, CSS e JavaScript **puro** (sem framework, sem build obrigatório). `supabase-js` por ESM/CDN. |
+| Front-end | HTML, CSS e JavaScript puro, **passando para React tela por tela** (decisão do Della, 31/12/2026). Telas antigas e novas convivem; publicar continua sendo `npx wrangler deploy`. |
 | Hospedagem | **Cloudflare** (Workers com arquivos estáticos, pasta `app`, config em `wrangler.jsonc`). Endereço: https://backstage.thiago-2dd.workers.dev |
 | Branches | Trabalho na **`main`**. O Cloudflare publica só a branch **`deploy`**. Publicar = levar a main para a deploy (`git push origin main:deploy`), **só quando o Della pedir**. |
 | Banco e login | **Supabase**: PostgreSQL com RLS, gatilhos e visões; login **Google** (conta da EXP, domínio exp.rec.br); Storage para anexos; Edge Functions; Vault para tokens. |
@@ -304,8 +306,12 @@ Instaladas e testadas **no Mac do Della em 28/12/2026** (Intel, 8 GB, Ventura; s
 
 ### Testes
 
+Como funcionam e o que falta cobrir: `docs/testes.md`.
+
 ```
-node --test tests/js/*.mjs                 # regras puras (83 testes em 28/12/2026)
+npm run teste:regras                       # contas e regras puras
+npm run teste:telas                        # todas as telas num navegador, com dados inventados
+npm run teste:banco                        # migrations e permissões num PostgreSQL 16 temporário
 npx -y http-server app -p 5500 -c-1 -s     # app local em http://localhost:5500
 ```
 

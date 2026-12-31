@@ -1,0 +1,463 @@
+===== planejamento · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24 ×
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24 ×
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== gestor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24 ×
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== gestor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36 ×
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24 ×
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== produtor · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== produtor · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte / Planilha de trabalho
+Painel de LED · memória de cálculo
+Detalhe do item
++ Nova linha
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Vai para a planilha de trabalho
+60 m²
+· Painel de LED (Orçado)
+Painéis
+2
+Área de LED
+60 m²
+Local Setor Descrição Largura (m) Altura (m) Metros totais (m²)
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+36
+—
+Portaria
+Palco
+Pista
+VIP
+Bar
++ Novo setor…
+24
+Total 60 m²
+Metros totais = largura × altura (calculado).
+Sobe para a planilha: o total de m².
+Calculado pelo sistema
+Em branco para este item
+Enter desce · Tab avança · cole várias linhas do Excel de uma vez · a última linha é para incluir
+--- campos
+[Local] Fundo do palco
+[Setor] Palco
+[Descrição] Painel principal
+[Largura (m)] 8
+[Altura (m)] 4,5
+[Local] Laterais
+[Setor] Palco
+[Descrição] Dois painéis
+[Largura (m)] 3
+[Altura (m)] 4
+[Nova linha: Local] 

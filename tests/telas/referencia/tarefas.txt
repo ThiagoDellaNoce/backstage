@@ -1,0 +1,709 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Responsável:
+Todos
+Júlia
+Marina
+Rafael (eu)
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Tarefas
++ Nova tarefa
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Responsável:
+Todos
+Júlia
+Marina
+Rafael (eu)
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael · R$ 1.500,00
+Amanhã
+Internet
+sem (criou o item) · R$ 950,00
+sem Resp. na planilha
+03/12
+Térmicas
+Marina · R$ 3.400,00
+04/12
+Gradil e tendas
+Rafael · R$ 10.620,00
+04/12
+Forração
+Rafael · R$ 2.744,00
+05/12
+Barricadas
+Júlia · R$ 12.000,00
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão · R$ 5.310,00 · contrato
+Amanhã
+Som e Luz Palco
+Gestão · R$ 22.000,00 · contrato
+03/12
+Painel de LED
+Gestão · R$ 15.600,00 · contrato
+03/12
+Comunicação visual
+Gestão · R$ 3.350,00 · contrato
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael · R$ 18.500,00 · contrato
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Tarefas
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael
+Amanhã
+Internet
+sem (criou o item)
+sem Resp. na planilha
+03/12
+Térmicas
+Marina
+04/12
+Gradil e tendas
+Rafael
+04/12
+Forração
+Rafael
+05/12
+Barricadas
+Júlia
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão
+Amanhã
+Som e Luz Palco
+Gestão
+03/12
+Painel de LED
+Gestão
+03/12
+Comunicação visual
+Gestão
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Tarefas
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Responsável:
+Todos
+Júlia
+Marina
+Rafael
+Gestão
+Planejamento
+16 abertas · 0 atrasadas · 1 concluídas
+Ver lista
+Negociar
+6
+Ambulância
+Rafael
+Amanhã
+Internet
+sem (criou o item)
+sem Resp. na planilha
+03/12
+Térmicas
+Marina
+04/12
+Gradil e tendas
+Rafael
+04/12
+Forração
+Rafael
+05/12
+Barricadas
+Júlia
+05/12
+Aprovar
+4
+Banheiros químicos
+Gestão
+Amanhã
+Som e Luz Palco
+Gestão
+03/12
+Painel de LED
+Gestão
+03/12
+Comunicação visual
+Gestão
+04/12
+Contratar
+1 · ✓ 1
+Piso e fechamentos
+Rafael
+Amanhã
+Pagamento
+0
+Nada aqui.
+Frete
+1
+Faça o frete
+Rafael · 0 de 6 itens do estoque saíram · 1 avulso
+12/12
+Geral
+4
+Reservar hotel da equipe técnica
+Rafael Lima · por Della
+Hoje
+Defina brigadistas e barman de amanhã (D-11 · 02/12) no evento Festival Horizonte
+Planejamento
+Hoje
+Vistoria dos bombeiros
+Rafael Lima · por Della
+03/12
+Mapa de palco com a produção da Banda Aurora
+Júlia Rocha · por Della
+06/12
+Como funciona: as tarefas Negociar, Aprovar, Contratar e Pagamento nascem da Planilha de trabalho e andam junto com a situação do item. Mudou a situação na planilha, a tarefa fecha e abre a próxima; responder a tarefa muda a planilha. Item sem Resp. gera a tarefa para quem criou o item. Aprovações ficam com a Gestão (todos os gestores e planejamento). Custos do artista vão para o produtor de logística do evento; sem ele, para o Planejamento. A tarefa Frete nasce com a tela Lista de frete ligada, vira “fazer o frete” quando a lista ganha itens do estoque e fecha sozinha quando todos eles saírem; ela fica com o produtor geral do evento.
+--- campos
+

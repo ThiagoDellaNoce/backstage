@@ -1,0 +1,335 @@
+===== planejamento · computador
+Eventos
+Importar planilha
++ Novo evento
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+✎ Editar
+🗑 Excluir
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+✎ Editar
+🗑 Excluir
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== planejamento · celular
+Eventos
+Importar planilha
++ Novo evento
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+✎ Editar
+🗑 Excluir
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+✎ Editar
+🗑 Excluir
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== gestor · computador
+Eventos
+Importar planilha
++ Novo evento
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+✎ Editar
+🗑 Excluir
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+✎ Editar
+🗑 Excluir
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== gestor · celular
+Eventos
+Importar planilha
++ Novo evento
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+✎ Editar
+🗑 Excluir
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+✎ Editar
+🗑 Excluir
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+✎ Editar
+🗑 Excluir
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== produtor · computador
+Eventos
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== produtor · celular
+Eventos
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== freelancer · computador
+Eventos
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes
+
+===== freelancer · celular
+Eventos
+Todos os status
+Planejamento
+Montagem
+Operação
+Desmontagem
+Encerrado
+Cancelado
+Próximos e recentes
+Este mês
+Passados
+Todos os períodos
+4 eventos
+Corrida das Luzes
+Encerrado
+21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
+Contratante: Prefeitura Exemplo
+Festival Horizonte
+Planejamento
+13/12/2026 · 16:00 às 02:00 (dia seguinte) · Arena Horizonte, Uberaba · D-12
+Contratante: Prefeitura Exemplo
+3 docs pendentes
+Réveillon da Praia
+Planejamento
+31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
+Contratante: Prefeitura Exemplo
+1 doc pendente
+Feira Sabores do Sul
+Planejamento
+23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
+Contratante: Prefeitura Exemplo
+--- campos
+[Buscar evento] 
+[Status] Todos os status
+[Período] Próximos e recentes

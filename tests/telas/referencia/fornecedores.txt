@@ -1,0 +1,611 @@
+===== planejamento · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Fornecedor Categorias Contato CNPJ / CPF PIX Usado em
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+— — 3 itens · 1 evento ✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+— — 5 itens · 1 evento ✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+— — 1 item · 1 evento ✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+— — nenhum ✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+— — nenhum ✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+— — 1 item · 1 evento ✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+— — 5 itens · 2 eventos ✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== planejamento · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+—
+—
+3 itens · 1 evento
+✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+—
+—
+5 itens · 1 evento
+✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+—
+—
+1 item · 1 evento
+✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+—
+—
+nenhum
+✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+—
+—
+nenhum
+✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+—
+—
+1 item · 1 evento
+✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+—
+—
+5 itens · 2 eventos
+✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== gestor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Fornecedor Categorias Contato CNPJ / CPF PIX Usado em
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+— — 3 itens · 1 evento ✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+— — 5 itens · 1 evento ✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+— — 1 item · 1 evento ✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+— — nenhum ✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+— — nenhum ✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+— — 1 item · 1 evento ✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+— — 5 itens · 2 eventos ✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== gestor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+—
+—
+3 itens · 1 evento
+✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+—
+—
+5 itens · 1 evento
+✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+—
+—
+1 item · 1 evento
+✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+—
+—
+nenhum
+✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+—
+—
+nenhum
+✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+—
+—
+1 item · 1 evento
+✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+—
+—
+5 itens · 2 eventos
+✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== produtor · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Fornecedor Categorias Contato Usado em
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+3 itens · 1 evento ✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+5 itens · 1 evento ✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+1 item · 1 evento ✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+nenhum ✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+nenhum ✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+1 item · 1 evento ✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+5 itens · 2 eventos ✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== produtor · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
++ Novo fornecedor
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+3 itens · 1 evento
+✎ Editar
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+5 itens · 1 evento
+✎ Editar
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+1 item · 1 evento
+✎ Editar
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+nenhum
+✎ Editar
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+nenhum
+✎ Editar
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+1 item · 1 evento
+✎ Editar
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+5 itens · 2 eventos
+✎ Editar
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== freelancer · computador
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Fornecedor Categorias Contato Usado em
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+3 itens · 1 evento Ver
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+5 itens · 1 evento Ver
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+1 item · 1 evento Ver
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+nenhum Ver
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+nenhum Ver
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+1 item · 1 evento Ver
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+5 itens · 2 eventos Ver
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+Só produtores e gestão cadastram e editam.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos
+
+===== freelancer · celular
+Cadastros
+Dados da empresa usados em todos os eventos.
+Catálogo de itens
+Fornecedores
+Hotéis
+Usuários
+Ativos
+Desativados
+Todos
+Todas
+Estrutura geral
+Estrutura eventual
+Estrutura bar
+Técnica
+Cenografia
+Maquinário/Serviços
+Staff
+Extras
+Artístico
+Ateliê Cenário
+Belo Horizonte
+Cenografia
+Contato Ateliê
+(34) 90000-0000
+3 itens · 1 evento
+Ver
+Estrutura Forte
+Uberaba
+Estrutura geral
+Contato Estrutura
+(34) 90000-0000
+5 itens · 1 evento
+Ver
+Gráfica Traço
+Uberaba
+Cenografia
+Contato Gráfica
+(34) 90000-0000
+1 item · 1 evento
+Ver
+Guarda Segura
+Uberaba
+Staff
+Contato Guarda
+(34) 90000-0000
+nenhum
+Ver
+Rota Transportes
+Uberlândia
+Maquinário/Serviços
+Contato Rota
+(34) 90000-0000
+nenhum
+Ver
+Sanitários Já
+Uberaba
+Estrutura geral
+Contato Sanitários
+(34) 90000-0000
+1 item · 1 evento
+Ver
+Som & Luz Brasil
+Uberlândia
+Técnica
+Contato Som
+(34) 90000-0000
+5 itens · 2 eventos
+Ver
+7 fornecedores
+Nome igual ao digitado na planilha (sem diferenciar maiúsculas) liga o item ao cadastro sozinho; sem cadastro, a planilha mostra ⚠. Desativar tira das sugestões, mas o fornecedor continua ligado aos itens onde já está.
+Só produtores e gestão cadastram e editam.
+--- campos
+[Buscar fornecedor] 
+[Mostrar] Ativos

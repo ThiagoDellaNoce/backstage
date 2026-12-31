@@ -1,0 +1,847 @@
+===== planejamento · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== planejamento · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== gestor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== gestor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Agentes
+Relatório (beta)
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+×
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== produtor · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== produtor · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Atrações
+3
+Custo do artístico
+R$ 73.200,00
+cachês R$ 53.000,00
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Custos do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Unitário Total Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 R$ 3.200,00 R$ 3.200,00 Aprovado
+Van ✓ Necessário — 1 UND 1 R$ 900,00 R$ 900,00 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 R$ 5.400,00 R$ 5.400,00 Estimado
+Cachê ✓ Necessário — 1 UND 1 R$ 35.000,00 R$ 35.000,00 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 R$ 600,00 R$ 600,00 Estimado
+Total (sem os não necessários) R$ 45.100,00
+Tarefas destes itens: Marina Costa (produtor de logística). Os valores andam junto com a planilha e as tarefas (Negociar → Aprovar → Contratar → Pagamento).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== freelancer · computador
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Atrações
+3
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Itens do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 Aprovado
+Van ✓ Necessário — 1 UND 1 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 Estimado
+Cachê ✓ Necessário — 1 UND 1 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 Estimado
+Tarefas destes itens: Marina Costa (produtor de logística).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
+
+===== freelancer · celular
+Eventos / Festival Horizonte
+Festival Horizonte
++ Atração
+Visão geral
+Pontos de atenção
+Tarefas
+Planilha de trabalho
+Cronograma
+Mão de obra
+Artístico
+Documentação
+Lista de frete
+Atrações
+3
+Hóspedes na roomlist
+4
+Trechos de transporte
+2
+Atrações
+Lineup (grade de horários)
+DJ Lume
+Show 13/12 18:00 · passagem 15:00
+Trio Cerrado
+Show 13/12 20:00 · passagem 13:00
+Banda Aurora
+Show 13/12 22:00 · passagem 11:00
+Banda Aurora Artístico
+Contato produção: Paula · (34) 90000-0001
+♪ Passagem de som
+13/12 11:00 · D0 · 60 min
+★ Show
+13/12 22:00 · D0 · 90 min
+✎ Editar
+Itens do artista
+Na Planilha de trabalho (categoria Artístico) ↗
+Item Necessário? Fornecedor Qtd Diárias Situação
+Hotel ✓ Necessário Hotel Modelo 1 UND 1 Aprovado
+Van ✓ Necessário — 1 UND 1 Estimado
+Ônibus Não necessário — —
+Aérea ✓ Necessário — 1 UND 1 Estimado
+Cachê ✓ Necessário — 1 UND 1 Aprovado
+Diária de alimentação ✓ Necessário — 1 UND 1 Estimado
+Tarefas destes itens: Marina Costa (produtor de logística).
+Hospedagem
++ Hotel
+Hotel Quem Check-in / out Hóspedes
+Hotel Modelo Banda e equipe 12/12 – 14/12 · 2 noites 4 ✎
+Roomlist · Hotel Modelo (Banda e equipe)
+Importar lista Exportar p/ hotel
+Hóspede Função Tipo de quarto Nº quarto
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+Single
+Duplo
+Triplo
+Quádruplo
+4 hóspedes · Enter vai para a próxima linha; dá para colar várias linhas do Excel (Hóspede, Função, Tipo de quarto, Nº).
+Transporte
++ Trecho
+Trecho Veículo Saída Chegada Origem → destino Pax Fornecedor / motorista (ou voo)
+Chegada na cidade Avião 12/12 09:00 11:00 São Paulo → Uberaba 8 Voo EX 1234
+Ida passagem de som Van 13/12 10:15 10:45 Hotel Modelo → Arena Horizonte 8 Rota Transportes · Seu João
+Passagem de som e show aparecem como marcos no Cronograma.
+--- campos
+[Hóspede] Lia Prado
+[Função] Artista
+[Tipo de quarto] 
+[Nº quarto] 101
+[Hóspede] Caio Nunes
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 102
+[Hóspede] Teo Dias
+[Função] Músico
+[Tipo de quarto] 
+[Nº quarto] 103
+[Hóspede] Nina Reis
+[Função] Técnico
+[Tipo de quarto] 
+[Nº quarto] 104
+[Hóspede] 
+[Função] 
+[Tipo de quarto] 
+[Nº quarto] 
