@@ -6,7 +6,8 @@ import { textoErro } from '../app/js/tarefas-comum.js';
 import { DESEMPENHO, DESEMPENHOS, diaLocal, NINGUEM, nomeProdutor, produtorDe, somarTarefas } from '../app/js/tarefas-regras.js';
 import { dataCurta, hoje, numBr, somarDias } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
-import { Abas, Cabecalho, ComDica, Escolha, Kpi, Legenda, LinhaBarra, Vazio } from './comum/pecas.jsx';
+import { Cabecalho, ComDica, Escolha, Kpi, Legenda, LinhaBarra, Vazio } from './comum/pecas.jsx';
+import { AbasControle } from './comum/tarefas.jsx';
 
 const PERIODOS = [[30, 'Últimos 30 dias'], [90, 'Últimos 90 dias'], [180, 'Últimos 6 meses'], [365, 'Último ano'], [0, 'Tudo']];
 
@@ -76,7 +77,7 @@ function Desempenho({ dados }) {
   return (
     <>
       <Cabecalho titulo="Desempenho das tarefas">Prazos cumpridos por evento e por produtor. Visível só para gestão e planejamento.</Cabecalho>
-      <Abas rotulo="Controle de tarefas" itens={[{ href: 'controle-tarefas.html', nome: 'Todas as tarefas' }, { href: 'desempenho.html', nome: 'Desempenho', ativa: true }]} />
+      <AbasControle ativa="desempenho" />
       <div className="filtros hist-filtros">
         <Escolha rotulo="Período" valor={periodo} opcoes={PERIODOS} aoMudar={(v) => setPeriodo(Number(v))} />
         <Escolha rotulo="Evento" vazio="Todos os eventos" valor={filtroEvento} opcoes={eventosDe(doPeriodo).map(opcao)} aoMudar={(v) => { setFiltroEvento(v); if (v) setEventoDoGrafico(Number(v)); }} />

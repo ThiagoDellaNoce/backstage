@@ -32,8 +32,8 @@ uso dela ficam prontos.**
 |---|---|---|---|---|---|
 | UC01 | Entrar no sistema | — | acesso | **falta** |  |
 | UC02 | Ver painel do dia | vigia | — | **falta** |  |
-| UC03 | Criar e concluir tarefas | — | tarefas | **falta** |  |
-| UC04 | Consultar minhas tarefas | — | tarefas | **falta** |  |
+| UC03 | Criar e concluir tarefas | — | tarefas | tarefas |  |
+| UC04 | Consultar minhas tarefas | — | tarefas | **falta** | lista do Painel; o painel lateral da tarefa já tem |
 | UC05 | Escolher tema | — | — | **falta** |  |
 | UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
 | UC07 | Listar e filtrar eventos | — | permissoes | **falta** |  |
@@ -67,10 +67,10 @@ uso dela ficam prontos.**
 | UC35 | Consultar estoque | estoque-regras | estoque | **falta** |  |
 | UC36 | Registrar movimento de estoque | estoque-regras | estoque | **falta** |  |
 | UC37 | Cadastrar material do estoque | — | estoque | **falta** |  |
-| UC39 | Levantar ponto de atenção | — | — | **falta** |  |
-| UC40 | Acompanhar pontos de atenção | — | — | **falta** |  |
+| UC39 | Levantar ponto de atenção | — | — | pontos |  |
+| UC40 | Acompanhar pontos de atenção | — | — | pontos |  |
 | UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
-| UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | desempenho | falta usar o Controle de tarefas |
+| UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
 | UC45 | Importar planilha de planejamento | importar | importar | **falta** |  |
