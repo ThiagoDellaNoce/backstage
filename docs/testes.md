@@ -76,7 +76,7 @@ uso dela ficam prontos.**
 | UC45 | Importar planilha de planejamento | importar | importar | importar |  |
 | UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
-| UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
+| UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | mao-de-obra |  |
 | UC49 | Rodar os agentes do evento | agentes, agentes-regras, leitor | agentes-blocos, agentes-correcao | agentes |  |
 | UC38 | Consultar pagamentos | — | — | — | pausado |
 

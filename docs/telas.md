@@ -1167,7 +1167,7 @@ Vai de D-7 a **3 dias depois do evento** (D+3); “mostrar dia antes/depois” a
 
 **Quem pode:** a equipe do evento marca os dias (também o freelancer, que não vê R$ nem adiciona fornecedor). Tabela em `docs/permissoes.md`.
 
-**Arquivos:** `js/mao-de-obra.js` (dados), `js/mao-de-obra-view.js` (tela), `js/mao-de-obra-calc.js` (contas; teste `tests/js/mao-de-obra.test.mjs`);
+**Arquivos:** `telas/mao-de-obra.jsx` (tela, em React), `telas/mao-de-obra-regras.js` (contas; teste `tests/js/mao-de-obra.test.mjs`);
 banco `supabase/tests/mao-de-obra.sql`.
 
 ---
