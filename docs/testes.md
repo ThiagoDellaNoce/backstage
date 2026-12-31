@@ -50,10 +50,10 @@ uso dela ficam prontos.**
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | adicionar-itens |  |
-| UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
+| UC21 | Editar item da planilha | item | duplicar, alteracoes, permissoes | planilha, item |  |
 | UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
-| UC24 | Anexar arquivos | anexos-nome | anexos | **falta** |  |
+| UC24 | Anexar arquivos | anexos-nome | anexos | item |  |
 | UC25 | Conferir itens em campo | — | — | — | ainda não existe |
 | UC26 | Organizar setores | — | — | **falta** |  |
 | UC27 | Marcar montagem, operação e desmontagem | — | fail | **falta** |  |

@@ -1,4 +1,4 @@
-// Uso do Detalhe do item (UC23): contratação, situação, quantidade e valor, fornecedor, contrato, anexos e tirar da planilha.
+// Uso do Detalhe do item (UC21, UC24): contratação, situação, quantidade e valor, fornecedor, contrato, anexos e tirar da planilha.
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { ligar } from './apoio.mjs';
@@ -79,12 +79,20 @@ noItem('aprovar grava os valores antes e a situação depois', 98, async ({ pagi
   assert.equal(await pagina.getByRole('button', { name: '✓ Aprovar valor' }).count(), 0);
 });
 
-noItem('item sem valor que ganha valor vira Estimado', 96, async ({ pagina, campo, salvar, gravou }) => {
+const NOVO = { id: 950, evento_id: 25, catalogo_item_id: 4, tipo_memoria: 'nenhuma', categoria_id: 1, categoria_nome: 'Estrutura geral', item_nome: 'Ambulância',
+  quantidade: 2, quantidade_final: 2, frequencia: 1, valor_unitario: null, valor_total: null, unidade: 'UND', situacao: 'sem_valor', status_producao: 'pendente' };
+const comItem = (campos) => ({ mais: Object.fromEntries(['planilha_itens', 'v_planilha'].map((t) => [t, [{ ...NOVO, ...campos }]])) });
+
+noItem('item sem valor que ganha valor vira Estimado', 950, async ({ pagina, campo, salvar, gravou }) => {
   await campo('Observação').fill('x');
   await salvar();
   await pagina.getByText('Alterações salvas.').waitFor();
-  assert.deepEqual(await gravou(), [{ observacao: 'x' }]);   // continua sem valor: situação não muda
-});
+  assert.deepEqual(await gravou(), [{ observacao: 'x' }]);   // continua sem valor: a situação não muda
+  await campo('Valor unitário (R$)').fill('500');
+  await salvar();
+  await pagina.getByText('Liberado para negociar').waitFor();
+  assert.deepEqual((await gravou()).slice(1), [{ valor_unitario: 500 }, { situacao: 'estimado' }]);
+}, comItem());
 
 noItem('produtor não mexe no valor de item aprovado', 95, async ({ pagina, campo }) => {
   for (const c of ['Quantidade', 'Frequência (diárias)', 'Valor unitário (R$)']) assert.equal(await campo(c).getAttribute('readonly') !== null, true, c);
@@ -181,9 +189,7 @@ noItem('cadastrar o fornecedor já gravado no item liga na hora', 950, async ({ 
   await pagina.getByText('"Resgate Já" cadastrado e ligado a este item.').waitFor();
   assert.equal(await campo('Fornecedor').inputValue(), 'Resgate Já');
   assert.ok((await gravacoes()).some((g) => g.tab === 'fornecedores' && g.escrita === 'insert'));
-}, { mais: { v_planilha: [{ id: 950, evento_id: 25, catalogo_item_id: 4, tipo_memoria: 'nenhuma', categoria_id: 1, categoria_nome: 'Estrutura geral', item_nome: 'Ambulância',
-  quantidade: 1, quantidade_final: 1, frequencia: 1, valor_unitario: 900, valor_total: 900, unidade: 'UND', situacao: 'estimado', status_producao: 'pendente',
-  fornecedor_nome: 'Resgate Já', fornecedor_sem_cadastro: true }] } });
+}, comItem({ situacao: 'estimado', valor_unitario: 900, valor_total: 1800, fornecedor_nome: 'Resgate Já', fornecedor_sem_cadastro: true }));
 
 noItem('cadastrar um fornecedor novo preenche o campo e espera o Salvar', 93, async ({ pagina, janela, campo, salvar, gravou }) => {
   await campo('Fornecedor').fill('Vida Médica');

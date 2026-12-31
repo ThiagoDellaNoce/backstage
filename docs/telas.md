@@ -378,7 +378,7 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
-**Na versão real (29/11/2026, `app/item.html?id=<evento>&item=<item>`):**
+**Na versão real (29/11/2026, `telas/item.html?id=<evento>&item=<item>`):**
 - Abre clicando no nome do item na planilha.
 - **Status:** Situação (mesmas regras da planilha; “✓ Aprovar valor” para gestor/planejamento) e Produção. Sem Pagamento/Parcelas.
 - **Contratação:** Descritivo, Fornecedor (texto livre, ⚠ sem cadastro; “+ Cadastrar fornecedor” só gestor/planejamento, 19/12/2026),

@@ -1,13 +1,13 @@
 // Campos de formulário ligados a um objeto, gravados juntos no botão da tela: <CampoForm nome="contato" rotulo="Contato" form={form} />
 import { useId, useState } from 'react';
 
-/** Valores do formulário: { v, mudar(nome, valor), travado }. */
+/** Valores do formulário: { v, mudar(nome, valor), trocar(valores), travado }. */
 export function useForm(inicial, travado = false) {
   const [v, setV] = useState(inicial);
-  return { v, travado, mudar: (nome, valor) => setV((x) => ({ ...x, [nome]: valor })) };
+  return { v, travado, trocar: setV, mudar: (nome, valor) => setV((x) => ({ ...x, [nome]: valor })) };
 }
 
-/** tipo: 'texto' (padrão), 'area', 'escolha' (com opcoes [[valor, nome]] e vazio) ou um type de <input>. O resto vai para o campo. */
+/** tipo: 'texto' (padrão), 'area', 'escolha' (com opcoes [[valor, nome, travada?]] e vazio) ou um type de <input>. O resto vai para o campo. */
 export function CampoForm({ form, nome, rotulo, tipo = 'texto', largo, opcoes, vazio, dica, id: fixo, ...resto }) {
   const gerado = useId(), id = fixo ?? gerado;
   const liga = { id, value: form.v[nome] ?? '', disabled: form.travado, onChange: (e) => form.mudar(nome, e.target.value), ...resto };
@@ -15,7 +15,7 @@ export function CampoForm({ form, nome, rotulo, tipo = 'texto', largo, opcoes, v
     <div className={`campo${largo ? ' largo' : ''}`}>
       <label htmlFor={id}>{rotulo}</label>
       {tipo === 'area' ? <textarea rows={2} {...liga} />
-        : tipo === 'escolha' ? <select {...liga}>{vazio && <option value="">{vazio}</option>}{opcoes.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
+        : tipo === 'escolha' ? <select {...liga}>{vazio && <option value="">{vazio}</option>}{opcoes.map(([v, t, travada]) => <option key={v} value={v} disabled={travada}>{t}</option>)}</select>
           : <input type={tipo === 'texto' ? undefined : tipo} {...liga} />}
       {dica && <span className="dica">{dica}</span>}
     </div>
