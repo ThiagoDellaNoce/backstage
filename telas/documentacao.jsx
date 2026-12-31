@@ -1,13 +1,13 @@
 // Aba Documentação do evento: um cartão por documento, com etapas, prazo em D-x, dependência e arquivos.
 import { useState } from 'react';
-import { montarAnexos } from '../app/js/anexos-view.js';
 import { listarAnexos } from '../app/js/anexos.js';
 import { janelaDocumento, janelaNovoDocumento } from '../app/js/documento-janelas.js';
-import { abrirJanela } from '../app/js/janela.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { diasEntre, dx, hoje } from '../app/js/util.js';
+import { Anexos } from './comum/anexos.jsx';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
+import { Janela } from './comum/janela.jsx';
 import { Aviso, Cabecalho, Kpi, Vazio } from './comum/pecas.jsx';
 import { ok } from './comum/tela.jsx';
 import { dataBr, depende, ETAPAS, etapaSeguinte, indicadores, nomeDoc, porPrazo, prazoInfo, STATUS_DOC } from './documentacao-regras.js';
@@ -94,6 +94,7 @@ function Documentacao({ usuario, evento, abas, dados }) {
   const [tipos, setTipos] = useState(dados.tipos);
   const [quantos, setQuantos] = useState(dados.quantos);
   const [aviso, setAviso] = useState(null);
+  const [anexando, setAnexando] = useState(null);   // documento com a janela de anexos aberta
   const gravar = banco(evento.id, usuario), dataEvento = evento.data_evento;
   const doc = (id) => docs.find((d) => d.id === id);
   const nomes = (lista) => lista.map((x) => [x.id, x.nome]);
@@ -135,12 +136,7 @@ function Documentacao({ usuario, evento, abas, dados }) {
       }, 'Não foi possível apagar.');
       else if (r) await salvar(d, r, `${nomeDoc(d)} salvo.`);
     },
-    anexar: (d) => abrirJanela({ titulo: `Anexos · ${nomeDoc(d)}` }, (corpo) => {
-      montarAnexos(corpo, {
-        eventoId: evento.id, entidade: 'documento', entidadeId: d.id, tipoPadrao: 'outro', usuarios: dados.usuarios, podeApagar: () => pode('apagar'),
-        aoMudar: (lista) => setQuantos((q) => ({ ...q, [d.id]: lista.length })),
-      }).catch((e) => console.error(e));
-    }),
+    anexar: setAnexando,
     async adicionar() {
       const usados = new Set(docs.map((d) => d.tipo_id));
       const r = await janelaNovoDocumento({ tipos: nomes(tipos.filter((t) => !usados.has(t.id))), criaTipo: usuario.admin });
@@ -167,6 +163,12 @@ function Documentacao({ usuario, evento, abas, dados }) {
         {porPrazo(docs).map((d) => <Documento key={d.id} doc={d} esperado={doc(d.depende_de_id)} dataEvento={dataEvento} arquivos={quantos[d.id]}
           responsavel={dados.usuarios.find((u) => u.id === d.responsavel_id)?.nome || '—'} acoes={acoes} />)}
       </div>
+      {anexando && (
+        <Janela titulo={`Anexos · ${nomeDoc(anexando)}`} aoFechar={() => setAnexando(null)}>
+          <Anexos dono={{ eventoId: evento.id, entidade: 'documento', entidadeId: anexando.id }} usuarios={dados.usuarios} podeApagar={() => pode('apagar')}
+            aoMudar={(lista) => setQuantos((q) => ({ ...q, [anexando.id]: lista.length }))} />
+        </Janela>
+      )}
     </>
   );
 }

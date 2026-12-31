@@ -21,8 +21,8 @@ export const USUARIOS = {
   gestor: '20000000-0000-4000-8000-000000000004',
   produtor: '20000000-0000-4000-8000-000000000002',
   freelancer: '20000000-0000-4000-8000-000000000006',
-  semCadastro: '20000000-0000-4000-8000-000000000099',   // tem conta do Google, mas não está em usuarios
 };
+const SEM_CADASTRO = '20000000-0000-4000-8000-000000000099';   // tipo 'semCadastro': tem conta do Google, mas não está em `usuarios`
 export const TAMANHOS = { computador: { width: 1440, height: 900 }, celular: { width: 390, height: 844 } };
 export const AGORA = '2026-12-01T10:00:00-03:00';
 
@@ -87,7 +87,7 @@ export async function ligar() {
       if (pedido) localStorage.setItem('__pedido', pedido);
       if (id) localStorage.setItem('__usuario', id); else localStorage.setItem('__semsessao', '1');
       Math.random = () => 0;   // frase do dia sempre igual
-    }, [tipo ? USUARIOS[tipo] : null, quebrar, email, pedido]);
+    }, [tipo ? USUARIOS[tipo] ?? SEM_CADASTRO : null, quebrar, email, pedido]);
     await pagina.goto(base + url, { waitUntil: 'load' });
     await pagina.waitForFunction(() => ![...document.querySelectorAll('[aria-busy="true"]')].some((e) => e.getClientRects().length), null, { timeout: 10000 })
       .catch(() => erros.push('a tela não terminou de carregar'));

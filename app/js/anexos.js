@@ -1,5 +1,5 @@
 // Anexos: arquivos no Supabase Storage (bucket privado "anexos", migration 27) + registro na tabela anexos.
-// O acesso ao arquivo é o do evento (1ª pasta do caminho). Tela: anexos-view.js.
+// O acesso ao arquivo é o do evento (1ª pasta do caminho). Bloco na tela: telas/comum/anexos.jsx.
 import { supabase } from './supabase.js';
 import { caminhoAnexo, validarArquivo } from './anexos-nome.js';
 

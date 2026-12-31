@@ -82,6 +82,7 @@ test('mexeu no app: roda os testes e avisa só quando quebra', () => {
   const r = rodar('testes.mjs', 'Edit', alvo);
   assert.equal(r.codigo, 2);
   assert.match(r.erro, /conta errada/);
+  assert.equal(rodar('testes.mjs', 'Edit', { file_path: join(dir, 'telas/a-regras.js') }).codigo, 2, 'telas em React também');
   assert.match(r.erro, /deu ruim/);
   // Arquivo que não afeta os testes não dispara nada, mesmo com teste quebrado.
   assert.equal(rodar('testes.mjs', 'Edit', { file_path: join(dir, 'docs/telas.md') }).codigo, 0);

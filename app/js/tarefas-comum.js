@@ -19,8 +19,8 @@ export const TIPO = {
   frete: { nome: 'Frete', cor: 'var(--secondary)', etapa: 0 },
   manual: { nome: 'Geral', cor: 'var(--muted-2)', etapa: 0 },
 };
-export const seloTipo = (t) => `<span class="selo-tarefa tt-${t}">${TIPO[t].nome}</span>`;
-export const PRAZO_PADRAO = 3;   // dias (decisão de 02/12/2026)
+const seloTipo = (t) => `<span class="selo-tarefa tt-${t}">${TIPO[t].nome}</span>`;
+const PRAZO_PADRAO = 3;   // dias (decisão de 02/12/2026)
 
 /** Texto e cor do prazo: "Hoje", "Amanhã", "28/11 · atrasada 4 dias" */
 export function prazoInfo(t, h = hoje()) {
@@ -154,20 +154,6 @@ export const textoErro = (e) => (e?.code === '42P01' || /v_tarefas|tarefas/.test
   : e?.message || 'Erro desconhecido.');
 
 // ---------------------------------------------------------------- lista
-/** Uma linha da lista de tarefas (Painel e lista do evento). */
-export function linhaTarefa(t, u, { mostrarEvento = false } = {}) {
-  const p = prazoInfo(t);
-  const feita = t.status !== 'aberta';
-  const pode = !feita && t.tipo === 'manual' && podeResponder(t, u);
-  return `<div class="tarefa${feita ? ' feita' : ''}${p.atrasada ? ' atrasada' : ''}" data-tarefa="${t.id}" tabindex="0" role="button" aria-label="Abrir tarefa: ${esc(t.titulo_final)}">
-    ${pode ? `<button type="button" class="t-check" data-concluir title="Concluir" aria-label="Concluir"></button>`
-      : `<span class="t-check${feita ? ' ok' : ''}" title="${feita ? (t.status === 'cancelada' ? 'Cancelada' : 'Concluída') : 'Abra para responder'}" aria-hidden="true">${feita ? (t.status === 'cancelada' ? '–' : '✓') : ''}</span>`}
-    <div class="t-txt"><b>${esc(mostrarEvento || t.tipo === 'manual' ? t.titulo_final : tituloCurto(t))}</b><span class="muted">${esc(resumoItem(t) || '')}</span></div>
-    ${seloTipo(t.tipo)}
-    <span class="muted t-resp">${esc(nomeResponsavel(t))}</span>
-    <span class="t-prazo ${p.cls}">${esc(feita ? `${t.status === 'cancelada' ? 'cancelada' : 'feita'} ${dataCurta((t.concluida_em || '').slice(0, 10))}` : p.texto)}</span>
-  </div>`;
-}
 /** Título sem "no evento X" (quando a lista já está agrupada pelo evento). */
 export const tituloCurto = (t) => (t.tipo === 'manual' ? t.titulo_final : t.titulo_final.replace(/ (?:no|do) evento .*?(?= ·|$)/, ''));
 
