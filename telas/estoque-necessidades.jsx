@@ -4,7 +4,7 @@ import { SITUACAO_NEC } from '../app/js/estoque-regras.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { quandoFoi } from '../app/js/util.js';
-import { Campo, textoOuNulo, useForm } from './comum/campos.jsx';
+import { CampoForm, textoOuNulo, useForm } from './comum/formulario.jsx';
 import { JanelaCadastro } from './comum/janela.jsx';
 import { Chips, Escolha, Vazio } from './comum/pecas.jsx';
 
@@ -42,8 +42,8 @@ function NovaNecessidade({ empresaId, aoFechar, aoSalvar }) {
   };
   return (
     <JanelaCadastro titulo="Nova necessidade" botao="Adicionar" aoSalvar={salvar} aoFechar={aoFechar}>
-      <Campo form={form} nome="nome" rotulo="O que falta" placeholder="Ex.: Caixa para copos" />
-      <Campo form={form} nome="para_que" rotulo="Para quê" placeholder="Ex.: guardar copos no depósito" />
+      <CampoForm form={form} nome="nome" rotulo="O que falta" placeholder="Ex.: Caixa para copos" />
+      <CampoForm form={form} nome="para_que" rotulo="Para quê" placeholder="Ex.: guardar copos no depósito" />
     </JanelaCadastro>
   );
 }

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { conferir } from '../app/js/estoque-dados.js';
 import { supabase } from '../app/js/supabase.js';
 import { numBr } from '../app/js/util.js';
-import { Campo, textoOuNulo, useForm } from './comum/campos.jsx';
+import { CampoForm, textoOuNulo, useForm } from './comum/formulario.jsx';
 import { JanelaCadastro } from './comum/janela.jsx';
 import { Vazio } from './comum/pecas.jsx';
 import { N, somar } from './estoque-regras.js';
@@ -25,12 +25,12 @@ function JanelaDeposito({ deposito, proximaOrdem, empresaId, aoFechar, aoSalvar 
   return (
     <JanelaCadastro titulo={deposito.id ? 'Editar depósito' : 'Novo depósito'} botao="Salvar" aoSalvar={gravar} aoFechar={aoFechar}>
       <div className="form-grid">
-        <Campo form={form} nome="nome" rotulo="Nome" maxLength={60} />
-        <Campo form={form} nome="responsavel" rotulo="Responsável" />
-        <Campo form={form} nome="endereco" rotulo="Endereço" largo />
-        <Campo form={form} nome="contato" rotulo="Contato" placeholder="Telefone, WhatsApp…" />
-        <Campo form={form} nome="ordem" rotulo="Ordem nas listas" tipo="number" />
-        <Campo form={form} nome="como_chegar" rotulo="Como chegar / chave" tipo="area" largo />
+        <CampoForm form={form} nome="nome" rotulo="Nome" maxLength={60} />
+        <CampoForm form={form} nome="responsavel" rotulo="Responsável" />
+        <CampoForm form={form} nome="endereco" rotulo="Endereço" largo />
+        <CampoForm form={form} nome="contato" rotulo="Contato" placeholder="Telefone, WhatsApp…" />
+        <CampoForm form={form} nome="ordem" rotulo="Ordem nas listas" tipo="number" />
+        <CampoForm form={form} nome="como_chegar" rotulo="Como chegar / chave" tipo="area" largo />
         <label className="campo largo" style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <input type="checkbox" checked={form.v.ativo} onChange={(e) => form.mudar('ativo', e.target.checked)} /> Ativo (aparece nas listas)</label>
       </div>

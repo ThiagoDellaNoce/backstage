@@ -887,7 +887,7 @@ v_estoque_lugares, v_estoque_reservas` (migration 29).
 **Quem pode:** todos da empresa consultam e registram movimentos; itens, lugares, depósitos e foto só gestor/planejamento; desfazer movimento só gestor/planejamento.
 
 ## 24b. Lista de frete do evento (feito em 11/12/2026)
-**Como chegar:** Evento → aba **Lista de frete** (`frete.html?id=`; módulo `frete` do checklist).
+**Como chegar:** Evento → aba **Lista de frete** (`telas/frete.html`, `?id=`; módulo `frete` do checklist).
 
 **Blocos:** etapas Montando → Separando → Saiu → Voltou (calculadas); indicadores; grupos (↑↓, renomear, apagar); linhas Qtd · Item · Origem
 (Estoque/Avulso) · Sai de (depósito + disponível) · Separado · Saiu · Voltou · Obs.; adicionar pela busca (Enter sem achar = avulso); arrastar ⋮⋮

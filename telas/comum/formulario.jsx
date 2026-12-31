@@ -1,4 +1,4 @@
-// Campos de formulário ligados a um objeto: <Campo nome="contato" rotulo="Contato" form={form} />
+// Campos de formulário ligados a um objeto, gravados juntos no botão da tela: <CampoForm nome="contato" rotulo="Contato" form={form} />
 import { useId, useState } from 'react';
 
 /** Valores do formulário: { v, mudar(nome, valor), travado }. */
@@ -8,7 +8,7 @@ export function useForm(inicial, travado = false) {
 }
 
 /** tipo: 'texto' (padrão), 'area', 'escolha' (com opcoes [[valor, nome]] e vazio) ou um type de <input>. O resto vai para o campo. */
-export function Campo({ form, nome, rotulo, tipo = 'texto', largo, opcoes, vazio, dica, id: fixo, ...resto }) {
+export function CampoForm({ form, nome, rotulo, tipo = 'texto', largo, opcoes, vazio, dica, id: fixo, ...resto }) {
   const gerado = useId(), id = fixo ?? gerado;
   const liga = { id, value: form.v[nome] ?? '', disabled: form.travado, onChange: (e) => form.mudar(nome, e.target.value), ...resto };
   return (

@@ -7,7 +7,7 @@ import { statusItem, TIPOS_ITEM } from '../app/js/estoque-regras.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { avisar, brl, dinBr, lerAviso, lerNumero, numBr } from '../app/js/util.js';
-import { Campo, textoOuNulo, useForm } from './comum/campos.jsx';
+import { CampoForm, textoOuNulo, useForm } from './comum/formulario.jsx';
 import { Confirmar } from './comum/janela.jsx';
 import { Aviso, Cabecalho, Kpi, Vazio } from './comum/pecas.jsx';
 import { abrirTela } from './comum/tela.jsx';
@@ -75,20 +75,20 @@ function DadosDoItem({ form, total, foto, aoEnviarFoto }) {
   return (
     <section className="box"><h2>Dados do item</h2>
       <div className="form-grid">
-        <Campo form={form} id="i-nome" nome="nome" rotulo="Nome do item" largo />
-        <Campo form={form} id="i-tipo" nome="tipo" rotulo="Tipo" tipo="escolha" vazio="—" opcoes={tipos.map((t) => [t, t])} />
-        <Campo form={form} id="i-tprod" nome="tipo_produto" rotulo="Tipo de produto" />
-        <Campo form={form} id="i-grupo" nome="grupo" rotulo="Grupo" />
-        <Campo form={form} id="i-sub" nome="subgrupo" rotulo="Subgrupo" />
+        <CampoForm form={form} id="i-nome" nome="nome" rotulo="Nome do item" largo />
+        <CampoForm form={form} id="i-tipo" nome="tipo" rotulo="Tipo" tipo="escolha" vazio="—" opcoes={tipos.map((t) => [t, t])} />
+        <CampoForm form={form} id="i-tprod" nome="tipo_produto" rotulo="Tipo de produto" />
+        <CampoForm form={form} id="i-grupo" nome="grupo" rotulo="Grupo" />
+        <CampoForm form={form} id="i-sub" nome="subgrupo" rotulo="Subgrupo" />
         {pode('valores') && <>
-          <Campo form={form} id="i-valor" nome="valor" rotulo="Valor (R$)" inputMode="decimal" />
-          <Campo form={form} id="i-custo" nome="custo_unitario" rotulo="Custo und. (R$)" inputMode="decimal" dica={<>Custo total: <b>{ID && custo != null ? brl.format(custo * N(total)) : '—'}</b></>} />
+          <CampoForm form={form} id="i-valor" nome="valor" rotulo="Valor (R$)" inputMode="decimal" />
+          <CampoForm form={form} id="i-custo" nome="custo_unitario" rotulo="Custo und. (R$)" inputMode="decimal" dica={<>Custo total: <b>{ID && custo != null ? brl.format(custo * N(total)) : '—'}</b></>} />
         </>}
-        <Campo form={form} id="i-sit" nome="situacao" rotulo="Status" tipo="escolha" opcoes={[['ativo', 'Ativo'], ['baixado', 'Baixado (não usa mais)']]} dica="Em manutenção aparece sozinho quando há peças em manutenção." />
-        <Campo form={form} id="i-unid" nome="unidade" rotulo="Unidade" />
-        <Campo form={form} id="i-lote" nome="lote" rotulo="Lote" />
-        <Campo form={form} id="i-val" nome="validade" rotulo="Validade" tipo="date" />
-        <Campo form={form} id="i-obs" nome="observacao" rotulo="Observação" tipo="area" largo />
+        <CampoForm form={form} id="i-sit" nome="situacao" rotulo="Status" tipo="escolha" opcoes={[['ativo', 'Ativo'], ['baixado', 'Baixado (não usa mais)']]} dica="Em manutenção aparece sozinho quando há peças em manutenção." />
+        <CampoForm form={form} id="i-unid" nome="unidade" rotulo="Unidade" />
+        <CampoForm form={form} id="i-lote" nome="lote" rotulo="Lote" />
+        <CampoForm form={form} id="i-val" nome="validade" rotulo="Validade" tipo="date" />
+        <CampoForm form={form} id="i-obs" nome="observacao" rotulo="Observação" tipo="area" largo />
         {ID && <div className="campo largo"><label>Foto</label><div className="estq-foto">
           {foto ? <img src={foto} alt={`Foto de ${form.v.nome}`} /> : <span className="muted">Sem foto.</span>}{' '}
           {!form.travado && <label className="btn btn-ghost btn-sm">{foto ? 'Trocar foto' : 'Enviar foto'}

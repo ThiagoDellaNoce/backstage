@@ -69,7 +69,7 @@ uso dela ficam prontos.**
 | UC37 | Cadastrar material do estoque | — | estoque | estoque-item |  |
 | UC39 | Levantar ponto de atenção | — | — | pontos |  |
 | UC40 | Acompanhar pontos de atenção | — | — | pontos |  |
-| UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** | a folha A4 (frete-folha) já tem |
+| UC41 | Montar a lista de frete | estoque-regras, frete-telas, frete-imagem | estoque, frete-tarefas | frete, frete-folha |  |
 | UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes, agentes-correcao | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
