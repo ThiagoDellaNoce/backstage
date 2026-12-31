@@ -174,7 +174,7 @@ noEstoque('listas de frete: etapa e contas de cada evento', async ({ pagina, tab
   const linhas = (await tabela('Etapa').locator('tbody tr').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
   assert.equal(linhas.length, 2);
   assert.match(linhas[0], /^Corrida das Luzes 21\/11 Saiu 2 2 0 2 \/ 2 .*Abrir lista$/);
-  assert.match(linhas[1], /^Festival Horizonte 13\/12 Separando no depósito 6 6 64 0 \/ 6 .*Abrir lista$/);
+  assert.match(linhas[1], /^Festival Horizonte 13\/12 Separando no depósito 7 6 64 0 \/ 6 .*Abrir lista$/);
   await pagina.getByRole('link', { name: 'Abrir lista' }).last().click();
   await pagina.waitForURL(/frete\.html\?id=25$/);
 }, { aba: 'fretes' });

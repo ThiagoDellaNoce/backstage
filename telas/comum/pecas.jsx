@@ -11,10 +11,18 @@ export const Cabecalho = ({ titulo, acima, lado, botao, children }) => (
   </div>
 );
 
-/** Barra de abas. itens: [{ href, nome, ativa }]. */
+/** Link que troca de aba sem recarregar a página (e continua abrindo em outra guia do navegador). */
+export const LinkAba = ({ aoAbrir, children, ...resto }) => (
+  <a {...resto} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); aoAbrir(); }}>{children}</a>
+);
+
+/** Barra de abas. itens: [{ href, nome, ativa, aoAbrir? }]; com aoAbrir, troca sem recarregar a página. */
 export const Abas = ({ rotulo, itens }) => (
   <nav className="abas" aria-label={rotulo}>
-    {itens.map((a) => <a key={a.href} href={a.href} className={a.ativa ? 'on' : undefined} aria-current={a.ativa ? 'page' : undefined}>{a.nome}</a>)}
+    {itens.map(({ href, nome, ativa, aoAbrir }) => {
+      const link = { href, className: ativa ? 'on' : undefined, 'aria-current': ativa ? 'page' : undefined };
+      return aoAbrir ? <LinkAba key={href} {...link} aoAbrir={aoAbrir}>{nome}</LinkAba> : <a key={href} {...link}>{nome}</a>;
+    })}
   </nav>
 );
 
