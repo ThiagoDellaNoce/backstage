@@ -4,8 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { PERMISSOES, tipoDe, tabelaPara, comVisualizacao, pode, aplicarPermissoes } from '../../app/js/permissoes.js';
 
 const APP = new URL('../../app/', import.meta.url);
-const arquivos = [...readdirSync(new URL('js/', APP)).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`),
-  ...readdirSync(APP).filter((f) => f.endsWith('.html'))].map((f) => [f, readFileSync(new URL(f, APP), 'utf8')]);
+const daPasta = (pasta, tipos) => readdirSync(new URL(pasta, APP)).filter((f) => tipos.test(f)).map((f) => pasta + f);
+const arquivos = [...daPasta('js/', /\.js$/), ...daPasta('./', /\.html$/), ...daPasta('../telas/', /\.jsx?$/), ...daPasta('../telas/comum/', /\.jsx?$/)].map((f) => [f, readFileSync(new URL(f, APP), 'utf8')]);
 
 test('papel vira tipo: todo produtor e o arquiteto são produtores', () => {
   assert.equal(tipoDe('gestor'), 'G');

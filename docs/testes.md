@@ -43,9 +43,9 @@ uso dela ficam prontos.**
 | UC11 | Ligar ou desligar telas do evento | — | test | editar-evento, novo-evento |  |
 | UC12 | Gerenciar equipe do evento | — | permissoes | **falta** |  |
 | UC13 | Excluir evento | — | — | eventos |  |
-| UC14 | Gerenciar fornecedores | — | permissoes | **falta** |  |
-| UC15 | Gerenciar catálogo de itens | — | permissoes | **falta** |  |
-| UC16 | Gerenciar hotéis | — | permissoes | **falta** |  |
+| UC14 | Gerenciar fornecedores | listas | permissoes | cadastros |  |
+| UC15 | Gerenciar catálogo de itens | listas | permissoes | cadastros |  |
+| UC16 | Gerenciar hotéis | listas | permissoes | cadastros |  |
 | UC17 | Gerenciar usuários e papéis | — | acesso | novos-usuarios |  |
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
@@ -69,7 +69,7 @@ uso dela ficam prontos.**
 | UC37 | Cadastrar material do estoque | — | estoque | **falta** |  |
 | UC39 | Levantar ponto de atenção | — | — | pontos |  |
 | UC40 | Acompanhar pontos de atenção | — | — | pontos |  |
-| UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
+| UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** | a folha A4 (frete-folha) já tem |
 | UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
 | UC43 | Decidir sugestões dos agentes | vigia | agentes, agentes-correcao | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |

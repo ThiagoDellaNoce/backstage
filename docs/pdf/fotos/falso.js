@@ -7,9 +7,10 @@ const U = localStorage.getItem('__usuario') || '10ac05ac-7334-4798-9199-c2c19284
 const usuario = (DADOS.usuarios || []).find((x) => x.id === U) || {};
 window.__falso = { consultas: [] };
 // O que foi gravado, guardado na aba: continua lá quando a tela salva e leva para outra.
+const SO_LEEM = ['fn_registrar_acesso', 'fn_ultimo_valor_orcado'];   // funções que não contam como gravação
 const anotar = (c) => {
   window.__falso.consultas.push(c);
-  if (c.escrita || (c.rpc && c.rpc !== 'fn_registrar_acesso')) sessionStorage.setItem('__gravacoes', JSON.stringify([...JSON.parse(sessionStorage.getItem('__gravacoes') || '[]'), c]));
+  if (c.escrita || (c.rpc && !SO_LEEM.includes(c.rpc))) sessionStorage.setItem('__gravacoes', JSON.stringify([...JSON.parse(sessionStorage.getItem('__gravacoes') || '[]'), c]));
 };
 
 const SING = { eventos: 'evento', usuarios: 'usuario', atracoes: 'atracao', tipos_documento: 'tipo_documento', hoteis: 'hotel',
@@ -90,6 +91,9 @@ const PADRAO = {
     evento_nome: nomeDe('eventos', x.evento_id), responsavel_nome: nomeDe('usuarios', x.responsavel_id) }),
   pontos_atencao: () => ({ status: 'aberto', edicoes: [], criado_por: U, criado_em: agora(), planilha_item_id: null, resolvido_em: null }),
   pontos_atencao_comentarios: () => ({ usuario_id: U, criado_em: agora() }),
+  catalogo_itens: () => ({ ativo: true, ordem: 0 }),
+  fornecedores: () => ({ ativo: true }),
+  hoteis: () => ({ ativo: true }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
 let proximoId = 900000;

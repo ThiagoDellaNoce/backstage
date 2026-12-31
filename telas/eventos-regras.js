@@ -1,17 +1,16 @@
 // Contas da tela Eventos: filtros e situação dos documentos.
 import { diasEntre, somarDias } from '../app/js/util.js';
+import { combina, plural } from './comum/texto.js';
 
 export const PERIODOS = { proximos: 'Próximos e recentes', mes: 'Este mês', passados: 'Passados', todos: 'Todos os períodos' };
 export const FECHADOS = ['encerrado', 'cancelado'];
 const RECENTES = 14;   // dias que um evento concluído continua na lista padrão
 
 export const fimDe = (e) => e.data_fim || e.data_evento;
-const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Aplica busca, status e período; devolve a lista já ordenada. */
 export function filtrar(eventos, f, hoje) {
   const mes = hoje.slice(0, 7);
-  const termo = semAcento(f.q.trim());
   const noPeriodo = {
     proximos: (e) => fimDe(e) >= somarDias(hoje, -RECENTES),
     passados: (e) => fimDe(e) < hoje,
@@ -20,7 +19,7 @@ export function filtrar(eventos, f, hoje) {
   }[f.periodo];
   const sentido = f.periodo === 'passados' ? -1 : 1;
   return eventos
-    .filter((e) => (!f.status || e.status === f.status) && noPeriodo(e) && semAcento([e.nome, e.local, e.cidade, e.contratante].join(' ')).includes(termo))
+    .filter((e) => (!f.status || e.status === f.status) && noPeriodo(e) && combina(f.q, [e.nome, e.local, e.cidade, e.contratante]))
     .sort((a, b) => sentido * a.data_evento.localeCompare(b.data_evento));
 }
 
@@ -35,6 +34,6 @@ export function selosDocumentos(evento, docs, hoje) {
     else n.pendente++;
   }
   const selos = Object.entries(n).filter(([, q]) => q)
-    .map(([nome, q]) => ({ tag: nome === 'pendente' ? 'warn' : 'bad', texto: q === 1 ? `1 doc ${nome}` : `${q} docs ${nome}s` }));
+    .map(([nome, q]) => ({ tag: nome === 'pendente' ? 'warn' : 'bad', texto: plural(q, `doc ${nome}`, `docs ${nome}s`) }));
   return selos.length ? selos : [{ tag: 'ok', texto: 'Docs em dia' }];
 }
