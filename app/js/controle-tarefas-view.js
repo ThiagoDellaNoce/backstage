@@ -2,7 +2,7 @@
 import { esc, hoje, somarDias, dataCurta, faltam } from './util.js';
 import {
   TIPO, linhaTarefa, abrirTarefa, janelaTarefa, prazoInfo, podeResponder, tarefasBanco, textoErro, tituloCurto,
-  desempenhoDe, produtorDe, nomeProdutor, diaLocal, htmlAbasControle,
+  desempenhoDe, produtorDe, nomeProdutor, diaLocal, htmlAbasControle, NINGUEM,
 } from './tarefas-comum.js';
 
 const STATUS = [
@@ -41,7 +41,7 @@ export function desenharControle(main, u, dados, acoes) {
 
   function desenharFiltros() {
     const produtores = [...new Set(dados.tarefas.map(produtorDe))]
-      .map((id) => [id, nomeProdutor(id, dados.usuarios)]).sort((a, b) => a[1].localeCompare(b[1]));
+      .map((id) => [id || NINGUEM, nomeProdutor(id, dados.usuarios)]).sort((a, b) => a[1].localeCompare(b[1]));
     const evs = [...new Set(dados.tarefas.map((t) => t.evento_id).filter(Boolean))].map(evento).filter(Boolean)
       .sort((a, b) => (a.data_evento || '').localeCompare(b.data_evento || ''));
     $('#c-filtros').innerHTML = `
@@ -57,7 +57,7 @@ export function desenharControle(main, u, dados, acoes) {
   function base() {
     const termo = f.q.trim().toLowerCase();
     return dados.tarefas.filter((t) => (f.encerrados || !encerrado(t))
-      && (!f.produtor || produtorDe(t) === f.produtor) && (!f.tipo || t.tipo === f.tipo)
+      && (!f.produtor || (produtorDe(t) || NINGUEM) === f.produtor) && (!f.tipo || t.tipo === f.tipo)
       && (!f.evento || String(t.evento_id || 0) === f.evento)
       && (!termo || `${t.titulo_final} ${t.item_nome || ''} ${t.evento_nome || ''} ${t.responsavel_nome || ''}`.toLowerCase().includes(termo)));
   }

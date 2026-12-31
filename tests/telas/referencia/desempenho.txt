@@ -79,7 +79,7 @@ Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasada
 --- campos
 [Período] Últimos 90 dias
 [Evento] Todos os eventos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Evento do gráfico] Réveillon da Praia
 
 ===== planejamento · celular
@@ -163,7 +163,7 @@ Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasada
 --- campos
 [Período] Últimos 90 dias
 [Evento] Todos os eventos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Evento do gráfico] Réveillon da Praia
 
 ===== gestor · computador
@@ -247,7 +247,7 @@ Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasada
 --- campos
 [Período] Últimos 90 dias
 [Evento] Todos os eventos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Evento do gráfico] Réveillon da Praia
 
 ===== gestor · celular
@@ -331,7 +331,7 @@ Como ler: No prazo = concluídas até o prazo ÷ (concluídas + abertas atrasada
 --- campos
 [Período] Últimos 90 dias
 [Evento] Todos os eventos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Evento do gráfico] Réveillon da Praia
 
 ===== produtor · computador

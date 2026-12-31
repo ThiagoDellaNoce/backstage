@@ -76,7 +76,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   custo por pessoa, categorias, itens mais caros, medidas físicas das memórias, fornecedores, cronograma, tarefas, artístico) e tela
   **Eventos → Relatórios (beta)** (`relatorios.html`: ano, período mês/bimestre/trimestre/semestre/ano, Fechado | Estimado, eventos;
   medidas por período, **pacotes por item** com qtd, qtd × diárias, valor, preço médio/mín/máx e fornecedores; eventos lado a lado; Copiar p/ Excel).
-  Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `js/relatorio-calc.js` (testes `tests/js/relatorio.test.mjs`); busca em `js/relatorio-dados.js`.
+  Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `telas/relatorio-regras.js` (testes `tests/js/relatorio.test.mjs`); busca em `telas/relatorio-dados.js`.
 - **Contagem de telas (20/12/2026)**: o sistema tem **81 telas** (78 + Mão de obra + Agentes e a janela de leitura, 28/12) = 47 vistas (31 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
   as 3 abas ativas de Cadastros e Atrações | Lineup) + **34 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
   O wireframe tem 83 pranchas: as 79 de 20/12 (com Conferência em campo e Lista de frete no celular, que o app ainda não tem; Pagamentos saiu)
@@ -108,7 +108,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
 - **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`
   e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
-  Feitas: Bugs, Novos usuários e Histórico.
+  Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
+  Relatórios e Relatório do evento.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -245,7 +246,7 @@ Não copie restos de pagamentos do protótipo (ver pendências).
   css/            tokens.css (temas), base.css, componentes
   js/             supabase.js (cliente), auth.js, tema.js, um arquivo por tela
 /telas/           telas já em React (uma .html e uma .jsx por tela; o endereço não muda)
-  comum/          tela.jsx (login, menu, busca dos dados) e pecas.jsx (Cabecalho, Kpi, Aviso, Chips, Escolha, ComDica); contas da tela em <tela>-regras.js, testadas em tests/js/
+  comum/          tela.jsx (login, menu, busca dos dados), evento.jsx (abas de um evento) e pecas.jsx (Cabecalho, Abas, Kpi, Aviso, Vazio, Chips, Escolha, LinhaBarra…); contas da tela em <tela>-regras.js, testadas em tests/js/
 /dist/            site montado pelo `npm run build` (não vai para o git)
 /supabase/        migrations/, seed.sql, tests/, functions/ (Edge Functions)
 /docs/            especificações (telas, casos de uso, permissões, pendências) e o PDF

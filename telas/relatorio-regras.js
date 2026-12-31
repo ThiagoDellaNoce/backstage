@@ -3,8 +3,10 @@
 //
 // Modo do valor (escolhido na tela): 'fechado' = aprovado, contratado, pagamento solicitado e concluído · 'estimado' = tudo menos cancelado.
 
-export const FECHADAS = new Set(['aprovado', 'contratado', 'pagamento_solicitado', 'concluido']);
-export const entra = (situacao, modo) => (modo === 'fechado' ? FECHADAS.has(situacao) : situacao !== 'cancelado');
+import { FECHADO, hoje as diaDeHoje } from '../app/js/util.js';
+import { somarTarefas } from '../app/js/tarefas-regras.js';
+
+export const entra = (situacao, modo) => (modo === 'fechado' ? FECHADO.has(situacao) : situacao !== 'cancelado');
 
 /** Medidas físicas (v_relatorio_medidas): nome e unidade, na ordem em que aparecem. */
 export const MEDIDAS = [
@@ -35,7 +37,6 @@ export const UNIDADE_MEMORIA = {
 
 const num = (v) => Number(v) || 0;
 const r2 = (v) => Math.round(v * 100) / 100;
-export const diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 // ---------- períodos ----------
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -66,13 +67,13 @@ export function periodosDoAno(ano, tipo) {
  *            linhasCrono: [{setor_id, planilha_item_id, cronograma_marcacoes: [{dia_relativo, fase}]}],
  *            tarefas: [{tipo, status, prazo, criado_em, concluida_em}], atracoes: n, hospedagens: n, quartos: n, trechos: n }
  */
-export function resumoEvento(d, modo = 'fechado', hoje = new Date().toISOString().slice(0, 10)) {
+export function resumoEvento(d, modo = 'fechado', hoje = diaDeHoje()) {
   const itens = (d.itens || []).filter((i) => !i.arquivado);
   const valor = (i) => num(i.valor_total);
   const valores = {
     estimado: r2(itens.filter((i) => i.situacao !== 'cancelado').reduce((s, i) => s + valor(i), 0)),
     orcado: r2(itens.filter((i) => i.situacao === 'orcado').reduce((s, i) => s + valor(i), 0)),
-    fechado: r2(itens.filter((i) => FECHADAS.has(i.situacao)).reduce((s, i) => s + valor(i), 0)),
+    fechado: r2(itens.filter((i) => FECHADO.has(i.situacao)).reduce((s, i) => s + valor(i), 0)),
   };
   valores.pctFechado = valores.estimado ? Math.round((valores.fechado / valores.estimado) * 100) : 0;
   const conta = itens.filter((i) => entra(i.situacao, modo));
@@ -110,24 +111,17 @@ export function resumoEvento(d, modo = 'fechado', hoje = new Date().toISOString(
     inicio: todos.length ? Math.min(...todos) : null, fim: todos.length ? Math.max(...todos) : null, setores: setores.size, linhas,
   };
 
-  // tarefas: canceladas não contam; "no prazo" = concluídas até o prazo ÷ (concluídas + abertas atrasadas), como no Desempenho
   const ts = (d.tarefas || []).filter((t) => t.status !== 'cancelada');
-  const dia = (ts_) => (ts_ ? String(ts_).slice(0, 10) : null);
-  const concl = ts.filter((t) => t.status === 'concluida');
-  const atrasadas = ts.filter((t) => t.status === 'aberta' && t.prazo < hoje);
-  const noPrazo = concl.filter((t) => !t.prazo || dia(t.concluida_em) <= t.prazo).length;
-  const base = concl.length + atrasadas.length;
-  const duracoes = concl.filter((t) => t.criado_em && t.concluida_em).map((t) => (Date.parse(t.concluida_em) - Date.parse(t.criado_em)) / 86400000);
   const porTipo = {};
-  for (const t of ts) {
-    const x = (porTipo[t.tipo] ||= { abertas: 0, concluidas: 0, atrasadas: 0 });
-    if (t.status === 'concluida') x.concluidas++; else { x.abertas++; if (t.prazo < hoje) x.atrasadas++; }
-  }
+  for (const t of ts) (porTipo[t.tipo] ||= []).push(t);
+  const contar = (lista) => {
+    const x = somarTarefas(lista, hoje);
+    return { abertas: x.em_dia + x.atrasada, concluidas: x.no_prazo + x.com_atraso, atrasadas: x.atrasada, noPrazoPct: x.pct, media: x.media };
+  };
+  const { media, ...contas } = contar(ts);
   const tarefas = {
-    total: ts.length, abertas: ts.length - concl.length, concluidas: concl.length, atrasadas: atrasadas.length,
-    noPrazoPct: base ? Math.round((noPrazo / base) * 100) : null,
-    mediaDias: duracoes.length ? Math.round((duracoes.reduce((s, x) => s + x, 0) / duracoes.length) * 10) / 10 : null,
-    porTipo,
+    total: ts.length, ...contas, mediaDias: media == null ? null : Math.round(media * 10) / 10,
+    porTipo: Object.fromEntries(Object.entries(porTipo).map(([tipo, lista]) => { const { abertas, concluidas, atrasadas } = contar(lista); return [tipo, { abertas, concluidas, atrasadas }]; })),
   };
 
   const art = conta.filter((i) => i.artistico);
@@ -194,6 +188,12 @@ export function pacotes(itens, eventos, tipo, modo, periodos) {
     };
   }).sort((a, b) => a.ordemCat - b.ordemCat || b.total.valor - a.total.valor);
   return { periodos, linhas: saida };
+}
+
+/** Filtro da tela: procura no nome do item, na categoria e no fornecedor principal. */
+export function filtrarPacotes(linhas, busca) {
+  const q = busca.trim().toLowerCase();
+  return linhas.filter((l) => [l.nome, l.categoria, l.principal].some((t) => (t || '').toLowerCase().includes(q)));
 }
 
 /** Medidas físicas somadas por período: { [medida]: { [periodo]: qtd, total } } */

@@ -1,13 +1,31 @@
 // Peças usadas por várias telas. As classes são as de app/css/.
 import { useState } from 'react';
+import { faixa, ICONE } from '../../app/js/pontos-comum.js';
 
-/** Título da tela, com o subtítulo em `children`. */
-export const Cabecalho = ({ titulo, children }) => (
-  <div className="cabecalho"><div><h1>{titulo}</h1><div className="muted">{children}</div></div></div>
+/** Título da tela, com o subtítulo em `children`. acima: caminho de volta; lado: botões à direita. */
+export const Cabecalho = ({ titulo, acima, lado, children }) => (
+  <div className="cabecalho">
+    <div>{acima && <div className="muted">{acima}</div>}<h1>{titulo}</h1>{children && <div className="muted">{children}</div>}</div>
+    {lado && <div className="lado sem-print">{lado}</div>}
+  </div>
+);
+
+/** Barra de abas. itens: [{ href, nome, ativa }]. */
+export const Abas = ({ rotulo, itens }) => (
+  <nav className="abas" aria-label={rotulo}>
+    {itens.map((a) => <a key={a.href} href={a.href} className={a.ativa ? 'on' : undefined} aria-current={a.ativa ? 'page' : undefined}>{a.nome}</a>)}
+  </nav>
 );
 
 export const Kpi = ({ titulo, valor, sub, cor }) => (
   <div className="box kpi"><span className="muted">{titulo}</span><b style={cor && { color: cor }}>{valor}</b>{sub && <span className="muted">{sub}</span>}</div>
+);
+
+export const Vazio = ({ children }) => <div className="vazio">{children}</div>;
+
+/** Selo "☠ 85" de um ponto de atenção, na cor da faixa. */
+export const SeloPrioridade = ({ valor }) => (
+  <span className={`selo-prio prio-${faixa(valor).id}`} title={`Prioridade ${valor} (${faixa(valor).nome.toLowerCase()})`}>{ICONE} {valor}</span>
 );
 
 /** tipo: 'info', 'ok' ou 'erro'. */
@@ -29,6 +47,28 @@ export const Escolha = ({ rotulo, valor, vazio, opcoes, aoMudar, ...resto }) => 
     {opcoes.map(([v, nome]) => <option key={v} value={v}>{nome}</option>)}
   </select>
 );
+
+/** Legenda de gráfico. itens: [{ nome, cor }]. */
+export const Legenda = ({ itens, ...resto }) => (
+  <div className="legenda-graf" {...resto}>{itens.map((i) => <span key={i.nome}><i style={{ background: i.cor }} />{i.nome}</span>)}</div>
+);
+
+/** Linha de barra empilhada. partes: [{ nome, cor, valor }]; max: total da maior linha; aoEscolher: deixa a linha clicável; children: números à direita. */
+export function LinhaBarra({ nome, sub, partes, max, aoEscolher, children }) {
+  const clicavel = aoEscolher && {
+    role: 'button', tabIndex: 0, onClick: aoEscolher,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aoEscolher(); } },
+  };
+  return (
+    <div className={`resp-linha hist-linha${aoEscolher ? ' clicavel' : ''}`} {...clicavel}>
+      <div className="resp-nome"><b>{nome}</b>{sub && <span className="muted">{sub}</span>}</div>
+      <div className="resp-barra" role="img" aria-label={`${nome}: ${partes.map((p) => `${p.nome} ${p.valor}`).join(', ')}`}>
+        {partes.filter((p) => p.valor).map((p) => <span key={p.nome} className="seg" style={{ width: `${(p.valor / max) * 100}%`, background: p.cor }} data-tip={`${nome} · ${p.nome}: ${p.valor}`} />)}
+      </div>
+      <div className="resp-num">{children}</div>
+    </div>
+  );
+}
 
 /** Área de gráficos: mostra o texto de `data-tip` do que estiver sob o mouse. */
 export function ComDica({ children, ...resto }) {

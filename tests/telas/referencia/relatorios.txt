@@ -491,25 +491,21 @@ Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 [Filtrar itens] 
 
 ===== produtor · computador
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== produtor · celular
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== freelancer · computador
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== freelancer · celular
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 

@@ -139,7 +139,7 @@ Rafael Lima
 07/12
 Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
 --- campos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Etapa] Todas as etapas
 [Evento] Todos os eventos
 [Buscar] 
@@ -287,7 +287,7 @@ Rafael Lima
 07/12
 Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
 --- campos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Etapa] Todas as etapas
 [Evento] Todos os eventos
 [Buscar] 
@@ -435,7 +435,7 @@ Rafael Lima
 07/12
 Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
 --- campos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Etapa] Todas as etapas
 [Evento] Todos os eventos
 [Buscar] 
@@ -583,7 +583,7 @@ Rafael Lima
 07/12
 Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.
 --- campos
-[Produtor] Sem responsável
+[Produtor] Todos os produtores
 [Etapa] Todas as etapas
 [Evento] Todos os eventos
 [Buscar] 

@@ -37,6 +37,14 @@ noDesempenho('escolher evento e produtor refaz os números', async ({ pagina, kp
   await pagina.getByText('1 atrasada', { exact: true }).first().waitFor();
 });
 
+noDesempenho('"Sem responsável" é uma escolha do filtro, não o começo', async ({ pagina, kpis }) => {
+  const produtor = pagina.getByLabel('Produtor', { exact: true });
+  assert.equal(await produtor.evaluate((e) => e.selectedOptions[0].textContent), 'Todos os produtores');
+  const total = Number((await kpis())[0]);
+  await produtor.selectOption({ label: 'Sem responsável' });
+  assert.ok(Number((await kpis())[0]) < total);
+});
+
 noDesempenho('período maior traz as antigas; tarefas gerais ficam no fim', async ({ pagina, nomes }) => {
   assert.deepEqual(await nomes('Por evento'), ['Réveillon da Praia', 'Festival Horizonte', 'Corrida das Luzes']);
   await pagina.getByLabel('Período').selectOption('0');
@@ -63,4 +71,15 @@ noDesempenho('dica ao passar o mouse na barra', async ({ pagina }) => {
 test('erro ao carregar mostra o aviso', async () => {
   const tela = await app.abrir('desempenho.html', { quebrar: 'v_tarefas' });
   try { await tela.pagina.getByText('Não foi possível carregar as tarefas.').waitFor(); } finally { await tela.fechar(); }
+});
+
+test('no Controle de tarefas, o filtro também separa as sem responsável', async () => {
+  const tela = await app.abrir('controle-tarefas.html');
+  try {
+    const produtor = tela.pagina.getByLabel('Produtor', { exact: true });
+    assert.equal(await produtor.evaluate((e) => e.selectedOptions[0].textContent), 'Todos os produtores');
+    const lista = tela.pagina.locator('main .tarefa'), total = await lista.count();
+    await produtor.selectOption({ label: 'Sem responsável' });
+    assert.ok(await lista.count() < total, `${total} tarefas antes e depois do filtro`);
+  } finally { await tela.fechar(); }
 });
