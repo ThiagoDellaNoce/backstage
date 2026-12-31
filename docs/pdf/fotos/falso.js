@@ -184,6 +184,11 @@ const EFEITOS = {
     }
     decidirPedido(p_usuario, 'aceito');
   },
+  /** Sugestão com `dados.erro` é a que o banco recusa. */
+  fn_sugestoes_decidir: ({ p_ids, p_aprovar }) => p_ids.map((id) => {
+    const erro = DADOS.agente_sugestoes.find((s) => s.id === id)?.dados?.erro;
+    return erro ? { id, erro } : { id, ...EFEITOS.fn_sugestao_decidir({ p_id: id, p_aprovar }) };
+  }),
   fn_sugestao_decidir({ p_id, p_aprovar }) {
     const mudou = { status: p_aprovar ? 'aprovada' : 'recusada', resultado_id: p_aprovar ? 1 : null };
     gravar('agente_sugestoes', 'update', mudou, (r) => r.id === p_id);
