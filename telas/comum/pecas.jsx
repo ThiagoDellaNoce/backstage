@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import { faixa, ICONE } from '../../app/js/pontos-comum.js';
 
-/** Título da tela, com o subtítulo em `children`. acima: caminho de volta; lado: botões à direita. */
-export const Cabecalho = ({ titulo, acima, lado, children }) => (
+/** Título da tela, com o subtítulo em `children`. acima: caminho de volta; lado: botões à direita (no celular, na largura toda); botao: um botão só. */
+export const Cabecalho = ({ titulo, acima, lado, botao, children }) => (
   <div className="cabecalho">
     <div>{acima && <div className="muted">{acima}</div>}<h1>{titulo}</h1>{children && <div className="muted">{children}</div>}</div>
     {lado && <div className="lado sem-print">{lado}</div>}
+    {botao}
   </div>
 );
 
@@ -31,14 +32,22 @@ export const SeloPrioridade = ({ valor }) => (
 /** tipo: 'info', 'ok' ou 'erro'. */
 export const Aviso = ({ tipo = 'info', children }) => <div className={`msg msg-${tipo}`} role="status">{children}</div>;
 
-/** Botões-filtro. opcoes: [[valor, nome]]. */
-export const Chips = ({ rotulo, opcoes, valor, aoEscolher, className = '' }) => (
-  <div className={`chips ${className}`} role="group" aria-label={rotulo}>
+/** Botões-filtro. opcoes: [[valor, nome]]; valor: o escolhido, ou um Set quando dá para marcar vários; antes e children: o que vem em volta. */
+export const Chips = ({ rotulo, opcoes, valor, aoEscolher, className = '', style, antes, children }) => (
+  <div className={`chips ${className}`} role="group" aria-label={rotulo} style={style}>
+    {antes}
     {opcoes.map(([v, nome]) => (
-      <button key={v} type="button" className="chip" aria-pressed={valor === v} onClick={() => aoEscolher(v)}>{nome}</button>
+      <button key={v} type="button" className="chip" aria-pressed={valor instanceof Set ? valor.has(v) : valor === v} onClick={() => aoEscolher(v)}>{nome}</button>
     ))}
+    {children}
   </div>
 );
+
+/** Atributos de um elemento que age como botão (clique, Enter e espaço), sem disparar pelo que está dentro dele. */
+export const comoBotao = (aoAgir) => ({
+  role: 'button', tabIndex: 0, onClick: aoAgir,
+  onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); aoAgir(e); } },
+});
 
 /** Lista de escolha. opcoes: [[valor, nome]]; vazio: texto da opção sem valor. */
 export const Escolha = ({ rotulo, valor, vazio, opcoes, aoMudar, ...resto }) => (
@@ -55,12 +64,8 @@ export const Legenda = ({ itens, ...resto }) => (
 
 /** Linha de barra empilhada. partes: [{ nome, cor, valor }]; max: total da maior linha; aoEscolher: deixa a linha clicável; children: números à direita. */
 export function LinhaBarra({ nome, sub, partes, max, aoEscolher, children }) {
-  const clicavel = aoEscolher && {
-    role: 'button', tabIndex: 0, onClick: aoEscolher,
-    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aoEscolher(); } },
-  };
   return (
-    <div className={`resp-linha hist-linha${aoEscolher ? ' clicavel' : ''}`} {...clicavel}>
+    <div className={`resp-linha hist-linha${aoEscolher ? ' clicavel' : ''}`} {...(aoEscolher && comoBotao(() => aoEscolher()))}>
       <div className="resp-nome"><b>{nome}</b>{sub && <span className="muted">{sub}</span>}</div>
       <div className="resp-barra" role="img" aria-label={`${nome}: ${partes.map((p) => `${p.nome} ${p.valor}`).join(', ')}`}>
         {partes.filter((p) => p.valor).map((p) => <span key={p.nome} className="seg" style={{ width: `${(p.valor / max) * 100}%`, background: p.cor }} data-tip={`${nome} · ${p.nome}: ${p.valor}`} />)}

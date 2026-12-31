@@ -127,7 +127,7 @@ Uma tarefa por evento, ligada ao **evento** (sem item da planilha), em duas fase
   barras empilhadas (concluída no prazo · com atraso · aberta no prazo · aberta atrasada) por evento, por produtor no evento (clique no evento) e por produtor no geral;
   tempo médio para concluir. **No prazo** = concluídas até o prazo ÷ (concluídas + abertas atrasadas). Aprovação conta para quem aprovou; aberta fica em "Gestão (aprovações)".
   Sem migration nova: usa `v_tarefas` (o RLS já mostra tudo para gestão e planejamento).
-- Arquivos: `app/tarefas.html`, `js/tarefas.js`, `js/tarefas-view.js`, `js/tarefas-comum.js`, `js/painel-tarefas.js`, `controle-tarefas.html` + `js/controle-tarefas*.js`, `desempenho.html` + `js/desempenho*.js`; `PAGAMENTOS_URL` em `js/config.js`.
+- Arquivos: telas em React `telas/tarefas.jsx`, `telas/controle-tarefas.jsx` e `telas/desempenho.jsx`, com `telas/comum/tarefas.jsx`; contas em `app/js/tarefas-regras.js`; painel lateral, janela e banco em `app/js/tarefas-comum.js`; Painel em `app/js/painel-tarefas.js`.
 - Testado com dados de exemplo (banco falso em memória); com o Supabase real, só depois de aplicar as migrations 14 e 15.
 
 - **Botão flutuante +** (07/12/2026, `js/flutuante.js`): canto inferior direito de todas as telas internas, abre um menu de atalhos

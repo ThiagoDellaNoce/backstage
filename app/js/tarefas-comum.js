@@ -437,10 +437,3 @@ function formResposta(t, u, pode, v) {
   }
   return `<div class="g-botoes">${t.mao_obra_data ? `<a class="btn btn-ghost" href="mao-de-obra.html?id=${t.evento_id}">Abrir a Mão de obra</a>` : ''}<button type="button" class="btn btn-primary" data-concluir>✓ Concluir tarefa</button></div>`;
 }
-
-// ---------- Controle e desempenho (gestão e planejamento) ----------
-
-/** Abas das telas de gestão de tarefas. */
-export const htmlAbasControle = (ativa) => `<nav class="abas" aria-label="Controle de tarefas">
-  <a href="controle-tarefas.html"${ativa === 'lista' ? ' class="on" aria-current="page"' : ''}>Todas as tarefas</a>
-  <a href="desempenho.html"${ativa === 'desempenho' ? ' class="on" aria-current="page"' : ''}>Desempenho</a></nav>`;
