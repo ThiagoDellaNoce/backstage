@@ -1109,7 +1109,7 @@ Arquivo: `app/relatorio.html?id=` (19/12/2026, item 9, migration 39). Aba **Rela
 - Botões **Comparar com outros eventos** (abre Relatórios com o ano do evento) e **Imprimir**.
 
 **Dados:** `v_planilha`, `v_relatorio_medidas`, `cronograma_linhas` + `cronograma_marcacoes`, `tarefas`, `atracoes` (+ hospedagens, roomlist, transportes).
-Contas em `js/relatorio-calc.js` (testadas em `tests/js/relatorio.test.mjs`).
+Contas em `telas/relatorio-regras.js` (testadas em `tests/js/relatorio.test.mjs`).
 
 ---
 ## 32. Relatórios (beta) (gestão e planejamento)

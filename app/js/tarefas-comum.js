@@ -6,6 +6,9 @@ import { PAGAMENTOS_URL } from './config.js';
 import { abrirJanela } from './janela.js';
 import { janelaPonto, pontosBanco, ICONE } from './pontos-comum.js';
 import { pode as permitido } from './permissoes.js';
+import { ehDoPlanejamento } from './tarefas-regras.js';
+
+export * from './tarefas-regras.js';
 
 /** Tipos de tarefa: nome do selo, cor e etapa do ciclo automático. */
 export const TIPO = {
@@ -32,8 +35,6 @@ export function prazoInfo(t, h = hoje()) {
 /** Quem responde: o responsável; a Aprovar é de todos os gestores e planejamento. */
 export const nomeResponsavel = (t) => (t.tipo === 'aprovar' ? 'Gestão' : t.responsavel_nome || (ehDoPlanejamento(t) ? 'Planejamento' : 'sem responsável'));
 
-/** Fica com o Planejamento (todos do papel): sem o produtor do evento (logística no custo do artista, geral no frete) e a tarefa diária da Mão de obra. */
-export const ehDoPlanejamento = (t) => (!!t.mao_obra_data && !t.responsavel_id) || (t.tipo !== 'aprovar' && t.tipo !== 'manual' && !t.responsavel_id && (!!t.atracao_id || t.tipo === 'frete'));
 
 /** A tarefa está na fila desta pessoa? */
 export const ehMinha = (t, u) => t.responsavel_id === u.id || (t.tipo === 'aprovar' && u.admin) || (ehDoPlanejamento(t) && u.papel === 'planejamento');
@@ -438,41 +439,6 @@ function formResposta(t, u, pode, v) {
 }
 
 // ---------- Controle e desempenho (gestão e planejamento) ----------
-
-/** Situação da tarefa quanto ao prazo. Cores validadas para daltonismo (com legenda e números ao lado). */
-export const DESEMPENHO = {
-  no_prazo: { nome: 'Concluída no prazo', cor: '#2fa86a' },
-  com_atraso: { nome: 'Concluída com atraso', cor: '#c4892b' },
-  em_dia: { nome: 'Aberta no prazo', cor: '#9a66e0' },
-  atrasada: { nome: 'Aberta atrasada', cor: '#d4604f' },
-};
-export const DESEMPENHOS = Object.keys(DESEMPENHO);
-
-/** Data (AAAA-MM-DD) no fuso do navegador de um timestamp do banco. */
-export function diaLocal(ts) {
-  if (!ts) return '';
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-/** no_prazo · com_atraso · em_dia · atrasada (cancelada = null, não conta). */
-export function desempenhoDe(t, h = hoje()) {
-  if (t.status === 'cancelada') return null;
-  if (t.status === 'concluida') return diaLocal(t.concluida_em) <= t.prazo ? 'no_prazo' : 'com_atraso';
-  return t.prazo < h ? 'atrasada' : 'em_dia';
-}
-
-/** Produtor a quem a tarefa conta: o responsável; Aprovar conta para quem aprovou (aberta: "gestao"). */
-export function produtorDe(t) {
-  if (t.tipo === 'aprovar') return t.status !== 'aberta' && t.concluida_por ? t.concluida_por : 'gestao';
-  return t.responsavel_id || (ehDoPlanejamento(t) ? 'planejamento' : '');
-}
-export function nomeProdutor(id, usuarios) {
-  if (id === 'gestao') return 'Gestão (aprovações)';
-  if (id === 'planejamento') return 'Planejamento (artístico sem logística)';
-  if (!id) return 'Sem responsável';
-  return usuarios.find((x) => x.id === id)?.nome || 'Usuário removido';
-}
 
 /** Abas das telas de gestão de tarefas. */
 export const htmlAbasControle = (ativa) => `<nav class="abas" aria-label="Controle de tarefas">

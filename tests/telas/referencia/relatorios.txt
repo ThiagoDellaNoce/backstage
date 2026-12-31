@@ -111,7 +111,7 @@ Itens · fornecedores 0 · 0 10 · 5 1 · 1
 Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
 Começa a montar — D-3 —
 Tarefas concluídas · atrasadas — 1 · 0 0 · 0
-Tarefas no prazo — 0% —
+Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
 [Ano] 2026
@@ -234,7 +234,7 @@ Itens · fornecedores 0 · 0 10 · 5 1 · 1
 Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
 Começa a montar — D-3 —
 Tarefas concluídas · atrasadas — 1 · 0 0 · 0
-Tarefas no prazo — 0% —
+Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
 [Ano] 2026
@@ -357,7 +357,7 @@ Itens · fornecedores 0 · 0 10 · 5 1 · 1
 Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
 Começa a montar — D-3 —
 Tarefas concluídas · atrasadas — 1 · 0 0 · 0
-Tarefas no prazo — 0% —
+Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
 [Ano] 2026
@@ -480,7 +480,7 @@ Itens · fornecedores 0 · 0 10 · 5 1 · 1
 Montagem · operação · desmontagem (dias) — 4 · 1 · 1 —
 Começa a montar — D-3 —
 Tarefas concluídas · atrasadas — 1 · 0 0 · 0
-Tarefas no prazo — 0% —
+Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
 [Ano] 2026
@@ -491,25 +491,21 @@ Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 [Filtrar itens] 
 
 ===== produtor · computador
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== produtor · celular
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== freelancer · computador
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 
 
 ===== freelancer · celular
-Relatórios
 Os relatórios são só para gestão e planejamento. Voltar para o Painel
 --- campos
 

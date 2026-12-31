@@ -1,5 +1,5 @@
-// Relatório (beta): busca no banco tudo o que as contas de relatorio-calc.js usam, para um ou vários eventos.
-import { supabase } from './supabase.js';
+// Relatório (beta): busca no banco tudo o que as contas de relatorio-regras.js usam, para um ou vários eventos.
+import { supabase } from '../app/js/supabase.js';
 
 /** Tudo que o relatório de UM ou VÁRIOS eventos usa (a tela Relatórios usa a mesma busca). */
 export async function dadosRelatorio(ids) {

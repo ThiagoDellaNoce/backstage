@@ -5,7 +5,7 @@ import { supabase } from '../app/js/supabase.js';
 import { pode } from '../app/js/permissoes.js';
 import { numBr, PAPEL } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
-import { Cabecalho, ComDica, Escolha, Kpi } from './comum/pecas.jsx';
+import { Cabecalho, ComDica, Escolha, Kpi, Legenda, LinhaBarra } from './comum/pecas.jsx';
 import { ACAO, ACOES, agrupar, AREAS, contarTabelas, COR, curto, filtrar, mudancas, nomes, nomeTabela, porDia, porUsuario, rotulo } from './historico-regras.js';
 
 const LIMITE = 5000, PAGINA = 50;
@@ -36,25 +36,21 @@ async function buscar() {
 }
 
 const acoes = (n) => (n === 1 ? 'ação' : 'ações');
-const Legenda = () => <div className="legenda-graf">{ACOES.map((a) => <span key={a}><i style={{ background: COR[a] }} />{ACAO[a]}</span>)}</div>;
+const LegendaAcoes = () => <Legenda itens={ACOES.map((a) => ({ nome: ACAO[a], cor: COR[a] }))} />;
 
 function GraficoUsuarios({ registros, usuarios, n }) {
   const lista = porUsuario(registros);
   const max = Math.max(1, ...lista.map((x) => x.total));
   return (
     <section className="box hist-graf" id="g-usuarios">
-      <div className="cab-box"><h2>Uso por usuário</h2><Legenda /></div>
+      <div className="cab-box"><h2>Uso por usuário</h2><LegendaAcoes /></div>
       {!lista.length && <div className="vazio">Nada no período.</div>}
       {lista.length > 0 && <div className="resp-linhas">{lista.map((x) => {
         const nome = n.usuario(x.id), cadastro = usuarios.find((u) => u.id === x.id);
         return (
-          <div key={x.id} className="resp-linha hist-linha">
-            <div className="resp-nome"><b>{nome}</b>{cadastro && <span className="muted">{PAPEL[cadastro.papel] || ''}</span>}</div>
-            <div className="resp-barra" role="img" aria-label={`${nome}: ${ACOES.map((a) => `${ACAO[a]} ${x[a]}`).join(', ')}`}>
-              {ACOES.filter((a) => x[a]).map((a) => <span key={a} className="seg" style={{ width: `${(x[a] / max) * 100}%`, background: COR[a] }} data-tip={`${nome} · ${ACAO[a]}: ${x[a]}`} />)}
-            </div>
-            <div className="resp-num"><b>{numBr(x.total)}</b><span className="muted">{x.INSERT} criou · {x.UPDATE} editou · {x.DELETE} apagou</span></div>
-          </div>
+          <LinhaBarra key={x.id} nome={nome} sub={cadastro && PAPEL[cadastro.papel]} max={max} partes={ACOES.map((a) => ({ nome: ACAO[a], cor: COR[a], valor: x[a] }))}>
+            <b>{numBr(x.total)}</b><span className="muted">{x.INSERT} criou · {x.UPDATE} editou · {x.DELETE} apagou</span>
+          </LinhaBarra>
         );
       })}</div>}
     </section>
@@ -67,7 +63,7 @@ function GraficoDias({ registros }) {
   const passo = Math.ceil(dias.length / 10);
   return (
     <section className="box hist-graf" id="g-dias">
-      <div className="cab-box"><h2>Atividade por dia</h2><Legenda /></div>
+      <div className="cab-box"><h2>Atividade por dia</h2><LegendaAcoes /></div>
       <div className="colunas" style={{ '--n': dias.length }}>{dias.map((x, i) => {
         const data = x.dia.split('-').reverse().slice(0, 2).join('/');
         return (

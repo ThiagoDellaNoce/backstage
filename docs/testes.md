@@ -70,12 +70,12 @@ uso dela ficam prontos.**
 | UC39 | Levantar ponto de atenção | — | — | **falta** |  |
 | UC40 | Acompanhar pontos de atenção | — | — | **falta** |  |
 | UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
-| UC42 | Controlar as tarefas da equipe | — | tarefas | **falta** |  |
-| UC43 | Decidir sugestões dos agentes | vigia | agentes | **falta** |  |
+| UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | desempenho | falta usar o Controle de tarefas |
+| UC43 | Decidir sugestões dos agentes | vigia | agentes | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
 | UC45 | Importar planilha de planejamento | importar | importar | **falta** |  |
-| UC46 | Ver relatório do evento | relatorio | importar | **falta** |  |
-| UC47 | Comparar eventos e montar pacotes | relatorio | importar | **falta** |  |
+| UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
+| UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
 | UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
 | UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos | **falta** |  |
 | UC38 | Consultar pagamentos | — | — | — | pausado |

@@ -1,7 +1,7 @@
 // Relatório (beta): contas do evento, pacotes por período e medidas.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resumoEvento, pacotes, medidasPorPeriodo, periodoDe, periodosDoAno, entra, tsv } from '../../app/js/relatorio-calc.js';
+import { resumoEvento, pacotes, filtrarPacotes, medidasPorPeriodo, periodoDe, periodosDoAno, entra, tsv } from '../../telas/relatorio-regras.js';
 
 const item = (o) => ({ arquivado: false, frequencia: 1, categoria_nome: 'Estrutura geral', categoria_ordem: 1, tipo_memoria: 'nenhuma', ...o });
 
@@ -90,4 +90,10 @@ test('medidas por período e texto para o Excel', () => {
   ], eventos, 'bimestre', 'fechado');
   assert.deepEqual(m.piso_m2, { total: 1240, '2026-B1': 1240 });
   assert.equal(tsv([['Item', 'Qtd'], ['Piso', 1240.5]]), 'Item\tQtd\nPiso\t1240,5');
+});
+
+test('filtro de pacotes: nome, categoria ou fornecedor, sem diferenciar maiúsculas', () => {
+  const linhas = [{ nome: 'Piso', categoria: 'Estrutura', principal: 'Pisos BR' }, { nome: 'Som', categoria: 'Técnica', principal: null }];
+  const nomes = (q) => filtrarPacotes(linhas, q).map((l) => l.nome);
+  assert.deepEqual([nomes(''), nomes(' pisos br '), nomes('TÉC'), nomes('xyz')], [['Piso', 'Som'], ['Piso'], ['Som'], []]);
 });
