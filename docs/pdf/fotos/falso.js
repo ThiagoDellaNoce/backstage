@@ -101,6 +101,7 @@ const PADRAO = {
   estoque_itens: () => ({ criado_em: agora() }),
   estoque_necessidades: () => ({ situacao: 'a_comprar', criado_por: U, criado_em: agora() }),
   estoque_movimentos: (x) => ({ data: agora(), usuario_id: U, evento_nome: nomeDe('eventos', x.evento_id) }),
+  anexos: () => ({ enviado_por: U, enviado_em: agora() }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
 let proximoId = 900000;
