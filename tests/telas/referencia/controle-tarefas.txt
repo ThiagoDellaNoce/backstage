@@ -9,9 +9,9 @@ Abertas
 Atrasadas
 0
 Concluídas · últimos 30 dias
-0
+1
 No prazo · últimos 30 dias
-—
+100%
 Todos os produtores
 Gestão (aprovações)
 Júlia Rocha
@@ -157,9 +157,9 @@ Abertas
 Atrasadas
 0
 Concluídas · últimos 30 dias
-0
+1
 No prazo · últimos 30 dias
-—
+100%
 Todos os produtores
 Gestão (aprovações)
 Júlia Rocha
@@ -305,9 +305,9 @@ Abertas
 Atrasadas
 0
 Concluídas · últimos 30 dias
-0
+1
 No prazo · últimos 30 dias
-—
+100%
 Todos os produtores
 Gestão (aprovações)
 Júlia Rocha
@@ -453,9 +453,9 @@ Abertas
 Atrasadas
 0
 Concluídas · últimos 30 dias
-0
+1
 No prazo · últimos 30 dias
-—
+100%
 Todos os produtores
 Gestão (aprovações)
 Júlia Rocha

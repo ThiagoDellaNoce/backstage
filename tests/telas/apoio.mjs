@@ -58,7 +58,7 @@ export async function ligar() {
   const [srv, navegador] = await Promise.all([servidor(), chromium.launch({ args: ['--lang=pt-BR'] })]);
   const base = `http://127.0.0.1:${srv.address().port}/`;
 
-  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `quebrar` = tabela que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
+  /** Abre uma tela já carregada. `mais` = linhas a mais, por tabela; `quebrar` = tabela ou função que responde erro. `erros` junta o que quebrou (JavaScript, console.error, arquivo que falta). */
   async function abrir(url, { tipo = 'planejamento', tamanho = 'computador', quebrar = null, mais = null } = {}) {
     const celular = tamanho === 'celular';
     const contexto = await navegador.newContext({

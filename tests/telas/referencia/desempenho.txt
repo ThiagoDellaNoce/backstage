@@ -27,7 +27,7 @@ No prazo
 Abertas atrasadas
 0
 Tempo médio para concluir
-sem conclusões
+2 dias
 Concluída no prazo
 Concluída com atraso
 Aberta no prazo
@@ -39,7 +39,7 @@ Réveillon da Praia
 nada vencido ainda
 2 tarefas · 0 no prazo · 0 com atraso
 Festival Horizonte
-13/12 · tempo médio sem conclusões
+13/12 · tempo médio 2 dias
 100% no prazo
 17 tarefas · 1 no prazo · 0 com atraso
 Por produtor no evento
@@ -52,7 +52,7 @@ nada vencido ainda
 Por produtor (geral)
 Ordenado por % no prazo
 Rafael Lima
-2 eventos · tempo médio sem conclusões
+2 eventos · tempo médio 2 dias
 100% no prazo
 10 tarefas · 1 no prazo · 0 com atraso
 Gestão (aprovações)
@@ -111,7 +111,7 @@ No prazo
 Abertas atrasadas
 0
 Tempo médio para concluir
-sem conclusões
+2 dias
 Concluída no prazo
 Concluída com atraso
 Aberta no prazo
@@ -123,7 +123,7 @@ Réveillon da Praia
 nada vencido ainda
 2 tarefas · 0 no prazo · 0 com atraso
 Festival Horizonte
-13/12 · tempo médio sem conclusões
+13/12 · tempo médio 2 dias
 100% no prazo
 17 tarefas · 1 no prazo · 0 com atraso
 Por produtor no evento
@@ -136,7 +136,7 @@ nada vencido ainda
 Por produtor (geral)
 Ordenado por % no prazo
 Rafael Lima
-2 eventos · tempo médio sem conclusões
+2 eventos · tempo médio 2 dias
 100% no prazo
 10 tarefas · 1 no prazo · 0 com atraso
 Gestão (aprovações)
@@ -195,7 +195,7 @@ No prazo
 Abertas atrasadas
 0
 Tempo médio para concluir
-sem conclusões
+2 dias
 Concluída no prazo
 Concluída com atraso
 Aberta no prazo
@@ -207,7 +207,7 @@ Réveillon da Praia
 nada vencido ainda
 2 tarefas · 0 no prazo · 0 com atraso
 Festival Horizonte
-13/12 · tempo médio sem conclusões
+13/12 · tempo médio 2 dias
 100% no prazo
 17 tarefas · 1 no prazo · 0 com atraso
 Por produtor no evento
@@ -220,7 +220,7 @@ nada vencido ainda
 Por produtor (geral)
 Ordenado por % no prazo
 Rafael Lima
-2 eventos · tempo médio sem conclusões
+2 eventos · tempo médio 2 dias
 100% no prazo
 10 tarefas · 1 no prazo · 0 com atraso
 Gestão (aprovações)
@@ -279,7 +279,7 @@ No prazo
 Abertas atrasadas
 0
 Tempo médio para concluir
-sem conclusões
+2 dias
 Concluída no prazo
 Concluída com atraso
 Aberta no prazo
@@ -291,7 +291,7 @@ Réveillon da Praia
 nada vencido ainda
 2 tarefas · 0 no prazo · 0 com atraso
 Festival Horizonte
-13/12 · tempo médio sem conclusões
+13/12 · tempo médio 2 dias
 100% no prazo
 17 tarefas · 1 no prazo · 0 com atraso
 Por produtor no evento
@@ -304,7 +304,7 @@ nada vencido ainda
 Por produtor (geral)
 Ordenado por % no prazo
 Rafael Lima
-2 eventos · tempo médio sem conclusões
+2 eventos · tempo médio 2 dias
 100% no prazo
 10 tarefas · 1 no prazo · 0 com atraso
 Gestão (aprovações)

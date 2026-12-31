@@ -107,9 +107,9 @@ Abertas
 Atrasadas
 0
 No prazo
-0%
+100%
 Tempo médio p/ concluir
-—
+2 dia(s)
 Etapa Concluídas Abertas Atrasadas
 Negociar 0 6 0
 Aprovar 0 4 0
@@ -240,9 +240,9 @@ Abertas
 Atrasadas
 0
 No prazo
-0%
+100%
 Tempo médio p/ concluir
-—
+2 dia(s)
 Etapa Concluídas Abertas Atrasadas
 Negociar 0 6 0
 Aprovar 0 4 0
@@ -373,9 +373,9 @@ Abertas
 Atrasadas
 0
 No prazo
-0%
+100%
 Tempo médio p/ concluir
-—
+2 dia(s)
 Etapa Concluídas Abertas Atrasadas
 Negociar 0 6 0
 Aprovar 0 4 0
@@ -506,9 +506,9 @@ Abertas
 Atrasadas
 0
 No prazo
-0%
+100%
 Tempo médio p/ concluir
-—
+2 dia(s)
 Etapa Concluídas Abertas Atrasadas
 Negociar 0 6 0
 Aprovar 0 4 0

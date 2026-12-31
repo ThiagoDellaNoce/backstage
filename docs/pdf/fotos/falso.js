@@ -169,6 +169,11 @@ const EFEITOS = {
     }
     decidirPedido(p_usuario, 'aceito');
   },
+  fn_sugestao_decidir({ p_id, p_aprovar }) {
+    const mudou = { status: p_aprovar ? 'aprovada' : 'recusada', resultado_id: p_aprovar ? 1 : null };
+    gravar('agente_sugestoes', 'update', mudou, (r) => r.id === p_id);
+    return mudou;
+  },
   fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
   fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
 };
@@ -184,7 +189,12 @@ export function createClient() {
       signOut: async () => ({}), signInWithOAuth: async () => ({}),
     },
     from: consulta,
-    rpc: async (n, a) => (window.__falso.consultas.push({ rpc: n, args: a }), EFEITOS[n]?.(a), n in RPC ? { data: RPC[n], error: null } : { data: null, error: null }),
+    rpc: async (n, a) => {
+      window.__falso.consultas.push({ rpc: n, args: a });
+      if (localStorage.getItem('__quebrar') === n) return { data: null, error: { message: 'falha de teste' } };
+      const efeito = EFEITOS[n]?.(a);
+      return { data: n in RPC ? RPC[n] : efeito ?? null, error: null };
+    },
     functions: { invoke: async () => ({ data: null, error: { message: 'sem função no teste' } }) },
     storage: { from: () => ({ upload: async () => ({ error: null }), remove: async () => ({ error: null }), createSignedUrl: async () => ({ data: { signedUrl: '' }, error: null }) }) },
     channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {},

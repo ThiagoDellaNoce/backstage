@@ -423,7 +423,7 @@ Abertas (9)
 Atrasadas (0)
 Para hoje (1)
 Que eu criei (0)
-Concluídas (0)
+Concluídas (1)
 ▸ Recolher todos
 + Nova tarefa
 ▾
@@ -521,7 +521,7 @@ Abertas (9)
 Atrasadas (0)
 Para hoje (1)
 Que eu criei (0)
-Concluídas (0)
+Concluídas (1)
 ▸ Recolher todos
 + Nova tarefa
 ▾
