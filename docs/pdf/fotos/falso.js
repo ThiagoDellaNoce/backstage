@@ -82,7 +82,8 @@ function orStr(s) { // "a.eq.1,b.is.null"
 }
 
 // O que a tela grava vale até recarregar a página (também na visão que a tela lê de volta).
-const VISOES = { planilha_itens: ['v_planilha', 'r_planilha_itens', 'r_v_planilha'], tarefas: ['v_tarefas', 'r_v_tarefas'] };
+const VISOES = { planilha_itens: ['v_planilha', 'r_planilha_itens', 'r_v_planilha'], tarefas: ['v_tarefas', 'r_v_tarefas'],
+  frete_itens: ['v_frete_itens'] };
 // O que o banco preenche sozinho numa linha nova.
 const agora = () => new Date().toISOString();
 const nomeDe = (tab, id) => (DADOS[tab] || []).find((r) => r.id === id)?.nome ?? null;
@@ -94,6 +95,8 @@ const PADRAO = {
   catalogo_itens: () => ({ ativo: true, ordem: 0 }),
   fornecedores: () => ({ ativo: true }),
   hoteis: () => ({ ativo: true }),
+  frete_itens: (x) => ({ separado: false, saiu: 0, voltou: 0, manutencao: 0, perda: 0, fora: 0, reservado: x.estoque_item_id ? x.quantidade : 0,
+    item_nome: x.nome ?? nomeDe('estoque_itens', x.estoque_item_id), alterado_por: U, alterado_em: agora() }),
   frases_do_dia: () => ({ ativa: true }),
   estoque_itens: () => ({ criado_em: agora() }),
   estoque_necessidades: () => ({ situacao: 'a_comprar', criado_por: U, criado_em: agora() }),
