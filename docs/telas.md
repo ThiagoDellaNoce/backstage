@@ -1179,6 +1179,11 @@ Depois de aprovar aparece o link da tela que mudou. Regras de cada agente em `do
 
 - **Janela de leitura** (Briefing, Rider, Documentação e Check): escolhe a atração, o documento ou o item; 1. Copiar pedido, 2. colar no Claude com o arquivo
   (os já anexados aparecem para baixar), 3. colar a resposta e **Ver sugestões**. Usa a conta do Claude da pessoa, sem cobrança extra.
+- **Corrigir** (migration 49; também em Sugestões dos agentes): janela com quantidade, lados da medida e descritivo (custos do artista: quantidade e observação).
+  A sugestão continua pendente, com o selo "Corrigido: …"; vale também no Aprovar todas, e ler o arquivo de novo não apaga a correção.
+- **Medidas**: "6 tendas 10x10" entra na planilha já com a linha na memória (600 m²), e a memória é ligada no evento. O cartão mostra a conta antes de aprovar.
+- **Copiar perguntas**: copia as "Perguntas para responder" numeradas, prontas para mandar ao cliente.
+- **Tarefas**: todo item aprovado cria a tarefa Negociar (`docs/tarefas.md`); ligar a Lista de frete cria a tarefa dela. O cartão avisa.
 - **Editar evento**: mudou a data, a mensagem de salvo diz quantas datas esperam aprovação aqui.
 - **Cadastros · Catálogo**: "Preço fechado: R$ … · evento · fornecedor" em verde, sob o último valor, quando o Fechamento foi aprovado.
 - **Sugestões dos agentes** continua juntando as pendentes de todos os eventos, com link para a aba.

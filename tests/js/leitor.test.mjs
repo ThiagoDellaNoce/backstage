@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTES, ESQUEMAS, INSTRUCOES, codigoPedido, dataValida, lerResposta, marca, montarPedido, montarSugestoes, quantidadeEscrita } from '../../app/js/agentes-leitor.js';
+import { AGENTES, ESQUEMAS, INSTRUCOES, codigoPedido, dataValida, lerResposta, marca, montarPedido, medidasEscritas, montarSugestoes, quantidadeEscrita } from '../../app/js/agentes-leitor.js';
 
 const catalogo = [{ id: 23, nome: 'Gerador', unidade: 'UND' }, { id: 5, nome: 'Ambulância', unidade: 'UND' }];
 
@@ -115,4 +115,42 @@ test('check: inconclusivo não vira sugestão', () => {
   assert.equal(montarSugestoes('check', { resultado: 'inconclusivo', motivo: 'escuro' }, ctx).sugestoes.length, 0);
   const [s] = montarSugestoes('check', { resultado: 'divergente', motivo: 'Faltam grades' }, ctx).sugestoes;
   assert.deepEqual([s.chave, s.dados.status], ['foto:9:montagem:55', 'divergente']);
+});
+
+// ---------- Medidas direto na memória ----------
+const med = (peca, quantidade, largura = null, comprimento = null, altura = null) => ({ peca, quantidade, largura, comprimento, altura });
+
+test('medidas: só vale o que está escrito, com os dois lados juntos', () => {
+  const t = 'gradil_tenda', p = 'piso_fechamento';
+  assert.deepEqual(medidasEscritas(med('tenda', 6, 10, 10), 'tendas 10x10: 6 no bar', t), { peca: 'tenda', quantidade: 6, largura: 10, comprimento: 10 });
+  for (const x of ['2 painéis de LED laterais de 4x3m', '2 painéis de 4 m x 3 m', 'dois painéis de 4,0 por 3,0 metros', '2 painéis 3×4']) {
+    assert.deepEqual(medidasEscritas(med('painel', 2, 4, null, 3), x, 'painel_led'), { peca: 'painel', quantidade: 2, largura: 4, altura: 3 }, x);
+  }
+  assert.deepEqual(medidasEscritas(med('fechamento', null, null, 450), 'fechamento em volta, uns 450 metros', p), { peca: 'fechamento', quantidade: 1, comprimento: 450 });
+  assert.deepEqual(medidasEscritas(med('gradil', 80), '80 grades na entrada', t), { peca: 'gradil', quantidade: 80 });
+  assert.equal(medidasEscritas(med('tenda', 6, 10, 10), '6 tendas no bar', t), null);               // sem medida escrita
+  assert.equal(medidasEscritas(med('tenda', 6, 10, 5), 'tendas 10x10: 6, palco 5x3', t), null);      // lados de medidas diferentes
+  assert.equal(medidasEscritas(med('fechamento', null, null, 450), '450 pessoas', p), null);
+  assert.equal(medidasEscritas(med('gradil', 225), '450 metros de gradil', t), null);                // conta feita pela IA
+  assert.equal(medidasEscritas(med('gradil', 450), '450 metros de gradil', t), null);                // metro não é peça
+  assert.equal(medidasEscritas(med('tenda', 6, 10, 10), 'tendas 10x10: 6 no bar', p), null);        // peça de outra memória
+  assert.equal(medidasEscritas(null, '10x10', t), null);
+});
+
+test('medidas: quantidade que não está escrita entra 1, e o número da medida não conta como quantidade', () => {
+  assert.equal(medidasEscritas(med('tenda', null, 10, 10), 'uma cobertura 10x10', 'gradil_tenda').quantidade, 1);
+  assert.equal(medidasEscritas(med('tenda', 10, 10, 10), 'tenda 10x10', 'gradil_tenda').quantidade, 1);
+  assert.equal(medidasEscritas(med('painel', 2.5, 4, null, 3), '2,5 painéis 4x3', 'painel_led').quantidade, 1);
+});
+
+test('briefing: item com medida leva a linha da memória, sem número solto na quantidade', () => {
+  const ctx = { catalogo: [{ id: 2, nome: 'Gradil e tendas', unidade: 'M²', tipo_memoria: 'gradil_tenda' }], telas: [] };
+  const ler = (i) => montarSugestoes('briefing', { resumo: '', modulos: [], itens: [{ catalogo_item_id: 2, descritivo: 'Bar', quantidade: null, ...i }], sem_catalogo: [], duvidas: [] }, ctx).sugestoes[0];
+  const s = ler({ medidas: med('tenda', 6, 10, 10), trecho: 'tendas 10x10: 6 no bar' });
+  assert.equal(s.titulo, 'Pôr na planilha: Gradil e tendas · 6 tendas de 10 × 10 m · Bar');
+  assert.deepEqual(s.dados.medidas, { peca: 'tenda', quantidade: 6, largura: 10, comprimento: 10 });
+  assert.equal(s.dados.quantidade, undefined);
+  assert.equal(s.motivo, 'Trecho: “tendas 10x10: 6 no bar”');
+  assert.equal(ler({ quantidade: 6, medidas: med('tenda', null, 10, 10), trecho: 'tendas 10x10: 6 no bar' }).dados.medidas.quantidade, 6);   // a IA pôs o 6 no outro campo
+  assert.match(ler({ medidas: med('tenda', null, 10, 10), trecho: 'tenda 10x10 no bar' }).motivo, /entra 1, corrija antes de aprovar/);
 });

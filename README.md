@@ -67,9 +67,10 @@ Contexto completo para o Claude Code: **CLAUDE.md**. Especificações: **docs/**
   46. `supabase/migrations/20261228030000_mao_de_obra_responsaveis.sql` (responsável por quadro; publicar junto com o site)
   47. `supabase/migrations/20261228100000_agentes_blocos.sql` (agentes, blocos 2 a 4; publicar junto com o site. Pode rodar depois da 48)
   48. `supabase/migrations/20261228110000_limpeza_pagamentos.sql` (tira o módulo e o campo do antigo Pagamentos)
-  47. `supabase/seed.sql`
-  48. (opcional) `supabase/exemplos.sql`: eventos de exemplo
-  49. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
+  49. `supabase/migrations/20261231000000_agentes_correcao.sql` (agentes: medidas na memória e corrigir antes de aprovar; publicar junto com o site)
+  50. `supabase/seed.sql`
+  51. (opcional) `supabase/exemplos.sql`: eventos de exemplo
+  52. (opcional, uma vez) `supabase/dados/*.sql`: cargas de dados reais. Fornecedores do INTEGRABIXOS: já rodado no Supabase da EXP;
       estoque da planilha (`20261211_estoque_planilha.sql`): ainda não rodado
 - Em **Project Settings → API**, copie a **Project URL** e a **anon public key** para `app/js/config.js`.
   A `service_role` key **nunca** vai para o código nem para o GitHub.

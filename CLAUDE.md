@@ -105,6 +105,9 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Regra fixa no banco: Dimensionamento, Cronograma reverso, Fechamento, validade dos documentos e Mudança de data (gatilho). Leem arquivo: Briefing, Rider, Documentação e Check, por
   **copiar e colar no Claude da assinatura** (`js/agentes-leitor.js`). **Sem cobrança extra (decisão do Della): não usar a API paga nem pedir `ANTHROPIC_API_KEY`.**
   Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
+- **Agentes mais práticos (31/12/2026, migration 49, ainda não publicada)**: item com tamanho escrito já entra com a linha na memória (`fn_agente_medidas`; peças em `PECAS`,
+  `js/agentes-comum.js`), **Corrigir** antes de aprovar (`fn_sugestao_corrigir`, janela `js/agentes-correcao.js`, usada também em Sugestões) e **Copiar perguntas**.
+  Item aprovado cria a tarefa Negociar para quem aprovou. Banco e site se publicam juntos; depois, atualizar wireframe, guia, tutorial e Obsidian (+1 janela).
 - **Refatoração (começou em 31/12/2026)**: plano em https://claude.ai/artifact/93GMNdRd7gsHAXP84TjqQU. Regras do Della: reaproveitar função que já existe em vez de copiar,
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
 - **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`

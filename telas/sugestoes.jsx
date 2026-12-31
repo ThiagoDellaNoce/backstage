@@ -1,7 +1,8 @@
 // Sugestões dos agentes (docs/agentes.md): aprovar ou recusar. Quem grava é a função fn_sugestao_decidir, no banco.
 import { useEffect, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
-import { ACOES, AGENTES, oQueFaz } from '../app/js/agentes-comum.js';
+import { ACOES, AGENTES, camposDaCorrecao, oQueFaz, textoCorrigido } from '../app/js/agentes-comum.js';
+import { janelaCorrecao } from '../app/js/agentes-correcao.js';
 import { marcarConta } from '../app/js/movel.js';
 import { pode } from '../app/js/permissoes.js';
 import { dataCurta } from '../app/js/util.js';
@@ -36,9 +37,9 @@ function porEvento(lista) {
   return [...grupos.values()].sort((a, b) => String(a.evento.data_evento || '').localeCompare(String(b.evento.data_evento || '')) || a.id - b.id);
 }
 
-function Cartao({ sugestao: s, usuarios, aoDecidir }) {
+function Cartao({ sugestao: s, usuarios, aoDecidir, aoCorrigir }) {
   const [salvando, setSalvando] = useState(false);
-  const acao = ACOES[s.acao], decidida = s.status !== 'pendente';
+  const acao = ACOES[s.acao], decidida = s.status !== 'pendente', corrigido = textoCorrigido(s);
   const decidir = async (aprovar) => { setSalvando(true); await aoDecidir(s, aprovar); setSalvando(false); };
   return (
     <article className={`box sug-card${decidida ? ' sug-decidida' : ''}`} data-id={s.id}>
@@ -51,6 +52,7 @@ function Cartao({ sugestao: s, usuarios, aoDecidir }) {
       </div>
       <div className="sug-titulo">{s.titulo}</div>
       {s.motivo && <div className="muted">{s.motivo}</div>}
+      {corrigido && <div><span className="tag ok">Corrigido: {corrigido}</span></div>}
       <div className="muted">Ao aprovar: {oQueFaz(s)}.</div>
       {decidida ? (
         <div className="sug-decisao">
@@ -61,6 +63,7 @@ function Cartao({ sugestao: s, usuarios, aoDecidir }) {
       ) : (
         <div className="sug-acoes">
           <button type="button" className="btn btn-primary btn-sm" disabled={salvando} onClick={() => decidir(true)}>✓ Aprovar</button>
+          {camposDaCorrecao(s).length > 0 && <button type="button" className="btn btn-ghost btn-sm" disabled={salvando} onClick={() => aoCorrigir(s)}>Corrigir</button>}
           <button type="button" className="btn btn-ghost btn-sm" disabled={salvando} onClick={() => decidir(false)}>Recusar</button>
         </div>
       )}
@@ -94,6 +97,11 @@ function Sugestoes({ usuario, dados }) {
     }
   }
 
+  async function corrigir(s) {
+    const nova = await janelaCorrecao(s, async (mudancas) => ok(await supabase.rpc('fn_sugestao_corrigir', { p_id: s.id, p_mudancas: mudancas })));
+    if (nova) setSugestoes((lista) => lista.map((x) => (x.id === s.id ? { ...x, dados: nova.dados } : x)));
+  }
+
   return (
     <>
       <Cabecalho titulo="Sugestões dos agentes">Os agentes só sugerem. Nada muda no evento até alguém da equipe aprovar.</Cabecalho>
@@ -107,7 +115,7 @@ function Sugestoes({ usuario, dados }) {
             {g.evento.data_evento && <> <span className="muted">· {dataCurta(g.evento.data_evento)}</span></>}
             {filtro === 'pendente' && <> <a className="sug-aba" href={`agentes.html?id=${g.id}`}>abrir aba Agentes →</a></>}
           </h2>
-          <div className="sug-lista">{g.itens.map((s) => <Cartao key={s.id} sugestao={s} usuarios={dados.usuarios} aoDecidir={decidir} />)}</div>
+          <div className="sug-lista">{g.itens.map((s) => <Cartao key={s.id} sugestao={s} usuarios={dados.usuarios} aoDecidir={decidir} aoCorrigir={corrigir} />)}</div>
         </section>
       ))}
     </>

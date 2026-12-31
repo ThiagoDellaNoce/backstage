@@ -2,6 +2,7 @@
 // Sem API e sem cobrança extra (Della, 28/12/2026): a pessoa cola o pedido e o arquivo no Claude da própria assinatura e traz a resposta.
 // Puro (sem banco e sem tela): tests/js/leitor.test.mjs.
 // O Claude só lê e transcreve. Quantidade que não está escrita no trecho citado é descartada aqui; valor em R$ nunca entra.
+import { PECAS, textoMedidas } from './agentes-comum.js';
 
 export const AGENTES = ['documentacao', 'briefing', 'rider', 'check'];
 const cortar = (t, n) => { const s = String(t ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
@@ -14,7 +15,8 @@ const arr = (items) => ({ type: 'array', items });
 const texto = { type: 'string' };
 const textoOuNada = { type: ['string', 'null'] };
 const numeroOuNada = { type: ['number', 'null'] };
-const ITEM = obj({ catalogo_item_id: { type: 'integer' }, quantidade: numeroOuNada, descritivo: textoOuNada, trecho: texto });
+const MEDIDAS = obj({ peca: { type: 'string', enum: Object.keys(PECAS) }, quantidade: numeroOuNada, largura: numeroOuNada, comprimento: numeroOuNada, altura: numeroOuNada });
+const ITEM = obj({ catalogo_item_id: { type: 'integer' }, quantidade: numeroOuNada, medidas: { anyOf: [MEDIDAS, { type: 'null' }] }, descritivo: textoOuNada, trecho: texto });
 export const CUSTOS = { hotel: 'Hotel', van: 'Van', onibus: 'Ônibus', aerea: 'Passagem aérea', alimentacao: 'Alimentação' };   // cachê fica fora: é R$
 
 export const ESQUEMAS = {
@@ -34,6 +36,9 @@ const REGRAS = `Regras de sempre:
 - Português do Brasil, frases curtas.`;
 const ITENS = `Em "itens", use só os ids de "catalogo", o item mais específico que serve. O que não tem item correspondente vai em "sem_catalogo", com a quantidade se houver.
 "quantidade" é na "unidade" do item no catálogo. Se o material usa outra (6 tendas num item em M²), "quantidade" é null e o que ele pede vai em "descritivo".
+"medidas" é só para item que tem "pecas" no catálogo e quando o tamanho está escrito: a peça (uma das "pecas"), quantas são e os lados em metros, sem multiplicar nada.
+"6 tendas 10x10": peca tenda, quantidade 6, largura 10, comprimento 10. "2 painéis de 4x3m": peca painel, quantidade 2, largura 4, altura 3.
+"450 metros de fechamento": peca fechamento, comprimento 450. Lado que não está escrito é null; sem tamanho escrito, "medidas" é null. Tamanhos diferentes são itens separados.
 Não repita o que já está em "na_planilha". Se o material pede mais ou diferente do que está lá, pergunte em "duvidas". Em "duvidas", escreva até 5 perguntas curtas que alguém precisa responder ao cliente ou à produção.`;
 
 export const INSTRUCOES = {
@@ -105,6 +110,23 @@ export function quantidadeEscrita(q, trecho, unidade) {
   return numeros.includes(n) || palavras.includes(n) ? n : null;
 }
 
+const normal = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const PAR = /(\d+(?:[.,]\d+)?)\s*(?:m|metros?)?\s*(?:x|×|por)\s*(\d+(?:[.,]\d+)?)/g;   // "10x10", "4 m x 3 m", "4,0 por 3,0"
+/** Medidas que dá para lançar na memória, ou null. Os lados têm de estar escritos juntos ("10x10"); quantidade não escrita vira 1. */
+export function medidasEscritas(m, trecho, memoria, quantidade = m?.quantidade) {
+  const p = Object.hasOwn(PECAS, m?.peca ?? '') ? PECAS[m.peca] : null;
+  if (!p || p.memoria !== memoria) return null;
+  const t = normal(trecho), semLados = t.replace(PAR, ' ');
+  const lados = p.lados.map((l) => Number(m[l]));
+  if (lados.some((x) => !(x > 0 && x <= 10000))) return null;
+  if (lados.length === 2 && ![...t.matchAll(PAR)].some(([, a, b]) => [a, b].map((x) => Number(x.replace(',', '.'))).sort().join() === [...lados].sort().join())) return null;
+  if (lados.length === 1 && quantidadeEscrita(lados[0], t, 'ML') == null) return null;
+  let q = quantidadeEscrita(quantidade, semLados);
+  if (q != null && (quantidadeEscrita(q, semLados, 'ML') != null || (p.memoria === 'painel_led' && (!Number.isInteger(q) || q > 50)))) q = null;   // "450 metros" não são 450 peças
+  if (q == null && !lados.length) return null;
+  return { peca: m.peca, quantidade: q ?? 1, ...Object.fromEntries(p.lados.map((l, i) => [l, lados[i]])) };
+}
+
 /** "2027-03-01" que existe no calendário, ou null */
 export function dataValida(v) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v ?? ''))) return null;
@@ -114,23 +136,32 @@ export function dataValida(v) {
 
 const citar = (t) => (t ? `Trecho: “${cortar(t, 220)}”` : '');
 
+function avisoDe({ medidas, q, outra, unidade, pedida }) {
+  if (medidas) return medidas.quantidade === 1 && Number(pedida) !== 1 && medidas.peca !== 'fechamento' ? 'Quantidade não escrita: entra 1, corrija antes de aprovar.' : '';
+  if (q != null) return '';
+  return outra != null ? `A quantidade escrita não está em ${unidade}: corrija antes de aprovar ou lance a medida depois.` : 'Sem quantidade escrita: corrija antes de aprovar ou confira depois.';
+}
+
 function sugestoesDeItens(itens, ctx, prefixo, observacao) {
   const vistos = new Set();
   return lista(itens).flatMap((i) => {
     const c = ctx.catalogo.find((x) => x.id === Number(i?.catalogo_item_id));
     if (!c) return [];
-    const q = quantidadeEscrita(i.quantidade, i.trecho, c.unidade);
-    const outra = q == null ? quantidadeEscrita(i.quantidade, i.trecho) : null;   // número escrito, mas em outra unidade: vai no descritivo para não se perder
+    const medidas = medidasEscritas(i.medidas, i.trecho, c.tipo_memoria, i.medidas?.quantidade ?? i.quantidade);
+    const q = medidas ? null : quantidadeEscrita(i.quantidade, i.trecho, c.unidade);
+    const outra = q == null && !medidas ? quantidadeEscrita(i.quantidade, i.trecho) : null;   // número escrito, mas em outra unidade: vai no descritivo para não se perder
     let desc = cortar(i.descritivo, 200);
     if (outra != null && quantidadeEscrita(outra, desc) == null) desc = [desc, `pedido: ${String(outra).replace('.', ',')}`].filter(Boolean).join(' · ');
-    const chave = `${prefixo}:${c.id}:${q ?? ''}:${desc.toLowerCase()}`.slice(0, 200);
+    const chave = `${prefixo}:${c.id}:${medidas ? Object.values(medidas).join('x') : q ?? ''}:${desc.toLowerCase()}`.slice(0, 200);
     if (vistos.has(chave)) return [];
     vistos.add(chave);
     const dados = { catalogo_item_id: c.id, observacao };
+    if (medidas) dados.medidas = medidas;
+    else if (c.unidade) dados.unidade = c.unidade;   // para o campo Quantidade, na hora de corrigir
     if (q != null) dados.quantidade = q;
     if (desc) dados.descritivo = desc;
-    return [{ chave, acao: 'item_criar', titulo: `Pôr na planilha: ${c.nome}${q != null ? ` · ${String(q).replace('.', ',')} ${c.unidade || ''}`.trimEnd() : ''}${desc ? ` · ${desc}` : ''}`,
-      motivo: [citar(i.trecho), q != null ? '' : outra != null ? `A quantidade escrita não está em ${c.unidade}: lance a medida depois de aprovar.` : 'Sem quantidade escrita: confira depois de aprovar.'].filter(Boolean).join(' '), dados }];
+    return [{ chave, acao: 'item_criar', titulo: `Pôr na planilha: ${c.nome}${medidas ? ` · ${textoMedidas(medidas)}` : q != null ? ` · ${String(q).replace('.', ',')} ${c.unidade || ''}`.trimEnd() : ''}${desc ? ` · ${desc}` : ''}`,
+      motivo: [citar(i.trecho), avisoDe({ medidas, q, outra, unidade: c.unidade, pedida: i.medidas?.quantidade ?? i.quantidade })].filter(Boolean).join(' '), dados }];
   });
 }
 
