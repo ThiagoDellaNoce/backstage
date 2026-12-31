@@ -1,7 +1,6 @@
 // Valores da Visão geral: cartões do topo, barras por responsável e orçamento por categoria.
-import { useState } from 'react';
 import { brl, PAPEL } from '../app/js/util.js';
-import { Vazio } from './comum/pecas.jsx';
+import { ComDica, Vazio } from './comum/pecas.jsx';
 import { plural } from './comum/texto.js';
 import { contratacao, porCategoria, porResponsavel, somar } from './evento-regras.js';
 
@@ -60,13 +59,13 @@ const PARTES = [
   ['aberto', 'Estimado', '#c4862a', (r) => `${r.itens - r.nFechado - r.nOrcado} item(ns)`],
 ];
 
-function BarraDaPessoa({ pessoa: r, maior, aoApontar }) {
+function BarraDaPessoa({ pessoa: r, maior }) {
   return (
     <div className={`resp-linha${r.id ? '' : ' sem-resp'}`}>
       <div className="resp-nome"><b>{r.nome}</b>{r.papel && <span className="muted">{PAPEL[r.papel]}</span>}</div>
       <div className="resp-barra" role="img" aria-label={`${r.nome}: ${PARTES.map(([k, nome]) => `${nome} ${brl.format(r[k])}`).join(', ')}`}>
         {r.total > 0 ? PARTES.filter(([k]) => r[k] > 0).map(([k, nome, cor, quantos]) => <span key={k} className="seg" style={{ width: `${(r[k] / maior) * 100}%`, background: cor }}
-          onMouseMove={(e) => aoApontar(e, `${r.nome} · ${nome}: ${brl.format(r[k])} (${quantos(r)})`)} onMouseLeave={() => aoApontar(null)} />)
+          data-tip={`${r.nome} · ${nome}: ${brl.format(r[k])} (${quantos(r)})`} />)
           : <span className="muted" style={{ fontSize: 12 }}>sem valor ainda</span>}
       </div>
       <div className="resp-num"><b>{brl.format(r.total)}</b>
@@ -76,24 +75,18 @@ function BarraDaPessoa({ pessoa: r, maior, aoApontar }) {
 }
 
 export function PorResponsavel({ titulo = 'Por responsável', itens, usuarios }) {
-  const [dica, setDica] = useState(null);   // { texto, left, top }
   const pessoas = porResponsavel(itens, usuarios);
   if (!pessoas.length) return null;
   const maior = Math.max(...pessoas.map((r) => r.total), 1);
-  const apontar = (e, texto) => {
-    const caixa = e?.currentTarget.closest('.resp-graf').getBoundingClientRect();
-    setDica(e && { texto, left: e.clientX - caixa.left + 12, top: e.clientY - caixa.top + 12 });
-  };
   return (
     <section className="box resp-graf">
       <div className="cab-box"><h2>{titulo}</h2>
         <div className="legenda-graf">{PARTES.map(([k, nome, cor]) => <span key={k}><i style={{ background: cor }} />{nome}</span>)}</div></div>
-      <div className="resp-linhas">{pessoas.map((r) => <BarraDaPessoa key={r.id} pessoa={r} maior={maior} aoApontar={apontar} />)}</div>
+      <ComDica className="resp-linhas">{pessoas.map((r) => <BarraDaPessoa key={r.id} pessoa={r} maior={maior} />)}</ComDica>
       <details className="resp-tabela"><summary className="muted">Ver em tabela</summary>
         <div className="tw"><table><thead><tr><th>Responsável</th><th>Itens</th><th className="num">Fechado</th><th className="num">Orçado</th><th className="num">Estimado</th><th className="num">Total</th></tr></thead>
           <tbody>{pessoas.map((r) => <tr key={r.id}><td>{r.nome}</td><td>{r.itens}</td>{PARTES.map(([k]) => <td key={k} className="dir">{brl.format(r[k])}</td>)}<td className="dir"><b>{brl.format(r.total)}</b></td></tr>)}</tbody></table></div>
       </details>
-      {dica && <div className="tip-graf" style={{ left: dica.left, top: dica.top }}>{dica.texto}</div>}
     </section>
   );
 }
