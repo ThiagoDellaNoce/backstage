@@ -31,9 +31,9 @@ uso dela ficam prontos.**
 | Caso | Funcionalidade | Regras | Banco | Uso na tela | Obs. |
 |---|---|---|---|---|---|
 | UC01 | Entrar no sistema | — | acesso | **falta** |  |
-| UC02 | Ver painel do dia | vigia | — | **falta** |  |
+| UC02 | Ver painel do dia | painel, vigia | — | painel |  |
 | UC03 | Criar e concluir tarefas | — | tarefas | tarefas |  |
-| UC04 | Consultar minhas tarefas | — | tarefas | **falta** | lista do Painel; o painel lateral da tarefa já tem |
+| UC04 | Consultar minhas tarefas | — | tarefas | painel, tarefas |  |
 | UC05 | Escolher tema | — | — | **falta** |  |
 | UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
 | UC07 | Listar e filtrar eventos | evento-regras | permissoes | eventos |  |
@@ -49,7 +49,7 @@ uso dela ficam prontos.**
 | UC17 | Gerenciar usuários e papéis | — | acesso | novos-usuarios |  |
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
-| UC20 | Adicionar itens do catálogo | — | duplicar | **falta** |  |
+| UC20 | Adicionar itens do catálogo | — | duplicar | adicionar-itens |  |
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
 | UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |

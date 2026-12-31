@@ -63,7 +63,7 @@ Arquivo do protótipo: `prototipo/Main.html`
 
 **Quem pode:** Todos os usuários.
 
-**Na versão real (19/12/2026, `app/painel.html`):** sem nada de pagamentos (módulo pausado). Ordem dos blocos: saudação e frase do dia ·
+**Na versão real (19/12/2026, `telas/painel.html`):** sem nada de pagamentos (módulo pausado). Ordem dos blocos: saudação e frase do dia ·
 indicadores · **Vigia** (cartão do agente: o que pede atenção nos eventos dos próximos 30 dias e "N sugestões para aprovar", `docs/agentes.md`) ·
 **Minhas tarefas** (lista com filtros Abertas · Atrasadas · Para hoje · Que eu criei · Concluídas, agrupada por evento, e "+ Nova tarefa";
 `docs/tarefas.md`) · Próximos eventos · Pontos de atenção. O menu "Minhas tarefas" leva a este bloco (`painel.html#tarefas`).
@@ -312,7 +312,7 @@ Arquivo do protótipo: `prototipo/ItemCatalogo.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
-**Na versão real (29/11/2026, `app/adicionar-itens.html?id=`):**
+**Na versão real (29/11/2026, `telas/adicionar-itens.html?id=`):**
 - Busca sem acento, filtro por categoria, contador por categoria, rodapé fixo “N itens selecionados · Adicionar N”.
 - Memória mostrada com os 10 nomes da v0.3 (ex.: “M² · memória: Gradil e tendas”) e selo “Calcula”.
 - “+ Usar itens de outro evento”: escolhe um evento e marca os itens dele que ainda não estão nesta planilha.

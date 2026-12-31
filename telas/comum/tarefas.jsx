@@ -6,6 +6,7 @@ import {
 } from '../../app/js/tarefas-comum.js';
 import { dataCurta } from '../../app/js/util.js';
 import { Abas, comoBotao } from './pecas.jsx';
+import { plural } from './texto.js';
 
 export const AbasControle = ({ ativa }) => (
   <Abas rotulo="Controle de tarefas" itens={[
@@ -63,5 +64,42 @@ export function LinhaTarefa({ tarefa: t, usuario, comEvento = false, aoAbrir, ao
       <span className="muted t-resp">{nomeResponsavel(t)}</span>
       <span className={`t-prazo ${p.cls}`}>{quando}</span>
     </div>
+  );
+}
+
+/** Gavetas recolhidas, guardadas no navegador em `chave`: [Set, (chaves, recolher) => void]. */
+export function useRecolhidos(chave) {
+  const [recolhidos, setRecolhidos] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem(chave))); } catch { return new Set(); } });
+  const recolher = (chaves, fechar) => {
+    const novo = new Set(recolhidos);
+    for (const k of chaves) if (fechar) novo.add(k); else novo.delete(k);
+    setRecolhidos(novo);
+    try { localStorage.setItem(chave, JSON.stringify([...novo])); } catch { /* sem localStorage */ }
+  };
+  return [recolhidos, recolher];
+}
+
+/** "Recolher todos" ou "Abrir todos"; só aparece com mais de uma gaveta. */
+export function BotaoGavetas({ chaves, recolhidos, recolher }) {
+  if (chaves.length < 2) return null;
+  const fechadas = chaves.every((k) => recolhidos.has(k));
+  return <button type="button" className="btn btn-ghost btn-sm" onClick={() => recolher(chaves, !fechadas)}>{fechadas ? '▾ Abrir todos' : '▸ Recolher todos'}</button>;
+}
+
+/** Um grupo de tarefas que abre e fecha. resumo: textos depois do nome; eventoId: mostra o link para as tarefas do evento; o resto vai para cada LinhaTarefa. */
+export function GavetaTarefas({ chave, nome, resumo, eventoId, tarefas, recolhidos, recolher, ...linha }) {
+  const fechada = recolhidos.has(chave), atrasadas = tarefas.filter((t) => prazoInfo(t).atrasada).length;
+  return (
+    <>
+      <div className={`tarefas-grupo${fechada ? ' recolhido' : ''}`}>
+        <button type="button" className="grupo-gaveta" aria-expanded={!fechada} title={`${fechada ? 'Mostrar' : 'Recolher'} estas tarefas`} onClick={() => recolher([chave], !fechada)}>
+          <span className="seta" aria-hidden="true">{fechada ? '▸' : '▾'}</span><b>{nome}</b>{' '}
+          <span className="muted">· {[...resumo, plural(tarefas.length, 'tarefa', 'tarefas')].filter(Boolean).join(' · ')}
+            {atrasadas > 0 && <> · <span className="txt-bad">{plural(atrasadas, 'atrasada', 'atrasadas')}</span></>}</span>
+        </button>
+        {eventoId && <a href={`tarefas.html?id=${eventoId}`} style={{ fontSize: 13 }}>Tarefas do evento →</a>}
+      </div>
+      {!fechada && tarefas.map((t) => <LinhaTarefa key={t.id} tarefa={t} {...linha} />)}
+    </>
   );
 }

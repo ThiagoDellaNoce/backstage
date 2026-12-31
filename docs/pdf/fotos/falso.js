@@ -7,7 +7,7 @@ const U = localStorage.getItem('__usuario') || '10ac05ac-7334-4798-9199-c2c19284
 const usuario = (DADOS.usuarios || []).find((x) => x.id === U) || {};
 window.__falso = { consultas: [] };
 // O que foi gravado, guardado na aba: continua lá quando a tela salva e leva para outra.
-const SO_LEEM = ['fn_registrar_acesso', 'fn_ultimo_valor_orcado'];   // funções que não contam como gravação
+const SO_LEEM = ['fn_registrar_acesso', 'fn_ultimo_valor_orcado', 'fn_vigia_fatos'];   // funções que não contam como gravação
 const anotar = (c) => {
   window.__falso.consultas.push(c);
   if (c.escrita || (c.rpc && !SO_LEEM.includes(c.rpc))) sessionStorage.setItem('__gravacoes', JSON.stringify([...JSON.parse(sessionStorage.getItem('__gravacoes') || '[]'), c]));
@@ -94,6 +94,7 @@ const PADRAO = {
   catalogo_itens: () => ({ ativo: true, ordem: 0 }),
   fornecedores: () => ({ ativo: true }),
   hoteis: () => ({ ativo: true }),
+  frases_do_dia: () => ({ ativa: true }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
 let proximoId = 900000;

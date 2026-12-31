@@ -23,11 +23,12 @@ export function montarMenuDoEvento(usuario, evento, ativos, aba) {
  * @param {string} [t.colunas]     colunas do evento
  * @param {Function} [t.podeVer]   (usuario) => boolean
  * @param {string} [t.semAcesso]   aviso para quem não pode ver
- * @param {object} [t.bloqueio]    { podeVer, semAcesso } de abrirTela: barra antes de buscar o evento
+ * @param {object} [t.bloqueio]   { podeVer, semAcesso } conferido antes de buscar o evento; o aviso volta para o Painel
  * @param {string|Function} [t.erro]
  */
 export const abrirAba = (aba, { titulo, Tela, buscar, colunas = 'id, nome, data_evento, data_fim, publico_estimado, status', podeVer = () => true, semAcesso, bloqueio, erro }) => abrirTela('eventos', {
-  ...bloqueio, erro,
+  ...bloqueio,
+  erro,
   async buscar(usuario) {
     const id = Number(new URLSearchParams(location.search).get('id'));
     const evento = id ? ok(await supabase.from('eventos').select(colunas).eq('id', id).maybeSingle()) : null;
