@@ -1,11 +1,12 @@
 // Controle de tarefas (gestão e planejamento): todas as tarefas, em gavetas por evento ou por produtor, com filtros.
 import { useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
-import { prazoInfo, textoErro, TIPO } from '../app/js/tarefas-comum.js';
+import { textoErro, TIPO } from '../app/js/tarefas-comum.js';
 import { desempenhoDe, diaLocal, NINGUEM, nomeProdutor, produtorDe, somarTarefas } from '../app/js/tarefas-regras.js';
 import { dataCurta, faltam, hoje, somarDias } from '../app/js/util.js';
 import { Cabecalho, Chips, Escolha, Kpi, Vazio } from './comum/pecas.jsx';
-import { AbasControle, LinhaTarefa, useTarefas } from './comum/tarefas.jsx';
+import { AbasControle, BotaoGavetas, GavetaTarefas, useRecolhidos, useTarefas } from './comum/tarefas.jsx';
+import { plural } from './comum/texto.js';
 import { abrirTela, ok } from './comum/tela.jsx';
 
 const SITUACOES = {
@@ -17,7 +18,6 @@ const SITUACOES = {
 };
 const SEM_EVENTO = 'Tarefas gerais (sem evento)';
 const encerrado = (evento) => ['encerrado', 'cancelado'].includes(evento?.status);
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 const buscarTarefas = async () => ok(await supabase.from('v_tarefas').select('*').order('prazo').limit(5000));
 async function buscar() {
@@ -27,19 +27,6 @@ async function buscar() {
     supabase.from('usuarios').select('id, nome, papel').eq('ativo', true).order('nome').then(ok),
   ]);
   return { tarefas, eventos, usuarios };
-}
-
-/** Gavetas recolhidas, guardadas no navegador. */
-function useRecolhidos() {
-  const CHAVE = 'backstage-controle-recolhidos';
-  const [recolhidos, setRecolhidos] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem(CHAVE))); } catch { return new Set(); } });
-  const mudar = (chaves, recolher) => {
-    const novo = new Set(recolhidos);
-    for (const k of chaves) if (recolher) novo.add(k); else novo.delete(k);
-    setRecolhidos(novo);
-    try { localStorage.setItem(CHAVE, JSON.stringify([...novo])); } catch { /* sem localStorage */ }
-  };
-  return [recolhidos, mudar];
 }
 
 /** Abertas primeiro, pelo prazo; depois as fechadas, da mais recente para a mais antiga. */
@@ -60,25 +47,10 @@ function agrupar(tarefas, porEvento, { eventos, usuarios }) {
   return [...grupos.values()].sort((a, b) => a.ordem.localeCompare(b.ordem));
 }
 
-function Gaveta({ grupo: g, porEvento, fechada, aoAlternar, ...linha }) {
-  const atrasadas = g.itens.filter((t) => prazoInfo(t).atrasada).length;
-  const extra = porEvento
-    ? [g.evento?.data_evento && `${dataCurta(g.evento.data_evento)} · ${faltam(g.evento).texto}`, plural(new Set(g.itens.map(produtorDe)).size, 'produtor', 'produtores')]
-    : [plural(new Set(g.itens.map((t) => t.evento_id || 0)).size, 'evento', 'eventos')];
-  return (
-    <>
-      <div className={`tarefas-grupo${fechada ? ' recolhido' : ''}`}>
-        <button type="button" className="grupo-gaveta" aria-expanded={!fechada} title={`${fechada ? 'Mostrar' : 'Recolher'} estas tarefas`} onClick={aoAlternar}>
-          <span className="seta" aria-hidden="true">{fechada ? '▸' : '▾'}</span><b>{g.nome}</b>{' '}
-          <span className="muted">· {[...extra, plural(g.itens.length, 'tarefa', 'tarefas')].filter(Boolean).join(' · ')}
-            {atrasadas > 0 && <> · <span className="txt-bad">{plural(atrasadas, 'atrasada', 'atrasadas')}</span></>}</span>
-        </button>
-        {g.evento && <a href={`tarefas.html?id=${g.evento.id}`} style={{ fontSize: 13 }}>Tarefas do evento →</a>}
-      </div>
-      {!fechada && g.itens.map((t) => <LinhaTarefa key={t.id} tarefa={t} comEvento={!porEvento} {...linha} />)}
-    </>
-  );
-}
+/** O que vem depois do nome da gaveta: data do evento e quantos produtores, ou quantos eventos. */
+const resumoGrupo = ({ evento, itens }, porEvento) => (porEvento
+  ? [evento?.data_evento && `${dataCurta(evento.data_evento)} · ${faltam(evento).texto}`, plural(new Set(itens.map(produtorDe)).size, 'produtor', 'produtores')]
+  : [plural(new Set(itens.map((t) => t.evento_id || 0)).size, 'evento', 'eventos')]);
 
 function Controle({ usuario, dados }) {
   const { eventos, usuarios } = dados;
@@ -86,7 +58,7 @@ function Controle({ usuario, dados }) {
   const [situacao, setSituacao] = useState('abertas');
   const [f, setF] = useState({ produtor: '', tipo: '', evento: '', busca: '', encerrados: false, agrupar: 'evento' });
   const mudar = (campo) => (v) => setF((x) => ({ ...x, [campo]: v }));
-  const [recolhidos, recolher] = useRecolhidos();
+  const [recolhidos, recolher] = useRecolhidos('backstage-controle-recolhidos');
 
   const evento = (id) => eventos.find((e) => e.id === id);
   const produtores = [...new Set(tarefas.map(produtorDe))].map((id) => [id || NINGUEM, nomeProdutor(id, usuarios)]).sort((a, b) => a[1].localeCompare(b[1]));
@@ -107,7 +79,6 @@ function Controle({ usuario, dados }) {
 
   const porEvento = f.agrupar === 'evento';
   const grupos = agrupar(da(situacao).sort(ordenar), porEvento, dados);
-  const todasFechadas = grupos.every((g) => recolhidos.has(g.k));
 
   return (
     <>
@@ -131,12 +102,12 @@ function Controle({ usuario, dados }) {
       <Chips rotulo="Situação" valor={situacao} opcoes={Object.entries(SITUACOES).map(([k, s]) => [k, `${s.nome} (${da(k).length})`])} aoEscolher={setSituacao} />
       <section className="box">
         <div className="cab-box"><h2>{SITUACOES[situacao].nome}</h2>
-          {grupos.length > 1 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => recolher(grupos.map((g) => g.k), !todasFechadas)}>{todasFechadas ? '▾ Abrir todos' : '▸ Recolher todos'}</button>}</div>
+          <BotaoGavetas chaves={grupos.map((g) => g.k)} recolhidos={recolhidos} recolher={recolher} /></div>
         {!grupos.length && <Vazio>Nenhuma tarefa com esses filtros.</Vazio>}
-        {grupos.length > 0 && <div className="tarefas-lista">{grupos.map((g) => {
-          const fechada = recolhidos.has(g.k);
-          return <Gaveta key={g.k} grupo={g} porEvento={porEvento} fechada={fechada} aoAlternar={() => recolher([g.k], !fechada)} usuario={usuario} aoAbrir={abrir} aoConcluir={concluir} />;
-        })}</div>}
+        {grupos.length > 0 && <div className="tarefas-lista">{grupos.map((g) => (
+          <GavetaTarefas key={g.k} chave={g.k} nome={g.nome} resumo={resumoGrupo(g, porEvento)} eventoId={g.evento?.id} tarefas={g.itens} comEvento={!porEvento}
+            recolhidos={recolhidos} recolher={recolher} usuario={usuario} aoAbrir={abrir} aoConcluir={concluir} />
+        ))}</div>}
       </section>
       <div className="muted" style={{ fontSize: 13 }}>Clique na tarefa para abrir. Aprovações abertas aparecem como "Gestão (aprovações)"; depois de respondidas, contam para quem aprovou.</div>
     </>

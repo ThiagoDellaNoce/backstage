@@ -19,13 +19,15 @@ export function montarMenuDoEvento(usuario, evento, ativos, aba) {
  * @param {object} t
  * @param {string} t.titulo        nome da aba, no título da página e nos avisos
  * @param {Function} t.Tela        componente; recebe { usuario, evento, abas, dados }
- * @param {Function} [t.buscar]    async (evento, usuario) => dados da tela
+ * @param {Function} [t.buscar]    async (evento, usuario, ativos) => dados da tela; ativos: telas ligadas no evento
  * @param {string} [t.colunas]     colunas do evento
  * @param {Function} [t.podeVer]   (usuario) => boolean
  * @param {string} [t.semAcesso]   aviso para quem não pode ver
+ * @param {object} [t.bloqueio]   { podeVer, semAcesso } conferido antes de buscar o evento; o aviso volta para o Painel
  * @param {string|Function} [t.erro]
  */
-export const abrirAba = (aba, { titulo, Tela, buscar, colunas = 'id, nome, data_evento, data_fim, publico_estimado, status', podeVer = () => true, semAcesso, erro }) => abrirTela('eventos', {
+export const abrirAba = (aba, { titulo, Tela, buscar, colunas = 'id, nome, data_evento, data_fim, publico_estimado, status', podeVer = () => true, semAcesso, bloqueio, erro }) => abrirTela('eventos', {
+  ...bloqueio,
   erro,
   async buscar(usuario) {
     const id = Number(new URLSearchParams(location.search).get('id'));
@@ -36,7 +38,7 @@ export const abrirAba = (aba, { titulo, Tela, buscar, colunas = 'id, nome, data_
     const ativos = modulos.filter((m) => m.ativo).map((m) => m.modulo);
     document.title = `Backstage · ${titulo} · ${evento.nome}`;
     const itens = montarMenuDoEvento(usuario, evento, ativos, aba).map((a) => ({ href: `${a.href}?id=${id}`, nome: a.nome, ativa: a.codigo === aba }));
-    return { evento, abas: <Abas rotulo="Seções do evento" itens={itens} />, dados: await buscar?.(evento, usuario) };
+    return { evento, abas: <Abas rotulo="Seções do evento" itens={itens} />, dados: await buscar?.(evento, usuario, ativos) };
   },
   Tela: ({ usuario, dados: { aviso, ...resto } }) => aviso ?? <Tela usuario={usuario} {...resto} />,
 });
