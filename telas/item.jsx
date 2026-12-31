@@ -1,7 +1,6 @@
 // Detalhe do item da planilha (?id=evento&item=): contratação, situação, quantidade e valor, memória, cronograma e anexos.
 import { useEffect, useRef, useState } from 'react';
 import { pode } from '../app/js/permissoes.js';
-import { editaveis, precisaContrato } from '../app/js/planilha-view.js';
 import { avisar, brl, dx, FASE, FECHADO, LIMITE_CONTRATO, MEMORIA_COM_VALOR, MEMORIAS, numBr, quandoCompleto, quandoFoi, SITUACAO, STATUS_ETAPA } from '../app/js/util.js';
 import { Anexos } from './comum/anexos.jsx';
 import { abrirAba } from './comum/evento.jsx';
@@ -10,6 +9,7 @@ import { Aviso, Cabecalho, Vazio } from './comum/pecas.jsx';
 import { plural } from './comum/texto.js';
 import { buscarItem, cadastrarFornecedor, gravarItem, lerItem } from './item-dados.js';
 import { camposDoItem, emEtapas, motivoTrava, mudancas, resumoCronograma } from './item-regras.js';
+import { editaveis, precisaContrato } from './planilha-regras.js';
 
 const ITEM = Number(new URLSearchParams(location.search).get('item'));
 const UNIDADES = ['UND', 'M²', 'ML', 'PCT', 'PACOTE', 'Diária'];

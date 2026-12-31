@@ -1,5 +1,6 @@
 // Contas do Detalhe do item (sem acesso ao banco nem à tela).
-import { dinBr, FECHADO, lerNumero, MEMORIA_COM_VALOR, MEMORIAS, numBr } from '../app/js/util.js';
+import { dinBr, FECHADO, MEMORIA_COM_VALOR, MEMORIAS, numBr } from '../app/js/util.js';
+import { lerCampo } from './planilha-regras.js';
 
 const NUMEROS = { quantidade: 'Quantidade', frequencia: 'Frequência (diárias)', valor_unitario: 'Valor unitário (R$)' };
 
@@ -19,10 +20,8 @@ export function mudancas(item, v, ed) {
   for (const n of ['situacao', 'status_producao', 'unidade']) guardar(n, v[n] ?? null);
   for (const [n, rotulo] of Object.entries(NUMEROS)) {
     if (!ed[n]) continue;
-    const numero = lerNumero(v[n]) ?? (n === 'frequencia' ? 1 : 0);
-    if (Number.isNaN(numero)) return { erro: `${rotulo}: use só números (ex.: 1.234,50).` };
-    if (n === 'frequencia' && numero <= 0) return { erro: numero ? 'Valores não podem ser negativos.' : 'A frequência precisa ser maior que zero.' };
-    if (numero < 0) return { erro: 'Valores não podem ser negativos.' };
+    const { numero, problema } = lerCampo(n, v[n]);
+    if (problema) return { erro: problema === 'texto' ? `${rotulo}: use só números (ex.: 1.234,50).` : problema === 'zero' ? 'A frequência precisa ser maior que zero.' : 'Valores não podem ser negativos.' };
     if (numero !== Number(item[n])) c[n] = numero;
   }
   return c;

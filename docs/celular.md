@@ -30,7 +30,7 @@ O kit de esqueleto (`js/esqueleto.js`) também desenha o topo e a barra de baixo
 | **Memórias, Cronograma, Catálogo, Histórico** | **Grade rolável** com a 1ª coluna fixa |
 | Cronograma: clicar/arrastar M→O→D | Tocar na célula (cada toque passa vazio → M → O → D → vazio); arrastar o dedo rola a grade |
 | Lineup: clicar e arrastar | Tocar no horário vazio cria; arrastar o **bloco** move; puxar a borda de baixo muda a duração; arrastar no vazio rola a tela |
-| Ordem manual (⋮⋮) na Planilha e no Catálogo | Arrastar a alça ⋮⋮ com o dedo (`js/arrastar-toque.js`) |
+| Ordem manual (⋮⋮) na Planilha e no Catálogo | Arrastar a alça ⋮⋮ com o dedo (`telas/comum/arrastar.jsx`) |
 
 ## Para telas novas
 

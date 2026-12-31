@@ -115,7 +115,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
   Relatórios, Relatório do evento, Tarefas, Controle de tarefas, Pontos de atenção, Eventos, Novo evento, Editar evento, Importar planilha,
   Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete, Agentes, Mão de obra, Memória de cálculo,
-  Documentação, Cronograma, Artístico, Detalhe do item e Visão geral do evento (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
+  Documentação, Cronograma, Artístico, Detalhe do item, Visão geral do evento e Planilha de trabalho (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
   janela em React, `telas/comum/janela.jsx`; campos de formulário, `telas/comum/formulario.jsx`).
   O painel lateral da tarefa e as janelas continuam em `app/js/` até a última
   tela antiga que os usa sair.

@@ -222,6 +222,16 @@ naPlanilha('levantar um ponto de atenção pelo item', {}, async ({ pagina, linh
   assert.equal((await linha('Ambulância').getByRole('button', { name: 'Ponto de atenção em Ambulância' }).innerText()).replace(/\s/g, ''), '☠1');
   assert.deepEqual((await gravacoes())[0].payload, { evento_id: 25, planilha_item_id: 93, mensagem: 'Sem confirmação', prioridade: 50 });
 });
+naPlanilha('Enter na janela de duplicar cria uma cópia só e não reabre a janela', {}, async ({ pagina, linha, gravou }) => {
+  await linha('Gerador').getByRole('button', { name: 'Duplicar Gerador' }).click();
+  await pagina.getByLabel('Descritivo da nova linha').fill('2ª parcela');
+  await pagina.keyboard.press('Enter');
+  await pagina.waitForFunction(() => window.__falso.consultas.some((c) => c.tab === 'planilha_itens' && c.escrita === 'insert'));
+  await pagina.waitForTimeout(200);
+  assert.equal(await pagina.getByRole('dialog').count(), 0);
+  assert.equal((await gravou()).filter((g) => g.escrita === 'insert').length, 1);
+});
+
 naPlanilha('duplicar item com memória não copia a quantidade; sem copiar, só o básico', {}, async ({ pagina, linha, gravou }) => {
   const nova = async () => { await pagina.waitForFunction(() => document.querySelector('tr.destaque')); return (await gravou()).filter((g) => g.escrita === 'insert').at(-1).payload; };
   await linha('Barricadas').getByRole('button', { name: 'Duplicar Barricadas' }).click();

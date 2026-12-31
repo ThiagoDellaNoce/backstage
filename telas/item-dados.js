@@ -5,8 +5,7 @@ import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { ok } from './comum/tela.jsx';
 
-const COLUNAS = 'id, evento_id, catalogo_item_id, tipo_memoria, descritivo, observacao, fornecedor_id, fornecedor_nome, fornecedor_sem_cadastro, categoria_id, responsavel_id, unidade, quantidade, valor_unitario, frequencia, situacao, valor_estimado, valor_estimado_ref, status_producao, item_nome, categoria_nome, quantidade_final, valor_total, atracao_id';
-export const lerItem = async (id, eventoId) => ok(await supabase.from('v_planilha').select(COLUNAS).eq('id', id).eq('evento_id', eventoId).maybeSingle());
+export const lerItem = async (id, eventoId) => ok(await supabase.from('v_planilha').select('*').eq('id', id).eq('evento_id', eventoId).maybeSingle());
 
 async function ultimaAlteracao(itemId, usuarios) {
   const a = pode('alteracoes') && ok(await supabase.from('planilha_alteracoes').select('alterado_em, alterado_por').eq('planilha_item_id', itemId).maybeSingle());
