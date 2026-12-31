@@ -37,12 +37,12 @@ uso dela ficam prontos.**
 | UC05 | Escolher tema | — | — | **falta** |  |
 | UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
 | UC07 | Listar e filtrar eventos | evento-regras | permissoes | eventos |  |
-| UC08 | Ver visão geral do evento | contratacao | permissoes | **falta** |  |
-| UC09 | Alterar status e dados do evento | evento-regras | evento-encerrado | editar-evento |  |
+| UC08 | Ver visão geral do evento | visao-geral | permissoes | evento |  |
+| UC09 | Alterar status e dados do evento | evento-regras | evento-encerrado | editar-evento, evento |  |
 | UC10 | Criar evento | evento-regras | test | novo-evento |  |
 | UC11 | Ligar ou desligar telas do evento | — | test | editar-evento, novo-evento |  |
-| UC12 | Gerenciar equipe do evento | — | permissoes | **falta** |  |
-| UC13 | Excluir evento | — | — | eventos |  |
+| UC12 | Gerenciar equipe do evento | — | permissoes | evento |  |
+| UC13 | Excluir evento | — | — | eventos, evento |  |
 | UC14 | Gerenciar fornecedores | listas | permissoes | cadastros |  |
 | UC15 | Gerenciar catálogo de itens | listas | permissoes | cadastros |  |
 | UC16 | Gerenciar hotéis | listas | permissoes | cadastros |  |
