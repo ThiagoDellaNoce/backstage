@@ -3,7 +3,8 @@
 import { esc, brl, numBr, quandoFoi, quandoCompleto } from './util.js';
 import { htmlAbas } from './layout.js';
 import { abrirJanela } from './janela.js';
-import { AGENTES, ACOES, oQueFaz } from './agentes-comum.js';
+import { AGENTES, ACOES, camposDaCorrecao, oQueFaz, textoCorrigido, textoPerguntas } from './agentes-comum.js';
+import { janelaCorrecao } from './agentes-correcao.js';
 import { lerResposta, montarPedido } from './agentes-leitor.js';
 
 /** ia = lê arquivo com o Claude da assinatura (copiar e colar) · sozinho = roda no banco quando a data muda · senão, regra fixa */
@@ -35,7 +36,9 @@ export function htmlSaida(agente, s) {
         <tbody>${s.categorias.map((c) => linha(esc(c.nome), c)).join('')}${linha('Total', s, true)}</tbody></table></div>` : '<p class="muted" style="margin:0">Nenhum item fechado tinha estimativa para comparar.</p>'}
       ${linhas('Passaram mais de 10% do estimado', s.estouros?.map((x) => `${x.item}: de ${brl.format(x.estimado)} para ${brl.format(x.fechado)}`))}`;
   }
-  return `${s.resumo ? `<p style="margin:0">${esc(s.resumo)}</p>` : ''}${linhas('Sem item no catálogo', s.sem_catalogo)}${linhas('Perguntas para responder', s.duvidas)}`;
+  return `${s.resumo ? `<p style="margin:0">${esc(s.resumo)}</p>` : ''}${linhas('Sem item no catálogo', s.sem_catalogo)}${linhas('Perguntas para responder', s.duvidas)}${s.duvidas?.length
+    ? `<div class="ag-copiar"><button type="button" class="btn btn-ghost btn-sm" data-perguntas>Copiar perguntas</button>
+      <textarea rows="6" readonly hidden aria-label="Perguntas para copiar"></textarea></div>` : ''}`;
 }
 
 /** Frase depois de rodar: "3 sugestões novas · 1 já tinha sido decidida". */
@@ -48,11 +51,22 @@ export function resumoRodada(r) {
   return partes.length ? `${partes.join(' · ')}.` : r.saida?.aviso ? '' : 'Nada para sugerir agora.';
 }
 
+/** Copia no próprio clique. Se o navegador não deixar, mostra o texto selecionado em `campo`. */
+async function copiarTexto(texto, botao, campo) {
+  try { await navigator.clipboard.writeText(texto); botao.textContent = '✓ Copiado'; return true; } catch {
+    campo.value = texto; campo.hidden = false; campo.focus(); campo.select();
+    return false;
+  }
+}
+
 export function htmlSugestao(s) {
+  const corrigido = textoCorrigido(s);
   return `<li class="ag-sug" data-id="${s.id}">
     <div class="ag-texto"><b>${esc(s.titulo)}</b>${s.motivo ? `<span class="muted">${esc(s.motivo)}</span>` : ''}
+      ${corrigido ? `<span><span class="tag ok">Corrigido: ${esc(corrigido)}</span></span>` : ''}
       <span class="muted">Ao aprovar: ${esc(oQueFaz(s))}.</span></div>
     <div class="ag-botoes"><button type="button" class="btn btn-primary btn-sm" data-sim="${s.id}">✓ Aprovar</button>
+      ${camposDaCorrecao(s).length ? `<button type="button" class="btn btn-ghost btn-sm" data-corrigir="${s.id}">Corrigir</button>` : ''}
       <button type="button" class="btn btn-ghost btn-sm" data-nao="${s.id}">Recusar</button></div></li>`;
 }
 
@@ -141,6 +155,11 @@ export function desenharAgentes(main, dados, acoes) {
     else if (b.dataset.ler) {
       const pedido = await janelaLeitura(id, dados, acoes);
       if (pedido) await executar(id, () => acoes.ler(id, pedido.ctx, pedido.colado));
+    } else if ('perguntas' in b.dataset) await copiarTexto(textoPerguntas(evento.nome, dados.ultimas[id].saida.duvidas), b, b.nextElementSibling);
+    else if (b.dataset.corrigir) {
+      const s = dados.sugestoes.find((x) => x.id === Number(b.dataset.corrigir));
+      const nova = await janelaCorrecao(s, (mudancas) => acoes.corrigir(s.id, mudancas));
+      if (nova) { s.dados = nova.dados; caixa(CAIXAS.find((c) => c.id === id)); }
     } else if (b.dataset.sim || b.dataset.nao) await decidir(id, [Number(b.dataset.sim || b.dataset.nao)], !!b.dataset.sim);
     else if (b.dataset.todas) {
       const lista = dados.sugestoes.filter((s) => s.agente === id).map((s) => s.id);
@@ -210,10 +229,7 @@ function janelaLeitura(id, dados, acoes) {
       if (!b) return;
       if (b === copiar) {
         const texto = montarPedido(id, ctx);
-        try { await navigator.clipboard.writeText(texto); copiar.textContent = '✓ Copiado'; } catch {
-          const t = $('#ag-pedido'); t.value = texto; t.hidden = false; t.focus(); t.select();
-          erro('O navegador não deixou copiar sozinho: o pedido está selecionado abaixo, copie com Ctrl+C.');
-        }
+        if (!await copiarTexto(texto, copiar, $('#ag-pedido'))) erro('O navegador não deixou copiar sozinho: o pedido está selecionado abaixo, copie com Ctrl+C.');
       } else if (b.dataset.anexo) {
         acoes.abrirAnexo(dados.anexos.find((a) => a.id === Number(b.dataset.anexo))).catch((x) => { console.error(x); erro('Não foi possível abrir o arquivo.'); });
       } else if ('cancelar' in b.dataset) fechar();

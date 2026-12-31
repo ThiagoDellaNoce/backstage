@@ -64,3 +64,13 @@ nasSugestoes('erro ao decidir avisa e deixa tentar de novo', async ({ pagina, ca
 nasSugestoes('sem a tabela, avisa que os agentes não estão ligados', async ({ pagina }) => {
   await pagina.getByText('Os agentes ainda não foram ligados neste banco').waitFor();
 }, { quebrar: 'agente_sugestoes' });
+
+nasSugestoes('corrigir antes de aprovar, só no que tem quantidade', async ({ pagina, cartao, gravacoes, erros }) => {
+  assert.equal(await cartao(1).getByRole('button', { name: 'Corrigir' }).count(), 0);
+  await cartao(2).getByRole('button', { name: 'Corrigir' }).click();
+  await pagina.getByLabel('Quantidade').fill('48');
+  await pagina.getByRole('dialog').getByRole('button', { name: 'Salvar' }).click();
+  await cartao(2).getByText('Corrigido: 48 · Entrada').waitFor();
+  assert.deepEqual((await gravacoes()).map((g) => [g.rpc, g.args]), [['fn_sugestao_corrigir', { p_id: 2, p_mudancas: { quantidade: 48 } }]]);
+  assert.deepEqual(erros, []);
+});

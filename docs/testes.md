@@ -71,13 +71,13 @@ uso dela ficam prontos.**
 | UC40 | Acompanhar pontos de atenção | — | — | pontos |  |
 | UC41 | Montar a lista de frete | estoque-regras, frete-imagem | estoque, frete-tarefas | **falta** |  |
 | UC42 | Controlar as tarefas da equipe | tarefas-regras | tarefas | tarefas, desempenho |  |
-| UC43 | Decidir sugestões dos agentes | vigia | agentes | sugestoes |  |
+| UC43 | Decidir sugestões dos agentes | vigia | agentes, agentes-correcao | sugestoes |  |
 | UC44 | Acompanhar bugs do sistema | captura-bugs | — | bugs |  |
 | UC45 | Importar planilha de planejamento | importar | importar | importar |  |
 | UC46 | Ver relatório do evento | relatorio | importar | relatorios |  |
 | UC47 | Comparar eventos e montar pacotes | relatorio | importar | relatorios |  |
 | UC48 | Planejar a mão de obra por dia | mao-de-obra | mao-de-obra | **falta** |  |
-| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos | agentes | falta usar os outros sete |
+| UC49 | Rodar os agentes do evento | agentes, leitor | agentes-blocos, agentes-correcao | agentes | falta usar os outros sete |
 | UC38 | Consultar pagamentos | — | — | — | pausado |
 
 Os testes do banco `artistico`, `duplicar` e `test` hoje só reprovam se der erro; o resultado das contas é impresso para conferência. Falta transformar em

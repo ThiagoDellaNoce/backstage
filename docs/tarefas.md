@@ -25,6 +25,8 @@ Regras:
 - Mudou o item (descritivo, qtd, valor, fornecedor): título e descrição da tarefa aberta se atualizam. Trocou o Resp.: a tarefa passa para a nova pessoa.
 - Voltou a situação: fecha a tarefa atual e reabre a da etapa certa. Cancelado ou item removido: tarefas abertas canceladas.
 - Nunca duas tarefas automáticas abertas para o mesmo item. Tudo vai para a atividade da tarefa.
+- **Item que veio dos agentes** (Briefing, Rider, Dimensionamento) segue a mesma regra: ao aprovar, nasce a Negociar para **quem aprovou**, com prazo de
+  3 dias. Recusar não cria nada. Teste: `supabase/tests/agentes-correcao.sql`.
 
 ## Tarefa do frete (11/12/2026, migrations 30 e 31)
 

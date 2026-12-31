@@ -1358,6 +1358,9 @@ table.mo tfoot .n { padding-left: 13px; background: var(--surface-2); font-weigh
 .ag-medida { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
 .ag-extra ul { margin: 4px 0 0; padding-left: 18px; }
 .ag-extra { font-size: 13px; }
+/* perguntas da leitura para mandar ao cliente */
+.ag-copiar { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ag-copiar textarea { width: 100%; }
 .ag-todas { display: flex; gap: 8px; flex-wrap: wrap; }
 .ag-lista { list-style: none; margin: 0; padding: 0; }
 .ag-sug { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 13px; }

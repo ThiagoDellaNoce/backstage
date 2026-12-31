@@ -5,6 +5,7 @@ import { montarLayout, abasDoEvento } from './layout.js';
 import { MEMORIAS } from './util.js';
 import { barrarTela } from './permissoes.js';
 import { abrirAnexo } from './anexos.js';
+import { PECAS } from './agentes-comum.js';
 import { lerResposta, marca, montarSugestoes } from './agentes-leitor.js';
 import { desenharAgentes } from './agentes-view.js';
 
@@ -64,11 +65,12 @@ async function contexto(agente, alvoId, fase) {
   }
 
   const [catalogo, planilha] = await Promise.all([
-    supabase.from('catalogo_itens').select('id, nome, unidade, categorias(nome)').eq('ativo', true).is('artistico', null).order('id').then(ok),
+    supabase.from('catalogo_itens').select('id, nome, unidade, tipo_memoria, categorias(nome)').eq('ativo', true).is('artistico', null).order('id').then(ok),
     supabase.from('v_planilha').select('id, item_nome, descritivo, quantidade, observacao, situacao, atracao_id, artistico').eq('evento_id', id).then(ok),
   ]);
   const vivos = planilha.filter((p) => p.situacao !== 'cancelado');
-  const comum = { evento, catalogo: catalogo.map((c) => ({ id: c.id, nome: c.nome, unidade: c.unidade, categoria: c.categorias?.nome })),
+  const pecas = (memoria) => { const l = Object.keys(PECAS).filter((k) => PECAS[k].memoria === memoria); return l.length ? l : undefined; };   // as que o item aceita em "medidas"
+  const comum = { evento, catalogo: catalogo.map((c) => ({ id: c.id, nome: c.nome, unidade: c.unidade, categoria: c.categorias?.nome, pecas: pecas(c.tipo_memoria) })),
     na_planilha: vivos.filter((p) => !p.atracao_id).map((p) => [p.item_nome, p.descritivo].filter(Boolean).join(' · ')) };
   if (agente === 'rider') {
     const atracao = ok(await supabase.from('atracoes').select('id, nome').eq('id', alvoId).eq('evento_id', id).single());
@@ -91,6 +93,7 @@ const acoes = {
     return ok(await supabase.rpc('fn_agente_registrar', { p_agente: agente, p_evento: id, p_sugestoes: sugestoes, p_saida: saida, p_modelo: 'Claude da assinatura' }));
   },
   async decidir(ids, aprovar) { return ok(await supabase.rpc('fn_sugestoes_decidir', { p_ids: ids, p_aprovar: aprovar })); },
+  async corrigir(sugestao, mudancas) { return ok(await supabase.rpc('fn_sugestao_corrigir', { p_id: sugestao, p_mudancas: mudancas })); },
 };
 
 if (!barrarTela(main, 'sugestoes', 'A aba Agentes')) try {

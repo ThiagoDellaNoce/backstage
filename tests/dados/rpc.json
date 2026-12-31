@@ -288,6 +288,16 @@
  ],
  "fn_vigia_fatos": {},
  "fn_atividade_tarefa": 1,
+ "fn_sugestao_corrigir": {
+  "status": "pendente",
+  "dados": {
+   "catalogo_item_id": 19,
+   "unidade": "UND",
+   "quantidade": 48,
+   "descritivo": "Entrada",
+   "corrigido": true
+  }
+ },
  "fn_agente_registrar": {
   "novas": 3,
   "ja_pendentes": 0,
