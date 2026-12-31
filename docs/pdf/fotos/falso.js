@@ -6,6 +6,11 @@ const P = new URLSearchParams(location.search);
 const U = localStorage.getItem('__usuario') || '10ac05ac-7334-4798-9199-c2c192841b56';
 const usuario = (DADOS.usuarios || []).find((x) => x.id === U) || {};
 window.__falso = { consultas: [] };
+// O que foi gravado, guardado na aba: continua lá quando a tela salva e leva para outra.
+const anotar = (c) => {
+  window.__falso.consultas.push(c);
+  if (c.escrita || (c.rpc && c.rpc !== 'fn_registrar_acesso')) sessionStorage.setItem('__gravacoes', JSON.stringify([...JSON.parse(sessionStorage.getItem('__gravacoes') || '[]'), c]));
+};
 
 const SING = { eventos: 'evento', usuarios: 'usuario', atracoes: 'atracao', tipos_documento: 'tipo_documento', hoteis: 'hotel',
   categorias: 'categoria', fornecedores: 'fornecedor', setores: 'setor', planilha_itens: 'planilha_item', catalogo_itens: 'catalogo_item',
@@ -141,7 +146,7 @@ function consulta(tab) {
     then(res, rej) { return Promise.resolve(executar()).then(res, rej); },
   };
   function executar() {
-    window.__falso.consultas.push({ tab, escrita, payload });
+    anotar({ tab, escrita, payload });
     if (localStorage.getItem('__quebrar') === tab) return { data: null, count: null, error: { message: 'falha de teste' } };
     if (escrita) {
       const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)));
@@ -201,7 +206,7 @@ export function createClient() {
     },
     from: consulta,
     rpc: async (n, a) => {
-      window.__falso.consultas.push({ rpc: n, args: a });
+      anotar({ rpc: n, args: a });
       if (localStorage.getItem('__quebrar') === n) return { data: null, error: { message: 'falha de teste' } };
       const efeito = EFEITOS[n]?.(a);
       return { data: n in RPC ? RPC[n] : efeito ?? null, error: null };
