@@ -119,3 +119,113 @@ for (const bloqueado of [false, true]) {
     } finally { await fechar(); }
   });
 }
+
+// ---------- Rodar, decidir e as outras leituras ----------
+const agente = (id, nome, acao, dados, titulo) => ({ ...sug(id, acao, dados, titulo), agente: nome });
+const OUTROS = {
+  agente_sugestoes: [agente(70, 'dimensionamento', 'banheiro_linha', { quantidade: 63 }, 'Lançar 63 banheiros químicos na memória'),
+    agente(71, 'dimensionamento', 'item_criar', { catalogo_item_id: 19, quantidade: 50 }, 'Pôr 50 seguranças na planilha'),
+    agente(72, 'documentacao', 'documento_dados', { documento_id: 1 }, 'CEMIG: validade 30/12/2026')],
+  agente_execucoes: [
+    { id: 80, empresa_id: 1, evento_id: 25, agente: 'dimensionamento', criado_em: '2026-12-01T08:00:00-03:00', ok: true, saida: { medidas: [{ nome: 'Banheiros', necessario: 63, lancado: 20 }, { nome: 'Bar', necessario: 50, unidade: 'm', lancado: null }] } },
+    { id: 81, empresa_id: 1, evento_id: 25, agente: 'fechamento', criado_em: '2026-11-30T08:00:00-03:00', ok: true, saida: { fechado_total: 1200, estimado: 1000, fechado: 1200, categorias: [{ nome: 'Técnica', estimado: 1000, fechado: 1200 }], estouros: [{ item: 'Som <x>', estimado: 1000, fechado: 1200 }] } }],
+};
+const comOutros = (nome, passo, opcoes = {}) => test(nome, async () => {
+  const tela = await app.abrir('agentes.html?id=25', { mais: OUTROS, ...opcoes });
+  const caixa = (id) => tela.pagina.locator(`[data-agente="${id}"]`);
+  const chamadas = async () => (await tela.gravacoes()).map((g) => [g.rpc, g.args]);
+  try { await passo({ ...tela, caixa, chamadas }); } finally { await tela.fechar(); }
+});
+
+comOutros('o que cada agente achou', async ({ caixa, erros }) => {
+  await caixa('dimensionamento').getByText('20 na planilha').waitFor();
+  await caixa('dimensionamento').getByText('50 m', { exact: true }).waitFor();
+  const f = await caixa('fechamento').innerText();
+  assert.match(f, /Total fechado do evento: R\$\s1\.200,00/);
+  assert.match(f, /\+R\$\s200,00/);
+  assert.match(f, /Som <x>: de R\$\s1\.000,00 para R\$\s1\.200,00/);
+  assert.deepEqual(erros, []);
+});
+
+comOutros('rodar um agente de regra chama o banco e mostra o resultado', async ({ caixa, chamadas, erros }) => {
+  await caixa('cronograma').getByRole('button', { name: 'Montar cronograma' }).click();
+  await caixa('cronograma').getByRole('status').getByText('2 sugestões novas · 1 já tinha sido decidida.').waitFor();
+  assert.deepEqual(await chamadas(), [['fn_agente_rodar', { p_agente: 'cronograma', p_evento: 25 }]]);
+  await caixa('documentacao').getByRole('button', { name: 'Conferir validades' }).click();
+  await caixa('documentacao').getByRole('status').waitFor();
+  assert.deepEqual((await chamadas())[1][1].p_agente, 'documentacao');
+  assert.deepEqual(erros, []);
+});
+
+comOutros('erro ao rodar fica na caixa do agente e os botões voltam', async ({ caixa }) => {
+  await caixa('cronograma').getByRole('button').click();
+  await caixa('cronograma').getByRole('alert').getByText('falha de teste').waitFor();
+  assert.equal(await caixa('cronograma').getByRole('button').isEnabled(), true);
+  assert.equal(await caixa('briefing').getByRole('button', { name: 'Ler briefing' }).isEnabled(), true);
+}, { quebrar: 'fn_agente_rodar' });
+
+comOutros('aprovar no Dimensionamento tira da lista, dá o link e refaz a conta', async ({ caixa, chamadas, erros }) => {
+  const c = caixa('dimensionamento');
+  await c.locator('.ag-sug[data-id="70"]').getByRole('button', { name: 'Aprovar' }).click();
+  await c.getByRole('status').getByText('1 aprovada.').waitFor();
+  assert.equal(await c.getByRole('link', { name: 'Abrir Banheiros químicos →' }).getAttribute('href'), 'memoria.html?id=25&tipo=banheiro');
+  assert.equal(await c.locator('.ag-sug').count(), 1);
+  await c.getByText('1 para aprovar').waitFor();
+  assert.deepEqual(await chamadas(), [['fn_sugestoes_decidir', { p_ids: [70], p_aprovar: true }], ['fn_agente_rodar', { p_agente: 'dimensionamento', p_evento: 25 }]]);
+  assert.deepEqual(erros, []);
+});
+
+comOutros('recusar uma não roda nada; recusar todas pergunta antes', async ({ pagina, caixa, chamadas }) => {
+  await caixa('documentacao').getByRole('button', { name: 'Recusar' }).click();
+  await caixa('documentacao').getByRole('status').getByText('1 recusada.').waitFor();
+  assert.equal(await caixa('documentacao').getByRole('link').count(), 0);
+  const perguntas = [];
+  let aceitar = false;
+  pagina.on('dialog', (d) => { perguntas.push(d.message()); return aceitar ? d.accept() : d.dismiss(); });
+  const todas = caixa('dimensionamento').getByRole('button', { name: 'Recusar todas' });
+  await todas.click();
+  assert.equal(await caixa('dimensionamento').locator('.ag-sug').count(), 2);
+  aceitar = true;
+  await todas.click();
+  await caixa('dimensionamento').getByText('2 recusadas.').waitFor();
+  assert.match(perguntas[0], /Recusar as 2 sugestões\?/);
+  assert.deepEqual(await chamadas(), [['fn_sugestoes_decidir', { p_ids: [72], p_aprovar: false }], ['fn_sugestoes_decidir', { p_ids: [70, 71], p_aprovar: false }]]);
+});
+
+comOutros('a que o banco recusa continua na lista, com o motivo', async ({ caixa }) => {
+  const c = caixa('dimensionamento');
+  await c.getByRole('button', { name: '✓ Aprovar todas (3)' }).click();
+  await c.getByRole('alert').getByText(/2 aprovadas\..*1 não entrou: Alguém <mudou> isso\./s).waitFor();
+  assert.deepEqual(await c.locator('.ag-sug').evaluateAll((l) => l.map((x) => x.dataset.id)), ['73']);
+}, { mais: { ...OUTROS, agente_sugestoes: [...OUTROS.agente_sugestoes, agente(73, 'dimensionamento', 'item_criar', { catalogo_item_id: 19, erro: 'Alguém <mudou> isso.' }, 'Com erro')] } });
+
+comOutros('erro geral ao decidir avisa e deixa tentar de novo', async ({ caixa }) => {
+  const c = caixa('documentacao');
+  await c.getByRole('button', { name: 'Aprovar' }).click();
+  await c.getByRole('alert').getByText('Não foi possível salvar a decisão. Tente de novo.').waitFor();
+  assert.equal(await c.getByRole('button', { name: 'Aprovar' }).isEnabled(), true);
+}, { quebrar: 'fn_sugestoes_decidir' });
+
+comOutros('janela de leitura: documento mostra o anexo, rider pede a atração e o check pede item e fase', async ({ pagina, caixa, erros }) => {
+  await pagina.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const janela = pagina.getByRole('dialog');
+  const pedido = async () => { await janela.getByRole('button', { name: 'Copiar pedido' }).click(); await janela.getByText('✓ Copiado').waitFor(); return pagina.evaluate(() => navigator.clipboard.readText()); };
+  await caixa('documentacao').getByRole('button', { name: 'Ler documento' }).click();
+  await janela.getByRole('button', { name: 'protocolo.pdf' }).waitFor();
+  await janela.getByLabel('Documento', { exact: true }).selectOption('2');
+  assert.match(await pedido(), /"const":"documentacao:25:2"/);
+  assert.equal(await janela.getByRole('button', { name: 'protocolo.pdf' }).count(), 0);
+  await janela.getByRole('button', { name: 'Ver sugestões' }).click();
+  await janela.getByText('Cole a resposta do Claude.').waitFor();
+  await janela.getByRole('button', { name: 'Cancelar' }).click();
+  await caixa('rider').getByRole('button', { name: 'Ler rider' }).click();
+  await janela.getByLabel('Atração').selectOption({ label: 'Trio Cerrado' });
+  assert.match(await pedido(), /"const":"rider:25:2".*"atracao":"Trio Cerrado"/s);
+  await janela.getByRole('button', { name: 'Fechar' }).click();
+  await caixa('check').getByRole('button', { name: 'Conferir foto' }).click();
+  await janela.getByLabel('Fase').selectOption('operacao');
+  const p = await pedido();
+  assert.match(p, /"const":"check:25:\d+:operacao"/);
+  assert.doesNotMatch(p, /valor_|preco/);
+  assert.deepEqual(erros, []);
+});

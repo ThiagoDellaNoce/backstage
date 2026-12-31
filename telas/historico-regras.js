@@ -1,7 +1,7 @@
 // Regras do Histórico: nomes das tabelas e campos, o que mudou, agrupamento e contas dos gráficos. Sem tela nem banco.
 import { hoje, somarDias, dx, MEMORIAS, PAPEL, SITUACAO, STATUS_EVENTO, STATUS_ETAPA } from '../app/js/util.js';
 import { ABAS_EVENTO } from '../app/js/abas-evento.js';
-import { QUADROS } from '../app/js/mao-de-obra-calc.js';
+import { QUADROS } from './mao-de-obra-regras.js';
 
 const NOME_TELA = Object.fromEntries(ABAS_EVENTO.map((a) => [a.codigo, a.nome]));
 

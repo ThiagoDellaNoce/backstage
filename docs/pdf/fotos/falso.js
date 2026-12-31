@@ -52,11 +52,13 @@ function ligar(tab, linha, campo) {
   linha[nome] = colm ? lista.filter((x) => x[colm] === linha.id).map((x) => montar(alvo, { ...x }, sub)) : [];
 }
 function montar(tab, linha, sel) {
-  for (const c of partes(sel)) {
+  const pedidas = partes(sel).map((c) => c.trim());
+  for (const c of pedidas) {
     if (c.includes('(')) ligar(tab, linha, c);
     else if (c.includes(':')) { const [a, o] = c.split(':').map((s) => s.trim()); linha[a] = linha[o.replace(/::.*$/, '')]; }
   }
-  return linha;
+  if (pedidas.includes('*')) return linha;   // como no banco: coluna que a tela não pediu não vem
+  return Object.fromEntries(pedidas.map((c) => c.split(/[:!(]/)[0].trim()).map((c) => [c, linha[c]]));
 }
 
 const num = (v) => (v !== null && v !== '' && !isNaN(v) && typeof v !== 'boolean' ? Number(v) : v);
@@ -98,6 +100,9 @@ const PADRAO = {
   frete_itens: (x) => ({ separado: false, saiu: 0, voltou: 0, manutencao: 0, perda: 0, fora: 0, reservado: x.estoque_item_id ? x.quantidade : 0,
     item_nome: x.nome ?? nomeDe('estoque_itens', x.estoque_item_id), alterado_por: U, alterado_em: agora() }),
   frases_do_dia: () => ({ ativa: true }),
+  documentos: () => ({ status: 'pendente', descricao: null, protocolo: null, prazo_dia_relativo: null, depende_de_id: null, responsavel_id: null }),
+  atracoes: () => ({ tipo: 'artistico', ordem: 0, passagem_som_em: null, passagem_som_min: null, show_em: null, duracao_min: null, contato_producao: null, telefone_producao: null }),
+  anexos: () => ({ enviado_por: U, enviado_em: agora() }),
   estoque_itens: () => ({ criado_em: agora() }),
   estoque_necessidades: () => ({ situacao: 'a_comprar', criado_por: U, criado_em: agora() }),
   estoque_movimentos: (x) => ({ data: agora(), usuario_id: U, evento_nome: nomeDe('eventos', x.evento_id) }),
@@ -164,7 +169,7 @@ function consulta(tab) {
     anotar({ tab, escrita, payload });
     if (localStorage.getItem('__quebrar') === tab) return { data: null, count: null, error: { message: 'falha de teste' } };
     if (escrita) {
-      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)));
+      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r))).map((r) => montar(tab, { ...r }, sel));
       const data = um ? linhas[0] ?? null : linhas;
       return { data, error: null, count: linhas.length };
     }
@@ -199,15 +204,23 @@ const EFEITOS = {
     }
     decidirPedido(p_usuario, 'aceito');
   },
+  /** Sugestão com `dados.erro` é a que o banco recusa. */
+  fn_sugestoes_decidir: ({ p_ids, p_aprovar }) => p_ids.map((id) => {
+    const erro = DADOS.agente_sugestoes.find((s) => s.id === id)?.dados?.erro;
+    return erro ? { id, erro } : { id, ...EFEITOS.fn_sugestao_decidir({ p_id: id, p_aprovar }) };
+  }),
   fn_sugestao_decidir({ p_id, p_aprovar }) {
     const mudou = { status: p_aprovar ? 'aprovada' : 'recusada', resultado_id: p_aprovar ? 1 : null };
     gravar('agente_sugestoes', 'update', mudou, (r) => r.id === p_id);
     return mudou;
   },
   fn_tarefa_responder: ({ p_tarefa, p_acao }) => gravar('tarefas', 'update', { status: p_acao === 'cancelar_item' ? 'cancelada' : 'concluida', concluida_por: U, concluida_em: agora() }, (r) => r.id === p_tarefa),
+  fn_atividade_tarefa: ({ p_linha, p_responsavel }) => gravar('tarefas', 'insert', { evento_id: DADOS.cronograma_linhas.find((l) => l.id === p_linha).evento_id, cronograma_linha_id: p_linha, responsavel_id: p_responsavel, prazo: daquiA(2) })[0].id,
+  fn_atividade_responsavel: ({ p_linha, p_responsavel }) => gravar('tarefas', 'update', { responsavel_id: p_responsavel }, (r) => r.cronograma_linha_id === p_linha && r.status === 'aberta'),
   fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
   fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
 };
+const daquiA = (dias) => new Date(Date.now() + dias * 864e5).toISOString().slice(0, 10);
 const decidirPedido = (id, status) => gravar('acesso_pedidos', 'update', { status, decidido_por: U, decidido_em: new Date().toISOString() }, (r) => r.id === id);
 
 export function createClient() {

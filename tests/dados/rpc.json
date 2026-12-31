@@ -298,6 +298,12 @@
    "corrigido": true
   }
  },
+ "fn_agente_rodar": {
+  "novas": 2,
+  "ja_pendentes": 0,
+  "ja_decididas": 1,
+  "saida": {}
+ },
  "fn_agente_registrar": {
   "novas": 3,
   "ja_pendentes": 0,

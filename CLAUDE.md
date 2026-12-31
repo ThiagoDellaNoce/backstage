@@ -77,8 +77,8 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **Eventos → Relatórios (beta)** (`relatorios.html`: ano, período mês/bimestre/trimestre/semestre/ano, Fechado | Estimado, eventos;
   medidas por período, **pacotes por item** com qtd, qtd × diárias, valor, preço médio/mín/máx e fornecedores; eventos lado a lado; Copiar p/ Excel).
   Migration 39 (`v_relatorio_medidas`, só admin). Contas puras em `telas/relatorio-regras.js` (testes `tests/js/relatorio.test.mjs`); busca em `telas/relatorio-dados.js`.
-- **Contagem de telas (20/12/2026)**: o sistema tem **81 telas** (78 + Mão de obra + Agentes e a janela de leitura, 28/12) = 47 vistas (31 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
-  as 3 abas ativas de Cadastros e Atrações | Lineup) + **34 janelas** próprias (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
+- **Contagem de telas (20/12/2026)**: o sistema tem **82 telas** (78 + Mão de obra + Agentes, a janela de leitura e a de corrigir) = 47 vistas (31 páginas `app/*.html`, contando as 10 memórias, as 5 abas do Estoque,
+  as 3 abas ativas de Cadastros e Atrações | Lineup) + **35 janelas** próprias (a 35ª é Corrigir sugestão, 31/12) (`abrirJanela`/`<dialog>`; `confirm`/`prompt` do navegador não contam).
   O wireframe tem **87 pranchas** (31/12/2026, pedido do Della: "cada pixel do sistema"): **todas são cópias do site no ar** (f1d189a), com dados de exemplo
   inventados; só Conferência em campo (futuro) continua desenho. Janelas = página 1440×900 com a janela aberta por cima. Entraram Cadastros · Novo fornecedor
   e Agentes · Corrigir sugestão. Como refazer: scripts em `/mnt/project-files/wireframe/v2` (worktree do commit no ar → dados de exemplo → `cap2.js` → `monta2.py` → `mede2.js` → `canvas2.py`).
@@ -105,16 +105,17 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Regra fixa no banco: Dimensionamento, Cronograma reverso, Fechamento, validade dos documentos e Mudança de data (gatilho). Leem arquivo: Briefing, Rider, Documentação e Check, por
   **copiar e colar no Claude da assinatura** (`js/agentes-leitor.js`). **Sem cobrança extra (decisão do Della): não usar a API paga nem pedir `ANTHROPIC_API_KEY`.**
   Preço fechado no Catálogo (`catalogo_precos`). Tudo em `docs/agentes.md` e `docs/telas.md` §35.
-- **Agentes mais práticos (31/12/2026, migration 49, ainda não publicada)**: item com tamanho escrito já entra com a linha na memória (`fn_agente_medidas`; peças em `PECAS`,
+- **Agentes mais práticos (31/12/2026, no ar desde 31/12: migration 49 aplicada, site e `deploy` publicados)**: item com tamanho escrito já entra com a linha na memória (`fn_agente_medidas`; peças em `PECAS`,
   `js/agentes-comum.js`), **Corrigir** antes de aprovar (`fn_sugestao_corrigir`, janela `js/agentes-correcao.js`, usada também em Sugestões) e **Copiar perguntas**.
-  Item aprovado cria a tarefa Negociar para quem aprovou. Banco e site se publicam juntos; depois, atualizar wireframe, guia, tutorial e Obsidian (+1 janela).
+  Item aprovado cria a tarefa Negociar para quem aprovou.
 - **Refatoração (começou em 31/12/2026)**: plano em https://claude.ai/artifact/93GMNdRd7gsHAXP84TjqQU. Regras do Della: reaproveitar função que já existe em vez de copiar,
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
 - **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`
   e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
   Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
   Relatórios, Relatório do evento, Tarefas, Controle de tarefas, Pontos de atenção, Eventos, Novo evento, Editar evento, Importar planilha,
-  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete, Detalhe do item e Visão geral do evento (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
+  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete, Agentes, Mão de obra, Memória de cálculo,
+  Documentação, Cronograma, Artístico, Detalhe do item e Visão geral do evento (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
   janela em React, `telas/comum/janela.jsx`; campos de formulário, `telas/comum/formulario.jsx`).
   O painel lateral da tarefa e as janelas continuam em `app/js/` até a última
   tela antiga que os usa sair.
@@ -188,10 +189,10 @@ Tokens (o protótipo usa um mapeamento automático `--xHEX`; no app real use tok
   O `<main>` fica `aria-busy` até a tela trocar o esqueleto pelo conteúdo. Teste: `tests/js/esqueleto.test.mjs` (receitas só com peças que existem).
 - Excluir evento: só gestor/planejamento, na Visão geral e no cartão em Eventos; janela lista o que será apagado e pede o nome do evento.
 - Documentação: `documentacao.html?id=` (cartões por prazo, protocolar, etapas, editar, depende de, + documento/novo tipo; Anexar abre os arquivos do documento, “📎 N” no cartão).
-- Artístico: `artistico.html?id=&at=` (02/12/2026: atrações, custos do artista = itens da planilha com Necessário/Não necessário, hospedagem com hotel do cadastro — hotel novo só gestor/planejamento —, roomlist estilo Excel com importar/exportar CSV, transporte por trecho; sem status de pagamento). Botões **Atrações | Lineup**: a Lineup (`js/lineup.js`) é a grade de horários do print do Della — Shows (início → término do evento) e Passagens de som (até 10 h antes), faixas de 5/10/15/30 min, clica e arrasta para criar, arrasta o bloco para mover, puxa a borda para mudar a duração, clique edita; intervalo entre shows = Troca de palco; linha FIM; horário encavalado fica vermelho; Copiar p/ Excel e Imprimir.
+- Artístico: `artistico.html?id=&at=` (02/12/2026: atrações, custos do artista = itens da planilha com Necessário/Não necessário, hospedagem com hotel do cadastro — hotel novo só gestor/planejamento —, roomlist estilo Excel com importar/exportar CSV, transporte por trecho; sem status de pagamento). Botões **Atrações | Lineup**: a Lineup (`telas/lineup.jsx`) é a grade de horários do print do Della — Shows (início → término do evento) e Passagens de som (até 10 h antes), faixas de 5/10/15/30 min, clica e arrasta para criar, arrasta o bloco para mover, puxa a borda para mudar a duração, clique edita; intervalo entre shows = Troca de palco; linha FIM; horário encavalado fica vermelho; Copiar p/ Excel e Imprimir.
 - Cronograma: `cronograma.html?id=` (clique/arraste M→O→D, marcos, setores ↑↓, + Estrutura/+ Atividade com responsável e tarefa de 2 dias, ▸ linhas da memória, imprimir).
 - Planilha: coluna **Alterado** (última alteração do item, inclusive na memória) e **Última atualização** geral sob o nome do evento (migration 26, `planilha_alteracoes`); o Detalhe do item também mostra a última alteração. Campo de filtro por nome (nome, descritivo, fornecedor). Caixinhas para selecionar linhas, com a soma no fim da barra de abas. Linha da categoria recolhe/expande os itens (abre tudo expandido). **⧉ Duplicar** cria outra linha do mesmo item (parcelas); o banco não limita repetição.
-- Memórias: tela única `memoria.html?id=&tipo=` configurada por `js/memoria-config.js` — **as 10 prontas**. Cada configuração diz as colunas
+- Memórias: tela única `memoria.html?id=&tipo=` (`telas/memoria.jsx`) configurada por `js/memoria-config.js` — **as 10 prontas**. Cada configuração diz as colunas
   (item/lista/texto/num/int/din/setor/fornecedor/calc…), a coluna que cria a linha (`chave`), regras automáticas e indicadores. Setor = lista do evento.
 - Tabelas de memória funcionam como Excel: Enter cria a próxima linha, Tab avança, colar várias linhas do Excel; última linha vazia = inclusão rápida; "+ Novo item" abre janela.
 
