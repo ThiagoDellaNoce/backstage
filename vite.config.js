@@ -14,5 +14,5 @@ export default defineConfig({
   publicDir: '../app',
   plugins: [react()],
   server: { port: 5500 },
-  build: { outDir: '../dist', emptyOutDir: true, rollupOptions: { input: paginas } },
+  build: { outDir: '../dist', emptyOutDir: true, cssMinify: false, rollupOptions: { input: paginas } },
 });

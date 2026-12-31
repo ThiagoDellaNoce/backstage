@@ -1,0 +1,13 @@
+/* Carregando (js/esqueleto.js) */
+.sk {
+  display: block; border-radius: 6px; min-height: 12px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%; animation: sk-brilho 1.4s ease-in-out infinite;
+}
+@keyframes sk-brilho { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+.sk-linha { height: 12px; margin: 8px 0; }
+.sk-titulo { height: 26px; width: 55%; }
+.sk-num { height: 26px; width: 40%; margin-top: 8px; }
+.sk-btn { height: 40px; width: 140px; border-radius: var(--radius); }
+.sk-card { height: 150px; border-radius: 10px; }

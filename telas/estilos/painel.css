@@ -1,0 +1,6 @@
+/* Painel: frases do dia */
+.frases { display: flex; flex-direction: column; gap: 8px; }
+.frase { display: flex; align-items: center; gap: 8px; }
+.frase input[type=text] { flex: 1; }
+.frase input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); padding: 0; }
+.frase.inativa input[type=text] { color: var(--muted); text-decoration: line-through; }

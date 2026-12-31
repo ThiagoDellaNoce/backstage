@@ -12,7 +12,7 @@ Nada foi tirado: toda tela, botão e ação do computador existe no celular.
 - **Abas do evento** e **filtros** rolam de lado; a aba atual já aparece centralizada.
 - **Botão +** fica acima da barra de baixo. **Janelas** abrem em tela cheia, com os botões embaixo.
 
-Código: `app/js/movel.js` (topo, gaveta, barra de baixo, contadores, rótulos das tabelas) e o bloco **Celular** no fim de `app/css/layout.css`.
+Código: `app/js/movel.js` (topo, gaveta, barra de baixo, contadores, rótulos das tabelas) e `telas/estilos/celular.css` (o que vale para todas as telas; o de cada tela fica no fim do arquivo dela).
 O kit de esqueleto (`js/esqueleto.js`) também desenha o topo e a barra de baixo enquanto a tela carrega.
 
 ## Como cada tipo de tela fica

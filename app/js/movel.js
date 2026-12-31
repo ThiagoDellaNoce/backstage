@@ -1,5 +1,5 @@
 // Celular (até 760 px): barra do topo com ☰, menu lateral virando gaveta e barra fixa embaixo.
-// No computador essas peças ficam escondidas pelo CSS (layout.css, bloco "Celular").
+// No computador essas peças ficam escondidas pelo CSS (telas/estilos/celular.css).
 import { esc } from './util.js';
 import { pode } from './permissoes.js';
 

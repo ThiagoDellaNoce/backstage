@@ -1,0 +1,10 @@
+/* Fornecedores e hotéis */
+.tab-cad { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tab-cad th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tab-cad td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tab-cad tr:last-child td { border-bottom: 0; }
+.tab-cad tr.fora td { opacity: .6; }
+.tab-cad .tag { margin: 0 2px 4px 0; }
+.tab-cad .cad-contato div + div { margin-top: 2px; }
+.tab-cad .cad-obs { max-width: 260px; white-space: pre-line; }
+.rotulo-campo { font-size: 13px; font-weight: 600; }

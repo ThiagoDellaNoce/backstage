@@ -1,0 +1,19 @@
+/* Visualizar como: faixa e escolha no menu */
+.ver-como { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 8px; border: 1px dashed var(--border-strong); border-radius: 10px; }
+.ver-como button { padding: 7px 10px; border: 0; border-radius: 7px; background: none; color: var(--muted-2); font: 13px var(--font); text-align: left; cursor: pointer; }
+.ver-como button:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.ver-como button.on { background: var(--active-bg); color: var(--text); font-weight: 600; }
+.ver-como button:disabled { cursor: default; }
+
+/* a faixa no computador fica embaixo, no meio; no celular, grudada na barra do topo */
+.faixa-ver-como { position: fixed; z-index: 149; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 16px; border-radius: 99px; background: var(--warn); color: #1c1405; font-size: 13px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+.faixa-ver-como button { flex: none; padding: 6px 12px; border: 0; border-radius: 99px; background: #1c1405; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+[data-modo="claro"] .faixa-ver-como { background: #f5c26b; }
+@media print { .faixa-ver-como { display: none !important; } }
+
+@media (max-width: 760px) {
+  .ver-como button { min-height: 44px; }
+  .faixa-ver-como { position: sticky; z-index: 119; top: var(--topo-h); left: 0; bottom: auto; transform: none; max-width: none; border-radius: 0; padding: 6px 6px 6px 14px; justify-content: space-between; }
+  .faixa-ver-como button { min-height: 40px; }
+}
