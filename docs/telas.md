@@ -739,7 +739,7 @@ Arquivo do protótipo: `prototipo/Cronograma.html`
 - Só estruturas: itens de Staff são recusados (vão para a aba Mão de obra, seção 34).
 - As marcações guardam o dia relativo; mudou a data do evento, a grade acompanha.
 
-**Na versão real (29/11/2026, `app/cronograma.html?id=`):**
+**Na versão real (29/11/2026, `cronograma.html?id=`):**
 - Grade de D-7 até o fim do evento + 2 (estende sozinha para caber marcações; “◀ mostrar dia antes / depois ▶”); dias do evento como
   EVENTO (EVENTO 1, 2… se durar mais de um dia); hoje com traço no topo; primeira coluna fixa ao rolar.
 - Clique: vazio → M → O → D → vazio. Arrastar na linha pinta vários períodos com a mesma fase. Grava ao soltar o mouse.
@@ -784,7 +784,7 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
 
 **Quem pode:** Equipe do evento e gestor/planejamento.
 
-**Na versão real (02/12/2026, `app/artistico.html?id=&at=`):**
+**Na versão real (02/12/2026, `artistico.html?id=&at=`):**
 - Indicadores: Atrações · Custo do artístico (com total de cachês) · Hóspedes na roomlist · Trechos de transporte.
 - Lista de atrações à esquerda (ordem pelo horário do show); “+ Atração” e “✎ Editar” (nome, tipo, passagem de som, show, duração, contato e telefone da produção; Apagar leva custos, hospedagens, roomlist e trechos).
 - Passagem de som e show mostrados com data, hora e D-x; viram marcos no Cronograma (visão `v_cronograma_marcos`).
@@ -821,7 +821,7 @@ Arquivo do protótipo: `prototipo/Documentacao.html`
 - Um documento pode depender de outro (Alvará depende do AVCB).
 - O prazo em D-x vira marco no cronograma.
 
-**Na versão real (29/11/2026, `app/documentacao.html?id=`):**
+**Na versão real (29/11/2026, `documentacao.html?id=`):**
 - Cartões ordenados pelo prazo; barra de etapas (verde = aprovado, lilás = andamento, vermelho = indeferido).
 - Indicadores: Aprovados N / total · Atrasados · Vencendo em até 5 dias · Indeferidos.
 - Prazo mostrado como data + D-x, “vence em N dias”, “vence hoje” ou “atrasado N dias”.

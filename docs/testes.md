@@ -60,10 +60,10 @@ uso dela ficam prontos.**
 | UC28 | Adicionar atividade avulsa | — | atividade-tarefa | cronograma |  |
 | UC29 | Imprimir cronograma | — | — | cronograma |  |
 | UC30 | Controlar documentos do evento | documentacao | — | documentacao |  |
-| UC31 | Cadastrar atrações e horários | — | — | **falta** |  |
-| UC32 | Controlar cachê e custos da atração | — | artistico | **falta** |  |
-| UC33 | Organizar hospedagem e roomlist | — | — | **falta** |  |
-| UC34 | Organizar transporte | — | — | **falta** |  |
+| UC31 | Cadastrar atrações e horários | artistico | — | artistico | com a Lineup |
+| UC32 | Controlar cachê e custos da atração | artistico | artistico | artistico |  |
+| UC33 | Organizar hospedagem e roomlist | artistico | — | artistico |  |
+| UC34 | Organizar transporte | artistico | — | artistico |  |
 | UC35 | Consultar estoque | estoque-regras | estoque | **falta** |  |
 | UC36 | Registrar movimento de estoque | estoque-regras | estoque | **falta** |  |
 | UC37 | Cadastrar material do estoque | — | estoque | **falta** |  |

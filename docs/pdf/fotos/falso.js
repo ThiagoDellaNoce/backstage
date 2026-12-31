@@ -52,11 +52,13 @@ function ligar(tab, linha, campo) {
   linha[nome] = colm ? lista.filter((x) => x[colm] === linha.id).map((x) => montar(alvo, { ...x }, sub)) : [];
 }
 function montar(tab, linha, sel) {
-  for (const c of partes(sel)) {
+  const pedidas = partes(sel).map((c) => c.trim());
+  for (const c of pedidas) {
     if (c.includes('(')) ligar(tab, linha, c);
     else if (c.includes(':')) { const [a, o] = c.split(':').map((s) => s.trim()); linha[a] = linha[o.replace(/::.*$/, '')]; }
   }
-  return linha;
+  if (pedidas.includes('*')) return linha;   // como no banco: coluna que a tela não pediu não vem
+  return Object.fromEntries(pedidas.map((c) => c.split(/[:!(]/)[0].trim()).map((c) => [c, linha[c]]));
 }
 
 const num = (v) => (v !== null && v !== '' && !isNaN(v) && typeof v !== 'boolean' ? Number(v) : v);
@@ -96,6 +98,7 @@ const PADRAO = {
   hoteis: () => ({ ativo: true }),
   frases_do_dia: () => ({ ativa: true }),
   documentos: () => ({ status: 'pendente', descricao: null, protocolo: null, prazo_dia_relativo: null, depende_de_id: null, responsavel_id: null }),
+  atracoes: () => ({ tipo: 'artistico', ordem: 0, passagem_som_em: null, passagem_som_min: null, show_em: null, duracao_min: null, contato_producao: null, telefone_producao: null }),
   anexos: () => ({ enviado_por: U, enviado_em: agora() }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
