@@ -25,16 +25,16 @@ Na primeira vez no computador: `npm ci` e `npx playwright install chromium`. O t
 
 ## Funcionalidades: o que já tem teste
 
-Todas as telas existentes já são abertas por `abrir.test.mjs`. A tabela mostra o que há além disso. **Regra: antes de passar uma tela para React, os testes de
-uso dela ficam prontos.**
+Todas as telas existentes já são abertas por `abrir.test.mjs`. A tabela mostra o que há além disso. **Regra: tela nova ou mudança de tela começa pelo
+teste de uso.**
 
 | Caso | Funcionalidade | Regras | Banco | Uso na tela | Obs. |
 |---|---|---|---|---|---|
-| UC01 | Entrar no sistema | — | acesso | **falta** |  |
+| UC01 | Entrar no sistema | login | acesso | login |  |
 | UC02 | Ver painel do dia | painel, vigia | — | painel |  |
 | UC03 | Criar e concluir tarefas | — | tarefas | tarefas |  |
 | UC04 | Consultar minhas tarefas | — | tarefas | painel, tarefas |  |
-| UC05 | Escolher tema | — | — | **falta** |  |
+| UC05 | Escolher tema | — | — | tema |  |
 | UC06 | Consultar mapa do banco | — | — | — | não é tela do app |
 | UC07 | Listar e filtrar eventos | evento-regras | permissoes | eventos |  |
 | UC08 | Ver visão geral do evento | visao-geral | permissoes | evento |  |
@@ -50,7 +50,7 @@ uso dela ficam prontos.**
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
 | UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | adicionar-itens |  |
-| UC21 | Editar item da planilha | item | duplicar, alteracoes, permissoes | planilha, item |  |
+| UC21 | Editar item da planilha | item, planilha | duplicar, alteracoes, permissoes | planilha, item |  |
 | UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
 | UC24 | Anexar arquivos | anexos-nome | anexos | item, documentacao |  |

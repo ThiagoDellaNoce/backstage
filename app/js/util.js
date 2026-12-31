@@ -82,11 +82,6 @@ export function horarioEvento(e) {
   return `${hhmm(e.hora_inicio) || '?'} às ${hhmm(e.hora_fim) || '?'}${vira ? ' (dia seguinte)' : ''}`;
 }
 
-export function faltamHtml(ev, h = hoje()) {
-  const f = faltam(ev, h);
-  return f.tag ? `<span class="tag ${f.tag}">${f.texto}</span>` : f.texto;
-}
-
 export const STATUS_EVENTO = {
   planejamento: { nome: 'Planejamento', tag: '' },
   montagem: { nome: 'Montagem', tag: 'info' },

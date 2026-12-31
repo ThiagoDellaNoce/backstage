@@ -217,6 +217,7 @@ const EFEITOS = {
   fn_tarefa_responder: ({ p_tarefa, p_acao }) => gravar('tarefas', 'update', { status: p_acao === 'cancelar_item' ? 'cancelada' : 'concluida', concluida_por: U, concluida_em: agora() }, (r) => r.id === p_tarefa),
   fn_atividade_tarefa: ({ p_linha, p_responsavel }) => gravar('tarefas', 'insert', { evento_id: DADOS.cronograma_linhas.find((l) => l.id === p_linha).evento_id, cronograma_linha_id: p_linha, responsavel_id: p_responsavel, prazo: daquiA(2) })[0].id,
   fn_atividade_responsavel: ({ p_linha, p_responsavel }) => gravar('tarefas', 'update', { responsavel_id: p_responsavel }, (r) => r.cronograma_linha_id === p_linha && r.status === 'aberta'),
+  fn_pedir_acesso: () => localStorage.getItem('__pedido'),   // situação do pedido de quem entra sem cadastro
   fn_recusar_acesso: ({ p_usuario }) => decidirPedido(p_usuario, 'recusado'),
   fn_revogar_acesso: ({ p_usuario }) => gravar('usuarios', 'update', { ativo: false }, (r) => r.id === p_usuario),
 };
@@ -224,13 +225,14 @@ const daquiA = (dias) => new Date(Date.now() + dias * 864e5).toISOString().slice
 const decidirPedido = (id, status) => gravar('acesso_pedidos', 'update', { status, decidido_por: U, decidido_em: new Date().toISOString() }, (r) => r.id === id);
 
 export function createClient() {
-  const sessao = { user: { id: U, email: usuario.email || 'della@exp.rec.br' }, access_token: 'x' };
+  const sessao = { user: { id: U, email: localStorage.getItem('__email') || usuario.email || 'della@exp.rec.br', user_metadata: { full_name: 'Pessoa Nova' } }, access_token: 'x' };
   return {
     auth: {
       getSession: async () => ({ data: { session: localStorage.getItem('__semsessao') ? null : sessao }, error: null }),
       getUser: async () => ({ data: { user: sessao.user }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      signOut: async () => ({}), signInWithOAuth: async () => ({}),
+      signOut: async () => { anotar({ auth: 'signOut' }); localStorage.setItem('__semsessao', '1'); return { error: null }; },
+      signInWithOAuth: async (args) => { anotar({ auth: 'signInWithOAuth', args }); return { error: localStorage.getItem('__quebrar') === 'google' ? { message: 'falha de teste' } : null }; },
     },
     from: consulta,
     rpc: async (n, a) => {

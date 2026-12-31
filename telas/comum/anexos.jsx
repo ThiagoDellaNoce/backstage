@@ -1,4 +1,4 @@
-// Bloco de anexos: lista, envio (botão ou soltar em cima), abrir e apagar. Usado no Detalhe do item.
+// Bloco de anexos: lista, envio (botão ou soltar em cima), abrir e apagar. Usado no Detalhe do item e na Documentação.
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { TIPO_ANEXO, tamanhoBr, validarArquivo } from '../../app/js/anexos-nome.js';
 import { abrirAnexo, apagarAnexo, enviarAnexo, listarAnexos } from '../../app/js/anexos.js';

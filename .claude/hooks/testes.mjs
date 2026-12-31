@@ -6,7 +6,7 @@ import { relative, resolve } from 'node:path';
 const { tool_input = {}, cwd } = JSON.parse(readFileSync(0, 'utf8'));
 const raiz = process.env.CLAUDE_PROJECT_DIR || cwd;
 const rel = relative(raiz, resolve(cwd || raiz, tool_input.file_path || '')).replaceAll('\\', '/');
-if (!/^(app\/js\/.+\.js|app\/[^/]+\.html|tests\/js\/.+\.mjs)$/.test(rel)) process.exit(0);
+if (!/^(app\/js\/.+\.js|telas\/.+\.(js|jsx)|tests\/js\/.+\.mjs)$/.test(rel)) process.exit(0);
 
 const env = { ...process.env };
 delete env.NODE_TEST_CONTEXT; // senão o Node pula os testes quando isto roda dentro de outro teste

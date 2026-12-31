@@ -16,13 +16,14 @@ export const LinkAba = ({ aoAbrir, children, ...resto }) => (
   <a {...resto} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); aoAbrir(); }}>{children}</a>
 );
 
-/** Barra de abas. itens: [{ href, nome, ativa, aoAbrir? }]; com aoAbrir, troca sem recarregar a página. */
-export const Abas = ({ rotulo, itens }) => (
+/** Barra de abas. itens: [{ href, nome, ativa, aoAbrir? }]; com aoAbrir, troca sem recarregar a página. children: o que vai no fim da barra. */
+export const Abas = ({ rotulo, itens, children }) => (
   <nav className="abas" aria-label={rotulo}>
     {itens.map(({ href, nome, ativa, aoAbrir }) => {
       const link = { href, className: ativa ? 'on' : undefined, 'aria-current': ativa ? 'page' : undefined };
       return aoAbrir ? <LinkAba key={href} {...link} aoAbrir={aoAbrir}>{nome}</LinkAba> : <a key={href} {...link}>{nome}</a>;
     })}
+    {children}
   </nav>
 );
 

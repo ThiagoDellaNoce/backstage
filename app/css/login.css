@@ -14,6 +14,9 @@
   color: transparent; text-indent: 110%; white-space: nowrap; overflow: hidden;
 }
 .login .sub { margin: -8px 0 4px; font-size: 13px; text-align: center; color: var(--muted-2); }
+/* O aviso e o botão são desenhados pela tela; até lá, o lugar do botão fica guardado para nada pular */
+#entrar { display: contents; }
+#entrar:empty { display: block; height: 44px; }
 .login .btn { width: 100%; }
 .login .btn svg { flex: none; }
 .login .nota { font-size: 12px; text-align: center; color: var(--muted); margin: 0; }

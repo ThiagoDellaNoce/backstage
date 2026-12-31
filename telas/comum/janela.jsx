@@ -14,7 +14,7 @@ export function Janela({ titulo, larga, rodape, aoFechar, children }) {
   );
 }
 
-const Cancelar = ({ aoFechar }) => <button type="button" className="btn btn-ghost" onClick={aoFechar}>Cancelar</button>;
+export const Cancelar = ({ aoFechar }) => <button type="button" className="btn btn-ghost" onClick={aoFechar}>Cancelar</button>;
 
 /** "Tem certeza?". botao: texto do botão que confirma; aoConfirmar roda depois de fechar. */
 export const Confirmar = ({ titulo, botao, aoConfirmar, aoFechar, children }) => (

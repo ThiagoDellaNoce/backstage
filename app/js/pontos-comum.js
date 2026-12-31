@@ -22,8 +22,7 @@ export function faixa(p) {
 export const FAIXAS = [{ id: 'alta', nome: 'Alta (70–100)' }, { id: 'media', nome: 'Média (40–69)' }, { id: 'baixa', nome: 'Baixa (0–39)' }];
 
 /** Selo de prioridade: "☠ 85" na cor da faixa */
-export const seloPrioridade = (p) => `<span class="selo-prio prio-${faixa(p).id}" title="Prioridade ${Number(p)} (${faixa(p).nome.toLowerCase()})">${ICONE} ${Number(p)}</span>`;
-export const seloStatus = (s) => `<span class="selo-status st-ponto-${s}">${STATUS_PONTO[s]?.nome || s}</span>`;
+const seloPrioridade = (p) => `<span class="selo-prio prio-${faixa(p).id}" title="Prioridade ${Number(p)} (${faixa(p).nome.toLowerCase()})">${ICONE} ${Number(p)}</span>`;
 
 const COLS = 'id, evento_id, planilha_item_id, mensagem, prioridade, status, edicoes, criado_por, criado_em, atualizado_em, resolvido_por, resolvido_em';
 

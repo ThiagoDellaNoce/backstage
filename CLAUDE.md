@@ -110,22 +110,18 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   Item aprovado cria a tarefa Negociar para quem aprovou.
 - **Refatoração (começou em 31/12/2026)**: plano em https://claude.ai/artifact/93GMNdRd7gsHAXP84TjqQU. Regras do Della: reaproveitar função que já existe em vez de copiar,
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
-- **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`
-  e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
-  Aba de evento: `abrirAba()` de `telas/comum/evento.jsx`. Feitas: Bugs, Novos usuários, Histórico, Sugestões dos agentes, Desempenho das tarefas,
-  Relatórios, Relatório do evento, Tarefas, Controle de tarefas, Pontos de atenção, Eventos, Novo evento, Editar evento, Importar planilha,
-  Cadastros, Folha de estoque, Painel, Adicionar itens, Estoque, Item do estoque, Lista de frete, Agentes, Mão de obra, Memória de cálculo,
-  Documentação, Cronograma, Artístico, Detalhe do item e Visão geral do evento (as partes do formulário de evento ficam em `telas/comum/form-evento.jsx`; arrastar linhas pela alça, `telas/comum/arrastar.jsx`; célula de tabela que grava ao sair, `telas/comum/campo.jsx`; bloco de anexos, `telas/comum/anexos.jsx`;
-  janela em React, `telas/comum/janela.jsx`; campos de formulário, `telas/comum/formulario.jsx`).
-  O painel lateral da tarefa e as janelas continuam em `app/js/` até a última
-  tela antiga que os usa sair.
+- **Todas as telas estão em React desde 31/12/2026** (`telas/`). Tela nova: 1) teste de uso em `tests/telas/<tela>.test.mjs` antes do código; 2) um `.html` e um `.jsx` em `telas/`,
+  com `abrirTela()` (ou `abrirAba()` de `telas/comum/evento.jsx`, se for aba de evento); 3) contas em `telas/<tela>-regras.js`, com teste em `tests/js/`; 4) acrescentar em `tests/telas/lista.mjs`.
+  Peças de `telas/comum/`, para usar antes de criar outra: `pecas.jsx`, `formulario.jsx` (campos), `form-evento.jsx` (evento), `campo.jsx` (célula de tabela que grava ao sair),
+  `janela.jsx`, `arrastar.jsx` (linhas pela alça), `anexos.jsx`, `tarefas.jsx`.
+  Ainda em JavaScript puro, em `app/js/`: o painel lateral da tarefa e algumas janelas (`tarefas-comum.js`, `*-janelas.js`, `estoque-movimento.js`, `agentes-correcao.js`…), o menu e o tema.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
 
 | Tema | Decisão |
 |---|---|
-| Front-end | HTML, CSS e JavaScript puro, **passando para React tela por tela** (decisão do Della, 31/12/2026). Telas antigas e novas convivem; publicar continua sendo `npx wrangler deploy`. |
+| Front-end | **React** com CSS próprio (decisão do Della, 31/12/2026; antes era JavaScript puro). Menu, tema e algumas janelas seguem em JavaScript puro. Publicar continua sendo `npx wrangler deploy`. |
 | Hospedagem | **Cloudflare** (Workers com arquivos estáticos; `npx wrangler deploy` monta a pasta `dist` sozinho, config em `wrangler.jsonc`). Endereço: https://backstage.thiago-2dd.workers.dev |
 | Branches | Trabalho na **`main`**. O Cloudflare publica só a branch **`deploy`**. Publicar = levar a main para a deploy (`git push origin main:deploy`), **só quando o Della pedir**. |
 | Banco e login | **Supabase**: PostgreSQL com RLS, gatilhos e visões; login **Google** (conta da EXP, domínio exp.rec.br); Storage para anexos; Edge Functions; Vault para tokens. |
@@ -233,7 +229,7 @@ Arquivo: `supabase/migrations/20261126000000_schema_v0_3.sql` (fonte da verdade)
 - Testes: `supabase/tests/` (rodar num Postgres local com o stub de `auth`). Todos passaram na v0.3.
 - **Anexos** (migration 27, 09/12/2026): bucket privado `anexos` (25 MB), arquivo em `{evento_id}/{entidade}/{entidade_id}/{código}-{nome-seguro}`;
   políticas do Storage por `fn_acesso_arquivo(nome)` (= acesso ao evento da 1ª pasta); `anexos.tipo` (contrato/orcamento/foto/outro), `tamanho_bytes`;
-  gatilho confere que o anexo é de algo do mesmo evento. Front: `anexos-nome.js` (puro, testado com `node --test`), `anexos.js` (dados), `anexos-view.js` (bloco usado no Detalhe do item e na Documentação).
+  gatilho confere que o anexo é de algo do mesmo evento. Front: `anexos-nome.js` (puro, testado com `node --test`), `anexos.js` (dados), `telas/comum/anexos.jsx` (bloco usado no Detalhe do item e na Documentação).
 
 Regras: nunca edite uma migration já aplicada; crie outra. Nomes em português, snake_case, sem acento no banco.
 
@@ -250,11 +246,10 @@ Não copie restos de pagamentos do protótipo (ver pendências).
 ## Estrutura sugerida
 
 ```
-/app/             telas ainda em JavaScript puro e tudo o que é comum (copiado como está para dist/)
-  index.html      login; demais páginas .html ao lado
+/app/             o que é comum a todas as telas (copiado como está para dist/)
   css/            tokens.css (temas), base.css, componentes
-  js/             supabase.js (cliente), auth.js, tema.js, um arquivo por tela
-/telas/           telas já em React (uma .html e uma .jsx por tela; o endereço não muda)
+  js/             supabase.js (cliente), auth.js, tema.js, layout.js (menu), leitura e gravação no banco, janelas
+/telas/           as telas, em React (uma .html e uma .jsx por tela; index = login)
   comum/          tela.jsx (login, menu, busca dos dados), evento.jsx (abas de um evento) e pecas.jsx (Cabecalho, Abas, Kpi, Aviso, Vazio, Chips, Escolha, LinhaBarra…); contas da tela em <tela>-regras.js, testadas em tests/js/
 /dist/            site montado pelo `npm run build` (não vai para o git)
 /supabase/        migrations/, seed.sql, tests/, functions/ (Edge Functions)
@@ -334,7 +329,7 @@ npm run dev                                # app local em http://localhost:5500
 **Trava e testes automáticos** (28/12/2026, `.claude/settings.json` + `.claude/hooks/`): valem para o Claude Code em qualquer computador; precisa de Node.
 - Migration que já está no git não pode ser editada, apagada nem movida: crie outra. A nova, ainda sem commit, é livre.
 - `.env` não é lido nem editado. Publicar (`deploy`, `wrangler deploy`) e `supabase db push` sempre perguntam antes.
-- Mexeu em `app/js/*.js`, `app/*.html` ou `tests/js/`: os testes rodam sozinhos e só avisam se algo quebrar.
+- Mexeu em `app/js/*.js`, `telas/` ou `tests/js/`: os testes rodam sozinhos e só avisam se algo quebrar.
 - Não cobre o conector do Supabase nem o que um script abrir por dentro. Teste: `tests/js/trava.test.mjs`.
 
 Banco: `supabase/tests/` num Postgres local. Telas internas sem login real: cliente falso em `docs/pdf/fotos/` (só dados inventados vão para o git).

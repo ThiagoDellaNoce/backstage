@@ -51,11 +51,6 @@ function itemAba(a, eventoId, ativa) {
   return `<a href="${a.href}?id=${eventoId}"${on ? ' class="on" aria-current="page"' : ''}>${esc(a.nome)}</a>`;
 }
 
-/** Barra de abas do evento (topo do conteúdo). */
-export function htmlAbas(evento, abas, ativa) {
-  return `<nav class="abas" aria-label="Seções do evento">${abas.map((a) => itemAba(a, evento.id, ativa)).join('')}</nav>`;
-}
-
 /**
  * Monta o menu dentro de <div class="app"> e devolve o <main> para a tela preencher.
  * @param {object} usuario  vindo de exigirLogin()
