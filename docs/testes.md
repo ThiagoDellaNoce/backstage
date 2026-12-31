@@ -46,9 +46,9 @@ uso dela ficam prontos.**
 | UC14 | Gerenciar fornecedores | — | permissoes | **falta** |  |
 | UC15 | Gerenciar catálogo de itens | — | permissoes | **falta** |  |
 | UC16 | Gerenciar hotéis | — | permissoes | **falta** |  |
-| UC17 | Gerenciar usuários e papéis | — | acesso | **falta** |  |
+| UC17 | Gerenciar usuários e papéis | — | acesso | novos-usuarios |  |
 | UC18 | Configurar parâmetros | — | — | **falta** | só frases do dia; o resto falta desenhar |
-| UC19 | Consultar histórico de alterações | — | — | **falta** |  |
+| UC19 | Consultar histórico de alterações | historico | — | historico |  |
 | UC20 | Adicionar itens do catálogo | — | duplicar | **falta** |  |
 | UC21 | Editar item da planilha | — | duplicar, alteracoes, permissoes | planilha |  |
 | UC22 | Preencher memória de cálculo | — | test, fail | **falta** |  |

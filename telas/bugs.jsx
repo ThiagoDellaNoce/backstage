@@ -5,8 +5,8 @@ import { useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
 import { marcarConta } from '../app/js/movel.js';
 import { quandoFoi, quandoCompleto } from '../app/js/util.js';
-import { abrirTela } from './comum/tela.jsx';
-import { Aviso, Chips, Kpi } from './comum/pecas.jsx';
+import { abrirTela, ok } from './comum/tela.jsx';
+import { Aviso, Cabecalho, Chips, Escolha, Kpi } from './comum/pecas.jsx';
 
 const ORIGEM = { app: 'App', banco: 'Banco', funcao: 'Função', login: 'Login' };
 const SITUACAO = { aberto: 'Abertos', resolvido: 'Resolvidos', ignorado: 'Ignorados', todos: 'Todos' };
@@ -17,7 +17,6 @@ const MUDANCA = {
   aberto: { pergunta: 'Por que reabrir? (opcional)', feito: 'Bug reaberto.' },
 };
 
-const ok = (r) => { if (r.error) throw r.error; return r.data; };
 const diasAtras = (n) => Date.now() - n * 864e5;
 const desde = (data, limite) => new Date(data) >= limite;
 
@@ -135,19 +134,14 @@ function Bugs({ dados }) {
 
   return (
     <>
-      <div className="cabecalho">
-        <div><h1>Bugs</h1><div className="muted">Erros que aconteceram no Backstage, no app e no servidor. O mesmo erro na mesma tela aparece uma vez só, com o número de vezes. O agente Vigia de bugs avisa no Claude quando surge um novo. Só o planejamento vê esta tela.</div></div>
-      </div>
+      <Cabecalho titulo="Bugs">Erros que aconteceram no Backstage, no app e no servidor. O mesmo erro na mesma tela aparece uma vez só, com o número de vezes. O agente Vigia de bugs avisa no Claude quando surge um novo. Só o planejamento vê esta tela.</Cabecalho>
       {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
       <Indicadores bugs={bugs} />
       <Chips className="bug-chips" rotulo="Situação" valor={situacao} opcoes={Object.entries(SITUACAO).map(([v, n]) => [v, `${n} (${conta(v)})`])}
         aoEscolher={(v) => { setSituacao(v); setAviso(null); }} />
       <div className="filtros bug-filtros">
         <input type="search" placeholder="Buscar na mensagem, tela ou detalhes" aria-label="Buscar" value={busca} onChange={(e) => setBusca(e.target.value)} />
-        <select aria-label="Origem" value={origem} onChange={(e) => setOrigem(e.target.value)}>
-          <option value="">Todas as origens</option>
-          {Object.entries(ORIGEM).map(([v, n]) => <option key={v} value={v}>{n}</option>)}
-        </select>
+        <Escolha rotulo="Origem" vazio="Todas as origens" valor={origem} opcoes={Object.entries(ORIGEM)} aoMudar={setOrigem} />
       </div>
       <div className="bug-lista">
         {visiveis.map((b) => <Cartao key={b.id} bug={b} nomes={nomes} detalhesAbertos={expandidos.has(b.id)} aoAbrirDetalhes={abrirDetalhes} aoMudar={mudar} />)}

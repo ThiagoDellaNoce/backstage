@@ -440,7 +440,6 @@ table.crono td.vazio { padding: 16px; }
 
 /* Histórico (só planejamento) */
 .hist-filtros select { min-width: 150px; }
-#h-tip { position: fixed; }
 .hist-linha { grid-template-columns: minmax(110px, 180px) 1fr minmax(150px, 220px); }
 .colunas { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; align-items: end; height: 170px; margin-top: 8px; }
 .colunas .col { display: flex; flex-direction: column; height: 100%; min-width: 0; cursor: default; }

@@ -11,7 +11,7 @@ import { montarLayout } from '../../app/js/layout.js';
  * @param {Function} [t.buscar]    async (usuario) => dados da tela
  * @param {Function} [t.podeVer]   (usuario) => boolean; sem permissão nada é buscado
  * @param {string} [t.semAcesso]   aviso para quem não pode ver
- * @param {string} [t.erro]        aviso quando a busca falha
+ * @param {string|Function} [t.erro]  aviso quando a busca falha, ou (e) => aviso
  */
 export async function abrirTela(menu, { Tela, buscar, podeVer = () => true, semAcesso, erro = 'Não foi possível carregar esta tela. Atualize a página.' }) {
   const usuario = await exigirLogin();
@@ -25,6 +25,9 @@ export async function abrirTela(menu, { Tela, buscar, podeVer = () => true, semA
     raiz.render(<Tela usuario={usuario} dados={dados} />);
   } catch (e) {
     console.error(e);
-    raiz.render(<div className="msg msg-erro">{erro}</div>);
+    raiz.render(<div className="msg msg-erro">{typeof erro === 'function' ? erro(e) : erro}</div>);
   }
 }
+
+/** Resposta do Supabase: devolve os dados ou lança o erro. */
+export const ok = (r) => { if (r.error) throw r.error; return r.data; };

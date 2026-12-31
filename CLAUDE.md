@@ -108,7 +108,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
   **TDD em tudo** e teste para todas as funcionalidades (`docs/testes.md`: como rodar e o que falta). Ponto de restauração: branch `restauracao-2026-12-31` (não apagar nem alterar).
 - **Passar uma tela para React**: 1) testes de uso dela contra a tela antiga (`tests/telas/<tela>.test.mjs`) passando; 2) mover o `.html` de `app/` para `telas/`
   e escrever o `.jsx` com `abrirTela()` e as peças de `telas/comum/`; 3) os mesmos testes e a referência têm de passar **sem mudança**; 4) apagar o `.js` antigo.
-  Feitas: Bugs.
+  Feitas: Bugs, Novos usuários e Histórico.
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Decisões tomadas (não reabrir sem o Della pedir)
@@ -245,7 +245,7 @@ Não copie restos de pagamentos do protótipo (ver pendências).
   css/            tokens.css (temas), base.css, componentes
   js/             supabase.js (cliente), auth.js, tema.js, um arquivo por tela
 /telas/           telas já em React (uma .html e uma .jsx por tela; o endereço não muda)
-  comum/          tela.jsx (login, menu, busca dos dados) e pecas.jsx (Kpi, Aviso, Chips…)
+  comum/          tela.jsx (login, menu, busca dos dados) e pecas.jsx (Cabecalho, Kpi, Aviso, Chips, Escolha, ComDica); contas da tela em <tela>-regras.js, testadas em tests/js/
 /dist/            site montado pelo `npm run build` (não vai para o git)
 /supabase/        migrations/, seed.sql, tests/, functions/ (Edge Functions)
 /docs/            especificações (telas, casos de uso, permissões, pendências) e o PDF
