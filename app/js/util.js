@@ -41,10 +41,10 @@ export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2
 export const paraIso = (v) => (v ? new Date(v).toISOString() : null);
 
 /** 'AAAA-MM-DD' → '26/11' (ou '26/11/2027' se for de outro ano). */
-export function dataCurta(iso) {
+export function dataCurta(iso, h = hoje()) {
   if (!iso) return '';
   const [a, m, d] = iso.split('-');
-  return a === hoje().slice(0, 4) ? `${d}/${m}` : `${d}/${m}/${a}`;
+  return a === h.slice(0, 4) ? `${d}/${m}` : `${d}/${m}/${a}`;
 }
 
 /** Data e hora (timestamptz) → 'hoje 14:20', 'ontem 09:10' ou '26/11' (completa com hora em quandoCompleto). */

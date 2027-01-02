@@ -36,9 +36,9 @@ export function pontosDeAtencao({ eventos, documentos, cronogramaHoje, pontosLev
     if (d.prazo_dia_relativo == null) continue;
     const prazo = somarDias(e.data_evento, d.prazo_dia_relativo);
     const n = diasEntre(h, prazo);
-    if (n < 0) pontos.push({ ordem: n, tag: 'bad', selo: 'Atrasado', texto: `${nome} · ${e.nome} · prazo ${dx(d.prazo_dia_relativo)} (${dataCurta(prazo)})` });
+    if (n < 0) pontos.push({ ordem: n, tag: 'bad', selo: 'Atrasado', texto: `${nome} · ${e.nome} · prazo ${dx(d.prazo_dia_relativo)} (${dataCurta(prazo, h)})` });
     else if (n === 0) pontos.push({ ordem: 0, tag: 'warn', selo: 'Vence hoje', texto: `${nome} · ${e.nome}` });
-    else if (n <= 5) pontos.push({ ordem: n, tag: 'warn', selo: `Vence em ${n}d`, texto: `${nome} · ${e.nome} · ${dataCurta(prazo)}` });
+    else if (n <= 5) pontos.push({ ordem: n, tag: 'warn', selo: `Vence em ${n}d`, texto: `${nome} · ${e.nome} · ${dataCurta(prazo, h)}` });
   }
 
   // Cronograma de hoje: uma linha por evento + fase, juntando os setores
