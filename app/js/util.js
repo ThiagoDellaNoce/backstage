@@ -3,6 +3,16 @@
 /** Resposta do Supabase: devolve os dados ou lança o erro. */
 export const ok = (r) => { if (r.error) throw r.error; return r.data; };
 
+/** Todas as linhas de uma busca grande: o banco devolve no máximo 1.000 por vez. `pagina(de, ate)` = a busca com ordem fixa e `.range(de, ate)`. */
+export async function lerTudo(pagina, porVez = 1000) {
+  const linhas = [];
+  for (let de = 0; ; de += porVez) {
+    const lote = ok(await pagina(de, de + porVez - 1));
+    linhas.push(...lote);
+    if (lote.length < porVez) return linhas;
+  }
+}
+
 /** Escapa texto para colocar em HTML. */
 export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

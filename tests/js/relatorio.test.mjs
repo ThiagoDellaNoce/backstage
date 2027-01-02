@@ -1,6 +1,7 @@
 // Relatório (beta): contas do evento, pacotes por período e medidas.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { lerTudo } from '../../app/js/util.js';
 import { resumoEvento, pacotes, filtrarPacotes, medidasPorPeriodo, periodoDe, periodosDoAno, entra, tsv } from '../../telas/relatorio-regras.js';
 
 const item = (o) => ({ arquivado: false, frequencia: 1, categoria_nome: 'Estrutura geral', categoria_ordem: 1, tipo_memoria: 'nenhuma', ...o });
@@ -96,4 +97,12 @@ test('filtro de pacotes: nome, categoria ou fornecedor, sem diferenciar maiúscu
   const linhas = [{ nome: 'Piso', categoria: 'Estrutura', principal: 'Pisos BR' }, { nome: 'Som', categoria: 'Técnica', principal: null }];
   const nomes = (q) => filtrarPacotes(linhas, q).map((l) => l.nome);
   assert.deepEqual([nomes(''), nomes(' pisos br '), nomes('TÉC'), nomes('xyz')], [['Piso', 'Som'], ['Piso'], ['Som'], []]);
+});
+
+test('busca em páginas: o banco devolve no máximo 1.000 linhas por vez', async () => {
+  const banco = Array.from({ length: 2000 }, (_, i) => i), pedidos = [];
+  const pagina = async (de, ate) => { pedidos.push([de, ate]); return { data: banco.slice(de, ate + 1) }; };
+  assert.deepEqual(await lerTudo(pagina), banco);
+  assert.deepEqual(pedidos, [[0, 999], [1000, 1999], [2000, 2999]]);
+  await assert.rejects(lerTudo(async () => ({ error: new Error('falha') })), /falha/);
 });

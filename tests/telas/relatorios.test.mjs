@@ -50,7 +50,7 @@ em('relatorios.html', 'ano, período e valor considerado', async ({ pagina, kpis
   assert.deepEqual((await caixa('Pacotes por item').locator('th').allInnerTexts()).slice(1, 3), ['1º sem. 26', '2º sem. 26']);
   await pagina.getByRole('button', { name: 'Estimado' }).click();
   await pagina.getByText('Total estimado').waitFor();
-  await pagina.getByLabel('Ano').selectOption('2027');
+  await pagina.getByRole('button', { name: '2027', exact: true }).click();
   assert.equal((await kpis())[0], '1');
   await pagina.getByText('Feira Sabores do Sul').first().waitFor();
 });
@@ -69,7 +69,15 @@ em('relatorios.html', 'filtrar pacotes não perde o cursor; copiar leva números
 });
 
 em('relatorios.html?ev=27', 'vindo de um evento, abre no ano dele com destaque', async ({ pagina }) => {
-  assert.equal(await pagina.getByLabel('Ano').inputValue(), '2027');
+  assert.equal(await pagina.getByRole('button', { name: '2027', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.match(await pagina.locator('.destaque').innerText(), /Feira Sabores do Sul/);
+});
+em('relatorios.html', 'os anos são botões; ano sem evento avisa', async ({ pagina }) => {
+  const anos = pagina.getByRole('group', { name: 'Ano' }).getByRole('button');
+  assert.deepEqual(await anos.allInnerTexts(), ['2025', '2026', '2027']);
+  assert.deepEqual(await anos.evaluateAll((l) => l.map((b) => b.getAttribute('aria-pressed'))), ['false', 'true', 'false']);
+  await anos.first().click();
+  await pagina.getByText('Nenhum evento em 2025. Escolha outro ano acima.').waitFor();
+  assert.equal(await pagina.getByText('Escolha pelo menos um evento.').count(), 0);
 });
 em('relatorios.html', 'erro ao buscar os dados dos eventos', async ({ pagina }) => { await pagina.getByText('Não foi possível carregar os dados. falha de teste').waitFor(); }, { quebrar: 'v_planilha' });

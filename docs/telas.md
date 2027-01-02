@@ -80,7 +80,8 @@ Arquivo do protótipo: `prototipo/Eventos.html`
 
 **Blocos:**
 - **Topo:** Título e os botões **Importar planilha** (19/12/2026, seção 30) e “+ Novo evento” (os dois só gestor/planejamento).
-- **Filtros:** Busca por texto (nome, local, cidade, contratante), status (Todos os status ou um dos 6) e período (Próximos e recentes, Este mês, Passados). **Próximos e recentes** (padrão, 07/12/2026): os que ainda vão acontecer e os concluídos há até 2 semanas (cartão apagado com "Concluído há N dias").
+- **Ano (02/01/2027):** botões no topo (2025 até o ano atual, mais os anos futuros que tiverem evento). A tela abre no ano atual e mostra **só** os eventos desse ano, pela data do dia 0; vale antes dos outros filtros. Trocar o ano volta o período para “O ano todo”.
+- **Filtros:** Busca por texto (nome, local, cidade, contratante), status (Todos os status ou um dos 6) e período (O ano todo, que é o padrão, Próximos e recentes, Este mês, Passados), sempre dentro do ano escolhido. **Próximos e recentes**: os que ainda vão acontecer e os concluídos há até 2 semanas (cartão apagado com "Concluído há N dias").
 - **Cartões de evento:** Nome, selo de status, data · local, cidade · D-x e alertas de documentos (pendentes, atrasados, indeferidos, Docs em dia).
   Rodapé do cartão: “✎ Editar” (todos que veem o evento) e “🗑 Excluir” (só gestor e planejamento; mesma confirmação da Visão geral).
 
@@ -1125,7 +1126,7 @@ Arquivo: `app/relatorios.html` (19/12/2026, item 9). Menu **Eventos → Relatór
 **Objetivo:** Comparar eventos e somar o que foi contratado por período, para fechar **pacotes de serviço** do ano seguinte
 (ex.: "1.240 m² de piso no 1º bimestre de 2026, em 3 eventos").
 
-**Filtros:** ano · período (mês, bimestre, trimestre, semestre, ano) · **Fechado | Estimado** · quais eventos do ano entram (todos marcados).
+**Filtros:** ano, nos mesmos botões da tela Eventos (abre no atual; muda a tela inteira) · período (mês, bimestre, trimestre, semestre, ano) · **Fechado | Estimado** · quais eventos do ano entram (todos marcados).
 
 **Blocos:**
 - Indicadores: eventos, público somado, total (do modo) e custo médio por pessoa.

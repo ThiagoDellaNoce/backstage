@@ -104,6 +104,8 @@ O que foi feito e quando, na ordem em que entrou. Saiu do `CLAUDE.md` em 31/12/2
 - **Conferência em campo (02/01/2027)**: tela nova (`telas/conferencia.*`), aberta pelo botão “Conferência” da Planilha, para toda a equipe do evento. Contratado × o que
   chegou, por fase, na ordem do cronograma; um toque marca Conforme, número diferente vira Divergente e pergunta o que aconteceu; fotos por item. Usa a tabela
   `conferencias`, que já existia: sem migration. Desenho aprovado pelo Della no mesmo dia.
+- **Filtro por ano (02/01/2027)**: botões de ano no topo de Eventos e de Relatórios (`EscolhaAno`); as duas abrem no ano atual e só mostram os eventos dele. O Relatório passou a
+  buscar em páginas (`lerTudo`), porque o banco devolve no máximo 1.000 linhas por vez, e um evento de 2025 pode ser editado em qualquer ano. Sem migration.
 
 ## Histórico das versões do banco
 

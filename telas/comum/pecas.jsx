@@ -55,6 +55,11 @@ export const Chips = ({ rotulo, opcoes, valor, aoEscolher, className = '', style
   </div>
 );
 
+/** Os botões de ano no topo de Eventos e Relatórios: valem antes de todos os outros filtros. */
+export const EscolhaAno = ({ anos, valor, aoEscolher }) => (
+  <Chips className="anos sem-print" rotulo="Ano" opcoes={anos.map((a) => [a, a])} valor={valor} aoEscolher={aoEscolher} />
+);
+
 /** Atributos de um elemento que age como botão (clique, Enter e espaço), sem disparar pelo que está dentro dele. */
 export const comoBotao = (aoAgir) => ({
   role: 'button', tabIndex: 0, onClick: aoAgir,

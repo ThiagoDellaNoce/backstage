@@ -3,6 +3,18 @@ import { horarioEvento } from '../../app/js/util.js';
 
 export const EVENTO_VAZIO = { nome: '', contratante: '', local: '', cidade: '', data_evento: '', data_fim: '', hora_inicio: '', hora_fim: '', publico_estimado: '', exige_contratos: false };
 
+const PRIMEIRO_ANO = 2025;   // os eventos do sistema começam aqui
+
+/** Ano do evento: o do dia 0, mesmo que ele termine no ano seguinte. */
+export const anoDe = (evento) => Number(evento.data_evento.slice(0, 4));
+
+/** Anos para escolher: de 2025 ao atual, mais os que tiverem evento. */
+export function anosDe(eventos, anoAtual) {
+  const todos = new Set(eventos.map(anoDe));
+  for (let a = PRIMEIRO_ANO; a <= anoAtual; a++) todos.add(a);
+  return [...todos].sort((a, b) => a - b);
+}
+
 const semPontos = (v) => String(v ?? '').replace(/\./g, '');
 
 /** Público digitado ("8.000") como número; vazio = 0. */
@@ -21,8 +33,8 @@ export function validarDados(d) {
   if (!d.nome.trim()) e.nome = 'Dê um nome ao evento.';
   if (!d.data_evento) e.data_evento = 'Informe a data do evento (dia 0).';
   else {
-    const ano = +d.data_evento.slice(0, 4), agora = new Date().getFullYear();
-    if (ano < agora - 1 || ano > agora + 5) e.data_evento = `Confira o ano (${ano}).`;
+    const ano = anoDe(d), agora = new Date().getFullYear();
+    if (ano < PRIMEIRO_ANO || ano > agora + 5) e.data_evento = `Confira o ano (${ano}).`;
   }
   if (d.hora_fim && !d.hora_inicio) e.hora_inicio = 'Informe também o horário de início.';
   if (d.data_fim && d.data_evento && d.data_fim < d.data_evento) e.data_fim = 'O término não pode ser antes do início.';

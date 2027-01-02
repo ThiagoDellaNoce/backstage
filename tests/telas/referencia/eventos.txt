@@ -2,6 +2,9 @@
 Eventos
 Importar planilha
 + Novo evento
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -9,11 +12,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -34,21 +37,18 @@ Contratante: Prefeitura Exemplo
 1 doc pendente
 ✎ Editar
 🗑 Excluir
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
-✎ Editar
-🗑 Excluir
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== planejamento · celular
 Eventos
 Importar planilha
 + Novo evento
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -56,11 +56,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -81,21 +81,18 @@ Contratante: Prefeitura Exemplo
 1 doc pendente
 ✎ Editar
 🗑 Excluir
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
-✎ Editar
-🗑 Excluir
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== gestor · computador
 Eventos
 Importar planilha
 + Novo evento
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -103,11 +100,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -128,21 +125,18 @@ Contratante: Prefeitura Exemplo
 1 doc pendente
 ✎ Editar
 🗑 Excluir
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
-✎ Editar
-🗑 Excluir
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== gestor · celular
 Eventos
 Importar planilha
 + Novo evento
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -150,11 +144,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -175,19 +169,16 @@ Contratante: Prefeitura Exemplo
 1 doc pendente
 ✎ Editar
 🗑 Excluir
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
-✎ Editar
-🗑 Excluir
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== produtor · computador
 Eventos
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -195,11 +186,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -214,17 +205,16 @@ Planejamento
 31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
 Contratante: Prefeitura Exemplo
 1 doc pendente
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== produtor · celular
 Eventos
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -232,11 +222,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -251,17 +241,16 @@ Planejamento
 31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
 Contratante: Prefeitura Exemplo
 1 doc pendente
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== freelancer · computador
 Eventos
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -269,11 +258,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -288,17 +277,16 @@ Planejamento
 31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
 Contratante: Prefeitura Exemplo
 1 doc pendente
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
 
 ===== freelancer · celular
 Eventos
+2025
+2026
+2027
 Todos os status
 Planejamento
 Montagem
@@ -306,11 +294,11 @@ Operação
 Desmontagem
 Encerrado
 Cancelado
+O ano todo
 Próximos e recentes
 Este mês
 Passados
-Todos os períodos
-4 eventos
+3 eventos em 2026
 Corrida das Luzes
 Encerrado
 21/11/2026 · 16:00 às 02:00 (dia seguinte) · Avenida Central, Uberaba · Concluído há 10 dias
@@ -325,11 +313,7 @@ Planejamento
 31/12/2026 · 16:00 às 02:00 (dia seguinte) · Orla Norte, Uberaba · D-30
 Contratante: Prefeitura Exemplo
 1 doc pendente
-Feira Sabores do Sul
-Planejamento
-23/01/2027 · 16:00 às 02:00 (dia seguinte) · Parque da Cidade, Uberaba · D-53
-Contratante: Prefeitura Exemplo
 --- campos
 [Buscar evento] 
 [Status] Todos os status
-[Período] Próximos e recentes
+[Período] O ano todo
