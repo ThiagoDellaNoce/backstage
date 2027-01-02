@@ -11,6 +11,8 @@ Os testes rodam sozinhos no GitHub em cada PR e em cada push na `main` (`.github
 
 Na primeira vez no computador: `npm ci` e `npx playwright install chromium`. O teste do banco precisa do PostgreSQL 16; sem ele, deixe para o GitHub.
 
+Depois de criar uma migration, rode `npm run banco:retrato`: ele reescreve `docs/banco/` (o banco como está hoje). O GitHub acusa se faltar.
+
 ## Telas
 
 - `abrir.test.mjs` abre **todas** as telas de `lista.mjs` como planejamento, gestor, produtor e freelancer, em 1440 e 390 px. Reprova se houver erro de
