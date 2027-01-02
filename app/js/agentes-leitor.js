@@ -3,11 +3,11 @@
 // Puro (sem banco e sem tela): tests/js/leitor.test.mjs.
 // O Claude só lê e transcreve. Quantidade que não está escrita no trecho citado é descartada aqui; valor em R$ nunca entra.
 import { PECAS, textoMedidas } from './agentes-comum.js';
+import { dataBr } from './util.js';
 
 export const AGENTES = ['documentacao', 'briefing', 'rider', 'check'];
 const cortar = (t, n) => { const s = String(t ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 const lista = (v) => (Array.isArray(v) ? v : []);
-const dataBr = (iso) => iso.split('-').reverse().join('/');
 
 // ---------- Esquemas da resposta ----------
 const obj = (props) => ({ type: 'object', properties: props, required: Object.keys(props), additionalProperties: false });

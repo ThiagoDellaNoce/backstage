@@ -9,7 +9,7 @@ import { supabase } from '../app/js/supabase.js';
 import { avisar, brl, dinBr, lerAviso, lerNumero, numBr } from '../app/js/util.js';
 import { CampoForm, textoOuNulo, useForm } from './comum/formulario.jsx';
 import { Confirmar } from './comum/janela.jsx';
-import { Aviso, Cabecalho, Kpi, Vazio } from './comum/pecas.jsx';
+import { Aviso, Kpi, Vazio } from './comum/pecas.jsx';
 import { abrirTela } from './comum/tela.jsx';
 import { contar, lugarDoMovimento, Quando, TipoMovimento } from './estoque-pecas.jsx';
 import { guardadoEm, materialPorEvento, N } from './estoque-regras.js';

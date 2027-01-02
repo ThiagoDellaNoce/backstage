@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { arquivoRoomlist, atracoesEmOrdem, camposDoCusto, chegada, daAtracao, deLocal, erroNaAtracao, lerRoomlist, proximoTrecho, quartosPorTipo, situacoesPara, soma, sugestaoDoTrecho, trocarNecessario, vaiJunto } from '../../telas/artistico-regras.js';
+import { arquivoRoomlist, atracoesEmOrdem, camposDoCusto, chegada, daAtracao, erroNaAtracao, lerRoomlist, proximoTrecho, quartosPorTipo, situacoesPara, soma, sugestaoDoTrecho, trocarNecessario, vaiJunto } from '../../telas/artistico-regras.js';
+import { paraIso } from '../../app/js/util.js';
 import { arrastado, blocosDe, faixas, hora, lineupParaExcel, linhasLineup, MIN, trocasDe } from '../../telas/lineup-regras.js';
 
-const as = (h, dia = 13) => deLocal(`2026-12-${dia}T${h}`);
+const as = (h, dia = 13) => paraIso(`2026-12-${dia}T${h}`);
 
 test('atrações pela hora do show; sem horário por último, na ordem de cadastro', () => {
   const lista = [{ nome: 'C', ordem: 2 }, { nome: 'B', ordem: 1 }, { nome: 'A', ordem: 1 }, { nome: 'Z', ordem: 9, show_em: as('20:00') }];

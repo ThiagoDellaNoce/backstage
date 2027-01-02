@@ -1,12 +1,12 @@
 // Janelas do Artístico: atração, valores de um item, hospedagem, roomlist, trecho e a da grade. Não gravam: devolvem os campos, 'apagar' ou nada.
 import { abrirJanela } from '../app/js/janela.js';
 import { pode } from '../app/js/permissoes.js';
-import { esc, somarDias } from '../app/js/util.js';
-import { dataHoraBr, deLocal, horaBr, paraLocal, proximoTrecho, situacoesPara, sugestaoDoTrecho, TIPO_ATRACAO, TRECHO, VEICULO } from './artistico-regras.js';
+import { esc, paraIso, somarDias } from '../app/js/util.js';
+import { dataHoraBr, horaBr, paraLocal, proximoTrecho, situacoesPara, sugestaoDoTrecho, TIPO_ATRACAO, TRECHO, VEICULO } from './artistico-regras.js';
 import { COLUNAS, MIN } from './lineup-regras.js';
 
 const TIPO_INPUT = { num: 'number', date: 'date', datetime: 'datetime-local' };
-const ler = { num: (v) => (v === '' ? null : Number(v)), datetime: deLocal };
+const ler = { num: (v) => (v === '' ? null : Number(v)), datetime: paraIso };
 
 function entrada({ n, tipo, v, opcoes, ph = '', lista }) {
   const nome = `id="f-${n}" name="${n}"`, valor = v ?? '';

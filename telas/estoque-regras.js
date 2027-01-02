@@ -1,9 +1,9 @@
 // Contas das telas do Estoque (sem acesso ao banco nem à tela). As do movimento e da lista de frete ficam em app/js/estoque-regras.js.
 import { etapaFrete } from '../app/js/estoque-regras.js';
-import { diasEntre, hoje } from '../app/js/util.js';
+import { diasEntre, hoje, numero as N } from '../app/js/util.js';
 import { combina } from './comum/texto.js';
 
-export const N = (v) => Number(v) || 0;
+export { N };
 export const somar = (lista, valor) => lista.reduce((s, x) => s + N(valor(x)), 0);
 
 /** Lugares do item: com peças ou guardados para ele, mesmo vazios. */

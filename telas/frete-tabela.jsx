@@ -5,10 +5,10 @@ import { pode } from '../app/js/permissoes.js';
 import { numBr } from '../app/js/util.js';
 import { Alca, useArrastar } from './comum/arrastar.jsx';
 import { Campo, CampoLista } from './comum/campo.jsx';
+import { Nada } from './comum/pecas.jsx';
 import { N } from './estoque-regras.js';
 import { depositosDoItem, disponivelEm, FILTROS, podeUsar } from './frete-regras.js';
 
-const Nada = ({ children = '—' }) => <span className="muted">{children}</span>;
 
 function SaiDe({ linha: l, base, aoMudar }) {
   const usavel = podeUsar(base, l), pendente = N(l.quantidade) - N(l.saiu), saiu = N(l.saiu) > 0;

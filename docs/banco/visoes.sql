@@ -1,6 +1,6 @@
 -- Visões do banco como estão hoje. Gerado por `npm run banco:retrato`: não edite, crie uma migration.
 -- As r_* são as mesmas tabelas e visões, com os valores em R$ vazios para quem não pode ver (docs/permissoes.md).
--- Em produção, v_tarefas e r_v_tarefas têm uma coluna a mais: cronograma_linha_id, antes de frete_fase (CLAUDE.md, Mão de obra).
+-- Em produção, v_tarefas e r_v_tarefas têm uma coluna a mais: cronograma_linha_id, antes de frete_fase (CLAUDE.md, Banco).
 
 CREATE VIEW r_estoque_itens WITH (security_barrier=true) AS
  SELECT id,

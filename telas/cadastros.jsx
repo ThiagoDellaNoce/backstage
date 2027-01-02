@@ -8,7 +8,7 @@ import { supabase } from '../app/js/supabase.js';
 import { MEMORIAS } from '../app/js/util.js';
 import { Alca, useArrastar } from './comum/arrastar.jsx';
 import { novaOrdem } from './comum/ordem.js';
-import { Aviso, Cabecalho, Chips, Escolha, Vazio } from './comum/pecas.jsx';
+import { Aviso, Cabecalho, Chips, Escolha, Nada, Vazio } from './comum/pecas.jsx';
 import { combina, plural } from './comum/texto.js';
 import { abrirTela, ok } from './comum/tela.jsx';
 
@@ -50,7 +50,6 @@ function TelaCadastro({ novo, aoCriar, aviso, busca, exemplo, ver, categorias, f
 const FILTRO = { q: '', cat: '', ver: 'ativos' };
 const passaNoVer = (ver, x) => ver === 'todos' || x.ativo === (ver === 'ativos');
 const Total = ({ children }) => <div className="muted" style={{ fontSize: 12, padding: 8 }}>{children}</div>;
-const Nada = ({ children = '—' }) => <span className="muted">{children}</span>;
 const NadaAqui = ({ children }) => <div style={{ padding: 12 }}><Vazio>{children}</Vazio></div>;
 /** Põe o item novo ou salvo na lista. */
 const comItem = (lista, item) => (lista.some((x) => x.id === item.id) ? lista.map((x) => (x.id === item.id ? { ...x, ...item } : x)) : [...lista, item]);

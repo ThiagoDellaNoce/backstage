@@ -1,6 +1,6 @@
 // Regras do Estoque e da Lista de frete, sem tela e sem banco (testadas em tests/js/estoque-regras.test.mjs).
 // "Linha" = uma linha de v_frete_itens (quantidade, saiu, voltou, manutencao, perda, fora, reservado…).
-import { numBr } from './util.js';
+import { numBr, numero as n } from './util.js';
 
 export const TIPOS_ITEM = ['Bebidas', 'Ferragem', 'Segurança', 'Tecidos', 'Volumosos', 'Elétrica', 'Esportivo',
   'Ativação', 'Hidráulica', 'Lonas', 'Sinalização', 'Estrutura'];
@@ -30,7 +30,6 @@ export const ETAPAS_FRETE = [
   { codigo: 'voltou', nome: 'Voltou' },
 ];
 
-const n = (v) => Number(v) || 0;
 const texto = (v) => (v == null || String(v).trim() === '' ? null : String(v).trim());
 const doEstoque = (l) => l.estoque_item_id != null;
 

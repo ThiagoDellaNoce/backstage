@@ -5,7 +5,7 @@ import { ACOES, AGENTES, camposDaCorrecao, oQueFaz, textoCorrigido } from '../ap
 import { janelaCorrecao } from '../app/js/agentes-correcao.js';
 import { marcarConta } from '../app/js/movel.js';
 import { pode } from '../app/js/permissoes.js';
-import { dataCurta } from '../app/js/util.js';
+import { dataCurta, dataHora } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
 import { Aviso, Cabecalho, Chips, SeloPrioridade } from './comum/pecas.jsx';
 
@@ -14,7 +14,6 @@ const STATUS = {
   aprovada: { nome: 'Aprovadas', vazio: 'Nenhuma sugestão aprovada ainda.' },
   recusada: { nome: 'Recusadas', vazio: 'Nenhuma sugestão recusada.' },
 };
-const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 async function buscar() {
   const [sugestoes, usuarios] = await Promise.all([
@@ -48,7 +47,7 @@ function Cartao({ sugestao: s, usuarios, aoDecidir, aoCorrigir }) {
           {s.acao === 'ponto_atencao' && <SeloPrioridade valor={Number(s.dados?.prioridade ?? 70)} />}
           <span className="tag info">{AGENTES[s.agente] || s.agente}</span>
         </div>
-        <span className="muted">{quando(s.criado_em)}</span>
+        <span className="muted">{dataHora(s.criado_em)}</span>
       </div>
       <div className="sug-titulo">{s.titulo}</div>
       {s.motivo && <div className="muted">{s.motivo}</div>}
@@ -57,7 +56,7 @@ function Cartao({ sugestao: s, usuarios, aoDecidir, aoCorrigir }) {
       {decidida ? (
         <div className="sug-decisao">
           {s.status === 'aprovada' ? <span className="tag ok">Aprovada</span> : <span className="tag">Recusada</span>}{' '}
-          <span className="muted">por {usuarios.find((u) => u.id === s.decidido_por)?.nome || '—'} · {quando(s.decidido_em)}</span>{' '}
+          <span className="muted">por {usuarios.find((u) => u.id === s.decidido_por)?.nome || '—'} · {dataHora(s.decidido_em)}</span>{' '}
           {s.status === 'aprovada' && acao?.href && <a href={acao.href(s)}>abrir {acao.tela} →</a>}
         </div>
       ) : (

@@ -1,5 +1,8 @@
 // Utilidades comuns: datas (D-x), textos e status.
 
+/** Resposta do Supabase: devolve os dados ou lança o erro. */
+export const ok = (r) => { if (r.error) throw r.error; return r.data; };
+
 /** Escapa texto para colocar em HTML. */
 export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,11 +30,21 @@ export function dx(n) {
   return n === 0 ? 'D0' : n < 0 ? `D${n}` : `D+${n}`;
 }
 
+/** 'AAAA-MM-DD' → '26/11/2026'. */
+export const dataBr = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('/') : '');
+
+/** Data e hora (timestamptz) → '14:20' e '26/11, 14:20'. */
+export const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+/** Data e hora local (campo datetime-local) → timestamptz, ou null se vazia. */
+export const paraIso = (v) => (v ? new Date(v).toISOString() : null);
+
 /** 'AAAA-MM-DD' → '26/11' (ou '26/11/2027' se for de outro ano). */
-export function dataCurta(iso) {
+export function dataCurta(iso, h = hoje()) {
   if (!iso) return '';
   const [a, m, d] = iso.split('-');
-  return a === hoje().slice(0, 4) ? `${d}/${m}` : `${d}/${m}/${a}`;
+  return a === h.slice(0, 4) ? `${d}/${m}` : `${d}/${m}/${a}`;
 }
 
 /** Data e hora (timestamptz) → 'hoje 14:20', 'ontem 09:10' ou '26/11' (completa com hora em quandoCompleto). */
@@ -39,9 +52,9 @@ export function quandoFoi(ts) {
   if (!ts) return '';
   const d = new Date(ts), h = new Date(); h.setHours(0, 0, 0, 0);
   const dias = Math.round((h - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
-  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  if (dias <= 0) return `hoje ${hora}`;
-  if (dias === 1) return `ontem ${hora}`;
+  const as = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (dias <= 0) return `hoje ${as}`;
+  if (dias === 1) return `ontem ${as}`;
   return d.toLocaleDateString('pt-BR', d.getFullYear() === h.getFullYear() ? { day: '2-digit', month: '2-digit' } : { day: '2-digit', month: '2-digit', year: '2-digit' });
 }
 export const quandoCompleto = (ts) => (ts ? new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
@@ -126,6 +139,8 @@ export const STATUS_ETAPA = {
 
 export const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const numFmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+/** Número, ou zero se vazio ou inválido. */
+export const numero = (v) => Number(v) || 0;
 /** 1234.5 → "1.234,5" */
 export const numBr = (n) => (n == null || n === '' ? '' : numFmt.format(Number(n)));
 const dinFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

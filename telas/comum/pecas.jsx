@@ -33,6 +33,7 @@ export const Kpi = ({ titulo, valor, sub, cor, href }) => {
   return href ? <a className="box kpi" href={href} style={{ textDecoration: 'none', color: 'var(--text)' }}>{conteudo}</a> : <div className="box kpi">{conteudo}</div>;
 };
 
+export const Nada = ({ children = '—' }) => <span className="muted">{children}</span>;
 export const Vazio = ({ children }) => <div className="vazio">{children}</div>;
 
 /** Selo "☠ 85" de um ponto de atenção, na cor da faixa. */

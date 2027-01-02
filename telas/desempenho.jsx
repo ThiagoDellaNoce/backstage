@@ -8,6 +8,7 @@ import { dataCurta, hoje, numBr, somarDias } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
 import { Cabecalho, ComDica, Escolha, Kpi, Legenda, LinhaBarra, Vazio } from './comum/pecas.jsx';
 import { AbasControle } from './comum/tarefas.jsx';
+import { plural } from './comum/texto.js';
 
 const PERIODOS = [[30, 'Últimos 30 dias'], [90, 'Últimos 90 dias'], [180, 'Últimos 6 meses'], [365, 'Último ano'], [0, 'Tudo']];
 
@@ -20,7 +21,6 @@ async function buscar() {
   return { tarefas, eventos, usuarios };
 }
 
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const txtMedia = (m) => (m == null ? 'sem conclusões' : m < 1 ? 'menos de 1 dia' : `${numBr(Math.round(m * 10) / 10)} ${m < 1.95 ? 'dia' : 'dias'}`);
 const porPct = (a, b) => (b.x.pct ?? -1) - (a.x.pct ?? -1) || b.x.total - a.x.total;
 

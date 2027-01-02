@@ -14,7 +14,6 @@ const ORDEM_TRECHO = Object.keys(TRECHO);
 // ---------- datas (o banco guarda em UTC; a tela mostra e recebe na hora do navegador) ----------
 /** Data e hora no formato do campo do navegador: 2026-12-13T22:00. */
 export const paraLocal = (iso) => { if (!iso) return ''; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
-export const deLocal = (v) => (v ? new Date(v).toISOString() : null);
 export const horaBr = (iso) => paraLocal(iso).slice(11, 16);
 export const diaMes = (data) => (data ? data.slice(0, 10).split('-').reverse().slice(0, 2).join('/') : '');
 export const dataHoraBr = (iso) => (iso ? `${diaMes(paraLocal(iso))} ${horaBr(iso)}` : '—');

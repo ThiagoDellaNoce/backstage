@@ -13,6 +13,11 @@ Na primeira vez no computador: `npm ci` e `npx playwright install chromium`. O t
 
 Depois de criar uma migration, rode `npm run banco:retrato`: ele reescreve `docs/banco/` (o banco como está hoje). O GitHub acusa se faltar.
 
+## Organização do código
+
+`tests/js/organizacao.test.mjs` (roda com as regras) reprova função copiada, arquivo com mais de 300 linhas, função com mais de 80, nome usado sem
+declarar ou importar, e importação sem uso. As funções que ainda passam do limite estão listadas nele com o tamanho de hoje: a lista só pode diminuir.
+
 ## Telas
 
 - `abrir.test.mjs` abre **todas** as telas de `lista.mjs` como planejamento, gestor, produtor e freelancer, em 1440 e 390 px. Reprova se houver erro de

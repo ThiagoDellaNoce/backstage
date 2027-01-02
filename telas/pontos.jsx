@@ -2,9 +2,9 @@
 import { useRef, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
 import { ABERTOS, faixa, FAIXAS, ICONE, janelaPonto, pontosBanco, STATUS_PONTO } from '../app/js/pontos-comum.js';
-import { hoje, numBr } from '../app/js/util.js';
+import { dataHora, hoje, numBr } from '../app/js/util.js';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
-import { Aviso, Cabecalho, Chips, comoBotao, Kpi, Legenda, SeloPrioridade, Vazio } from './comum/pecas.jsx';
+import { Aviso, Cabecalho, Chips, Kpi, Legenda, SeloPrioridade, Vazio, comoBotao } from './comum/pecas.jsx';
 import { ok } from './comum/tela.jsx';
 
 const STATUS = Object.keys(STATUS_PONTO);   // na ordem da lista
@@ -21,7 +21,6 @@ async function buscar({ id }) {
 }
 
 // ---------- textos de tempo ----------
-const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 function haQuanto(iso) {
   const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
   if (min < 60) return min <= 1 ? 'agora' : `há ${min} min`;

@@ -38,8 +38,9 @@ export function montarFlutuante(u, evento = null) {
 
 async function criarTarefa() {
   try {
-    const [{ janelaTarefa, tarefasBanco, abrirTarefa, textoErro }, ev, usu] = await Promise.all([
+    const [{ janelaTarefa, tarefasBanco, textoErro }, { abrirTarefa }, ev, usu] = await Promise.all([
       import('./tarefas-comum.js'),
+      import('./tarefa-painel.js'),
       // o RLS já limita aos eventos que a pessoa pode ver
       supabase.from('eventos').select('id, nome').in('status', ['planejamento', 'montagem', 'operacao', 'desmontagem']).order('data_evento'),
       supabase.from('usuarios').select('id, nome').eq('ativo', true).order('nome'),

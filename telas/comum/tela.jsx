@@ -3,6 +3,7 @@
 import { createRoot } from 'react-dom/client';
 import { exigirLogin } from '../../app/js/auth.js';
 import { montarLayout } from '../../app/js/layout.js';
+import { ok } from '../../app/js/util.js';
 
 /**
  * @param {string} menu  id do item do menu (app/js/layout.js)
@@ -32,4 +33,4 @@ export async function abrirTela(menu, { Tela, buscar, podeVer = () => true, semA
 }
 
 /** Resposta do Supabase: devolve os dados ou lança o erro. */
-export const ok = (r) => { if (r.error) throw r.error; return r.data; };
+export { ok };

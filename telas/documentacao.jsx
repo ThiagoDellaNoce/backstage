@@ -4,7 +4,7 @@ import { listarAnexos } from '../app/js/anexos.js';
 import { janelaDocumento, janelaNovoDocumento } from '../app/js/documento-janelas.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
-import { diasEntre, dx, hoje } from '../app/js/util.js';
+import { dataHora, diasEntre, dx, hoje } from '../app/js/util.js';
 import { Anexos } from './comum/anexos.jsx';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
 import { Janela } from './comum/janela.jsx';
@@ -39,7 +39,6 @@ const banco = (eventoId, usuario) => ({
 });
 const semRepetir = (aviso) => (r) => { if (r.error?.code === '23505') throw new Error(aviso); return ok(r); };
 
-const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 function Indicadores({ docs, dataEvento }) {
   const n = indicadores(docs, dataEvento);

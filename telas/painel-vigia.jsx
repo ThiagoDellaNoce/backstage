@@ -2,7 +2,7 @@
 // que olha os eventos e guarda; depois só lê o que foi guardado. Sem a função publicada, mostra os fatos direto do banco.
 import { useEffect, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
-import { hoje } from '../app/js/util.js';
+import { hoje, hora } from '../app/js/util.js';
 import { plural } from './comum/texto.js';
 import { ok } from './comum/tela.jsx';
 import { prioridadesDosFatos } from './painel-regras.js';
@@ -12,7 +12,6 @@ const GRAVIDADE = {
   media: { tag: 'warn', nome: 'Atenção' },
   info: { tag: 'info', nome: 'Novidade' },
 };
-const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 const ultimaDeHoje = async (usuario) => ok(await supabase.from('agente_execucoes').select('id, criado_em, modelo, saida, erro')
   .eq('agente', 'vigia').eq('usuario_id', usuario.id).eq('dia', hoje()).order('criado_em', { ascending: false }).limit(1))[0];

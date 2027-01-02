@@ -2,7 +2,8 @@
 // O .xlsx é lido no navegador; nada é gravado antes do último passo (fn_importar_planilha, uma transação só).
 import { useMemo, useState } from 'react';
 import { lerImportacao } from '../app/js/importar-ler.js';
-import { montarPlano, NOME_MEMORIA } from '../app/js/importar-plano.js';
+import { montarPlano } from '../app/js/importar-montar.js';
+import { NOME_MEMORIA } from '../app/js/importar-plano.js';
 import { supabase } from '../app/js/supabase.js';
 import { avisar, brl, dx, numBr, SITUACAO } from '../app/js/util.js';
 import { lerXlsx } from '../app/js/xlsx-ler.js';
