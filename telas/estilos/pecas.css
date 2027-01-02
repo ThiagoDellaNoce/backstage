@@ -118,7 +118,7 @@ td.dir .btn + .btn { margin-left: 6px; }
 .barra-linha .b-trilho { height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
 .barra-linha .b-trilho span { display: block; height: 100%; border-radius: 6px; min-width: 2px; }
 .barra-linha b { text-align: right; }
-.grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .msg-aviso { color: var(--warn); background: rgba(245, 194, 107, .1); border: 1px solid rgba(245, 194, 107, .45); }
 .msg-ok { color: var(--ok); background: rgba(127, 224, 166, .08); border: 1px solid rgba(127, 224, 166, .35); }
 .btn-ok { background: #1f8a4c; color: #fff; }

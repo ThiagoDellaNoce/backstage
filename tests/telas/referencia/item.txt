@@ -51,7 +51,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -134,7 +134,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -217,7 +217,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -300,7 +300,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -380,7 +380,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -460,7 +460,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -538,7 +538,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação
@@ -610,7 +610,7 @@ Mesas e cadeiras
 Resultado que sobe para a planilha
 170 UND
 No cronograma
-EM BREVE
+Abrir cronograma →
 Montagem
 D0
 Operação

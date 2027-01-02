@@ -385,7 +385,7 @@ Arquivo do protótipo: `prototipo/ItemDetalhe.html`
   Responsável e **Observação** (só existe aqui).
 - **Quantidade e valor:** Qtd, Unidade, Frequência, Valor unitário com as travas (memória / item aprovado) e o motivo embaixo;
   conta “Qtd × Freq. × R$ = total”; estimativa guardada com a diferença; alertas de quantidade faltando e de contrato.
-- **Memória de cálculo** (nº de linhas e resultado que sobe) e **No cronograma** (fases com D-x): só leitura.
+- **Memória de cálculo** (nº de linhas e resultado que sobe) e **No cronograma** (fases com D-x, e “Abrir cronograma →” se a tela estiver ligada no evento): só leitura.
 - **Anexos** (09/12/2026, migration 27): “+ Arquivo” (ou soltar os arquivos na caixa), com o tipo Contrato, Orçamento, Foto ou Outro;
   até 25 MB por arquivo; lista com nome, tipo, tamanho, quando e quem enviou; clicar abre o arquivo (link de 5 min); × apaga.
   “Subir contrato assinado” no alerta de contrato abre a escolha já com o tipo Contrato; com contrato anexado o alerta vira “📄 Contrato anexado ✓”.
@@ -792,7 +792,7 @@ Arquivo do protótipo: `prototipo/Atracoes.html`
   Botão **Necessário / Não necessário** (não necessário = Cancelado na planilha). Clique na linha edita fornecedor, quantidade, diárias, unitário e situação
   (membro não escolhe Aprovado em diante; item fechado só gestor/planejamento). Valor > 0 num item Sem valor vira Estimado. Item Orçado mostra **✓ Aprovar** para gestor/planejamento (igual à planilha; os demais veem "Aguardando aprovação"). Mostra quem recebe as tarefas
   (produtor de logística ou Planejamento). Tudo anda junto com a planilha e as tarefas.
-- **Hospedagem:** “+ Hotel” escolhe um hotel do cadastro; gestor/planejamento podem cadastrar um hotel novo ali mesmo (os demais pedem a eles). Clique na linha mostra a roomlist dela.
+- **Hospedagem:** “+ Hotel” escolhe um hotel do cadastro; gestor, planejamento e produtor cadastram um hotel novo ali mesmo (o freelancer pede a eles; 02/01/2027). Clique na linha mostra a roomlist dela.
 - **Roomlist:** grade estilo Excel (Enter desce, última linha vazia inclui, colar várias linhas do Excel); “Importar lista” (colar Hóspede ⇥ Função ⇥ Tipo de quarto ⇥ Nº; aceita SGL/DBL/TPL); “Exportar p/ hotel” baixa um CSV que abre no Excel.
 - **Transporte:** “+ Trecho” sugere o próximo trecho que falta, o veículo e Evento como destino/origem; ordenado pela saída.
 - **Lineup (02/12/2026):** botões “Atrações | Lineup (grade de horários)”. Duas colunas como a planilha de lineup da EXP: **Shows** (do horário de início ao de término do evento; fora dele fica hachurado) e **Passagens de som** (10 h antes do início). Faixas de 5, 10, 15 ou 30 min.

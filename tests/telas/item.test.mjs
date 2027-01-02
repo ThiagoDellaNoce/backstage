@@ -123,8 +123,11 @@ noItem('quantidade que vem da Mão de obra fica travada', 300, async ({ campo, s
   await secao('Memória de cálculo').getByRole('link', { name: 'Abrir a aba Mão de obra →' }).waitFor();
 });
 
-noItem('dias no cronograma por fase', 91, async ({ secao }) => {
-  assert.match(await secao('No cronograma').innerText(), /Montagem\s+D-2 a D-1/);
+noItem('dias no cronograma por fase, com o caminho para a aba', 91, async ({ secao }) => {
+  const bloco = secao('No cronograma');
+  assert.match(await bloco.innerText(), /Montagem\s+D-2 a D-1/);
+  assert.equal(await bloco.getByText('em breve').count(), 0);
+  assert.equal(await bloco.getByRole('link', { name: 'Abrir cronograma →' }).getAttribute('href'), 'cronograma.html?id=25');
 });
 
 noItem('subir o contrato assinado tira o alerta', 98, async ({ pagina, secao, gravacoes }) => {

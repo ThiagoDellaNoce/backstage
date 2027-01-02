@@ -87,11 +87,11 @@ function Memoria({ evento, item, linhas }) {
   );
 }
 
-function NoCronograma({ linhas }) {
+function NoCronograma({ linhas, eventoId, ligado }) {
   const fases = resumoCronograma(linhas);
   return (
     <section className="box">
-      <div className="cab-box"><h2>No cronograma</h2><span className="breve" title="Tela do cronograma: em breve">em breve</span></div>
+      <div className="cab-box"><h2>No cronograma</h2>{ligado && <a className="btn btn-ghost btn-sm" href={`cronograma.html?id=${eventoId}`}>Abrir cronograma →</a>}</div>
       {fases.length ? fases.map(({ fase, de, ate }) => <Linha key={fase} rotulo={FASE[fase]}>{de === ate ? dx(de) : `${dx(de)} a ${dx(ate)}`}</Linha>) : <Vazio>Ainda não está no cronograma.</Vazio>}
     </section>
   );
@@ -164,7 +164,7 @@ function Item({ usuario, evento, dados }) {
         </div>
         <div style={COLUNA}>
           <Memoria evento={evento} item={item} linhas={dados.linhasMemoria} />
-          <NoCronograma linhas={dados.cronograma} />
+          <NoCronograma linhas={dados.cronograma} eventoId={evento.id} ligado={dados.temCronograma} />
           <section className="box" id="anexos" ref={secaoAnexos}>
             <div className="cab-box"><h2>Anexos</h2></div>
             <Anexos ref={blocoAnexos} dono={{ eventoId: evento.id, entidade: 'planilha_item', entidadeId: item.id }} usuarios={dados.usuarios} aoMudar={setAnexos}
@@ -191,14 +191,14 @@ abrirAba('planilha', {
   titulo: 'Item da planilha',
   colunas: 'id, nome, exige_contratos',
   Tela: (t) => (t.dados ? <Item {...t} /> : <NaoEncontrado {...t} />),
-  async buscar(evento) {
+  async buscar(evento, usuario, ativos) {
     const dados = await buscarItem(ITEM, evento.id);
     if (dados?.item.atracao_id) {   // custo do artista só se edita no Artístico
       location.replace(`artistico.html?id=${evento.id}&at=${dados.item.atracao_id}`);
       return new Promise(() => {});
     }
     if (dados) document.title = `Backstage · ${dados.item.item_nome} · ${evento.nome}`;
-    return dados;
+    return dados && { ...dados, temCronograma: ativos.includes('cronograma') };
   },
   erro: 'Não foi possível carregar o item. Recarregue a página em instantes.',
 });

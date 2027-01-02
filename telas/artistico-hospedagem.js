@@ -1,4 +1,5 @@
 // Aba Artístico: o que os botões fazem com a hospedagem e a roomlist.
+import { pode } from '../app/js/permissoes.js';
 import { janelaHospedagem, janelaImportarRoomlist } from './artistico-janelas.js';
 import { arquivoRoomlist, lerRoomlist } from './artistico-regras.js';
 import { plural } from './comum/texto.js';
@@ -11,11 +12,11 @@ export function baixar({ nome, texto }) {
 }
 
 /** Cadastrar, mudar e apagar a hospedagem da atração. */
-export function acoesDeHospedagem({ d, admin, recusar, evento, dela, hospedesDe, tentar, tirar, usuario, setD, trocar, a, incluir, setHospId }) {
+export function acoesDeHospedagem({ d, recusar, evento, dela, hospedesDe, tentar, tirar, usuario, setD, trocar, a, incluir, setHospId }) {
   async function editarHospedagem(h) {
-    const hoteis = d.hoteis.filter((x) => x.ativo !== false || x.id === h?.hotel_id);
-    if (!hoteis.length && !admin) return recusar('Nenhum hotel cadastrado. Peça ao gestor ou ao planejamento para cadastrar o hotel.');
-    const r = await janelaHospedagem(h, { evento, hoteis, criaHotel: admin, quem: dela.hospedagens.length ? 'Equipe' : 'Artista' });
+    const criaHotel = pode('parceiro.editar'), hoteis = d.hoteis.filter((x) => x.ativo !== false || x.id === h?.hotel_id);
+    if (!hoteis.length && !criaHotel) return recusar('Nenhum hotel cadastrado. Peça a um produtor ou à gestão para cadastrar.');
+    const r = await janelaHospedagem(h, { evento, hoteis, criaHotel, quem: dela.hospedagens.length ? 'Equipe' : 'Artista' });
     if (!r) return;
     if (r === 'apagar') {
       const n = hospedesDe(h).length;

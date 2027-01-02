@@ -113,6 +113,17 @@ noEvento('painel: negociar pede fornecedor e valor, mostra o total e envia para 
   await main.getByText('16 abertas').waitFor();
 });
 
+noEvento('painel no celular: todo campo cabe na tela, também no custo do artista', async ({ cartoes, painel, pagina }) => {
+  const { width } = pagina.viewportSize();
+  for (const titulo of ['Ambulância', 'Cachê inventado']) {
+    await cartoes.filter({ hasText: titulo }).first().click();
+    await painel.getByLabel(/Valor unitário/).waitFor();
+    const fora = await painel.locator('input, textarea, button').evaluateAll((els, w) => els.filter((e) => e.getBoundingClientRect().right > w - 8).map((e) => e.id || e.textContent), width);
+    assert.deepEqual(fora, [], titulo);
+    await painel.getByRole('button', { name: 'Fechar' }).click();
+  }
+}, { tamanho: 'celular', mais: { v_tarefas: [tar(310, { tipo: 'negociar', titulo_final: 'Negocie o item Cachê inventado', planilha_item_id: 90, item_nome: 'Cachê inventado', atracao_id: 1, item_unidade: 'Diária', item_quantidade: 1, item_frequencia: 1 })] } });
+
 noEvento('painel: devolver exige motivo; comentar e mudar o prazo gravam', async ({ cartoes, painel, gravou }) => {
   await cartoes.filter({ hasText: 'Banheiros químicos' }).click();
   await painel.getByLabel('Prazo').fill('2026-12-08');
