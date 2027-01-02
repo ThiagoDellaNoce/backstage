@@ -79,7 +79,7 @@ function Planilha({ usuario, evento, abas, dados }) {
   return (
     <>
       <Cabecalho titulo={evento.nome} acima={<CaminhoEvento evento={evento} />} lado={<>
-        {emBreve('conferencia', 'Conferência', 'Conferência em campo: em breve')}
+        {pode('conferencia') && <a className="btn btn-ghost" href={`conferencia.html?id=${evento.id}`}>Conferência</a>}
         {emBreve('exportar', 'Exportar p/ Sheets', 'Exportar para Google Sheets: em breve')}
         {pode('item.adicionar') && <a className="btn btn-primary" href={adicionar}>+ Item do catálogo</a>}
       </>}>{pode('alteracoes') && <UltimaAtualizacao alteracoes={alteracoes} nomes={dados.nomes} itens={itens} />}</Cabecalho>

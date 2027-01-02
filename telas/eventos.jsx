@@ -4,13 +4,13 @@ import { excluirEvento } from '../app/js/excluir-evento.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { diasEntre, faltam, hoje, lerAviso, STATUS_EVENTO } from '../app/js/util.js';
-import { datasDoEvento } from './comum/evento-regras.js';
-import { Aviso, Cabecalho, Escolha, Vazio } from './comum/pecas.jsx';
+import { anoDe, anosDe, datasDoEvento } from './comum/evento-regras.js';
+import { Aviso, Cabecalho, Escolha, EscolhaAno, Vazio } from './comum/pecas.jsx';
 import { abrirTela, ok } from './comum/tela.jsx';
 import { FECHADOS, filtrar, fimDe, PERIODOS, selosDocumentos } from './eventos-regras.js';
 
 const HOJE = hoje();
-const PADRAO = { q: '', status: '', periodo: 'proximos' };
+const PADRAO = { q: '', status: '', periodo: 'todos', ano: Number(HOJE.slice(0, 4)) };
 
 async function buscar() {
   const eventos = ok(await supabase.from('eventos').select('id, nome, contratante, local, cidade, data_evento, data_fim, hora_inicio, hora_fim, status'));
@@ -24,9 +24,10 @@ async function buscar() {
 }
 
 // ---------- filtros no endereço, para continuarem ao voltar da página ----------
-function filtrosDaUrl() {
-  const { q = '', status, periodo } = Object.fromEntries(new URLSearchParams(location.search));
-  return { q, status: STATUS_EVENTO[status] ? status : PADRAO.status, periodo: PERIODOS[periodo] ? periodo : PADRAO.periodo };
+function filtrosDaUrl(eventos) {
+  const { q = '', status, periodo, ano } = Object.fromEntries(new URLSearchParams(location.search));
+  return { q, status: STATUS_EVENTO[status] ? status : PADRAO.status, periodo: PERIODOS[periodo] ? periodo : PADRAO.periodo,
+    ano: anosDe(eventos, PADRAO.ano).find((a) => a === Number(ano)) ?? PADRAO.ano };
 }
 function guardarNaUrl(filtros) {
   const p = new URLSearchParams(Object.entries(filtros).filter(([k, v]) => v !== PADRAO[k]));
@@ -62,7 +63,7 @@ function Cartao({ evento: e, documentos, aoExcluir }) {
 function Eventos({ usuario, dados }) {
   const [eventos, setEventos] = useState(dados.eventos);
   const [aviso, setAviso] = useState(dados.aviso);
-  const [filtros, setFiltros] = useState(filtrosDaUrl);
+  const [filtros, setFiltros] = useState(() => filtrosDaUrl(dados.eventos));
   const filtro = (campo) => (valor) => setFiltros((f) => ({ ...f, [campo]: valor }));
   useEffect(() => guardarNaUrl(filtros), [filtros]);
 
@@ -72,7 +73,8 @@ function Eventos({ usuario, dados }) {
     setAviso(lerAviso());
   }
   const lista = filtrar(eventos, filtros, HOJE);
-  const vazio = eventos.length ? 'Nenhum evento com esses filtros.'
+  const { ano } = filtros;
+  const vazio = eventos.length ? (eventos.some((e) => anoDe(e) === ano) ? `Nenhum evento de ${ano} com esses filtros.` : `Nenhum evento em ${ano}. Escolha outro ano acima.`)
     : usuario.admin ? 'Nenhum evento cadastrado ainda.'
       : 'Você ainda não está na equipe de nenhum evento. Peça ao gestor ou ao planejamento para te incluir.';
   return (
@@ -84,12 +86,13 @@ function Eventos({ usuario, dados }) {
         </>
       )} />
       {aviso && <Aviso>{aviso}</Aviso>}
+      <EscolhaAno anos={anosDe(eventos, PADRAO.ano)} valor={ano} aoEscolher={(v) => setFiltros((f) => ({ ...f, ano: v, periodo: PADRAO.periodo }))} />
       <div className="filtros">
         <input type="search" aria-label="Buscar evento" placeholder="Buscar por nome, local, cidade ou contratante" value={filtros.q} onChange={(e) => filtro('q')(e.target.value)} />
         <Escolha rotulo="Status" vazio="Todos os status" valor={filtros.status} opcoes={Object.entries(STATUS_EVENTO).map(([k, v]) => [k, v.nome])} aoMudar={filtro('status')} />
         <Escolha rotulo="Período" valor={filtros.periodo} opcoes={Object.entries(PERIODOS)} aoMudar={filtro('periodo')} />
       </div>
-      <div className="muted">{lista.length} evento{lista.length !== 1 && 's'}</div>
+      <div className="muted">{lista.length} evento{lista.length !== 1 && 's'} em {ano}</div>
       <div className="cards">
         {lista.map((e) => <Cartao key={e.id} evento={e} documentos={dados.documentos.filter((d) => d.evento_id === e.id)} aoExcluir={usuario.admin && (() => excluir(e))} />)}
         {!lista.length && <Vazio>{vazio}</Vazio>}

@@ -235,7 +235,8 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 | Tirar item da planilha | apagar | apagar | apagar | — |
 | Levantar ponto no item | criar | criar | — | — |
 | Ver quem alterou | ver | ver | — | — |
-| Conferência em campo (em breve) | — | ver · editar | — | — |
+| Conferência em campo: conferir e mandar fotos | ver · editar | ver · editar | ver · editar | ver · editar |
+| Apagar foto da conferência | apagar | apagar | — | — |
 | Exportar p/ Sheets (em breve) **R$** | — | ver | — | — |
 
 **Adicionar itens do catálogo**

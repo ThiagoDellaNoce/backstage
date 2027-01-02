@@ -27,7 +27,7 @@ export const PERMISSOES = {
   'evento.pontos': 'GP',            // cartão de pontos na Visão geral
   'ponto.pelo-item': 'GP',          // ☠ na planilha e na tarefa (na aba Pontos de atenção, todos levantam)
 
-  'conferencia': 'P',               // em breve
+  'conferencia': 'GPRF',            // conferir em campo e mandar fotos
   'exportar': 'P',                  // planilha para o Sheets, em breve
   'item.adicionar': 'GPR',          // adicionar, duplicar e ordenar
   'item.quantidade': 'GPR',         // quantidade, diárias e valor

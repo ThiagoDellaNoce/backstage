@@ -75,6 +75,7 @@ td.dir .btn + .btn { margin-left: 6px; }
 .chip:hover { border-color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .chips .espaco { flex: 1; }
+.anos .chip { min-width: 72px; height: 44px; font-size: 15px; font-weight: 600; }
 .rodape-fixo {
   position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 12px 16px; margin: 0 -32px -28px; background: var(--surface); border-top: 1px solid var(--border-strong);

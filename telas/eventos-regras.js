@@ -1,14 +1,15 @@
 // Contas da tela Eventos: filtros e situação dos documentos.
 import { diasEntre, somarDias } from '../app/js/util.js';
+import { anoDe } from './comum/evento-regras.js';
 import { combina, plural } from './comum/texto.js';
 
-export const PERIODOS = { proximos: 'Próximos e recentes', mes: 'Este mês', passados: 'Passados', todos: 'Todos os períodos' };
+export const PERIODOS = { todos: 'O ano todo', proximos: 'Próximos e recentes', mes: 'Este mês', passados: 'Passados' };
 export const FECHADOS = ['encerrado', 'cancelado'];
-const RECENTES = 14;   // dias que um evento concluído continua na lista padrão
+const RECENTES = 14;   // dias que um evento concluído continua em Próximos e recentes
 
 export const fimDe = (e) => e.data_fim || e.data_evento;
 
-/** Aplica busca, status e período; devolve a lista já ordenada. */
+/** Aplica ano, busca, status e período; devolve a lista já ordenada. */
 export function filtrar(eventos, f, hoje) {
   const mes = hoje.slice(0, 7);
   const noPeriodo = {
@@ -19,7 +20,7 @@ export function filtrar(eventos, f, hoje) {
   }[f.periodo];
   const sentido = f.periodo === 'passados' ? -1 : 1;
   return eventos
-    .filter((e) => (!f.status || e.status === f.status) && noPeriodo(e) && combina(f.q, [e.nome, e.local, e.cidade, e.contratante]))
+    .filter((e) => anoDe(e) === f.ano && (!f.status || e.status === f.status) && noPeriodo(e) && combina(f.q, [e.nome, e.local, e.cidade, e.contratante]))
     .sort((a, b) => sentido * a.data_evento.localeCompare(b.data_evento));
 }
 

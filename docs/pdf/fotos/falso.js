@@ -107,16 +107,19 @@ const PADRAO = {
   estoque_necessidades: () => ({ situacao: 'a_comprar', criado_por: U, criado_em: agora() }),
   estoque_movimentos: (x) => ({ data: agora(), usuario_id: U, evento_nome: nomeDe('eventos', x.evento_id) }),
   anexos: () => ({ enviado_por: U, enviado_em: agora() }),
+  conferencias: () => ({ status: 'a_conferir', qtd_contratada: null, qtd_recebida: null, observacao: null, conferido_por: null, conferido_em: null }),
   tarefas_atividade: () => ({ usuario_id: U, sistema: false, criado_em: agora() }),
 };
 // Item sem memória: a visão v_planilha calcula o total.
 const contaDoItem = (i) => (i.tipo_memoria === 'nenhuma' && 'quantidade_final' in i
   ? { quantidade_final: i.quantidade, valor_total: i.valor_unitario == null ? null : i.quantidade * i.frequencia * i.valor_unitario } : null);
 let proximoId = 900000;
-function gravar(tab, escrita, payload, passa) {
+function gravar(tab, escrita, payload, passa, chaves) {
   const lugares = [tab, ...(VISOES[tab] || [])].filter((t) => DADOS[t]);
   if (escrita === 'insert') {
     return [].concat(payload || []).map((x) => {
+      const igual = (r) => chaves.every((c) => r[c] === x[c]);   // upsert: a linha que já existe só muda
+      if (chaves && DADOS[tab]?.some(igual)) return gravar(tab, 'update', x, igual)[0];
       const nova = { id: proximoId++, ...PADRAO[tab]?.(x), ...x };
       for (const t of lugares) {   // na visão, nome e categoria vêm de uma linha do mesmo item do catálogo
         const modelo = t === tab ? {} : DADOS[t].find((r) => x.catalogo_item_id && r.catalogo_item_id === x.catalogo_item_id) || {};
@@ -135,7 +138,7 @@ function gravar(tab, escrita, payload, passa) {
 }
 
 function consulta(tab) {
-  let filtros = [], ordem = [], lim = null, ini = 0, um = null, sel = '*', opc = {}, escrita = null, payload = null;
+  let filtros = [], ordem = [], lim = null, ini = 0, um = null, sel = '*', opc = {}, escrita = null, payload = null, chaves = null;
   const q = {
     select(s, o) { sel = s || '*'; opc = o || {}; return q; },
     eq(c, v) { filtros.push((r) => teste('eq', val(r, c), v)); return q; },
@@ -160,7 +163,7 @@ function consulta(tab) {
     maybeSingle() { um = 'maybe'; return q; },
     abortSignal() { return q; }, throwOnError() { return q; }, returns() { return q; },
     insert(p) { escrita = 'insert'; payload = p; return q; },
-    upsert(p) { escrita = 'insert'; payload = p; return q; },
+    upsert(p, { onConflict } = {}) { escrita = 'insert'; payload = p; chaves = onConflict?.split(','); return q; },
     update(p) { escrita = 'update'; payload = p; return q; },
     delete() { escrita = 'delete'; return q; },
     then(res, rej) { return Promise.resolve(executar()).then(res, rej); },
@@ -169,7 +172,7 @@ function consulta(tab) {
     anotar({ tab, escrita, payload });
     if (localStorage.getItem('__quebrar') === tab) return { data: null, count: null, error: { message: 'falha de teste' } };
     if (escrita) {
-      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r))).map((r) => montar(tab, { ...r }, sel));
+      const linhas = gravar(tab, escrita, payload, (r) => filtros.every((f) => f(r)), chaves).map((r) => montar(tab, { ...r }, sel));
       const data = um ? linhas[0] ?? null : linhas;
       return { data, error: null, count: linhas.length };
     }

@@ -2,8 +2,9 @@
 Relatórios beta
 Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
 Imprimir
-2027
+2025
 2026
+2027
 Por mês
 Por bimestre
 Por trimestre
@@ -114,7 +115,6 @@ Tarefas concluídas · atrasadas — 1 · 0 0 · 0
 Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
-[Ano] 2026
 [Período] Por bimestre
 [checkbox] marcado
 [checkbox] marcado
@@ -125,8 +125,9 @@ Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 Relatórios beta
 Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
 Imprimir
-2027
+2025
 2026
+2027
 Por mês
 Por bimestre
 Por trimestre
@@ -237,7 +238,6 @@ Tarefas concluídas · atrasadas — 1 · 0 0 · 0
 Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
-[Ano] 2026
 [Período] Por bimestre
 [checkbox] marcado
 [checkbox] marcado
@@ -248,8 +248,9 @@ Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 Relatórios beta
 Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
 Imprimir
-2027
+2025
 2026
+2027
 Por mês
 Por bimestre
 Por trimestre
@@ -360,7 +361,6 @@ Tarefas concluídas · atrasadas — 1 · 0 0 · 0
 Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
-[Ano] 2026
 [Período] Por bimestre
 [checkbox] marcado
 [checkbox] marcado
@@ -371,8 +371,9 @@ Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 Relatórios beta
 Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.
 Imprimir
-2027
+2025
 2026
+2027
 Por mês
 Por bimestre
 Por trimestre
@@ -483,7 +484,6 @@ Tarefas concluídas · atrasadas — 1 · 0 0 · 0
 Tarefas no prazo — 100% —
 Atrações · custo artístico 0 · R$ 0,00 3 · R$ 59.400,00 0 · R$ 0,00
 --- campos
-[Ano] 2026
 [Período] Por bimestre
 [checkbox] marcado
 [checkbox] marcado

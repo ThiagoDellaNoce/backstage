@@ -1,7 +1,7 @@
 // Contas de um evento: formulário (Novo, Editar e Importar) e lista de Eventos.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { datasDoEvento, dimensionar, EVENTO_VAZIO, limparDados, paraCriar, validarDados } from '../../telas/comum/evento-regras.js';
+import { anoDe, anosDe, datasDoEvento, dimensionar, EVENTO_VAZIO, limparDados, paraCriar, validarDados } from '../../telas/comum/evento-regras.js';
 import { filtrar, selosDocumentos } from '../../telas/eventos-regras.js';
 
 const ANO = new Date().getFullYear();
@@ -19,6 +19,8 @@ test('validação: o mínimo passa e cada erro aponta o campo', () => {
   assert.deepEqual(validarDados(EVENTO_VAZIO), { nome: 'Dê um nome ao evento.', data_evento: 'Informe a data do evento (dia 0).' });
   assert.deepEqual(erros({ nome: '  ' }), ['nome']);
   assert.deepEqual(erros({ data_evento: `${ANO + 6}-01-01` }), ['data_evento']);
+  assert.deepEqual(erros({ data_evento: '2025-09-27' }), []);   // eventos de 2025 em diante continuam editáveis
+  assert.deepEqual(erros({ data_evento: '2024-12-31' }), ['data_evento']);
   assert.deepEqual(erros({ hora_fim: '08:00' }), ['hora_inicio']);
   assert.deepEqual(erros({ data_fim: `${ANO}-12-09` }), ['data_fim']);
   assert.deepEqual(erros({ publico_estimado: '8.000' }), []);
@@ -46,7 +48,19 @@ const LISTA = [
   { id: 3, nome: 'Corrida', contratante: 'Prefeitura', status: 'encerrado', data_evento: '2026-12-01' },
   { id: 4, nome: 'Antigo', status: 'encerrado', data_evento: '2026-11-30' },
 ];
-const ids = (f) => filtrar(LISTA, { q: '', status: '', periodo: 'todos', ...f }, HOJE).map((e) => e.id);
+const ids = (f) => filtrar([...LISTA, { id: 5, nome: 'Outro ano', status: 'encerrado', data_evento: '2025-12-20' }], { ano: 2026, q: '', status: '', periodo: 'todos', ...f }, HOJE).map((e) => e.id);
+
+test('anos: de 2025 ao ano atual, mais os anos dos eventos', () => {
+  assert.equal(anoDe({ data_evento: '2026-12-31', data_fim: '2027-01-01' }), 2026);
+  assert.deepEqual(anosDe([], 2027), [2025, 2026, 2027]);
+  assert.deepEqual(anosDe([{ data_evento: '2028-01-10' }, { data_evento: '2025-01-10' }], 2027), [2025, 2026, 2027, 2028]);
+});
+
+test('Eventos: o ano vem antes de todos os outros filtros', () => {
+  assert.deepEqual(ids({ ano: 2025 }), [5]);
+  assert.deepEqual(ids({ ano: 2027 }), []);
+  assert.deepEqual(ids({ ano: 2026, q: 'outro ano' }), []);
+});
 
 test('Eventos: período, status e busca', () => {
   assert.deepEqual(ids({}), [2, 4, 3, 1]);

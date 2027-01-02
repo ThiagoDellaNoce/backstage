@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
 import { brl, dataCurta, dx, numBr } from '../app/js/util.js';
 import { abrirTela, ok } from './comum/tela.jsx';
-import { Aviso, Cabecalho, Escolha, Kpi, Nada, Vazio } from './comum/pecas.jsx';
+import { Aviso, Cabecalho, Escolha, EscolhaAno, Kpi, Nada, Vazio } from './comum/pecas.jsx';
 import { Beta, EscolhaModo, Imprimir } from './comum/relatorio.jsx';
+import { anoDe, anosDe } from './comum/evento-regras.js';
 import { dadosRelatorio } from './relatorio-dados.js';
 import { filtrarPacotes, MEDIDAS, medidasPorPeriodo, pacotes, periodoDe, PERIODOS, periodosDoAno, resumoEvento, tsv } from './relatorio-regras.js';
 
 const buscar = async () => ok(await supabase.from('eventos').select('id, nome, data_evento, data_fim, publico_estimado, status').order('data_evento'));
 const destaque = Number(new URLSearchParams(location.search).get('ev')) || null;
-const anoDe = (evento) => Number(evento.data_evento.slice(0, 4));
 
 /** Uma tabela da tela como texto para o Excel, com número de verdade no lugar de "1.234,5". */
 function textoDaTabela(tabela) {
@@ -154,21 +154,18 @@ function EventosDoAno({ eventos, fora, aoMudar }) {
   return (
     <details className="box rel-eventos sem-print" open>
       <summary><b>Eventos do ano</b> <span className="muted">· {eventos.filter((e) => !fora.has(e.id)).length} de {eventos.length} no relatório</span></summary>
-      {!eventos.length && <Vazio>Nenhum evento neste ano.</Vazio>}
-      {eventos.length > 0 && (
-        <div>
-          <div className="rel-ev-grade">{eventos.map((e) => (
-            <label key={e.id} className={e.id === destaque ? 'destaque' : undefined}>
-              <input type="checkbox" value={e.id} checked={!fora.has(e.id)} onChange={(x) => marcar(e.id, x.target.checked)} />{' '}
-              <span><b>{e.nome}</b><small className="muted">{dataCurta(e.data_evento)}{e.publico_estimado ? ` · ${numBr(e.publico_estimado)} pessoas` : ''}</small></span>
-            </label>
-          ))}</div>
-          <div className="rel-ev-acoes">
-            <button type="button" className="btn-link" onClick={() => aoMudar(new Set())}>Marcar todos</button> ·{' '}
-            <button type="button" className="btn-link" onClick={() => aoMudar(new Set(eventos.map((e) => e.id)))}>Desmarcar todos</button>
-          </div>
+      <div>
+        <div className="rel-ev-grade">{eventos.map((e) => (
+          <label key={e.id} className={e.id === destaque ? 'destaque' : undefined}>
+            <input type="checkbox" value={e.id} checked={!fora.has(e.id)} onChange={(x) => marcar(e.id, x.target.checked)} />{' '}
+            <span><b>{e.nome}</b><small className="muted">{dataCurta(e.data_evento)}{e.publico_estimado ? ` · ${numBr(e.publico_estimado)} pessoas` : ''}</small></span>
+          </label>
+        ))}</div>
+        <div className="rel-ev-acoes">
+          <button type="button" className="btn-link" onClick={() => aoMudar(new Set())}>Marcar todos</button> ·{' '}
+          <button type="button" className="btn-link" onClick={() => aoMudar(new Set(eventos.map((e) => e.id)))}>Desmarcar todos</button>
         </div>
-      )}
+      </div>
     </details>
   );
 }
@@ -192,10 +189,10 @@ function useDadosDosEventos(ids) {
 }
 
 function Relatorios({ dados: eventos }) {
-  const anos = [...new Set(eventos.map(anoDe))].sort((a, b) => b - a);
+  const atual = new Date().getFullYear();
   const [ano, setAno] = useState(() => {
-    const doDestaque = eventos.find((e) => e.id === destaque), atual = new Date().getFullYear();
-    return doDestaque ? anoDe(doDestaque) : anos.includes(atual) ? atual : anos[0];
+    const doDestaque = eventos.find((e) => e.id === destaque);
+    return doDestaque ? anoDe(doDestaque) : atual;
   });
   const [periodo, setPeriodo] = useState('bimestre');
   const [modo, setModo] = useState('fechado');
@@ -209,14 +206,14 @@ function Relatorios({ dados: eventos }) {
   return (
     <>
       <Cabecalho titulo={<>Relatórios <Beta /></>} lado={<Imprimir />}>Compare eventos e some o que foi contratado por período, para fechar pacotes de serviço do ano seguinte.</Cabecalho>
+      <EscolhaAno anos={anosDe(eventos, atual)} valor={ano} aoEscolher={(v) => { setAno(v); setFora(new Set()); }} />
       <div className="filtros sem-print">
-        <Escolha rotulo="Ano" valor={ano} opcoes={anos.map((a) => [a, a])} aoMudar={(v) => { setAno(Number(v)); setFora(new Set()); }} />
         <Escolha rotulo="Período" valor={periodo} opcoes={Object.entries(PERIODOS).map(([k, n]) => [k, `Por ${n.toLowerCase()}`])} aoMudar={setPeriodo} />
         <EscolhaModo valor={modo} aoEscolher={setModo} />
       </div>
-      <EventosDoAno eventos={doAno} fora={fora} aoMudar={setFora} />
+      {doAno.length > 0 && <EventosDoAno eventos={doAno} fora={fora} aoMudar={setFora} />}
       <div className="rel-corpo">
-        {!escolhidos.length ? <Vazio>Escolha pelo menos um evento.</Vazio>
+        {!escolhidos.length ? <Vazio>{doAno.length ? 'Escolha pelo menos um evento.' : `Nenhum evento em ${ano}. Escolha outro ano acima.`}</Vazio>
           : erro ? <Aviso tipo="erro">{erro}</Aviso>
             : !dados ? <div className="box"><span className="sk" style={{ display: 'block', height: 160 }} /></div>
               : <Resultado {...{ eventos: escolhidos, dados, ano, periodo, modo, busca }} aoBuscar={setBusca} />}
