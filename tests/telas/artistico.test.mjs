@@ -166,12 +166,32 @@ test('hospedagem: sugere as datas, confere o check-out, cadastra hotel novo e ap
   assert.deepEqual(perguntas, ['Apagar esta hospedagem e os 4 hóspedes da roomlist?']);
 }, { responder: [true] }));
 
-test('produtor escolhe só entre os hotéis cadastrados', () => usar({ tipo: 'produtor' }, async ({ botao, janela }) => {
+const HOTEIS = ['Hotel Central Park · Uberlândia', 'Hotel Modelo · Uberaba', 'Pousada do Lago · Uberaba'];
+const PEDE_HOTEL = 'Hotel novo: peça a um produtor ou à gestão para cadastrar.';
+test('produtor também cadastra hotel novo na hospedagem', () => usar({ tipo: 'produtor' }, async ({ botao, janela, gravou, aviso }) => {
   await botao('+ Hotel').click();
-  assert.deepEqual(await janela.getByLabel('Hotel', { exact: true }).locator('option').allTextContents(), ['Hotel Central Park · Uberlândia', 'Hotel Modelo · Uberaba', 'Pousada do Lago · Uberaba']);
+  assert.deepEqual(await janela.getByLabel('Hotel', { exact: true }).locator('option').allTextContents(), [...HOTEIS, '+ Cadastrar hotel…']);
+  assert.equal(await janela.getByText('Hotel novo: peça').count(), 0);
   assert.equal(await janela.getByLabel('Quem').inputValue(), 'Artista');
-  await botao('Cancelar', janela).click();
+  await janela.getByLabel('Hotel', { exact: true }).selectOption('__novo');
+  await janela.getByLabel('Nome do hotel *').fill('Pousada Nova');
+  await botao('Adicionar', janela).click();
+  await aviso('Hospedagem salva.');
+  assert.deepEqual((await gravou())[0], ['hoteis', 'insert', { empresa_id: 1, nome: 'Pousada Nova', cidade: 'Uberaba' }]);
 }));
+
+test('freelancer escolhe só entre os hotéis cadastrados, e sabe a quem pedir', async () => {
+  await usar({ tipo: 'freelancer' }, async ({ botao, janela }) => {
+    await botao('+ Hotel').click();
+    assert.deepEqual(await janela.getByLabel('Hotel', { exact: true }).locator('option').allTextContents(), HOTEIS);
+    await janela.getByText(PEDE_HOTEL).waitFor();
+    await botao('Cancelar', janela).click();
+  });
+  await usar({ tipo: 'freelancer', vazias: ['hoteis'] }, async ({ botao, aviso }) => {
+    await botao('+ Hotel').click();
+    await aviso('Nenhum hotel cadastrado. Peça a um produtor ou à gestão para cadastrar.');
+  });
+});
 
 const DJ_NO_HOTEL = { hospedagens: [{ id: 40, atracao_id: 3, hotel_id: 2, quem: 'DJ', checkin: '2026-12-13', checkout: '2026-12-15', observacao: null }],
   roomlist: [{ id: 80, hospedagem_id: 40, hospede: 'Ana; "Nina"', funcao: 'DJ', tipo_quarto: 'duplo', numero_quarto: '7' }, { id: 81, hospedagem_id: 40, hospede: 'Beto', funcao: null, tipo_quarto: 'single', numero_quarto: null }] };
@@ -186,7 +206,7 @@ test('roomlist como no Excel: editar, Enter, linha nova, nome obrigatório e tir
   await cel(0, 'Hóspede').fill('');
   await cel(0, 'Função').focus();
   await aviso('O hóspede precisa de nome.');
-  assert.equal(await cel(0, 'Hóspede').inputValue(), 'Ana; "Nina"');
+  await pagina.waitForFunction(() => document.querySelector('table.art-room tbody tr input').value === 'Ana; "Nina"');   // o nome volta logo depois do aviso
   await cel(2, 'Função').fill('Roadie');   // sem nome ainda não cria
   await cel(2, 'Hóspede').fill(' Caio ');
   await pagina.keyboard.press('Tab');

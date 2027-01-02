@@ -415,7 +415,7 @@ Vale para a aba do navegador e some ao fechá-la. Muda só a **tela**: o banco c
 | Necessário ou Não necessário | editar | editar | editar | editar |
 | Aprovar custo do artista **R$** | editar | editar | — | — |
 | Hospedagem | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |
-| Cadastrar hotel a partir da hospedagem | criar | criar | — | — |
+| Cadastrar hotel a partir da hospedagem | criar | criar | criar | — |
 | Roomlist | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |
 | Importar e exportar roomlist | ver · criar | ver · criar | ver · criar | ver · criar |
 | Transporte | ver · criar · editar · apagar | ver · criar · editar · apagar | ver · criar · editar | ver · criar · editar |

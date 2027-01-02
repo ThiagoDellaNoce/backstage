@@ -98,6 +98,8 @@ O que foi feito e quando, na ordem em que entrou. Saiu do `CLAUDE.md` em 31/12/2
   Ainda em JavaScript puro, em `app/js/`: o painel lateral da tarefa e algumas janelas (`tarefas-comum.js`, `*-janelas.js`, `estoque-movimento.js`, `agentes-correcao.js`…), o menu e o tema.
 - **Nenhuma função com mais de 80 linhas desde 01/01/2027**: as 15 que faltavam foram divididas. O que os botões de cada tela fazem está em `telas/<tela>-acoes.js`
   (recebe o que usa da tela e devolve as ações). O painel da tarefa e "Registrar movimento" separam o HTML (`tarefa-painel-html.js`, `estoque-movimento-campos.js`) dos botões.
+- **Três acertos (02/01/2027)**: no celular, "Valor unitário" da tarefa Negociar cabe na tela; o produtor cadastra hotel novo na própria hospedagem (já podia em Cadastros);
+  "No cronograma" do Detalhe do item leva à aba Cronograma no lugar de "em breve".
 - As decisões em aberto estão em `docs/pendencias.md`.
 
 ## Histórico das versões do banco

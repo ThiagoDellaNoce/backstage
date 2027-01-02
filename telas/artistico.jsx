@@ -58,7 +58,7 @@ function Artistico({ usuario, evento, abas, dados }) {
   const { custos } = acoesDeCusto({ tentar, trocar, admin, recusar, d });
 
   // ---------- hospedagem ----------
-  const { editarHospedagem } = acoesDeHospedagem({ d, admin, recusar, evento, dela, hospedesDe, tentar, tirar, usuario, setD, trocar, a, incluir, setHospId });
+  const { editarHospedagem } = acoesDeHospedagem({ d, recusar, evento, dela, hospedesDe, tentar, tirar, usuario, setD, trocar, a, incluir, setHospId });
 
   const roomlist = acoesDaRoomlist({ tentar, hosp, incluir, recusar, trocar, tirar, evento, a, nomeHotel, hospedesDe });
 

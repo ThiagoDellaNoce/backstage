@@ -78,7 +78,7 @@ export const janelaCusto = (c, { admin, fornecedores }) => formulario(`${c.item_
 export const janelaHospedagem = (h, { evento, hoteis, criaHotel, quem }) => {
   const hotelNovo = (valor) => valor('hotel_id') === '__novo';
   return formulario(h ? 'Editar hospedagem' : 'Nova hospedagem', [
-    { n: 'hotel_id', rot: 'Hotel', tipo: 'select', v: h?.hotel_id, largo: true, dica: criaHotel ? '' : 'Hotel novo: peça ao gestor ou ao planejamento para cadastrar.',
+    { n: 'hotel_id', rot: 'Hotel', tipo: 'select', v: h?.hotel_id, largo: true, dica: criaHotel ? '' : 'Hotel novo: peça a um produtor ou à gestão para cadastrar.',
       opcoes: [...hoteis.map((x) => [x.id, x.cidade ? `${x.nome} · ${x.cidade}` : x.nome]), ...(criaHotel ? [['__novo', '+ Cadastrar hotel…']] : [])] },
     { n: 'novo_nome', rot: 'Nome do hotel', obrig: true, so: hotelNovo },
     { n: 'novo_cidade', rot: 'Cidade', v: evento.cidade, so: hotelNovo },
