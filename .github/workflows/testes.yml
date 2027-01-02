@@ -15,7 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm }
+      - run: npm ci   # organizacao.test.mjs lê o código com o rolldown, que vem com o Vite
       - run: npm run teste:regras
   telas:
     runs-on: ubuntu-24.04
