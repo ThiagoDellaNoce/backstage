@@ -10,8 +10,9 @@ import { plural } from './comum/texto.js';
 import { contar } from './estoque-pecas.jsx';
 import { buscarLista, listaDoEvento } from './frete-dados.js';
 import { JanelaCopiar, JanelaRetorno, JanelaSaida } from './frete-janelas.jsx';
-import { FILTROS, melhorDeposito, ordemDoGrupo, resumoDaLista } from './frete-regras.js';
+import { FILTROS, resumoDaLista } from './frete-regras.js';
 import { TabelaFrete } from './frete-tabela.jsx';
+import { acoesDaLista } from './frete-acoes.js';
 
 // ---------- partes ----------
 function Subtitulo({ evento: e }) {
@@ -78,30 +79,7 @@ function Frete({ usuario, evento, abas, dados: inicial }) {
   const avulso = (nome, quantidade, grupoId) => gravar(() => lista.adicionar({ grupo_id: grupoId, quantidade, nome }, linhas), `${nome} entrou como avulso.`);
   const lerQuantidade = (texto) => { const q = lerNumero(texto); if (q > 0) return q; avisarErro('Quantidade maior que zero.'); return null; };
 
-  const acoes = {
-    avisarErro,
-    mudar(linha, campos) {
-      if (!('quantidade' in campos)) return gravar(() => lista.atualizar(linha.id, campos));
-      const quantidade = lerQuantidade(campos.quantidade);
-      return quantidade && gravar(() => lista.atualizar(linha.id, { quantidade }));
-    },
-    apagar: (linha) => gravar(() => lista.apagar(linha.id), `${linha.item_nome} saiu da lista.`),
-    adicionar(texto, qtd, grupoId) {
-      const quantidade = lerQuantidade(qtd);
-      if (!quantidade) return false;
-      const item = ativos.find((i) => i.nome.toLowerCase() === texto.toLowerCase());
-      if (!item) return avulso(texto, quantidade, grupoId);
-      return gravar(() => lista.adicionar({ grupo_id: grupoId, quantidade, estoque_item_id: item.id, deposito_id: melhorDeposito(base, item.id) }, linhas), `${item.nome} reservado.`);
-    },
-    ordenar(ids, grupoId) {
-      const mudancas = ordemDoGrupo(ids, grupoId, linhas);
-      setDados({ ...dados, linhas: linhas.map((l) => ({ ...l, ...mudancas.find((m) => m.id === l.id) })) });   // já mostra no lugar novo
-      return gravar(() => lista.reordenar(mudancas));
-    },
-    moverGrupo: (grupo, vizinho, passo) => gravar(() => lista.trocarGrupos(grupo, vizinho, passo)),
-    renomearGrupo: (grupo) => setJanela({ qual: 'renomear', grupo }),
-    apagarGrupo: (grupo) => setJanela({ qual: 'apagarGrupo', grupo }),
-  };
+  const acoes = acoesDaLista({ avisarErro, gravar, lista, lerQuantidade, ativos, avulso, base, linhas, setDados, dados, setJanela });
   async function abrirImagem() {
     const { janelaImagem } = await import('../app/js/frete-imagem.js');
     await janelaImagem({ dados: { ...dados, evento }, acoes: lista });

@@ -5,9 +5,11 @@ import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { Cabecalho } from './comum/pecas.jsx';
 import { abrirTela } from './comum/tela.jsx';
-import { chaveDe, comRegras, editaveis, ehNumero, lerCelula, lerColagem, planoDaColagem, linhaNova } from './memoria-regras.js';
+import { chaveDe } from './memoria-regras.js';
 import { id, enderecoDoItem, buscar, bancoDe } from './memoria-dados.jsx';
-import { Celula, LinhaDeIncluir, Totais, Resultado, descer } from './memoria-celulas.jsx';
+import { Resultado, descer } from './memoria-celulas.jsx';
+import { acoesDasLinhas, acaoDeColar } from './memoria-acoes.js';
+import { GradeDaMemoria } from './memoria-grade.jsx';
 
 // ---------- a tela ----------
 function Memoria({ dados }) {
@@ -41,73 +43,9 @@ function Memoria({ dados }) {
     focar.current = null;
   }, [linhas]);
 
-  async function gravar(linhaId, campos) {
-    const tudo = comRegras(atual.current.find((l) => l.id === linhaId), campos, cfg.aoMudar);
-    if (!tudo) return;
-    const nova = await banco.atualizar(linhaId, tudo);
-    trocar(atual.current.map((l) => (l.id === linhaId ? { ...l, ...nova } : l)));
-  }
-  async function incluir(campos) {
-    const ordem = atual.current.reduce((m, l) => Math.max(m, l.ordem || 0), 0) + 1;
-    const l = await banco.inserir({ ...linhaNova(cfg, campos), ordem });
-    trocar([...atual.current, l]);
-    return l;
-  }
+  const { gravar, incluir, mudarCelula, incluirPelaUltima, apagar } = acoesDasLinhas({ atual, cfg, banco, trocar, setSetores, setAviso, erro, listas, setSalvando, chave, colChave, focar });
 
-  async function novoSetor(linhaId) {
-    const nome = prompt('Nome do novo setor (ex.: Palco, Portaria, VIP):')?.trim();
-    if (!nome) return;
-    try {
-      const s = await banco.novoSetor(nome);
-      setSetores((l) => [...l, s].sort((a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome)));
-      await gravar(linhaId, { setor_id: s.id });
-      setAviso({ tipo: 'info', texto: `Setor "${s.nome}" criado.` });
-    } catch (e) { erro(e, 'Não foi possível criar o setor.'); }
-  }
-  async function mudarCelula(linhaId, c, txt) {
-    if (txt === '__novo') { await novoSetor(linhaId); return; }
-    const r = lerCelula(c, txt, listas);
-    if (r.erro) { setAviso({ tipo: 'erro', texto: r.erro }); return; }
-    setSalvando(linhaId);
-    try { await gravar(linhaId, { [c.campo]: r.v }); setAviso(null); }
-    catch (e) { erro(e, 'Não foi possível salvar.'); }
-    setSalvando(null);
-  }
-  async function incluirPelaUltima(txt) {
-    if (!txt.trim()) return;
-    const cols = editaveis(cfg), proxima = cols[cols.findIndex((c) => c.campo === chave) + 1] || cols[0];
-    try {
-      const l = await incluir({ [chave]: lerCelula(colChave, txt, listas).v });
-      focar.current = `tr[data-id="${l.id}"] [data-campo="${proxima.campo}"]`;
-      setAviso(null);
-    } catch (e) { erro(e, 'Não foi possível incluir a linha.'); }
-  }
-  async function apagar(linhaId) {
-    if (!confirm('Apagar esta linha da memória?')) return;
-    try { await banco.apagar(linhaId); trocar(atual.current.filter((l) => l.id !== linhaId)); }
-    catch (e) { erro(e, 'Não foi possível apagar.'); }
-  }
-
-  /** Colar várias linhas e colunas do Excel, a partir da célula em que se está. */
-  async function colar(e) {
-    const matriz = leitura ? null : lerColagem(e.clipboardData?.getData('text') ?? '');
-    if (!matriz) return;
-    e.preventDefault();
-    const linhaId = Number(e.target.closest('tr')?.dataset.id) || null, campo = e.target.dataset.campo || (e.target.id === 'nova-item' ? chave : null);
-    let entraram = 0;
-    const erros = [];
-    for (const [i, x] of planoDaColagem(matriz, { ...listas, linhas: atual.current, campo, linhaId }).entries()) {
-      try {
-        if (x.campos) { await (x.id != null ? gravar(x.id, x.campos) : incluir(x.campos)); entraram += 1; }
-      } catch (err) { x.erros.push(err?.message || 'erro ao salvar'); }
-      erros.push(...x.erros.map((t) => `linha ${i + 1}: ${t}`));
-    }
-    setColagens((n) => n + 1);   // refaz a grade: some o que estava só digitado
-    setAviso({
-      tipo: erros.length ? 'erro' : 'info',
-      texto: `${entraram} ${entraram === 1 ? 'linha colada' : 'linhas coladas'}.${erros.length ? ` Não entraram: ${erros.slice(0, 3).join(' · ')}${erros.length > 3 ? '…' : ''}` : ''}`,
-    });
-  }
+  const { colar } = acaoDeColar({ leitura, chave, listas, atual, gravar, incluir, setColagens, setAviso });
   function irParaNova() {
     const campo = grade.current.querySelector('#nova-item');
     campo.scrollIntoView({ block: 'center' });
@@ -128,19 +66,7 @@ function Memoria({ dados }) {
       {abas}
       <Resultado resultado={resultado} indicadores={cfg.indicadores(linhas, extra)} item={item} situacao={situacao} />
       <section className="box" style={{ padding: 8 }}><div className="tw" ref={grade} onKeyDown={descer} onPaste={colar}>
-        <table className="planilha memoria" key={colagens}>
-          <thead><tr>{cfg.colunas.map((c) => <th key={c.campo} className={ehNumero(c.tipo) || c.tipo === 'calc' || c.tipo === 'calc_din' ? 'num' : ''}>{c.titulo}</th>)}<th /></tr></thead>
-          <tbody>
-            {linhas.map((l) => (
-              <tr key={l.id} data-id={l.id} className={salvando === l.id ? 'salvando' : undefined}>
-                {cfg.colunas.map((c) => <Celula key={c.campo} coluna={c} linha={l} {...listas} leitura={leitura} aoMudar={mudarCelula} />)}
-                <td>{!leitura && pode('apagar') && <button type="button" className="btn-x" title="Apagar linha" aria-label="Apagar linha" onClick={() => apagar(l.id)}>×</button>}</td>
-              </tr>
-            ))}
-            {!leitura && <LinhaDeIncluir cfg={cfg} aoIncluir={incluirPelaUltima} />}
-            <Totais cfg={cfg} linhas={linhas} />
-          </tbody>
-        </table>
+        <GradeDaMemoria colagens={colagens} cfg={cfg} linhas={linhas} salvando={salvando} listas={listas} leitura={leitura} mudarCelula={mudarCelula} apagar={apagar} incluirPelaUltima={incluirPelaUltima} />
         {!linhas.length && <div className="vazio" style={{ padding: 8 }}>{leitura ? 'Nenhuma linha.' : `Nenhuma linha ainda: comece pela linha de baixo (${colChave.titulo}).`}</div>}
       </div></section>
       <div className="regras">{cfg.regras.map((r) => <div key={r} dangerouslySetInnerHTML={{ __html: r }} />)}</div>{/* textos fixos de memoria-config.js */}

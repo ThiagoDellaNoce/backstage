@@ -1,9 +1,8 @@
 // Janelas da Lista de frete: Registrar saída, Registrar retorno e Copiar de outro evento.
 import { useEffect, useState } from 'react';
 import { gravarMovimentos, mapaNoDeposito } from '../app/js/estoque-dados.js';
-import { agoraLocal } from '../app/js/estoque-movimento.js';
 import { linhasSaida, movimentosRetorno, movimentosSaida, ordenarFrete } from '../app/js/estoque-regras.js';
-import { dataCurta, lerNumero, numBr, paraIso } from '../app/js/util.js';
+import { agoraLocal, dataCurta, lerNumero, numBr, paraIso } from '../app/js/util.js';
 import { CampoForm, useForm } from './comum/formulario.jsx';
 import { JanelaCadastro } from './comum/janela.jsx';
 import { Vazio } from './comum/pecas.jsx';

@@ -1,11 +1,12 @@
 // Aba Pontos de atenção do evento: indicadores, gráficos, filtros, lista e conversa de cada ponto (&item= filtra um item da planilha).
 import { useRef, useState } from 'react';
 import { supabase } from '../app/js/supabase.js';
-import { ABERTOS, faixa, FAIXAS, ICONE, janelaPonto, pontosBanco, STATUS_PONTO } from '../app/js/pontos-comum.js';
+import { ABERTOS, faixa, FAIXAS, ICONE, pontosBanco, STATUS_PONTO } from '../app/js/pontos-comum.js';
 import { dataHora, hoje, numBr } from '../app/js/util.js';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
 import { Aviso, Cabecalho, Chips, Kpi, Legenda, SeloPrioridade, Vazio, comoBotao } from './comum/pecas.jsx';
 import { ok } from './comum/tela.jsx';
+import { acoesDosPontos } from './pontos-acoes.js';
 
 const STATUS = Object.keys(STATUS_PONTO);   // na ordem da lista
 const itemDaUrl = Number(new URLSearchParams(location.search).get('item')) || null;
@@ -221,30 +222,7 @@ function Pontos({ usuario, evento, abas, dados }) {
     const novo = await pontosBanco.editar(p.id, campos);
     setPontos((l) => l.map((x) => (x.id === p.id ? { ...x, ...novo } : x)));
   }
-  const acoes = {
-    async levantar() {
-      const campos = await janelaPonto(null, {});
-      if (campos) await tentar(async () => {
-        const p = await pontosBanco.criar({ evento_id: evento.id, ...campos });
-        setPontos((l) => [...l, p]);
-        setAbertos((a) => new Set(a).add(p.id));
-      }, `${ICONE} Ponto de atenção levantado.`, 'Não foi possível levantar o ponto.');
-    },
-    async editar(p, doItem) {
-      const campos = await janelaPonto(p, { itemNome: doItem?.item_nome });
-      if (campos) await tentar(() => gravar(p, campos), 'Ponto de atenção atualizado.', 'Não foi possível salvar.');
-    },
-    mudarStatus: (p, novo) => tentar(() => gravar(p, { status: novo }), `Status: ${STATUS_PONTO[novo].nome}.`, 'Não foi possível mudar o status.'),
-    async apagar(p) {
-      if (!confirm('Apagar este ponto de atenção e os comentários dele? Não dá para desfazer.')) return;
-      await tentar(async () => { await pontosBanco.apagar(p.id); setPontos((l) => l.filter((x) => x.id !== p.id)); }, 'Ponto de atenção apagado.', 'Não foi possível apagar.');
-    },
-    comentar: (p, texto) => tentar(async () => { const c = await pontosBanco.comentar(p.id, texto); setComentarios((l) => [...l, c]); }, null, 'Não foi possível comentar.'),
-    async apagarComentario(c) {
-      if (!confirm('Apagar este comentário?')) return;
-      await tentar(async () => { await pontosBanco.apagarComentario(c.id); setComentarios((l) => l.filter((x) => x.id !== c.id)); }, null, 'Não foi possível apagar.');
-    },
-  };
+  const acoes = acoesDosPontos({ tentar, evento, setPontos, setAbertos, gravar, setComentarios });
   const limparItem = () => { setItem(null); history.replaceState(null, '', `pontos.html?id=${evento.id}`); };
   const rotulo = (texto) => <span className="muted" style={{ alignSelf: 'center', fontSize: 12 }}>{texto}</span>;
   const todos = status.size === STATUS.length;

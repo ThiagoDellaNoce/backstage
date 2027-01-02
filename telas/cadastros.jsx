@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react';
 import { fornecedoresBanco, hoteisBanco } from '../app/js/cadastros-dados.js';
 import { janelaFornecedor, janelaHotel, textoErro } from '../app/js/cadastros-parceiros.js';
-import { catalogoBanco, janelaItemCatalogo, ordemCatalogo, textoPrecos, textoUltimo } from '../app/js/catalogo-comum.js';
+import { catalogoBanco, ordemCatalogo, textoPrecos, textoUltimo } from '../app/js/catalogo-comum.js';
 import { pode } from '../app/js/permissoes.js';
 import { supabase } from '../app/js/supabase.js';
 import { MEMORIAS } from '../app/js/util.js';
@@ -11,6 +11,7 @@ import { novaOrdem } from './comum/ordem.js';
 import { Aviso, Cabecalho, Chips, Escolha, Nada, Vazio } from './comum/pecas.jsx';
 import { combina, plural } from './comum/texto.js';
 import { abrirTela, ok } from './comum/tela.jsx';
+import { acoesDoCatalogo } from './cadastros-acoes.js';
 
 const ABA = new URLSearchParams(location.search).get('aba') || 'catalogo';
 const ABAS = [['catalogo', 'Catálogo de itens', 'cadastros.html'], ['fornecedores', 'Fornecedores', 'cadastros.html?aba=fornecedores'], ['hoteis', 'Hotéis', 'cadastros.html?aba=hoteis']];
@@ -93,24 +94,7 @@ function Catalogo({ usuario, dados: { categorias, ultimos, precos, ...dados } })
   const [aviso, avisar] = useAviso();
   const guardar = (item) => setItens((l) => comItem(l, item));
 
-  async function criar() {
-    const r = await janelaItemCatalogo(null, { usuario, categorias, categoriaPadrao: filtro.cat, nomePadrao: filtro.q.trim() });
-    if (!r) return;
-    guardar(r.item);
-    avisar(`"${r.item.nome}" cadastrado no catálogo.`);
-  }
-  async function editar(item) {
-    const r = await janelaItemCatalogo(item, { usuario, categorias, ultimo: ultimos.get(item.id) });
-    if (!r) return;
-    guardar(r.tirado ? { ...item, ativo: false } : r.item);
-    avisar(r.tirado ? `"${item.nome}" saiu do catálogo (continua nas planilhas que já o usam).` : `"${r.item.nome}" salvo.`);
-  }
-  async function voltar(item) {
-    try {
-      guardar(await catalogoBanco.editar(item.id, { ativo: true }));
-      avisar(`"${item.nome}" voltou ao catálogo.`);
-    } catch (e) { console.error(e); avisar(e.message || 'Não foi possível voltar o item.', 'erro'); }
-  }
+  const { criar, editar, voltar } = acoesDoCatalogo({ usuario, categorias, filtro, guardar, avisar, ultimos });
 
   const daCategoria = (id) => itens.filter((i) => i.categoria_id === id && passaNoVer(filtro.ver, i) && combina(filtro.q, [i.nome])).sort(ordemCatalogo);
   const { arrasto, eventos } = useArrastar({

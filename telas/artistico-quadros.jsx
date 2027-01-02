@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { pode } from '../app/js/permissoes.js';
 import { brl, numBr, SITUACAO } from '../app/js/util.js';
 import { chegada, dataHoraBr, diaMes, horaBr, naoNecessario, noites, quando, soma, TIPO_ATRACAO, totalDo, TRECHO, VEICULO } from './artistico-regras.js';
-import { Kpi, Vazio, comoBotao } from './comum/pecas.jsx';
+import { Kpi, Vazio, comoBotao, Escolha } from './comum/pecas.jsx';
 import { plural } from './comum/texto.js';
+import { PASSOS } from './lineup-regras.js';
 
 const Miudo = ({ children }) => <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>{children}</div>;
 export const BotaoMais = ({ children, aoClicar }) => <button type="button" className="btn btn-ghost btn-sm" onClick={aoClicar}>{children}</button>;
@@ -120,3 +121,14 @@ export const Transportes = ({ transportes, fornecedor, aoEditar }) => (
     ))}
   </Quadro>
 );
+
+/** Botões da grade de horários. */
+export function BarraDaLineup({ passo, setPasso, copiarLineup }) {
+  return (
+    <span className="lu-ferr">
+      <label className="muted" style={{ fontSize: 13 }}>Faixas de <Escolha rotulo="Tamanho da faixa" valor={passo} opcoes={PASSOS.map((p) => [p, `${p} min`])} aoMudar={setPasso} /></label>
+      <button type="button" className="btn btn-ghost btn-sm" title="Copia a grade para colar no Excel" onClick={copiarLineup}>Copiar p/ Excel</button>
+      <BotaoMais aoClicar={() => window.print()}>Imprimir</BotaoMais>
+    </span>
+  );
+}

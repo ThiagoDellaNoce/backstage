@@ -1,8 +1,11 @@
 // Contas do Detalhe do item (sem acesso ao banco nem à tela).
-import { dinBr, FECHADO, MEMORIA_COM_VALOR, MEMORIAS, numBr } from '../app/js/util.js';
+import { brl, dinBr, FECHADO, MEMORIA_COM_VALOR, MEMORIAS, numBr } from '../app/js/util.js';
 import { lerCampo } from './planilha-regras.js';
 
 const NUMEROS = { quantidade: 'Quantidade', frequencia: 'Frequência (diárias)', valor_unitario: 'Valor unitário (R$)' };
+
+/** Valor em R$; vazio vale zero. */
+export const reais = (v) => brl.format(Number(v) || 0);
 
 /** O item como aparece no formulário. */
 export const camposDoItem = (i) => ({

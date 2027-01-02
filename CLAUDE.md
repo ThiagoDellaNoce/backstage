@@ -37,7 +37,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 ```
 /telas/           as telas, em React: uma .html e uma .jsx por tela (index = login)
   <tela>-regras.js   contas da tela, sem tela nem banco (testadas em tests/js/)
-  <tela>-dados.js    leitura e gravação no banco · <tela>-*.jsx: pedaços da tela
+  <tela>-dados.js    leitura e gravação no banco · <tela>-acoes.js: o que os botões fazem · <tela>-*.jsx: pedaços da tela
   comum/          peças para reaproveitar
   estilos/        um .css por assunto, na ordem de telas.css (a ordem importa)
 /app/             comum a todas as telas, em JavaScript puro: menu, tema, login, janelas, banco (js/) e temas e base (css/)
@@ -53,7 +53,7 @@ Módulos: Painel · Eventos · Visão geral do evento · Planilha de trabalho (+
 - **Reaproveite antes de criar.** Peças em `telas/comum/`: `pecas.jsx`, `formulario.jsx` (campos), `form-evento.jsx`, `campo.jsx` (célula que grava ao sair),
   `janela.jsx`, `arrastar.jsx`, `anexos.jsx`, `tarefas.jsx`, `texto.js`. Datas, números e nomes de situação: `app/js/util.js`.
 - `tests/js/organizacao.test.mjs` barra função copiada, arquivo com mais de 300 linhas, função com mais de 80, nome sem dono e importação sem uso.
-  As exceções listadas ali só podem diminuir.
+  Única exceção de tamanho: a tabela `memoria-config.js`.
 
 **Tela nova**
 1. Proponha antes, se ainda não foi desenhada.
