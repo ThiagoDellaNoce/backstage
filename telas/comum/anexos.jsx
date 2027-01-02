@@ -67,7 +67,7 @@ export function Anexos({ dono, tipos = Object.keys(TIPO_ANEXO), tipoPadrao = 'ou
       <div className="anexos-envio">
         <select aria-label="Tipo do arquivo" value={tipo} onChange={(e) => setTipo(e.target.value)}>{tipos.map((t) => <option key={t} value={t}>{TIPO_ANEXO[t]}</option>)}</select>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => arquivo.current.click()}>+ Arquivo</button>
-        <input ref={arquivo} type="file" multiple hidden onChange={(e) => { const { target } = e; enviar(target.files).finally(() => { target.value = ''; }); }} />
+        <input ref={arquivo} type="file" multiple hidden accept={tipos.join() === 'foto' ? 'image/*' : undefined} onChange={(e) => { const { target } = e; enviar(target.files).finally(() => { target.value = ''; }); }} />
         <span className="anexos-dica">ou solte os arquivos aqui · até 25 MB</span>
       </div>
       {aviso && <div className={`msg msg-${aviso.tipo}`} role={aviso.tipo === 'erro' ? 'alert' : 'status'}>{aviso.texto}</div>}

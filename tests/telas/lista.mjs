@@ -28,6 +28,7 @@ export const TELAS = {
   tarefas: { url: `tarefas.html?id=${E}` },
   planilha: { url: `planilha.html?id=${E}` },
   item: { url: `item.html?id=${E}&item=96` },
+  conferencia: { url: `conferencia.html?id=${E}` },
   'adicionar-itens': { url: `adicionar-itens.html?id=${E}`, quem: [...GESTAO, 'produtor'] },
   ...Object.fromEntries(['piso_fechamento', 'gradil_tenda', 'barricada', 'banheiro', 'painel_led', 'com_visual', 'forracao', 'cenografia', 'mesas_cadeiras', 'mobilia']
     .map((m) => [`memoria-${m}`, { url: `memoria.html?id=${E}&tipo=${m}` }])),

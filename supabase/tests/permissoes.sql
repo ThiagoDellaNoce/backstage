@@ -65,6 +65,8 @@ INSERT INTO tarefas (id, tipo, titulo, evento_id, responsavel_id, prazo) OVERRID
 INSERT INTO anexos (id, evento_id, entidade, entidade_id, storage_path, nome_arquivo, tipo) OVERRIDING SYSTEM VALUE VALUES
   (900, 900, 'planilha_item', 900, '900/planilha_item/900/a-contrato.pdf', 'contrato.pdf', 'contrato'), (901, 900, 'planilha_item', 900, '900/planilha_item/900/b-foto.jpg', 'foto.jpg', 'foto');
 INSERT INTO storage.objects (bucket_id, name) VALUES ('anexos', '900/planilha_item/900/a-contrato.pdf'), ('anexos', '900/planilha_item/900/b-foto.jpg');
+INSERT INTO conferencias (id, evento_id, planilha_item_id, fase) OVERRIDING SYSTEM VALUE VALUES (900, 900, 901, 'montagem');
+INSERT INTO anexos (id, evento_id, entidade, entidade_id, storage_path, nome_arquivo, tipo) OVERRIDING SYSTEM VALUE VALUES (902, 900, 'conferencia', 900, '900/conferencia/900/b.jpg', 'b.jpg', 'foto');
 UPDATE planilha_itens SET valor_unitario = 110 WHERE id = 900;   -- registra "valor unitário 100 → 110" na tarefa
 
 -- ---------- Regras comuns a produtor e freelancer ----------
@@ -106,6 +108,12 @@ SELECT set_config('request.jwt.claim.sub', q.id::text, false) IS NULL AS troca, 
   ('apaga foto do item',        'passou',  $$DELETE FROM anexos WHERE id = 901$$),
   ('apaga arquivo do contrato', 'barrado', $$DELETE FROM storage.objects WHERE name LIKE '%contrato.pdf'$$),
   ('apaga tarefa',              'barrado', $$DELETE FROM tarefas WHERE id = 901$$),
+  ('confere item em campo',     'passou',  $$INSERT INTO conferencias (evento_id, planilha_item_id, fase, qtd_contratada, qtd_recebida, status, conferido_por, conferido_em)
+     VALUES (900, 901, 'operacao', 1, 1, 'conforme', auth.uid(), now()) ON CONFLICT (planilha_item_id, fase) DO UPDATE SET status = EXCLUDED.status$$),
+  ('muda o que já foi conferido', 'passou', $$INSERT INTO conferencias (evento_id, planilha_item_id, fase, status) VALUES (900, 901, 'montagem', 'divergente')
+     ON CONFLICT (planilha_item_id, fase) DO UPDATE SET status = EXCLUDED.status$$),
+  ('manda foto da conferência', 'passou',  $$INSERT INTO anexos (evento_id, entidade, entidade_id, storage_path, nome_arquivo, tipo) VALUES (900, 'conferencia', 900, '900/conferencia/900/a.jpg', 'a.jpg', 'foto')$$),
+  ('apaga foto da conferência', 'barrado', $$DELETE FROM anexos WHERE id = 902$$),
   ('levanta ponto',             'passou',  $$INSERT INTO pontos_atencao (evento_id, planilha_item_id, mensagem) VALUES (900, 900, 'Atenção')$$),
   ('lê o histórico',            'barrado', $$SELECT 1 FROM historico$$),
   ('lê quem alterou',           'barrado', $$SELECT 1 FROM planilha_alteracoes$$),

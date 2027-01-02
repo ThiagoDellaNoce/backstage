@@ -2340,6 +2340,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 Eventos / Festival Horizonte
 Festival Horizonte
 Última atualização: hoje 12:00 por Rafael Lima · item tirado da planilha
+Conferência
 + Item do catálogo
 Visão geral
 Pontos de atenção
@@ -3467,6 +3468,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 Eventos / Festival Horizonte
 Festival Horizonte
 Última atualização: hoje 12:00 por Rafael Lima · item tirado da planilha
+Conferência
 + Item do catálogo
 Visão geral
 Pontos de atenção
@@ -4673,6 +4675,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 ===== produtor · computador
 Eventos / Festival Horizonte
 Festival Horizonte
+Conferência
 + Item do catálogo
 Visão geral
 Pontos de atenção
@@ -5730,6 +5733,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 ===== produtor · celular
 Eventos / Festival Horizonte
 Festival Horizonte
+Conferência
 + Item do catálogo
 Visão geral
 Pontos de atenção
@@ -6822,6 +6826,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 ===== freelancer · computador
 Eventos / Festival Horizonte
 Festival Horizonte
+Conferência
 Visão geral
 Pontos de atenção
 Tarefas
@@ -7764,6 +7769,7 @@ Situação: Estimado · liberado para negociar Orçado · esperando aprovação 
 ===== freelancer · celular
 Eventos / Festival Horizonte
 Festival Horizonte
+Conferência
 Visão geral
 Pontos de atenção
 Tarefas

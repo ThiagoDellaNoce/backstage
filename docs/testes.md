@@ -61,7 +61,7 @@ teste de uso.**
 | UC22 | Preencher memória de cálculo | memoria | test, fail | memoria |  |
 | UC23 | Exportar planilha para Google Sheets | — | — | — | ainda não existe |
 | UC24 | Anexar arquivos | anexos-nome | anexos | item, documentacao |  |
-| UC25 | Conferir itens em campo | — | — | — | ainda não existe |
+| UC25 | Conferir itens em campo | conferencia | permissoes | conferencia |  |
 | UC26 | Organizar setores | — | — | cronograma |  |
 | UC27 | Marcar montagem, operação e desmontagem | cronograma | fail | cronograma |  |
 | UC28 | Adicionar atividade avulsa | — | atividade-tarefa | cronograma |  |

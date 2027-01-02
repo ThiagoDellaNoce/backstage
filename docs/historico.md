@@ -101,6 +101,9 @@ O que foi feito e quando, na ordem em que entrou. Saiu do `CLAUDE.md` em 31/12/2
 - **Três acertos (02/01/2027)**: no celular, "Valor unitário" da tarefa Negociar cabe na tela; o produtor cadastra hotel novo na própria hospedagem (já podia em Cadastros);
   "No cronograma" do Detalhe do item leva à aba Cronograma no lugar de "em breve".
 - As decisões em aberto estão em `docs/pendencias.md`.
+- **Conferência em campo (02/01/2027)**: tela nova (`telas/conferencia.*`), aberta pelo botão “Conferência” da Planilha, para toda a equipe do evento. Contratado × o que
+  chegou, por fase, na ordem do cronograma; um toque marca Conforme, número diferente vira Divergente e pergunta o que aconteceu; fotos por item. Usa a tabela
+  `conferencias`, que já existia: sem migration. Desenho aprovado pelo Della no mesmo dia.
 
 ## Histórico das versões do banco
 

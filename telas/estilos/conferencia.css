@@ -1,0 +1,23 @@
+/* Conferência em campo */
+.conf-progresso { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.conf-progresso b { color: var(--danger); font-weight: 600; }
+.conf-barra { flex: 1 0 100%; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.conf-barra i { display: block; height: 100%; background: var(--primary); }
+.conf-dia { display: flex; flex-direction: column; gap: 12px; }
+.conf-dia h2 { margin: 0; font-size: 13px; text-transform: uppercase; color: var(--muted-2); }
+.conf-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; align-items: start; }
+.conf { display: flex; flex-direction: column; gap: 12px; }
+.conf.conforme { border-color: var(--ok); }
+.conf.divergente { border-color: var(--danger); }
+.conf-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.conf-cab h3 { margin: 0; font-size: 16px; }
+.conf-selos { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: none; }
+.conf-rotulo, .conf label.campo { font-size: 13px; font-weight: 600; }
+.conf-qtd { color: var(--muted-2); font-weight: 600; }
+.conf-qtd b { font-size: 21px; color: var(--text); }
+.conf-acoes { display: flex; gap: 8px; }
+.conf-acoes .btn { flex: 1 1 auto; justify-content: center; }
+.conf-acoes .btn:last-child { flex: 0 1 64px; }
+.conf-ruim { border-color: var(--danger); color: var(--danger); }
+.conf-todos { align-self: flex-start; }
+@media (max-width: 760px) { .conf-acoes .btn { min-height: 44px; } }

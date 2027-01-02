@@ -16,7 +16,7 @@ test('toda ação que o banco aceita tem texto e destino na tela', () => {
     assert.match(ACOES[a].href(s), /^[\w-]+\.html/);
   }
 });
-test('conferência abre o item do evento', () => assert.equal(ACOES.conferencia.href({ evento_id: 7, dados: { planilha_item_id: 9 } }), 'item.html?id=7&item=9'));
+test('conferência abre a tela do evento na fase certa', () => assert.equal(ACOES.conferencia.href({ evento_id: 7, dados: { planilha_item_id: 9, fase: 'montagem' } }), 'conferencia.html?id=7&fase=montagem'));
 test('ação desconhecida não quebra a tela', () => assert.equal(oQueFaz({ acao: 'nova' }), 'nova'));
 test('os 9 agentes têm nome', () => assert.equal(Object.keys(AGENTES).length, 9));
 

@@ -73,7 +73,7 @@ export const ACOES = {
   item_atualizar: { faz: () => 'atualiza o item da planilha', tela: 'Planilha de trabalho', href: (s) => `planilha.html?id=${s.evento_id}` },
   banheiro_linha: { faz: () => 'entra na memória Banheiros químicos', tela: 'Banheiros químicos', href: (s) => `memoria.html?id=${s.evento_id}&tipo=banheiro` },
   cronograma_linha: { faz: () => 'entra no cronograma', tela: 'Cronograma', href: (s) => `cronograma.html?id=${s.evento_id}` },
-  conferencia: { faz: (d) => `registra a conferência como ${d.status === 'divergente' ? 'divergente' : 'conforme'}`, tela: 'Detalhe do item', href: (s) => `item.html?id=${s.evento_id}&item=${Number(s.dados?.planilha_item_id)}` },
+  conferencia: { faz: (d) => `registra a conferência como ${d.status === 'divergente' ? 'divergente' : 'conforme'}`, tela: 'Conferência em campo', href: (s) => `conferencia.html?id=${s.evento_id}&fase=${encodeURIComponent(s.dados?.fase ?? '')}` },
   preco_catalogo: { faz: () => 'guarda o preço fechado no catálogo', tela: 'Catálogo de itens', href: () => 'cadastros.html' },
 };
 export const oQueFaz = (s) => ACOES[s.acao]?.faz(s.dados || {}) ?? s.acao;

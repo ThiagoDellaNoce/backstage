@@ -285,7 +285,7 @@ Arquivo do protótipo: `prototipo/Planilha.html`
   Forração, Cenografia, Banheiros) frequência e valor unitário também travam. O selo abre a tela da memória.
 - Subtotal por categoria na coluna V. total; “TOTAL DO EVENTO” (ou “TOTAL (filtrado)” com filtro).
 - “×” tira o item da planilha **arquivando** (não apaga; se for adicionado de novo pelo catálogo, volta como estava).
-- Sem coluna Pagamento. “Conferência” e “Exportar p/ Sheets” aparecem desabilitados (em breve).
+- Sem coluna Pagamento. “Conferência” abre a Conferência em campo (tela 19). “Exportar p/ Sheets” aparece desabilitado (em breve).
 - Submenu lateral da Planilha lista as memórias ligadas no checklist.
 
 **Pendências:**
@@ -700,25 +700,32 @@ Arquivo do protótipo: `prototipo/Mobilia.html`
 **Na versão real (29/11/2026):** mesma tela das outras memórias (`app/memoria.html?id=<evento>&tipo=mobilia`): grade estilo Excel, colar do Excel, setor do evento, “Vai para a planilha”, trava de item aprovado. Linha nova pelo nome do item. Fornecedor escolhido do cadastro (Cadastros → Fornecedores, feito em 19/12/2026).
 
 ## 19. Conferência em campo
-Arquivo do protótipo: `prototipo/Conferencia.html`
+Arquivos: `telas/conferencia.html` (`?id=<evento>`; `&fase=operacao` abre noutra fase) · desenho antigo: `prototipo/Conferencia.html`
 
-**Objetivo:** Conferir o que chegou contra o que foi contratado, por fase.
+**Objetivo:** Conferir o que chegou contra o que foi contratado, por fase. Feita para o celular, no local do evento.
 
-**Como chegar:** Planilha → “Conferência”.
+**Como chegar:** Planilha → “Conferência”. A sugestão de conferência dos agentes também abre aqui.
 
 **Blocos:**
-- **Topo:** “← Planilha”, evento · data · D-x e explicação.
-- **Fases:** Abas Montagem, Operação e Desmontagem.
-- **Progresso:** “12 de 18 itens conferidos” com barra e contador de divergências.
-- **Cartão por item:** Nome, fornecedor, selo (A conferir, Conforme, Divergente), Contratado, campo “Chegou”, observação da divergência, botões Conforme, Divergente e foto. Mostra “Conferido por [Nome] · [hora] · 2 fotos”.
+- **Topo:** “← Planilha”, evento e D-x de hoje.
+- **Fases:** Montagem, Operação e Desmontagem. Abre na de hoje: antes do evento é Montagem, nos dias dele é Operação, depois é Desmontagem.
+- **Progresso:** “2 de 6 itens conferidos”, barra e contador de divergências.
+- **Cartão por item:** nome, descritivo e fornecedor, selo (A conferir, Conforme, Divergente), Contratado, campo “Chegou”, botões ✓ Conforme, Divergente e 📷 (com a quantidade de fotos), quem conferiu e quando.
+- **Mostrar também os não fechados:** no fim da lista; eles entram com o selo da situação.
 
 **Regras:**
+- Entram os itens de Aprovado em diante e os que já foram conferidos. Cancelados e custos de artista não entram.
+- Ordem pelo dia do item no cronograma, naquela fase: hoje, dias que já passaram, próximos e, no fim, os que não estão no cronograma.
 - Um registro por item e por fase.
-- O contratado é guardado no momento da conferência (fica a foto do valor).
+- **✓ Conforme** preenche “Chegou” com a quantidade contratada. Número digitado igual também é Conforme; diferente vira **Divergente** e pergunta “O que aconteceu?”.
+- Apagar o número de “Chegou” desfaz a conferência (volta para A conferir).
+- O contratado é guardado no momento da conferência. Se a planilha mudar depois, aparece “Na planilha agora: …”.
+- Divergência aparece nos alertas do Vigia.
+- Nenhum valor em R$.
 
-**Dados:** `conferencias, planilha_itens, anexos`
+**Dados:** `conferencias, v_planilha, v_cronograma, anexos`
 
-**Quem pode:** Equipe do evento e gestor/planejamento.
+**Quem pode:** Toda a equipe do evento confere e manda fotos. Apagar foto: só gestor e planejamento.
 
 ## 20. Evento · Cronograma
 Arquivo do protótipo: `prototipo/Cronograma.html`
