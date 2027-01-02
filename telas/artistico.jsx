@@ -1,23 +1,14 @@
 // Aba Artístico do evento: atrações e, da escolhida, custos (itens da planilha), hospedagem, roomlist e transporte. Também a Lineup.
 import { useEffect, useState } from 'react';
-import { pode } from '../app/js/permissoes.js';
-import { brl } from '../app/js/util.js';
-import { janelaAtracao, janelaCusto, janelaHospedagem, janelaImportarRoomlist, janelaNaGrade, janelaTrecho } from './artistico-janelas.js';
-import { arquivoRoomlist, atracoesEmOrdem, camposDaAtracao, camposDoCusto, camposDoTrecho, daAtracao, erroNaAtracao, lerRoomlist, naoNecessario, travado, TRECHO, trocarNecessario, vaiJunto } from './artistico-regras.js';
+import { atracoesEmOrdem, daAtracao } from './artistico-regras.js';
 import { abrirAba, CaminhoEvento } from './comum/evento.jsx';
-import { Aviso, Cabecalho, Chips, Escolha } from './comum/pecas.jsx';
-import { plural } from './comum/texto.js';
+import { Aviso, Cabecalho, Chips } from './comum/pecas.jsx';
 import { Lineup } from './lineup.jsx';
-import { COLUNAS as COLUNAS_LINEUP, lineupParaExcel, PASSOS } from './lineup-regras.js';
 import { Roomlist } from './roomlist.jsx';
-import { HOTEL, buscar, banco } from './artistico-dados.js';
-import { BotaoMais, Indicadores, CartaoAtracao, FichaAtracao, Custos, Hospedagens, Transportes } from './artistico-quadros.jsx';
-
-function baixar({ nome, texto }) {
-  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' })), download: nome });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
+import { buscar } from './artistico-dados.js';
+import { Indicadores, CartaoAtracao, FichaAtracao, Custos, Hospedagens, Transportes, BarraDaLineup } from './artistico-quadros.jsx';
+import { acoesDeAtracao, acoesDeCusto, acoesDeTransporte } from './artistico-acoes.js';
+import { acoesDeHospedagem, acoesDaRoomlist } from './artistico-hospedagem.js';
 
 /** Escolha que fica guardada neste navegador. */
 function useGuardado(chave, inicial) {
@@ -61,145 +52,18 @@ function Artistico({ usuario, evento, abas, dados }) {
   }
 
   // ---------- atrações ----------
-  async function criarAtracao(campos) {
-    const nova = await banco.criar('atracoes', { evento_id: evento.id, ordem: d.atracoes.length, ...campos });
-    const itens = await banco.itensDa(nova.id).catch(() => []);   // o banco cria os 6 itens na planilha
-    incluir('atracoes', nova); incluir('custos', ...itens);
-    return nova;
-  }
-  const salvarHorario = (x, campos) => tentar(async () => { trocar('atracoes', await banco.salvar('atracoes', x.id, campos)); return `${x.nome}: horário salvo.`; }, 'Não foi possível salvar o horário.');
-
-  async function novaAtracao() {
-    const r = await janelaAtracao();
-    if (!r) return;
-    if (erroNaAtracao(r)) return recusar(erroNaAtracao(r));
-    await tentar(async () => {
-      const nova = await criarAtracao(camposDaAtracao(r));
-      setAtId(nova.id);
-      return `${nova.nome} adicionada. Os custos (hotel, van, ônibus, aérea, cachê e alimentação) já estão na planilha.`;
-    }, 'Não foi possível adicionar a atração.');
-  }
-  async function editarAtracao(x) {
-    const r = await janelaAtracao(x);
-    if (r === 'apagar') return apagarAtracao(x);
-    if (!r) return;
-    if (erroNaAtracao(r)) return recusar(erroNaAtracao(r));
-    await tentar(async () => { trocar('atracoes', await banco.salvar('atracoes', x.id, camposDaAtracao(r))); return `${r.nome} salva.`; }, 'Não foi possível salvar a atração.');
-  }
-  async function apagarAtracao(x) {
-    const dele = daAtracao(d, x.id), junto = vaiJunto(dele);
-    if (!confirm(`Apagar ${x.nome}?${junto && `\nVai junto: ${junto}.`}\nNão dá para desfazer.`)) return;
-    await tentar(async () => {
-      await banco.apagar('atracoes', x.id);
-      const daqui = (l) => l.atracao_id === x.id, hospedagens = new Set(dele.hospedagens.map((h) => h.id));
-      tirar('roomlist', (l) => hospedagens.has(l.hospedagem_id));
-      for (const tabela of ['custos', 'transportes', 'hospedagens']) tirar(tabela, daqui);
-      tirar('atracoes', (l) => l.id === x.id);
-      return `${x.nome} apagada.`;
-    }, 'Não foi possível apagar a atração.');
-  }
-
-  /** Marcou um horário na grade: escolhe quem toca (ou passa o som) nele. */
-  async function marcarNaGrade(col, { ini, dur }) {
-    const r = await janelaNaGrade(col, { ini, dur }, lista);
-    if (!r) return;
-    const c = COLUNAS_LINEUP[col], campos = { [c.ini]: new Date(ini).toISOString(), [c.dur]: dur };
-    if (r.at !== '__nova') return salvarHorario(d.atracoes.find((x) => x.id === Number(r.at)), campos);
-    await tentar(async () => `${(await criarAtracao({ nome: r.nome, ...campos })).nome} adicionada na grade.`, 'Não foi possível salvar o horário.');
-  }
-  const copiarLineup = () => tentar(async () => { await navigator.clipboard.writeText(lineupParaExcel(evento, d.atracoes, passo)); return 'Lineup copiada: é só colar no Excel.'; }, 'Não foi possível copiar.');
+  const { salvarHorario, novaAtracao, editarAtracao, marcarNaGrade, copiarLineup } = acoesDeAtracao({ evento, d, incluir, tentar, trocar, recusar, setAtId, tirar, lista, passo });
 
   // ---------- custos ----------
-  const salvarCusto = (c, campos, feito) => tentar(async () => { trocar('custos', await banco.salvarItem(c.id, campos)); return feito; }, `Não foi possível salvar ${c.item_nome}.`);
-  const custos = {
-    aprovar: (c) => salvarCusto(c, { situacao: 'aprovado' }, `${c.item_nome} aprovado: ${brl.format(Number(c.valor_total) || 0)}.`),
-    trocarNecessario(c) {
-      if (travado(c, admin)) return recusar(`${c.item_nome} já foi aprovado: só gestor e planejamento podem marcar como não necessário.`);
-      return salvarCusto(c, { situacao: trocarNecessario(c, pode('valores')) }, naoNecessario(c) ? `${c.item_nome}: necessário de novo.` : `${c.item_nome}: não necessário (Cancelado na planilha).`);
-    },
-    async editarCusto(c) {
-      if (travado(c, admin)) return recusar(`${c.item_nome} já foi aprovado: só gestor e planejamento alteram o valor.`);
-      const r = await janelaCusto(c, { admin, fornecedores: d.fornecedores.map((f) => f.nome) });
-      if (!r) return;
-      if (r.frequencia != null && !(r.frequencia > 0)) return recusar('Diárias precisa ser maior que zero.');
-      await salvarCusto(c, camposDoCusto(c, r), `${c.item_nome} salvo.`);
-    },
-  };
+  const { custos } = acoesDeCusto({ tentar, trocar, admin, recusar, d });
 
   // ---------- hospedagem ----------
-  async function editarHospedagem(h) {
-    const hoteis = d.hoteis.filter((x) => x.ativo !== false || x.id === h?.hotel_id);
-    if (!hoteis.length && !admin) return recusar('Nenhum hotel cadastrado. Peça ao gestor ou ao planejamento para cadastrar o hotel.');
-    const r = await janelaHospedagem(h, { evento, hoteis, criaHotel: admin, quem: dela.hospedagens.length ? 'Equipe' : 'Artista' });
-    if (!r) return;
-    if (r === 'apagar') {
-      const n = hospedesDe(h).length;
-      if (n && !confirm(`Apagar esta hospedagem e os ${n} hóspedes da roomlist?`)) return;
-      await tentar(async () => {
-        await banco.apagar('hospedagens', h.id);
-        tirar('hospedagens', (x) => x.id === h.id); tirar('roomlist', (x) => x.hospedagem_id === h.id);
-        return 'Hospedagem apagada.';
-      }, 'Não foi possível apagar a hospedagem.');
-      return;
-    }
-    if (r.checkin && r.checkout && r.checkout < r.checkin) return recusar('O check-out não pode ser antes do check-in.');
-    await tentar(async () => {
-      const { novo_nome: nome, novo_cidade: cidade, hotel_id: escolhido, ...campos } = r;
-      let hotel_id = Number(escolhido);
-      if (escolhido === '__novo') {
-        const novo = await banco.criar('hoteis', { empresa_id: usuario.empresa_id, nome, cidade }, HOTEL);
-        setD((x) => ({ ...x, hoteis: [...x.hoteis, novo].sort((p, q) => p.nome.localeCompare(q.nome)) }));
-        hotel_id = novo.id;
-      }
-      if (h) trocar('hospedagens', await banco.salvar('hospedagens', h.id, { hotel_id, ...campos }));
-      else {
-        const nova = await banco.criar('hospedagens', { atracao_id: a.id, hotel_id, ...campos });
-        incluir('hospedagens', nova); setHospId(nova.id);
-      }
-      return 'Hospedagem salva.';
-    }, 'Não foi possível salvar a hospedagem.');
-  }
+  const { editarHospedagem } = acoesDeHospedagem({ d, admin, recusar, evento, dela, hospedesDe, tentar, tirar, usuario, setD, trocar, a, incluir, setHospId });
 
-  const roomlist = {
-    async criar(campos) {
-      let id;
-      await tentar(async () => {
-        const limpos = Object.fromEntries(Object.entries(campos).map(([k, v]) => [k, v || null]));
-        const r = await banco.criar('roomlist', { hospedagem_id: hosp.id, ...limpos });
-        incluir('roomlist', r); id = r.id;
-      }, 'Não foi possível incluir o hóspede.');
-      return id;
-    },
-    salvar(r, campos) {
-      if ('hospede' in campos && !campos.hospede) return recusar('O hóspede precisa de nome. Para tirar da lista, use o ×.');
-      return tentar(async () => { trocar('roomlist', await banco.salvar('roomlist', r.id, campos)); }, 'Não foi possível salvar.');
-    },
-    tirar: (r) => tentar(async () => { await banco.apagar('roomlist', r.id); tirar('roomlist', (x) => x.id === r.id); return `${r.hospede} saiu da roomlist.`; }, 'Não foi possível tirar o hóspede.'),
-    pedirLista: janelaImportarRoomlist,
-    async importar(texto) {
-      const linhas = lerRoomlist(texto), semTipo = linhas.filter((l) => !l.tipo_quarto).length;
-      if (!linhas.length) return false;
-      return tentar(async () => {
-        const novos = await banco.criarVarios('roomlist', linhas.map((l) => ({ hospedagem_id: hosp.id, ...l })));
-        incluir('roomlist', ...novos);
-        return `${plural(novos.length, 'hóspede importado', 'hóspedes importados')}.${semTipo ? ` ${semTipo} sem tipo de quarto reconhecido: confira.` : ''}`;
-      }, 'Não foi possível importar a roomlist.');
-    },
-    exportar: () => baixar(arquivoRoomlist({ evento: evento.nome, atracao: a.nome, hotel: nomeHotel(hosp), hospedagem: hosp, hospedes: hospedesDe(hosp) })),
-  };
+  const roomlist = acoesDaRoomlist({ tentar, hosp, incluir, recusar, trocar, tirar, evento, a, nomeHotel, hospedesDe });
 
   // ---------- transporte ----------
-  async function editarTrecho(t) {
-    const r = await janelaTrecho(t, { transportes: dela.transportes, fornecedores: d.fornecedores.map((f) => [f.id, f.nome]) });
-    if (!r) return;
-    if (r === 'apagar') return tentar(async () => { await banco.apagar('transportes', t.id); tirar('transportes', (x) => x.id === t.id); return 'Trecho apagado.'; }, 'Não foi possível apagar o trecho.');
-    if (r.saida_em && r.chegada_em && r.chegada_em < r.saida_em) return recusar('A chegada não pode ser antes da saída.');
-    await tentar(async () => {
-      if (t) trocar('transportes', await banco.salvar('transportes', t.id, camposDoTrecho(r)));
-      else incluir('transportes', await banco.criar('transportes', { atracao_id: a.id, ...camposDoTrecho(r) }));
-      return `${TRECHO[r.trecho]} salvo.`;
-    }, 'Não foi possível salvar o trecho.');
-  }
+  const { editarTrecho } = acoesDeTransporte({ dela, d, tentar, tirar, recusar, trocar, incluir, a });
 
   return (
     <>
@@ -211,11 +75,7 @@ function Artistico({ usuario, evento, abas, dados }) {
       <Chips className="sem-print" rotulo="Ver" opcoes={[['atracoes', 'Atrações'], ['lineup', 'Lineup (grade de horários)']]} valor={naLineup ? ver : 'atracoes'} aoEscolher={setVer}>
         <span className="espaco" />
         {naLineup && (
-          <span className="lu-ferr">
-            <label className="muted" style={{ fontSize: 13 }}>Faixas de <Escolha rotulo="Tamanho da faixa" valor={passo} opcoes={PASSOS.map((p) => [p, `${p} min`])} aoMudar={setPasso} /></label>
-            <button type="button" className="btn btn-ghost btn-sm" title="Copia a grade para colar no Excel" onClick={copiarLineup}>Copiar p/ Excel</button>
-            <BotaoMais aoClicar={() => window.print()}>Imprimir</BotaoMais>
-          </span>
+          <BarraDaLineup passo={passo} setPasso={setPasso} copiarLineup={copiarLineup} />
         )}
       </Chips>
       {naLineup ? <Lineup evento={evento} atracoes={d.atracoes} passo={passo} aoAbrir={editarAtracao} aoMover={salvarHorario} aoMarcar={marcarNaGrade} /> : (

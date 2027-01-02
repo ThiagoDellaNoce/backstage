@@ -20,18 +20,12 @@ test('a busca de cópias acha a mesma função com outro nome e outros espaços'
 const LINHAS_ARQUIVO = 300, LINHAS_FUNCAO = 80;
 // Só para baixar: dividiu, apague a linha. memoria-config.js é uma tabela (as colunas das 10 memórias), não lógica.
 const ARQUIVOS_MAIORES = { 'app/js/memoria-config.js': 374 };
-const FUNCOES_MAIORES = {
-  'app/js/estoque-movimento.js abrirMovimento': 116, 'app/js/frete-imagem.js desenharImagem': 89, 'app/js/importar-memorias.js converterMemoria': 81,
-  'app/js/tarefa-painel.js abrirTarefa': 134, 'telas/artistico.jsx Artistico': 211, 'telas/cadastros.jsx Catalogo': 81, 'telas/cronograma.jsx Cronograma': 206,
-  'telas/documentacao.jsx Documentacao': 83, 'telas/frete.jsx Frete': 99, 'telas/importar.jsx Importar': 109, 'telas/item.jsx Item': 113,
-  'telas/mao-de-obra.jsx MaoDeObra': 125, 'telas/memoria.jsx Memoria': 139, 'telas/planilha.jsx Planilha': 97, 'telas/pontos.jsx Pontos': 81,
-};
 const maiores = (lista, limite) => Object.fromEntries(lista.filter(([, n]) => n > limite));
 
 test(`arquivo com até ${LINHAS_ARQUIVO} linhas`, () =>
   assert.deepEqual(maiores(todos.map((a) => [a.nome, linhas(a.codigo)]), LINHAS_ARQUIVO), ARQUIVOS_MAIORES));
 test(`função com até ${LINHAS_FUNCAO} linhas`, () =>
-  assert.deepEqual(maiores(todas.map((f) => [`${f.arquivo} ${f.nome}`, f.linhas]), LINHAS_FUNCAO), FUNCOES_MAIORES));
+  assert.deepEqual(maiores(todas.map((f) => [`${f.arquivo} ${f.nome}`, f.linhas]), LINHAS_FUNCAO), {}));
 
 // ---------- nomes ----------
 const DO_NAVEGADOR = new Set(['window', 'document', 'location', 'history', 'localStorage', 'sessionStorage', 'confirm', 'prompt', 'alert', 'matchMedia',

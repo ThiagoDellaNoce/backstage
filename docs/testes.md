@@ -72,7 +72,7 @@ teste de uso.**
 | UC33 | Organizar hospedagem e roomlist | artistico | — | artistico |  |
 | UC34 | Organizar transporte | artistico | — | artistico |  |
 | UC35 | Consultar estoque | estoque-telas | estoque | estoque |  |
-| UC36 | Registrar movimento de estoque | estoque-regras | estoque | estoque, estoque-item |  |
+| UC36 | Registrar movimento de estoque | estoque-regras, estoque-movimento | estoque | estoque, estoque-item |  |
 | UC37 | Cadastrar material do estoque | — | estoque | estoque-item |  |
 | UC39 | Levantar ponto de atenção | — | — | pontos |  |
 | UC40 | Acompanhar pontos de atenção | — | — | pontos |  |

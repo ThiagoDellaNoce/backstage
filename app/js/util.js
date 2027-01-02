@@ -39,6 +39,11 @@ export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2
 
 /** Data e hora local (campo datetime-local) → timestamptz, ou null se vazia. */
 export const paraIso = (v) => (v ? new Date(v).toISOString() : null);
+/** 'AAAA-MM-DDTHH:MM' de agora, no horário local (para <input type="datetime-local">). */
+export function agoraLocal() {
+  const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  return d.toISOString().slice(0, 16);
+}
 
 /** 'AAAA-MM-DD' → '26/11' (ou '26/11/2027' se for de outro ano). */
 export function dataCurta(iso, h = hoje()) {

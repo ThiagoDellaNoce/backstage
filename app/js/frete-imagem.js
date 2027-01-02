@@ -75,27 +75,19 @@ function fundo(ctx, W, H, t) {
   elipse(W * 1.10, H * 1.04, 760, 520, t.brilho);
 }
 
-/**
- * Desenha o papel de parede. d = dadosImagem(...); opcoes = { altura: 2340 | 1920, tema: 'escuro' | 'claro' }.
- */
-export async function desenharImagem(canvas, d, opcoes = {}) {
-  const W = 1080, H = Number(opcoes.altura) || 2340;
-  const t = TEMAS[opcoes.tema] || TEMAS.escuro;
-  await carregarFontes();
-  const [logo, exp] = await Promise.all([imagem(t.logo), imagem('img/frete/exp-logo.png')]);
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  ctx.textBaseline = 'alphabetic';
-  fundo(ctx, W, H, t);
-  const X = 84, LARG = W - 2 * X;
-  let y = H > 2000 ? 170 : 120;
+// ---------- as partes da imagem (tela = { ctx, t, H }: canvas, tema e altura); as que descem a página devolvem o y seguinte ----------
+const W = 1080, X = 84, LARG = W - 2 * X;
+const C1 = X, C1W = 92, C2 = X + 92, C2W = 64, C3 = X + 92 + 64 + 22, C3W = W - X - C3;   // colunas da lista: quantidade, caixa, nome
 
-  // logo (largura toda, um pouco para a esquerda como no artefato)
+/** Largura toda, um pouco para a esquerda como no artefato. */
+function desenharLogo({ ctx }, logo, y) {
   const lw = LARG + 14, lh = (lw * logo.naturalHeight) / logo.naturalWidth;
   ctx.drawImage(logo, X - 14, y, lw, lh);
-  y += lh + 44;
+  return y + lh + 44;
+}
 
-  // fita + texto ao lado
+/** Fita com o texto e, ao lado, rótulo e valor. */
+function desenharFita({ ctx, t }, d, y) {
   ctx.font = `800 76px "${F.barlow}"`;
   const fitaTxt = (d.fita || '').toUpperCase();
   const fw = Math.min(largura(ctx, fitaTxt, 0.76) + 80, LARG * 0.62), fh = 100;
@@ -114,9 +106,11 @@ export async function desenharImagem(canvas, d, opcoes = {}) {
   const tv = encolherAteCaber((s) => { ctx.font = `600 ${s}px "${F.barlow}"`; return largura(ctx, cv, s * 0.03); }, 42, ww, 20);
   ctx.font = `600 ${tv}px "${F.barlow}"`;
   escrever(ctx, cv, wx, cy + (d.cabLbl ? 35 : 15), tv * 0.03);
-  y += fh + 56;
+  return y + fh + 56;
+}
 
-  // régua: ◆ SEÇÃO ───────── contagem
+/** ◆ SEÇÃO ───────── contagem */
+function desenharRegua({ ctx, t }, d, y) {
   ctx.font = `700 19px "${F.mono}"`; ctx.fillStyle = t.dim;
   ctx.save(); ctx.translate(X + 7, y + 9); ctx.rotate(Math.PI / 4); ctx.fillStyle = t.laranja; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
   let rx = X + 14 + 18;
@@ -125,47 +119,69 @@ export async function desenharImagem(canvas, d, opcoes = {}) {
   const cw = cont ? largura(ctx, cont, 19 * 0.14) : 0;
   if (cont) escrever(ctx, cont, W - X, y + 16, 19 * 0.14, 'right');
   ctx.fillStyle = t.linha; ctx.fillRect(rx, y + 8, Math.max(0, W - X - rx - (cont ? cw + 18 : 0)), 2);
-  y += 19 + 18;
+  return y + 19 + 18;
+}
 
-  // rodapé (medido antes para saber onde a lista termina)
-  const ew = 250, eh = (ew * exp.naturalHeight) / exp.naturalWidth, efw = ew + 84, efh = eh + 42;
-  const rodapeH = Math.max(61, efh);
-  const fimLista = H - 96 - rodapeH - 40;
-
-  // lista
-  const linhas = d.itens.map((i) => ({ tipo: i.tipo === 'grupo' ? 'grupo' : 'item' }));
-  const { k, alturas } = escalaLista(linhas, fimLista - y);
-  const C1 = X, C1W = 92, C2 = X + 92, C2W = 64, C3 = X + 92 + 64 + 22, C3W = W - X - C3;
-  d.itens.forEach((it, n) => {
-    const h = alturas[n], meio = y + h / 2;
-    if (it.tipo === 'grupo') {
-      ctx.save(); ctx.translate(C2 + C2W / 2, meio); ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = t.bg; ctx.fillRect(-10, -10, 20, 20); ctx.lineWidth = 3; ctx.strokeStyle = t.laranja; ctx.strokeRect(-10, -10, 20, 20); ctx.restore();
-      const nome = it.nome.toUpperCase();
-      const tam = encolherAteCaber((s) => { ctx.font = `800 ${s}px "${F.barlow}"`; return largura(ctx, nome, s * 0.06); }, Math.round(46 * k), C3W - 120);
-      ctx.font = `800 ${tam}px "${F.barlow}"`; ctx.fillStyle = t.laranja;
-      const base = meio + tam * 0.36;
-      const nw = escrever(ctx, nome, C3, base, tam * 0.06);
-      if (it.n) { ctx.font = `700 ${Math.round(24 * k)}px "${F.mono}"`; ctx.fillStyle = t.dim; escrever(ctx, String(it.n), C3 + nw + 16, base, 24 * k * 0.1); }
-    } else {
-      if (it.qtd) { ctx.font = `700 ${Math.round(36 * k)}px "${F.mono}"`; ctx.fillStyle = t.laranja; escrever(ctx, `${it.qtd}×`, C1 + C1W, meio + 36 * k * 0.36, 0, 'right'); }
-      const q = 46 * k;
-      ctx.beginPath(); ctx.roundRect(C2 + (C2W - q) / 2, meio - q / 2, q, q, 8); ctx.fillStyle = t.caixa; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = t.dim; ctx.stroke();
-      const nome = (it.nome || '').toUpperCase();
-      const tam = encolherAteCaber((s) => { ctx.font = `800 ${s}px "${F.barlow}"`; return largura(ctx, nome, s * 0.005); }, Math.round(62 * k), C3W);
-      ctx.font = `800 ${tam}px "${F.barlow}"`; ctx.fillStyle = t.texto;
-      escrever(ctx, nome, C3, meio + tam * 0.35, tam * 0.005);
-    }
-    y += h;
+function desenharGrupo({ ctx, t }, it, meio, k) {
+  ctx.save(); ctx.translate(C2 + C2W / 2, meio); ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = t.bg; ctx.fillRect(-10, -10, 20, 20); ctx.lineWidth = 3; ctx.strokeStyle = t.laranja; ctx.strokeRect(-10, -10, 20, 20); ctx.restore();
+  const nome = it.nome.toUpperCase();
+  const tam = encolherAteCaber((s) => { ctx.font = `800 ${s}px "${F.barlow}"`; return largura(ctx, nome, s * 0.06); }, Math.round(46 * k), C3W - 120);
+  ctx.font = `800 ${tam}px "${F.barlow}"`; ctx.fillStyle = t.laranja;
+  const base = meio + tam * 0.36;
+  const nw = escrever(ctx, nome, C3, base, tam * 0.06);
+  if (it.n) { ctx.font = `700 ${Math.round(24 * k)}px "${F.mono}"`; ctx.fillStyle = t.dim; escrever(ctx, String(it.n), C3 + nw + 16, base, 24 * k * 0.1); }
+}
+function desenharItem({ ctx, t }, it, meio, k) {
+  if (it.qtd) { ctx.font = `700 ${Math.round(36 * k)}px "${F.mono}"`; ctx.fillStyle = t.laranja; escrever(ctx, `${it.qtd}×`, C1 + C1W, meio + 36 * k * 0.36, 0, 'right'); }
+  const q = 46 * k;
+  ctx.beginPath(); ctx.roundRect(C2 + (C2W - q) / 2, meio - q / 2, q, q, 8); ctx.fillStyle = t.caixa; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = t.dim; ctx.stroke();
+  const nome = (it.nome || '').toUpperCase();
+  const tam = encolherAteCaber((s) => { ctx.font = `800 ${s}px "${F.barlow}"`; return largura(ctx, nome, s * 0.005); }, Math.round(62 * k), C3W);
+  ctx.font = `800 ${tam}px "${F.barlow}"`; ctx.fillStyle = t.texto;
+  escrever(ctx, nome, C3, meio + tam * 0.35, tam * 0.005);
+}
+function desenharLista(tela, itens, y, fim) {
+  const { k, alturas } = escalaLista(itens.map((i) => ({ tipo: i.tipo === 'grupo' ? 'grupo' : 'item' })), fim - y);
+  itens.forEach((it, n) => {
+    const desenhar = it.tipo === 'grupo' ? desenharGrupo : desenharItem;
+    desenhar(tela, it, y + alturas[n] / 2, k);
+    y += alturas[n];
   });
+}
 
-  // rodapé: mote + fita com a logo da EXP
-  const ry = H - 96 - rodapeH, rmeio = ry + rodapeH / 2;
+/** Tamanho da fita da EXP e a altura do rodapé. */
+function medirRodape(exp) {
+  const ew = 250, eh = (ew * exp.naturalHeight) / exp.naturalWidth, efw = ew + 84, efh = eh + 42;
+  return { ew, eh, efw, efh, altura: Math.max(61, efh) };
+}
+/** Mote + fita com a logo da EXP. */
+function desenharRodape({ ctx, t, H }, d, exp, { ew, eh, efw, efh, altura }) {
+  const ry = H - 96 - altura, rmeio = ry + altura / 2;
   ctx.font = `800 34px "${F.barlow}"`; ctx.fillStyle = t.muted; escrever(ctx, 'DO CHECK AO EVENTO.', X, rmeio - 4, 34 * 0.07);
   ctx.font = `500 17px "${F.mono}"`; ctx.fillStyle = t.dim; escrever(ctx, (d.rodape || '').toUpperCase(), X, rmeio + 24, 17 * 0.14);
   fita(ctx, { x: W - X - efw, y: rmeio - efh / 2, w: efw, h: efh, giro: -2.5, cor: '#f2efe9', sombra: 'rgba(0,0,0,.45)', semente: 11 }, (c) => {
     c.drawImage(exp, 42, 22, ew, eh);
   });
+}
+
+/**
+ * Desenha o papel de parede. d = dadosImagem(...); opcoes = { altura: 2340 | 1920, tema: 'escuro' | 'claro' }.
+ */
+export async function desenharImagem(canvas, d, opcoes = {}) {
+  const H = Number(opcoes.altura) || 2340, t = TEMAS[opcoes.tema] || TEMAS.escuro;
+  await carregarFontes();
+  const [logo, exp] = await Promise.all([imagem(t.logo), imagem('img/frete/exp-logo.png')]);
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d'), tela = { ctx, t, H };
+  ctx.textBaseline = 'alphabetic';
+  fundo(ctx, W, H, t);
+  let y = desenharLogo(tela, logo, H > 2000 ? 170 : 120);
+  y = desenharFita(tela, d, y);
+  y = desenharRegua(tela, d, y);
+  const rodape = medirRodape(exp);   // medido antes para saber onde a lista termina
+  desenharLista(tela, d.itens, y, H - 96 - rodape.altura - 40);
+  desenharRodape(tela, d, exp, rodape);
 }
 
 /** Janela "Imagem p/ celular": opções, prévia e Baixar / Copiar / Compartilhar. */
